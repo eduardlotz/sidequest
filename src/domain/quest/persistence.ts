@@ -7,9 +7,15 @@ import { QUEST_CORES_BY_ID } from "../../data/quests";
 import { historicalQuest, refreshActiveQuestTiming, sanitizeSnapshot, snapshotQuest } from "./snapshot";
 import { sanitizePoolPreferences } from "./pool";
 import { createDefaultQuestState } from "./rules";
+import { questCoinVariant } from "./progress";
+import { SESSION_GAME_LIMIT, sameGame } from "./playSession";
 import {
   AVATAR_THEMES,
   QUEST_OFFER_COUNT,
+  QUEST_COIN_VARIANTS,
+  type QuestCoinVariant,
+  type GameSelection,
+  type PlaySession,
   STORED_COMPLETION_LIMIT,
   type CompletedSession,
   type PersistedQuestState,
@@ -82,19 +88,52 @@ function archivedGame(value: unknown): GameReference | null {
   };
 }
 
-// Retired quest/game IDs remain in historical records so their earned coins survive.
+function coin(value: unknown): QuestCoinVariant | undefined {
+  return QUEST_COIN_VARIANTS.find((variant) => variant === value);
+}
+
+function normalizedSelection(value: unknown): GameSelection | null {
+  if (!record(value) || typeof value.gameId !== "string" || !value.gameId
+    || (value.installmentId !== null && typeof value.installmentId !== "string")) return null;
+  return { gameId: value.gameId, installmentId: value.installmentId as string | null };
+}
+
+function playSession(value: unknown): PlaySession | null {
+  if (!record(value) || (value.source !== "game" && value.source !== "mood" && value.source !== "random")) return null;
+  const game = normalizedSelection(value.game);
+  const visitedGames: GameSelection[] = game ? [game] : [];
+  if (Array.isArray(value.visitedGames)) {
+    for (const entry of value.visitedGames) {
+      const selection = normalizedSelection(entry);
+      if (selection && !visitedGames.some((visited) => sameGame(selection, visited)) && visitedGames.length < SESSION_GAME_LIMIT) {
+        visitedGames.push(selection);
+      }
+    }
+  }
+  const questIds = (ids: unknown) => Array.isArray(ids) ? [...new Set(ids.filter(quest))] : [];
+  return {
+    source: value.source, game, visitedGames,
+    moodId: mood(value.moodId) ? value.moodId : null,
+    lastQuest: offer(value.lastQuest) ? value.lastQuest : null,
+    completedQuestIds: questIds(value.completedQuestIds),
+    skippedQuestIds: questIds(value.skippedQuestIds),
+    consecutiveSkips: count(value.consecutiveSkips),
+  };
+}
+
+// Preserve historical sessions, including retired quests.
 function completion(value: unknown): CompletedSession | null {
   if (!(record(value) && typeof value.id === "string" && !!value.id
     && mood(value.moodId) && typeof value.questId === "string" && !!value.questId
     && count(value.durationMs, -1) >= 0
-    && count(value.pointsAwarded, -1) >= 0 && count(value.completedAt, -1) >= 0)) return null;
+    && count(value.completedAt, -1) >= 0)) return null;
   return {
     id: value.id,
     moodId: value.moodId,
     questId: value.questId,
     game: archivedGame(value.game),
     durationMs: value.durationMs as number,
-    pointsAwarded: value.pointsAwarded as number,
+    coin: coin(value.coin),
     completedAt: value.completedAt as number,
     snapshot: sanitizeSnapshot(value.snapshot, value.questId) ?? historicalQuest(value.questId),
   };
@@ -108,7 +147,7 @@ function progress(value: unknown): QuestProgress | null {
     seenAt: count(value.seenAt),
     favorite: value.favorite === true,
     totalPlayedMs: count(value.totalPlayedMs),
-    coinsEarned: count(value.coinsEarned),
+    coin: coin(value.coin),
     longestSessionMs: count(value.longestSessionMs),
     bestTimeMs: nullableCount(value.bestTimeMs),
     lastCompletion,
@@ -119,7 +158,7 @@ function countsByKey(value: unknown, validKey: (key: string) => boolean): Record
   const result: Record<string, number> = {};
   if (!record(value)) return result;
   for (const [key, total] of Object.entries(value)) {
-    if (validKey(key) && count(total, -1) >= 0) result[key] = total as number;
+    if (validKey(key) && /^[a-z0-9][a-z0-9-]*$/.test(key) && count(total, -1) >= 0) result[key] = total as number;
   }
   return result;
 }
@@ -136,7 +175,7 @@ function uniqueOffers(value: unknown): QuestOffer[] {
 
 /**
  * Use this on both version changes and same-version hydration. Add future
- * fields from defaults, retain currency/preferences/history, and invalidate
+ * fields from defaults, retain preferences/history, and invalidate
  * only live cards or sessions whose catalogue identities disappeared.
  */
 export function migrateQuestState(value: unknown): PersistedQuestState {
@@ -144,12 +183,7 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
   if (!record(value)) return defaults;
   const savedProfile = record(value.profile) ? value.profile : {};
   const savedStats = record(value.stats) ? value.stats : {};
-  const savedSelection = record(value.gameSelection) && typeof value.gameSelection.gameId === "string"
-    && (value.gameSelection.installmentId === null
-      || typeof value.gameSelection.installmentId === "string")
-    ? { gameId: value.gameSelection.gameId,
-        installmentId: value.gameSelection.installmentId as string | null }
-    : null;
+  const savedSelection = normalizedSelection(value.gameSelection);
   // New Horizons is now the standalone Animal Crossing entry. Keep a saved
   // selection of that installment instead of clearing it during hydration.
   const selection = savedSelection?.gameId === "animal-crossing"
@@ -167,6 +201,12 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
       if (mood(id)) offerSetsByMoodId[id] = liveOffers(offers);
     }
   }
+  const skippedOffersByMoodId: PersistedQuestState["skippedOffersByMoodId"] = {};
+  if (record(value.skippedOffersByMoodId)) {
+    for (const [id, skipped] of Object.entries(value.skippedOffersByMoodId)) {
+      if (mood(id) && Array.isArray(skipped)) skippedOffersByMoodId[id] = [...new Set(skipped.filter(quest))];
+    }
+  }
   const questProgressById: PersistedQuestState["questProgressById"] = {};
   if (record(value.questProgressById)) {
     for (const [id, saved] of Object.entries(value.questProgressById)) {
@@ -174,13 +214,34 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
       if (normalized) questProgressById[id] = normalized;
     }
   }
+  const completedSessions = Array.isArray(value.completedSessions)
+    ? value.completedSessions.map(completion)
+      .filter((entry): entry is CompletedSession => entry !== null)
+      .slice(0, STORED_COMPLETION_LIMIT) : [];
+  const completionCountsByQuestId = countsByKey(savedStats.completionCountsByQuestId, () => true);
+  const records = new Map<string, CompletedSession>();
+  for (const finished of completedSessions) if (!records.has(finished.questId)) records.set(finished.questId, finished);
+  for (const [id, progress] of Object.entries(questProgressById)) {
+    if (progress.lastCompletion) records.set(id, progress.lastCompletion);
+  }
+  for (const id of records.keys()) completionCountsByQuestId[id] = Math.max(1, completionCountsByQuestId[id] ?? 0);
+  for (const [id, total] of Object.entries(completionCountsByQuestId)) {
+    if (!total) continue;
+    const finished = records.get(id) ?? null;
+    const saved = questProgressById[id];
+    const variant = saved?.coin ?? questCoinVariant(QUEST_CORES_BY_ID[id] ?? finished?.snapshot?.definition ?? historicalQuest(id)?.definition);
+    questProgressById[id] = saved ? { ...saved, coin: variant } : {
+      coin: variant, favorite: false, seenOffer: null, seenAt: finished?.completedAt ?? 0,
+      totalPlayedMs: finished?.durationMs ?? 0, longestSessionMs: finished?.durationMs ?? 0,
+      bestTimeMs: null, lastCompletion: finished,
+    };
+  }
   return {
-    freeShufflesRemaining: Math.min(count(value.freeShufflesRemaining, defaults.freeShufflesRemaining), defaults.freeShufflesRemaining),
+    playSession: playSession(value.playSession),
     blacklistedQuestIds,
     gameSelection: selection,
     poolPreferences: sanitizePoolPreferences(value.poolPreferences),
     profile: {
-      points: count(savedProfile.points, count(savedProfile.coins)),
       avatarTheme: AVATAR_THEMES.includes(savedProfile.avatarTheme as typeof AVATAR_THEMES[number])
         ? savedProfile.avatarTheme as typeof AVATAR_THEMES[number]
         : defaults.profile.avatarTheme,
@@ -188,29 +249,27 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
         ? savedProfile.debugMode : defaults.profile.debugMode,
     },
     selectedMoodId: selection ? null : mood(value.selectedMoodId) ? value.selectedMoodId : null,
-    moodSelectedAt: nullableCount(value.moodSelectedAt),
     offeredQuests,
     offerSetsByMoodId,
+    skippedOffersByMoodId,
     offerLibraryRevision: count(value.offerLibraryRevision),
     currentSession: session(value.currentSession) ? { ...value.currentSession,
       game: archivedGame(value.currentSession.game),
+      nextOffer: offer(value.currentSession.nextOffer) ? value.currentSession.nextOffer : undefined,
       snapshot: refreshActiveQuestTiming(sanitizeSnapshot(value.currentSession.snapshot, value.currentSession.questId)
         ?? historicalQuest(value.currentSession.questId)
         ?? snapshotQuest(value.currentSession.questId, archivedGame(value.currentSession.game))),
     } : null,
-    completedSessions: Array.isArray(value.completedSessions)
-      ? value.completedSessions.map(completion)
-          .filter((entry): entry is CompletedSession => entry !== null)
-          .slice(0, STORED_COMPLETION_LIMIT) : [],
+    completedSessions,
     questProgressById,
     stats: {
       completedQuestCount: count(savedStats.completedQuestCount),
       uniqueCompletedQuestCount: count(savedStats.uniqueCompletedQuestCount),
       totalPlayedMs: count(savedStats.totalPlayedMs),
-      totalCoinsCollected: count(savedStats.totalCoinsCollected),
+      totalCoinsCollected: Object.values(questProgressById).filter((entry) => entry.coin).length,
       cancelledQuestCount: count(savedStats.cancelledQuestCount),
       repeatedCompletionCount: count(savedStats.repeatedCompletionCount),
-      completionCountsByQuestId: countsByKey(savedStats.completionCountsByQuestId, () => true),
+      completionCountsByQuestId,
       completionCountsByMoodId: countsByKey(savedStats.completionCountsByMoodId, mood),
       latestCompletionAtByMoodId: countsByKey(savedStats.latestCompletionAtByMoodId, mood),
       favoriteMoodId: mood(savedStats.favoriteMoodId) ? savedStats.favoriteMoodId : null,

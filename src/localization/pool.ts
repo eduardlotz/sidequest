@@ -11,6 +11,12 @@ export const englishPool = {
     speedrun: "Finish a fixed task and record your time.",
   },
   title: "Quest pool",
+  apply: "Apply options",
+  session: "Play session",
+  questFilters: "Quest filters",
+  playSetup: "Play setup",
+  anyMood: "Any mood",
+  moreAbout: "About {{label}}",
   legacyContext:
     "Your previous play-style restriction is preserved. Editing People, Participation, or Formation replaces it with your new choices.",
   zeroHelp:
@@ -68,6 +74,12 @@ export const germanPool: {
     speedrun: "Schließe eine feste Aufgabe ab und speichere deine Zeit.",
   },
   title: "Quest-Pool",
+  apply: "Optionen übernehmen",
+  session: "Spielsession",
+  questFilters: "Quest-Filter",
+  playSetup: "Spielweise",
+  anyMood: "Jede Stimmung",
+  moreAbout: "Info zu {{label}}",
   legacyContext:
     "Deine bisherige Spielweisen-Einschränkung bleibt erhalten. Eine Änderung an Mit wem, Teilnahme oder Formation ersetzt sie durch deine neue Auswahl.",
   zeroHelp:

@@ -23,6 +23,10 @@ export const exclusiveQuestsByGame = {
   "ea-sports-fc": forGame("ea-sports-fc"),
   "hotline-miami": forGame("hotline-miami"),
   "fallout": forGame("fallout"),
+  "skyrim": forGame("skyrim"),
+  "hitman-woa": forGame("hitman-woa"),
+  "subnautica": forGame("subnautica"),
+  "sea-of-thieves": forGame("sea-of-thieves"),
 };
 
 export const exclusiveQuests = Object.values(exclusiveQuestsByGame).flat();

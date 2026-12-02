@@ -27,7 +27,7 @@ export function GameVisual({
 }: Props) {
   const previousColorTransitionKey = useRef(colorTransitionKey);
   const previousIconTransitionKey = useRef(iconTransitionKey);
-  const visual = resolveGameVisual(game);
+  const visual = resolveGameVisual(game, game.installmentId);
   const colorChanged =
     colorTransitionKey !== undefined &&
     previousColorTransitionKey.current !== undefined &&

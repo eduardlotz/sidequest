@@ -364,15 +364,16 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "fishing",
+      "followUpQuestIds": ["minecraft-working-fishing-pier", "fish-two-waters", "fish-change-bait"],
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["fishing"],
       "rules": [],
       "prerequisites": [
         {
-          "de": "Angel und Köder bereit",
-          "en": "Rod and bait ready",
-          "chips": {"en": ["Rod", "Bait"], "de": ["Angel", "Köder"]},
+          "de": "Angel bereit, bei Bedarf Köder",
+          "en": "Rod ready and bait if needed",
+          "chips": {"en": ["Rod"], "de": ["Angel"]},
           "critical": true
         }
       ],

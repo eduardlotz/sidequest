@@ -1,11 +1,11 @@
-import type { QuestTypeId, QuestTagId } from "../../../data/questTraits";
+import type { QuestTypeId } from "../../../data/questTraits";
 import { motion, type HTMLMotionProps } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import styles from "./QuestCard.module.css";
 import { QuestCardFront } from "../QuestCardFront/QuestCardFront";
 import type { GameReference } from "../../../data/gameTypes";
 import type { QuestRarity } from "../../../data/questRarity";
-import type { QuestExperience } from "../../../data/questTypes";
+import type { QuestExperience, QuestRepeatability } from "../../../data/questTypes";
 
 const FOIL_SPARKLES = [
   [9, 8, 2.4], [85, 12, 3.6], [31, 20, 1.6], [92, 33, 2.5],
@@ -23,10 +23,11 @@ type Props = {
   favoriteInteraction?: boolean;
   unknown?: boolean;
   rarity?: QuestRarity;
+  repeatability?: QuestRepeatability;
+  sessionAlternative?: boolean;
   bestTimeMs?: number | null;
   game?: GameReference | null;
   type: QuestTypeId;
-  tags: readonly QuestTagId[];
   minimumDurationMinutes: number;
   durationPresentation?: "estimate" | "range";
   moodTitle: string;
@@ -47,10 +48,11 @@ export function QuestCard({
   favoriteInteraction = false,
   unknown = false,
   rarity = "standard",
+  repeatability,
+  sessionAlternative,
   bestTimeMs,
   game = null,
   type,
-  tags,
   minimumDurationMinutes,
   durationPresentation,
   moodTitle,
@@ -66,6 +68,7 @@ export function QuestCard({
       className={[styles.questCardSurface, !unknown && rarity === "special" && styles.specialCard, className].filter(Boolean).join(" ")}
       data-rarity={unknown ? undefined : rarity}
       data-completed={completed || undefined}
+      data-session-alternative={sessionAlternative || undefined}
       data-unknown={unknown || undefined}
       style={style}
     >
@@ -100,11 +103,11 @@ export function QuestCard({
         favorite={favorite}
         favoriteInteraction={favoriteInteraction}
         unknown={unknown}
-        rarity={rarity}
+        repeatability={repeatability}
+        sessionAlternative={sessionAlternative}
         bestTimeMs={bestTimeMs}
         game={game}
         type={type}
-        tags={tags}
         minimumDurationMinutes={minimumDurationMinutes}
         durationPresentation={durationPresentation}
         moodTitle={moodTitle}

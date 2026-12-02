@@ -1,3 +1,4 @@
+import { QuestCoin } from "../../shared/quest-card/QuestCoin/QuestCoin";
 import {
   animate,
   AnimatePresence,
@@ -24,7 +25,7 @@ import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 import { Drawer } from "vaul";
 import { EyeSlashIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
-import { QUESTS } from "../../data/quests";
+import { QUESTS, QUEST_CORES_BY_ID } from "../../data/quests";
 import type { MoodId } from "../../data/moods";
 import type { GameGenreId } from "../../data/gameGenres";
 import type { QuestTagId, QuestTypeId } from "../../data/questTraits";
@@ -39,6 +40,7 @@ import type {
   Quest,
   QuestProgress,
 } from "../../domain/quest/model";
+import { gameSelectionFor, sameGame } from "../../domain/quest/playSession";
 import { matchesQuestSource } from "../../domain/quest/pool";
 import {
   CARD_LAYOUT_TRANSITION,
@@ -63,7 +65,6 @@ import { SolidButton } from "../../shared/ui/SolidButton/SolidButton";
 import { BottomCloseButton } from "../../shared/ui/BottomCloseButton/BottomCloseButton";
 import buttonStyles from "../../shared/ui/SolidButton/SolidButton.module.css";
 import { InfoText } from "../../shared/ui/InfoText/InfoText";
-import { CoinIcon } from "../../shared/ui/Icons/Icons";
 import { visuallyHiddenClassName } from "../../shared/ui/VisuallyHidden/VisuallyHidden";
 import {
   QuestGalleryFilters,
@@ -1195,21 +1196,29 @@ function GalleryCard({
               >
                 <QuestCard
                   rarity={quest.rarity}
+                  repeatability={QUEST_CORES_BY_ID[quest.id]?.repeatability ?? quest.repeatability}
                   unknown={!progress}
                   completed={completed}
                   favorite={progress?.favorite ?? false}
                   bestTimeMs={progress?.bestTimeMs}
+                  experience={quest.experience}
                   game={quest.game}
                   type={quest.type}
-                  tags={quest.tags}
                   durationPresentation="estimate"
                   minimumDurationMinutes={quest.minimumDurationMinutes}
                   suggestedDurationMinutes={quest.suggestedDurationMinutes}
+                  maximumDurationMinutes={quest.maximumDurationMinutes}
                   moodTitle={quest.mood.title}
                   name={quest.name}
                   objective={quest.objective}
                   showWordmarkLogo={focused}
                 >
+                  {completed && progress?.coin && (
+                    <span className={styles.collectibleCoin} role="img"
+                      aria-label={t(`ui.session.coins.${progress.coin}`)} title={t(`ui.session.coins.${progress.coin}`)}>
+                      <QuestCoin variant={progress.coin} />
+                    </span>
+                  )}
                   {blacklisted && (
                     <span className={styles.hiddenMarker} role="img" aria-label={t("ui.gallery.excludedQuest")}>
                       <EyeSlashIcon weight="bold" aria-hidden="true" />
@@ -1226,6 +1235,7 @@ function GalleryCard({
 }
 
 function QuestInfo({
+  quest,
   progress,
   count,
   active,
@@ -1245,6 +1255,9 @@ function QuestInfo({
 }) {
   const { t, i18n } = useTranslation();
   const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
+  const exactGame = useQuestStore((state) => state.playSession?.game ?? null);
+  const otherGame = exactGame && !sameGame(exactGame, gameSelectionFor(quest.game));
+  const once = (QUEST_CORES_BY_ID[quest.id]?.repeatability ?? quest.repeatability) === "one-time";
   const time = (ms: number) => {
     const minutes = Math.floor(ms / 60_000);
     return minutes >= 60
@@ -1281,14 +1294,15 @@ function QuestInfo({
           favorite={progress?.favorite ?? false}
           onToggle={onFavorite}
         />
-        <SolidButton
-          size="medium"
-          variant="highlighted"
-          disabled={!progress || active || blacklisted}
-          onClick={onRepeat}
-        >
-          {t(count > 0 ? "ui.gallery.repeat" : "ui.gallery.start")}
-        </SolidButton>
+        {count > 0 && once ? (
+          <span className={styles.oneTimeLabel}>{t("ui.session.oneTime")}</span>
+        ) : (
+          <SolidButton size="medium" variant="highlighted"
+            disabled={!progress || active || blacklisted || Boolean(otherGame)}
+            onClick={onRepeat}>
+            {t(count > 0 ? "ui.gallery.repeat" : "ui.gallery.start")}
+          </SolidButton>
+        )}
       </div>
       {blacklisted ? (
         <SolidButton size="medium" variant="soft" onClick={onBlacklist}>
@@ -1302,6 +1316,7 @@ function QuestInfo({
         </Tooltip>
       )}
       {active && <InfoText>{t("ui.gallery.activeQuest")}</InfoText>}
+      {otherGame && !active && progress && !(count > 0 && once) && <InfoText>{t("ui.session.otherGame")}</InfoText>}
       {count === 0 && (
         <div className={styles.statusData}>
           <img
@@ -1323,12 +1338,14 @@ function QuestInfo({
           <Metric label={t("ui.profile.timePlayed")}>
             {time(progress.totalPlayedMs)}
           </Metric>
-          <Metric label={t("ui.gallery.repeated")}>
-            {Math.max(0, count - 1)}×
-          </Metric>
-          <Metric label={t("ui.gallery.coinsEarned")}>
-            {progress.coinsEarned} <CoinIcon />
-          </Metric>
+          {!once && (
+            <Metric label={t("ui.gallery.repeated")}>{Math.max(0, count - 1)}×</Metric>
+          )}
+          {progress.coin && (
+            <Metric label={t(`ui.session.coins.${progress.coin}`)}>
+              <QuestCoin variant={progress.coin} />
+            </Metric>
+          )}
           <Metric label={t("ui.gallery.lastPlayed")}>
             {progress.lastCompletion
               ? new Intl.DateTimeFormat(language, {

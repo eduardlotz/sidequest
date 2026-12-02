@@ -72,7 +72,7 @@ export function ProfileDrawer({
       overview
       headerAction={
         <span className={styles.profileCoins}>
-          {formatScore(profile.points, language)}
+          {formatScore(totalCoinsCollected, language)}
           <CoinIcon aria-hidden />
         </span>
       }

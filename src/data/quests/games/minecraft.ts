@@ -27,6 +27,8 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "fishing-pier",
+      "sessionArea": "minecraft-home-shore",
+      "followUpQuestIds": ["fish-two-waters", "going-fishing"],
       "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["building", "fishing"],

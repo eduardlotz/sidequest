@@ -18,10 +18,17 @@
     69px
   );
   --quest-screen-top: clamp(74px, 7.2cqw, 92px);
-  --quest-screen-bottom: calc(40px + 36px + 1rem);
+  --quest-controls-bottom: 40px;
+  --quest-controls-gap: 8px;
+  --quest-control-height: 36px;
+  --quest-suggestion-space: 0px;
+  --quest-screen-bottom: calc(
+    var(--quest-controls-bottom) + 2 * var(--quest-control-height) +
+      var(--quest-controls-gap) + var(--quest-suggestion-space) + 1rem
+  );
   --quest-card-available-height: calc(
     var(--app-height) - var(--quest-screen-top) -
-      var(--quest-group-padding-top) - var(--quest-screen-bottom) - 1rem - 28px -
+      var(--quest-group-padding-top) - var(--quest-screen-bottom) -
       var(--quest-deck-overhang)
   );
   --quest-card-width: min(
@@ -33,6 +40,10 @@
   );
   position: relative;
   container-type: inline-size;
+}
+
+.screen[data-skip-suggestions="true"] {
+  --quest-suggestion-space: calc(28px + var(--quest-controls-gap));
 }
 
 .deckWrap,
@@ -152,7 +163,7 @@
   --quest-deck-height: calc(
     var(--quest-card-height) + var(--quest-deck-overhang)
   );
-  /* Keep the deck and its 28px action above the 36px Change Mood button. */
+  /* Keep the deck clear of both control rows and the optional skip suggestions. */
   display: grid;
   min-height: var(--app-height);
   grid-template-rows: minmax(0, 1fr);
@@ -166,110 +177,43 @@
   display: grid;
   min-height: 0;
   align-self: flex-start;
-  grid-template-rows: var(--quest-deck-height) auto;
-  grid-gap: 1rem;
+  grid-template-rows: var(--quest-deck-height);
   padding-top: var(--quest-group-padding-top);
 }
 
-.questSelectionHeader {
-  position: relative;
-  z-index: 30;
-  display: flex;
-  align-self: start;
-  align-items: center;
-  justify-self: center;
-  flex-direction: column;
-}
-
-.questSelectionPrompt {
-  display: inline-flex;
-  align-items: center;
-  margin-top: clamp(1.5rem, 15vh, 2rem);
-
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-  gap: 6px;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  opacity: 1;
-}
-
-@media (max-width: 600px) {
-  .questSelectionPrompt {
-    margin-top: 1rem;
-  }
-}
-
-.moodEditControl {
+.questControls,
+.pickerToggle {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 40px;
+  inset-inline: 0;
+  bottom: var(--quest-controls-bottom);
+  width: max-content;
+  max-width: calc(100% - 24px);
   margin-inline: auto;
-  justify-self: center;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  z-index: 10;
-  gap: 10px;
+  gap: var(--quest-controls-gap);
+}
+
+.questControls {
+  z-index: 30;
 }
 
 .pickerToggle {
-  position: absolute;
   z-index: 70;
-  bottom: 40px;
-  left: 0;
-  right: 0;
-  width: max-content;
-  margin-inline: auto;
 }
 
-
-
-/* .moodEditButton[data-variant="secondary"] {
-  padding-inline: 12px;
-  border-radius: 12px;
-} */
-
-.moodEditTooltip {
-  position: absolute;
-  bottom: calc(100% + 14px);
-  left: 50%;
-  z-index: 80;
-  padding: 8px 13px 9px;
-  border-radius: 14px;
-  background: var(--color-inverse-surface);
-  box-shadow: 0 7px 18px rgb(var(--color-shadow-rgb) / 0.14);
-  color: var(--color-inverse-copy);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 6px);
-  transition:
-    opacity 140ms ease,
-    transform 140ms ease;
-  white-space: nowrap;
-}
-
-.newCardsControl {
-  position: relative;
-  z-index: 30;
+.questControlRow {
   display: flex;
-  align-self: start;
   align-items: center;
-  justify-self: center;
-  margin: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-@media (--hover) {
-  .moodEditControl:hover .moodEditTooltip,
-  .moodEditControl:focus-within .moodEditTooltip {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
+.questIconButton[data-size="medium"] {
+  min-width: var(--button-height);
+  padding-inline: 0;
 }
 
 @media (--mobile) {
@@ -301,12 +245,6 @@
 @media (max-height: 640px) {
   .screen {
     --quest-screen-top: clamp(56px, calc(var(--app-height) - 553px), 92px);
-  }
-}
-
-@media (--reduced-motion) {
-  .moodEditTooltip {
-    transition: none;
   }
 }
 
@@ -345,4 +283,16 @@
   .sessionRecovery > button {
     width: 100%;
   }
+}
+
+.sessionGameName {
+  position: absolute;
+  z-index: 15;
+  inset: var(--quest-screen-top) 16px auto;
+  margin: 0;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+  pointer-events: none;
 }

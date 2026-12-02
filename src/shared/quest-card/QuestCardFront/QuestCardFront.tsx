@@ -1,17 +1,13 @@
+import { ShuffleIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
-import { useState, type CSSProperties } from "react";
-import type { QuestTypeId, QuestTagId } from "../../../data/questTraits";
+import type { QuestTypeId } from "../../../data/questTraits";
 import styles from "../QuestCard/QuestCard.module.css";
 import { WordmarkLogo } from "../../../assets/wordmark";
 import { QuestCardMeta } from "../QuestCardMeta/QuestCardMeta";
 import { QuestObjectiveText } from "../QuestObjectiveText/QuestObjectiveText";
 import type { GameReference } from "../../../data/gameTypes";
 import { formatRunningDuration } from "../../../lib/format";
-import {
-  QUEST_COIN_MULTIPLIERS,
-  type QuestRarity,
-} from "../../../data/questRarity";
-import type { QuestExperience } from "../../../data/questTypes";
+import type { QuestExperience, QuestRepeatability } from "../../../data/questTypes";
 import { QuestMetadataChips } from "../QuestMetadataChips";
 
 type Props = {
@@ -19,11 +15,11 @@ type Props = {
   favorite?: boolean;
   favoriteInteraction?: boolean;
   unknown?: boolean;
-  rarity?: QuestRarity;
+  repeatability?: QuestRepeatability;
+  sessionAlternative?: boolean;
   bestTimeMs?: number | null;
   game: GameReference | null;
   type: QuestTypeId;
-  tags: readonly QuestTagId[];
   minimumDurationMinutes: number;
   durationPresentation?: "estimate" | "range";
   moodTitle: string;
@@ -39,11 +35,11 @@ export function QuestCardFront({
   favorite = false,
   favoriteInteraction = false,
   unknown = false,
-  rarity = "standard",
+  repeatability,
+  sessionAlternative,
   bestTimeMs,
   game,
   type,
-  tags,
   minimumDurationMinutes,
   durationPresentation,
   moodTitle,
@@ -69,7 +65,6 @@ export function QuestCardFront({
           <QuestCardMeta
             favorite={favorite}
             favoriteInteraction={favoriteInteraction}
-            durationFormat="long"
             durationLabel={
               type === "countdown"
                 ? t("ui.timer.countdownLimit", {
@@ -87,10 +82,11 @@ export function QuestCardFront({
             maximumDurationMinutes={maximumDurationMinutes}
           />
         )}
-        <span
-          className={styles.questCardFrontCopy}
-          data-meta-presentation={unknown ? undefined : "chips"}
-        >
+        <span className={styles.questCardFrontCopy}>
+          {sessionAlternative && <span className={styles.suggestionBadge}>
+            <ShuffleIcon aria-hidden weight="bold" />
+            <span>{t("ui.session.randomAlternative")}</span>
+          </span>}
           <strong className={styles.questCardFrontName}>
             {unknown ? t("ui.gallery.unknown") : name}
           </strong>
@@ -101,30 +97,20 @@ export function QuestCardFront({
               <QuestObjectiveText objective={objective} />
             )}
           </span>
-          {!unknown && (
-            <QuestMetadataChips
-              experience={experience}
-              tags={tags}
-              reward={
-                rarity === "special" ? (
-                  <span
-                    className={styles.specialBadge}
-                    aria-label={t("ui.quest.specialReward", {
-                      multiplier: QUEST_COIN_MULTIPLIERS[rarity],
-                    })}
-                  >
-                    <span aria-hidden="true">
-                      {QUEST_COIN_MULTIPLIERS[rarity]}×
-                    </span>
-                  </span>
-                ) : undefined
-              }
-            />
-          )}
-          {!unknown && bestTimeMs != null && (
-            <span className={styles.questCardRecord}>
-              {t("ui.gallery.personalBest")}{" "}
-              <strong>{formatRunningDuration(bestTimeMs)}</strong>
+          {!unknown && (experience || repeatability === "one-time" || bestTimeMs != null) && (
+            <span className={styles.questCardDetails}>
+              <span className={styles.questCardDetailsRow}>
+                <QuestMetadataChips experience={experience} />
+                {repeatability === "one-time" && (
+                  <span className={styles.oneTimeBadge}>{t("ui.session.oneTime")}</span>
+                )}
+              </span>
+              {bestTimeMs != null && (
+                <span className={styles.questCardRecord}>
+                  {t("ui.gallery.personalBest")}{" "}
+                  <strong>{formatRunningDuration(bestTimeMs)}</strong>
+                </span>
+              )}
             </span>
           )}
         </span>

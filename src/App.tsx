@@ -11,12 +11,7 @@ import { LibrarySetup } from "./features/library/LibrarySetup";
 import { InteractiveDotBackground } from "./shared/ui/InteractiveDotBackground/InteractiveDotBackground";
 import { useQuestStore } from "./stores/useQuestStore";
 import { useLibraryStore } from "./stores/useLibraryStore";
-import { QuestPoolSettings } from "./features/profile/components/QuestPoolSettings/QuestPoolSettings";
-import {
-  ResponsiveDrawer,
-  ResponsiveDrawerContainer,
-} from "./shared/ui/ResponsiveDrawer/ResponsiveDrawer";
-import { playSound } from "./lib/sound";
+import { ResponsiveDrawerContainer } from "./shared/ui/ResponsiveDrawer/ResponsiveDrawer";
 import styles from "./App.module.css";
 
 export function App() {
@@ -25,19 +20,18 @@ export function App() {
   const reduceMotion = Boolean(useReducedMotion());
   const profileTriggerRef = useRef<HTMLButtonElement>(null);
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const [questPoolOpen, setQuestPoolOpen] = useState(false);
   const [questPoolContainer, setQuestPoolContainer] =
     useState<HTMLDivElement | null>(null);
-  const questPoolTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const { currentSession, gameSelection, points, selectedMoodId } = useQuestStore(
+  const { currentSession, gameSelection, playSession, coins, selectedMoodId } = useQuestStore(
     useShallow((state) => ({
       currentSession: state.currentSession,
       gameSelection: state.gameSelection,
-      points: state.profile.points,
+      coins: state.stats.totalCoinsCollected,
+      playSession: state.playSession,
       selectedMoodId: state.selectedMoodId,
     })),
   );
-  const coinBalanceAnimation = useCoinBalanceAnimation(points);
+  const coinBalanceAnimation = useCoinBalanceAnimation(coins);
   const setupCompleted = useLibraryStore((state) => state.setupCompleted);
   const { changeTheme, themeChoice } = useThemeChoice();
   const showSetup = !setupCompleted;
@@ -52,7 +46,7 @@ export function App() {
             ? "gallery"
             : currentSession
               ? "active"
-              : selectedMoodId || gameSelection
+              : selectedMoodId || gameSelection || playSession
                 ? "quests"
                 : "moods"
       }
@@ -89,14 +83,10 @@ export function App() {
                 galleryOpen={galleryOpen}
                 onGalleryOpenChange={setGalleryOpen}
                 onOpenLibrary={() => profileTriggerRef.current?.click()}
-                onOpenQuestPool={(trigger) => {
-                  questPoolTriggerRef.current = trigger;
-                  setQuestPoolOpen(true);
-                  playSound("drawerOpen");
-                }}
+                optionsDrawerContainer={questPoolContainer}
                 reduceMotion={reduceMotion}
                 onCoinFlightStart={coinBalanceAnimation.startFlight}
-                onCoinHit={coinBalanceAnimation.receivePoints}
+                onCoinHit={coinBalanceAnimation.landCoin}
               />
             ) : (
               <LibrarySetup
@@ -108,17 +98,6 @@ export function App() {
           </motion.div>
         </AnimatePresence>
       </main>
-      <ResponsiveDrawer
-        desktopDirection="right"
-        mobileContainer={questPoolContainer}
-        mobileSnapPoints={null}
-        variant="profile"
-        open={questPoolOpen}
-        onOpenChange={setQuestPoolOpen}
-        triggerRef={questPoolTriggerRef}
-      >
-        <QuestPoolSettings />
-      </ResponsiveDrawer>
       <ResponsiveDrawerContainer setContainer={setQuestPoolContainer} />
     </div>
   );

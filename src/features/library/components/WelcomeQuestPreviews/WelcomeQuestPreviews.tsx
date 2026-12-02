@@ -91,7 +91,6 @@ export function WelcomeQuestPreviews({
                   game={quest.game}
                   experience={quest.experience}
                   type={quest.type}
-                  tags={quest.tags}
                   minimumDurationMinutes={quest.minimumDurationMinutes}
                   suggestedDurationMinutes={quest.suggestedDurationMinutes}
                   maximumDurationMinutes={quest.maximumDurationMinutes}

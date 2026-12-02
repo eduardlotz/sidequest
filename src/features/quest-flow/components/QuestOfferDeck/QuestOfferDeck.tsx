@@ -24,12 +24,13 @@ import { useQuestCardDrag } from "./useQuestCardDrag";
 import { useQuestStore } from "../../../../stores/useQuestStore";
 import { InfoText } from "../../../../shared/ui/InfoText/InfoText";
 
-export type QuestOfferItem = Quest & { offerId: string };
-export type NewCardsPhase = "idle" | "outgoing" | "incoming";
+export type QuestOfferItem = Quest & { offerId: string; sessionAlternative?: true };
+export type QuestDealPhase = "idle" | "outgoing" | "incoming";
 type QuestEntryMotion = "bottom" | "shared" | "return";
 
 type Props = {
   items: readonly QuestOfferItem[];
+  dealPhase: QuestDealPhase;
   entryMotion: QuestEntryMotion;
   layoutSessionId: string;
   reduceMotion: boolean;
@@ -37,8 +38,7 @@ type Props = {
   returnPose?: CardReturnPose;
   returning: boolean;
   returningToMoods: boolean;
-  newCardsSequence: number;
-  newCardsPhase: NewCardsPhase;
+  onPointedOffer: (id: string | undefined) => void;
   onSelectionStart: (previewRotation: number) => void;
   onSelect: (questId: string) => boolean;
 };
@@ -46,6 +46,8 @@ type Props = {
 type CardProps = {
   entryMotion: QuestEntryMotion;
   item: QuestOfferItem;
+  dealPhase: QuestDealPhase;
+  dealIndex: number;
   index: number;
   isTopCard: boolean;
   stackPosition: "front" | "middle" | "back";
@@ -53,8 +55,6 @@ type CardProps = {
   returnPose?: CardReturnPose;
   returning: boolean;
   returningToMoods: boolean;
-  newCardsSequence: number;
-  newCardsPhase: NewCardsPhase;
   selected: boolean;
   selectionStarted: boolean;
   layoutSessionId: string;
@@ -68,7 +68,6 @@ type CardProps = {
 const CARD_ROTATIONS = [-9, 0, 9];
 const CARD_FADE_EASE = SELECTION_HANDOFF_EASE;
 export const QUEST_CARD_PRESENCE_DURATION = 0.42;
-const NEW_CARDS_STAGGER_SECONDS = 0.1;
 const CARD_REST_POSE = {
   filter: "blur(0px)",
   opacity: 1,
@@ -116,6 +115,7 @@ function siblingExitPose(
 
 export function QuestOfferDeck({
   items,
+  dealPhase,
   entryMotion,
   layoutSessionId,
   reduceMotion,
@@ -123,8 +123,7 @@ export function QuestOfferDeck({
   returnPose,
   returning,
   returningToMoods,
-  newCardsSequence,
-  newCardsPhase,
+  onPointedOffer,
   onSelectionStart,
   onSelect,
 }: Props) {
@@ -148,18 +147,20 @@ export function QuestOfferDeck({
   const deckRef = useRef<HTMLDivElement>(null);
   const selectionFrameRef = useRef<number | null>(null);
   const { isCompact } = usePlayLayout();
-  const dealingNewCards = newCardsPhase !== "idle";
+  const dealing = dealPhase !== "idle";
+  const pointedOffer = items[activeCardIndex]?.offerId;
+  useEffect(() => onPointedOffer(pointedOffer), [pointedOffer, onPointedOffer]);
   const markQuestsSeen = useQuestStore((state) => state.markQuestsSeen);
 
   useEffect(() => {
-    if (returningToMoods || dealingNewCards) return;
+    if (returningToMoods || dealPhase === "outgoing") return;
     const visibleItems = isCompact
       ? items.slice(activeCardIndex, activeCardIndex + 1)
       : items;
     markQuestsSeen(visibleItems.map((item) => item.id));
   }, [
     activeCardIndex,
-    dealingNewCards,
+    dealPhase,
     isCompact,
     items,
     markQuestsSeen,
@@ -192,7 +193,7 @@ export function QuestOfferDeck({
   );
 
   function selectCard(questId: string, previewRotation: number) {
-    if (selectedId || dealingNewCards || returning) return;
+    if (selectedId || returning || dealing) return;
     playSound("cardSelect");
     onSelectionStart(previewRotation);
     setSelectedId(questId);
@@ -212,7 +213,7 @@ export function QuestOfferDeck({
   }
 
   function cycleCard(direction: -1 | 1, focusNext = false) {
-    if (selectedId || dealingNewCards || returning || items.length < 2) return;
+    if (selectedId || returning || dealing || items.length < 2) return;
     playSound("cardHover");
     setActiveCardIndex(
       (current) => (current + direction + items.length) % items.length,
@@ -232,6 +233,7 @@ export function QuestOfferDeck({
     <div
       className={styles.deck}
       aria-label={t("ui.offers.deckLabel")}
+      aria-busy={dealing || undefined}
       ref={deckRef}
     >
       {!items.length && <InfoText>{t("ui.pool.empty")}</InfoText>}
@@ -257,14 +259,16 @@ export function QuestOfferDeck({
             data-swipe-returning={
               returningSwipeIds.has(item.offerId) || undefined
             }
-            key={`quest-offer-slot-${index}`}
+            key={item.offerId}
           >
             <QuestOfferCard
               entryMotion={entryMotion}
               item={item}
+              dealPhase={dealPhase}
+              dealIndex={index}
               index={displayIndex}
               isTopCard={stackOffset === 0}
-              key={`${layoutSessionId}-${index}`}
+              key={layoutSessionId}
               layoutSessionId={layoutSessionId}
               stackPosition={stackPosition}
               reduceMotion={reduceMotion}
@@ -273,8 +277,6 @@ export function QuestOfferDeck({
               }
               returning={returning}
               returningToMoods={returningToMoods}
-              newCardsSequence={newCardsSequence}
-              newCardsPhase={newCardsPhase}
               selected={selectedId === item.offerId}
               selectionStarted={selectedId !== null}
               onCycle={cycleCard}
@@ -325,6 +327,8 @@ export function QuestOfferDeck({
 function QuestOfferCard({
   entryMotion,
   item,
+  dealPhase,
+  dealIndex,
   index,
   isTopCard,
   layoutSessionId,
@@ -333,8 +337,6 @@ function QuestOfferCard({
   returnPose,
   returning,
   returningToMoods,
-  newCardsSequence,
-  newCardsPhase,
   selected,
   selectionStarted,
   onCycle,
@@ -351,7 +353,6 @@ function QuestOfferCard({
     (state) => state.questProgressById[item.id]?.favorite ?? false,
   );
   const { isCompact } = usePlayLayout();
-  const dealingNewCards = newCardsPhase !== "idle";
   const drag = useQuestCardDrag({
     reduceMotion,
     onCycle: () => onCycle(1),
@@ -410,7 +411,7 @@ function QuestOfferCard({
         className={styles.previewCardPresence}
         data-exiting={exitingSibling || undefined}
         initial={
-          reduceMotion || newCardsSequence > 0 || returnPose
+          reduceMotion || returnPose || dealPhase === "incoming"
             ? false
             : CARD_ENTER_POSE
         }
@@ -451,7 +452,7 @@ function QuestOfferCard({
           data-selected={selected || undefined}
           data-returning={(returning && returnPose !== undefined) || undefined}
           type="button"
-          disabled={dealingNewCards || returning}
+          disabled={returning || dealPhase !== "idle"}
           tabIndex={isCompact && !isTopCard ? -1 : undefined}
           style={getMoodAccentStyle(item.mood.id)}
           onClick={() => {
@@ -473,10 +474,10 @@ function QuestOfferCard({
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           onPointerOut={handlePointerLeave}
-          aria-label={t("ui.offers.selectQuest", {
-            name: item.name,
-            title: plainObjectiveText(item.objective),
-          })}
+          aria-label={[
+            t("ui.offers.selectQuest", { name: item.name, title: plainObjectiveText(item.objective) }),
+            item.sessionAlternative ? t("ui.session.randomAlternative") : null,
+          ].filter(Boolean).join(" ")}
           aria-pressed={selected}
         >
           <motion.span
@@ -504,8 +505,8 @@ function QuestOfferCard({
                 isCompact &&
                 isTopCard &&
                 !selectionStarted &&
-                !dealingNewCards &&
-                !returning
+                !returning &&
+                dealPhase === "idle"
               }
               dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
               dragElastic={1}
@@ -530,8 +531,9 @@ function QuestOfferCard({
               }}
             >
               <motion.span
-                className={styles.newCardsCard}
-                key={`new-cards-${newCardsSequence}`}
+                className={styles.previewCardSurface}
+                data-deal-phase={dealPhase === "idle" ? undefined : dealPhase}
+                style={{ "--deal-delay": `${dealIndex * 56}ms`, "--deal-tilt": `${(index - 1) * 3}deg` } as CSSProperties}
                 initial={
                   reduceMotion || !returnPose ? false : returnPose.surface
                 }
@@ -543,35 +545,16 @@ function QuestOfferCard({
                       ? CARD_RETURN_TRANSITION
                       : CARD_DISPLAY_TRANSITION.scale
                 }
-                data-new-cards-phase={
-                  newCardsPhase === "idle" ? undefined : newCardsPhase
-                }
-                style={
-                  {
-                    "--new-cards-delay": `${index * NEW_CARDS_STAGGER_SECONDS}s`,
-                    "--new-cards-drop-rotate": `${(index - 1) * 2.2}deg`,
-                    "--new-cards-enter-rotate": `${(1 - index) * 2.2}deg`,
-                  } as CSSProperties
-                }
-                onAnimationEnd={(event) => {
-                  if (
-                    event.target !== event.currentTarget ||
-                    newCardsSequence < 1 ||
-                    reduceMotion ||
-                    newCardsPhase !== "incoming"
-                  )
-                    return;
-                  playSound("newCards");
-                }}
               >
                 <QuestCard
                   rarity={item.rarity}
+                  repeatability={item.repeatability}
+                  sessionAlternative={item.sessionAlternative}
                   bestTimeMs={personalBest}
                   favorite={favorite}
-                  className={`${styles.questSelectionCard} ${styles.newCardsCardFront}`}
+                  className={styles.questSelectionCard}
                   experience={item.experience}
                   type={item.type}
-                  tags={item.tags}
                   game={item.game}
                   minimumDurationMinutes={item.minimumDurationMinutes}
                   moodTitle={item.mood.title}
@@ -580,7 +563,7 @@ function QuestOfferCard({
                   suggestedDurationMinutes={item.suggestedDurationMinutes}
                   maximumDurationMinutes={item.maximumDurationMinutes}
                 >
-                  <span className={styles.newCardsShine} aria-hidden="true" />
+                  {dealPhase === "incoming" && <span className={styles.dealShimmer} aria-hidden="true" />}
                 </QuestCard>
               </motion.span>
             </motion.span>

@@ -148,42 +148,24 @@ export function AppHeader({
                   type="button"
                   variant="secondary"
                   aria-label={t("ui.nav.profileLabel", {
+                    count: displayedCoins,
                     points: formattedPoints,
                   })}
                 >
-                  <span className={styles.coinTriggerBalance}>
-                    <motion.strong
-                      key={`coin-label-${coinPulse}`}
-                      initial={{ scaleX: 1 }}
-                      animate={
-                        coinPulse === 0 || reduceMotion
-                          ? { scaleX: 1 }
-                          : {
-                              scaleX: [1, 1.24, 0.91, 1.08, 1],
-                              y: [0, -2, 1, -1, 0],
-                            }
-                      }
-                      transition={{ duration: reduceMotion ? 0 : 0.48 }}
-                    >
-                      {formattedPoints}
-                    </motion.strong>
-                    <motion.span
-                      className={styles.coinTriggerIconImpact}
-                      key={`coin-icon-${coinPulse}`}
-                      initial={{ scale: 1 }}
-                      animate={
-                        coinPulse === 0 || reduceMotion
-                          ? { scale: 1 }
-                          : {
-                              rotate: [0, -10, 8, -4, 0],
-                              scale: [1, 1.3, 0.9, 1.1, 1],
-                            }
-                      }
-                      transition={{ duration: reduceMotion ? 0 : 0.48 }}
-                    >
-                      <CoinIcon />
-                    </motion.span>
-                  </span>
+                  <span>{t("ui.nav.profile")}</span>
+                  <motion.span
+                    className={styles.coinTriggerIconImpact}
+                    key={coinPulse}
+                    initial={false}
+                    animate={coinPulse && !reduceMotion ? {
+                      rotate: [0, -11, 8, -4, 0],
+                      scale: [1, 1.26, 0.92, 1.08, 1],
+                    } : { rotate: 0, scale: 1 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.48 }}
+                  >
+                    <CoinIcon data-profile-coin />
+                    <strong className={styles.coinTriggerCount} aria-hidden="true">{formattedPoints}</strong>
+                  </motion.span>
                 </SolidButton>
               }
             >

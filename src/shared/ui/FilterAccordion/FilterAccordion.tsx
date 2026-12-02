@@ -1,8 +1,8 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { CaretDownIcon, InfoIcon } from "@phosphor-icons/react";
+import { CaretDownIcon } from "@phosphor-icons/react";
 import { LIBRARY_LAYOUT_SPRING } from "../../motion/transitions";
-import { Tooltip } from "../Tooltip/Tooltip";
+import { InfoIndicator } from "../InfoLabel/InfoLabel";
 import styles from "./FilterAccordion.module.css";
 
 export function FilterAccordion({ title, hint, summary, forceOpen = false, children }: {
@@ -31,7 +31,7 @@ export function FilterAccordion({ title, hint, summary, forceOpen = false, child
         </motion.span>
       </button>
       <span className={styles.title} id={`${id}-title`}>{title}</span>
-      {hint && <Tooltip content={hint} openOnClick><button className={styles.info} type="button" aria-label={title}><InfoIcon weight="bold" /></button></Tooltip>}
+      {hint && <InfoIndicator className={styles.info} label={title} hint={hint} />}
       {summary && <span className={styles.summary} id={`${id}-summary`}>{summary}</span>}
     </div>
     <motion.div id={id} initial={false} animate={{ height: expanded ? "auto" : 0, opacity: expanded ? 1 : 0 }}

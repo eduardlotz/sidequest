@@ -2444,7 +2444,7 @@ export const GamesGtaQuests = defineQuests([
     "type": "objective",
     "tags": ["racing"],
     "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
+    "suggestedDurationMinutes": 15,
     "universal": false,
     "curated": {
       "gameId": "gta",
@@ -2463,6 +2463,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "sessionArea": "del-perro",
       "family": "triathlon",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2855,6 +2856,8 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "sessionArea": "mount-chiliad",
+      "followUpQuestIds": ["gta-v-chiliad-trail"],
       "family": "cable-car",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
@@ -2874,7 +2877,7 @@ export const GamesGtaQuests = defineQuests([
   },
   {
     "id": "gta-v-pier-rides",
-    "moodIds": ["relax"],
+    "moodIds": ["relax", "low-energy", "overwhelmed"],
     "type": "inspiration",
     "tags": ["free-roam"],
     "minimumDurationMinutes": 1,
@@ -2897,6 +2900,8 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "sessionArea": "del-perro",
+      "followUpQuestIds": ["gta-v-pier-to-vespucci", "gta-v-under-the-pier"],
       "family": "fairground",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
@@ -3984,7 +3989,7 @@ export const GamesGtaQuests = defineQuests([
     "type": "inspiration",
     "tags": ["story"],
     "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
+    "suggestedDurationMinutes": 5,
     "universal": false,
     "curated": {
       "gameId": "gta",
@@ -3993,13 +3998,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Three Lives, One Afternoon",
-        "objective": "In GTA V story mode, switch between Michael, Franklin and Trevor. **Let each character’s surroundings lead you to an activity** that suits them.",
-        "gameObjective": "In GTA V story mode, switch between Michael, Franklin and Trevor. **Let each character’s surroundings lead you to an activity** that suits them."
+        "objective": "In GTA V Story Mode, switch to another available protagonist. **Take the nearest main road and stop somewhere you’ve always driven past.** Look around for as long as it interests you.",
+        "gameObjective": "In GTA V Story Mode, switch to another available protagonist. **Take the nearest main road and stop somewhere you’ve always driven past.** Look around for as long as it interests you."
       },
       "de": {
         "name": "Drei Leben, ein Nachmittag",
-        "objective": "Wechsle im Storymodus von GTA V zwischen Michael, Franklin und Trevor. Lass dich von ihrer jeweiligen Umgebung **zu einer Aktivität führen, die zu dieser Figur passt**.",
-        "gameObjective": "Wechsle im Storymodus von GTA V zwischen Michael, Franklin und Trevor. Lass dich von ihrer jeweiligen Umgebung **zu einer Aktivität führen, die zu dieser Figur passt**."
+        "objective": "Wechsle im GTA-V-Storymodus zu einer anderen verfügbaren Spielfigur. **Nimm die nächste Hauptstraße und halt irgendwo an, wo du sonst immer vorbeifährst.** Schau dich dort ein bisschen um.",
+        "gameObjective": "Wechsle im GTA-V-Storymodus zu einer anderen verfügbaren Spielfigur. **Nimm die nächste Hauptstraße und halt irgendwo an, wo du sonst immer vorbeifährst.** Schau dich dort ein bisschen um."
       }
     },
     "experience": {
@@ -4276,6 +4281,7 @@ export const GamesGtaQuests = defineQuests([
     "id": "gta-v-underwater-wreck",
     "moodIds": ["explore"],
     "type": "objective",
+    "repeatability": "one-time",
     "tags": ["diving"],
     "minimumDurationMinutes": 2,
     "suggestedDurationMinutes": 15,
@@ -4287,26 +4293,27 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Wreck Below",
-        "objective": "Take a boat or submersible to a visible offshore wreck and **inspect one object beneath the surface**.",
-        "gameObjective": "Take a boat or submersible to a visible offshore wreck and **inspect one object beneath the surface**."
+        "objective": "As Michael in Story Mode, start at Paleto Cove’s Sonar Collections Dock with Abigail’s search active. **Follow one sonar signal in the dinghy and dive for one submarine piece.**",
+        "gameObjective": "As Michael in Story Mode, start at Paleto Cove’s Sonar Collections Dock with Abigail’s search active. **Follow one sonar signal in the dinghy and dive for one submarine piece.**"
       },
       "de": {
         "name": "Ein Wrack unter Wasser",
-        "objective": "Fahr mit Boot oder Tauchfahrzeug zu einem sichtbaren Wrack vor der Küste und **untersuche etwas unter der Oberfläche**.",
-        "gameObjective": "Fahr mit Boot oder Tauchfahrzeug zu einem sichtbaren Wrack vor der Küste und **untersuche etwas unter der Oberfläche**."
+        "objective": "Starte im Storymodus als Michael am Sonar Collections Dock in Paleto Cove, wenn Abigails Suche aktiv ist. **Folg im Schlauchboot einem Sonarsignal und tauch nach einem U-Boot-Teil.**",
+        "gameObjective": "Starte im Storymodus als Michael am Sonar Collections Dock in Paleto Cove, wenn Abigails Suche aktiv ist. **Folg im Schlauchboot einem Sonarsignal und tauch nach einem U-Boot-Teil.**"
       }
     },
     "experience": {
       "family": "diving-exploration",
+      "sessionArea": "paleto-cove",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["diving"],
       "rules": [],
       "prerequisites": [
         {
-          "en": "Offshore wreck and diving equipment",
-          "de": "Wrack vor der Küste und Tauchausrüstung",
-          "chips": {"en": ["Wreck", "Diving gear"], "de": ["Wrack", "Tauchausrüstung"]},
+          "en": "Abigail’s search active and dinghy available",
+          "de": "Abigails Suche aktiv und Schlauchboot verfügbar",
+          "chips": {"en": ["Abigail’s search", "Dinghy"], "de": ["Abigails Suche", "Schlauchboot"]},
           "critical": true
         }
       ],

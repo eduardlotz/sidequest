@@ -106,7 +106,6 @@
   display: flex;
   justify-content: space-between;
   gap: calc(0.5 * var(--quest-card-type-unit));
-  margin-top: calc(0.75 * var(--quest-card-type-unit));
   color: #aaaab2;
   font-size: calc(0.8125 * var(--quest-card-type-unit));
 }
@@ -270,27 +269,6 @@
     41% 41%
   );
   animation: foilTwinkle 3.2s ease-in-out var(--sparkle-delay) infinite;
-}
-
-.specialBadge {
-  display: inline-flex;
-  min-height: 7cqw;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: 0.8cqw 2.2cqw;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background:
-    radial-gradient(ellipse at 25% 5%, #f3f9b1, transparent 62%),
-    linear-gradient(165deg, #e4f586 8%, #d2e85b 44%, #bad23f 65%, #dbe88a 100%);
-  box-shadow: inset 0 0.35cqw 0.5cqw rgb(255 255 220 / 0.35);
-  color: #788832;
-  font-size: calc(0.7 * var(--quest-card-type-unit));
-  font-weight: 800;
-  line-height: 1.2;
-  text-shadow: 0 0.15cqw 0 rgb(255 255 220 / 0.45);
-  white-space: nowrap;
 }
 
 @keyframes foilTwinkle {
@@ -488,13 +466,16 @@
 }
 
 .questCardFrontObjective {
-  color: rgb(246 246 250 / 0.82);
-
+  color: var(--color-card-muted);
   font-size: calc(0.78 * var(--quest-card-type-unit));
-
   font-weight: 620;
   letter-spacing: normal;
   line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.questCardSurface[data-unknown] .questCardFrontObjective {
+  color: rgb(246 246 250 / 0.82);
   text-wrap: balance;
 }
 
@@ -503,31 +484,21 @@
   font-weight: 760;
 }
 
-.questCardFrontCopy[data-meta-presentation="chips"] .questCardFrontObjective {
-  color: var(--color-card-muted);
-  text-wrap: pretty;
-}
-
-.questCardGenres {
+.questCardDetails {
   display: flex;
+  flex-direction: column;
   margin-top: 1cqw;
-  flex-wrap: wrap;
-  gap: 1.8cqw;
+  gap: 2cqw;
 }
 
-.questCardGenre {
-  display: inline-flex;
-  min-height: 6cqw;
-  padding: 0 2.4cqw;
+.questCardDetailsRow {
+  display: flex;
   align-items: center;
-  border-radius: 999px;
-  background: rgb(246 246 250 / 0.1);
-  color: rgb(246 246 250 / 0.72);
-  font-size: calc(0.62 * var(--quest-card-type-unit));
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1;
-  white-space: nowrap;
+  gap: 2cqw;
+}
+
+.questCardDetailsRow:empty {
+  display: none;
 }
 
 @media (--reduced-motion) {
@@ -540,4 +511,39 @@
   .questCardFrontContent {
     transition: none;
   }
+}
+
+.oneTimeBadge {
+  color: var(--color-muted);
+  font-size: max(9px, 2.8cqw);
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.questCardSurface[data-session-alternative] {
+  --accent: #bd9cf2;
+  --accent-rgb: 189 156 242;
+}
+
+.suggestionBadge {
+  width: fit-content;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 1.2cqw 2.2cqw;
+  border: 1px solid rgb(var(--accent-rgb) / 0.4);
+  border-radius: 999px;
+  background: rgb(var(--accent-rgb) / 0.17);
+  color: var(--color-text);
+  font-size: max(9px, 2.8cqw);
+  font-weight: 720;
+  line-height: 1.2;
+}
+
+.suggestionBadge svg {
+  flex: none;
+  width: 3.3cqw;
+  height: 3.3cqw;
 }

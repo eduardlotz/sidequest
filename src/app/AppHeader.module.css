@@ -75,26 +75,37 @@
   cursor: default;
 }
 
-.coinTriggerBalance {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.coinTriggerBalance strong {
-  display: inline-block;
-  font-weight: 700;
-  transform-origin: center;
-}
-
-.coinTriggerBalance [data-coin-icon] {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 auto;
+.profileTriggerImpact {
+  gap: 8px;
+  padding-inline-end: 14px;
 }
 
 .coinTriggerIconImpact {
-  flex: 0 0 auto;
+  position: relative;
+  flex: none;
+  align-items: center;
+}
+
+.coinTriggerIconImpact [data-coin-icon] {
+  width: 22px;
+  height: 22px;
+}
+
+.coinTriggerCount {
+  position: absolute;
+  inset: -4px -7px auto auto;
+  display: grid;
+  min-width: 15px;
+  min-height: 15px;
+  padding: 1px 3px;
+  place-items: center;
+  border: 1px solid var(--color-surface);
+  border-radius: 999px;
+  background: var(--color-inverse-surface);
+  color: var(--color-inverse-copy);
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 @media (--hover) {

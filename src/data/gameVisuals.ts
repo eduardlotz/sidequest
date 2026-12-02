@@ -42,13 +42,10 @@ export function resolveGameVisual(
 ): ResolvedGameVisual {
   if (game.source === "curated") {
     const curatedGame = CURATED_GAMES_BY_ID[game.id];
-    if (installmentId && curatedGame?.installments.some((entry) => entry.id === installmentId)) {
-      return {
-        kind: "artwork",
-        src: `${import.meta.env.BASE_URL}games/${installmentId}.jpg`,
-      };
-    }
-    if (curatedGame?.artwork) {
+    const installment = curatedGame?.installments.find((entry) => entry.id === installmentId);
+    if (installment) {
+      return { kind: "artwork", src: `${import.meta.env.BASE_URL}games/${installment.id}.jpg` };
+    } else if (curatedGame?.artwork) {
       return {
         kind: "artwork",
         src: `${import.meta.env.BASE_URL}${curatedGame.artwork}`,
@@ -56,8 +53,7 @@ export function resolveGameVisual(
     }
   }
 
-  const colorId = game.colorId ?? "explore";
-  const accent = gameColor(colorId);
+  const accent = gameColor(game.colorId ?? "explore");
   return {
     kind: "icon",
     iconId: game.iconId ?? "adventure",

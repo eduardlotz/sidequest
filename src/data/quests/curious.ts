@@ -734,18 +734,16 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Two Baits",
-        "objective": "Open a **fishing game with selectable bait**. At one spot, cast once with your usual bait and once with another owned bait. **Compare both casts**, even if nothing bites.",
-        "gameObjective": "Open **{{game}}**. At one spot, cast once with your usual bait and once with another owned bait. **Compare both casts**, even if nothing bites."
+        "objective": "Open a **fishing game with selectable bait**. At one spot, read the descriptions of two bait types you own. **Choose one for the fish you want, and try it for three casts.**",
+        "gameObjective": "Open **{{game}}**. At one spot, read the descriptions of two bait types you own. **Choose one for the fish you want, and try it for three casts.**"
       },
       "de": {
         "name": "Zwei Köder",
-        "objective": "Starte ein **Angelspiel mit wählbaren Ködern**. Wirf an einem Ort einmal mit deinem üblichen und einmal mit einem anderen vorhandenen Köder aus. **Vergleiche beide Würfe**, auch wenn nichts anbeißt.",
-        "gameObjective": "Starte **{{game}}**. Wirf an einem Ort einmal mit deinem üblichen und einmal mit einem anderen vorhandenen Köder aus. **Vergleiche beide Würfe**, auch wenn nichts anbeißt."
+        "objective": "Starte ein **Angelspiel mit wählbaren Ködern**. Lies an einer Angelstelle die Beschreibungen von zwei Ködern, die du dabeihast. **Wähle einen für den Fisch, den du fangen willst, und wirf damit dreimal aus.**",
+        "gameObjective": "Starte **{{game}}**. Lies an einer Angelstelle die Beschreibungen von zwei Ködern, die du dabeihast. **Wähle einen für den Fisch, den du fangen willst, und wirf damit dreimal aus.**"
       }
     },
-    "customGameCompatibility": {
-      "capabilityIds": ["fishing"]
-    },
+    "customGameOverrideOnly": true,
     "experience": {
       "family": "bait-comparison",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },

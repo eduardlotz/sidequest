@@ -1,0 +1,95 @@
+.coin {
+  --metal-light: #f0ff9b;
+  --metal-mid: #d3ec69;
+  --metal-dark: #75872a;
+  --stamp: #596e13;
+  --coin-tint: 0deg;
+  --depth: 3px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: middle;
+  transform-style: preserve-3d;
+}
+
+.coin[data-variant="discovery"] {
+  --metal-light: #d7ffe9;
+  --metal-mid: #6ae2b8;
+  --metal-dark: #287c68;
+  --stamp: #175e50;
+  --coin-tint: 78deg;
+}
+
+.coin[data-variant="timed"] {
+  --metal-light: #f3e5ff;
+  --metal-mid: #ceaafc;
+  --metal-dark: #7856a8;
+  --stamp: #56358b;
+  --coin-tint: 214deg;
+}
+
+.front,
+.back,
+.rim {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.front {
+  backface-visibility: hidden;
+}
+
+.front img {
+  width: 100%;
+  height: 100%;
+  filter: hue-rotate(var(--coin-tint));
+}
+
+.back {
+  background:
+    linear-gradient(132deg, transparent 38%, rgb(255 255 255 / 0.32) 48%, transparent 57%),
+    radial-gradient(circle at 32% 22%, var(--metal-light), var(--metal-mid) 64%, var(--metal-dark) 140%);
+  box-shadow:
+    inset 0 0 0 0.045em var(--metal-dark),
+    inset 0 0 0 0.092em var(--metal-light),
+    inset 0 -0.07em 0.11em var(--metal-dark),
+    0 0.035em 0.09em rgb(57 33 11 / 0.34);
+  color: var(--stamp);
+  backface-visibility: hidden;
+  transform: rotateY(180deg) translateZ(var(--depth));
+}
+
+.back svg {
+  width: 48%;
+  height: 48%;
+  filter: drop-shadow(0 0.022em 0 var(--metal-light));
+}
+
+.coin[data-depth] .front {
+  transform: translateZ(var(--depth));
+}
+
+.rim,
+.rim::before,
+.rim::after {
+  border-radius: 50%;
+  background: var(--metal-dark);
+  box-shadow: inset 0 0 0 0.035em var(--metal-mid);
+}
+
+.rim::before,
+.rim::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.rim::before { transform: translateZ(1.5px); }
+.rim::after { transform: translateZ(-1.5px); }
+.rim { transform-style: preserve-3d; }

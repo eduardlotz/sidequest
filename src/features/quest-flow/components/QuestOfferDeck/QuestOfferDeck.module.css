@@ -116,54 +116,11 @@
   --quest-card-brand-opacity: 0.42;
 }
 
-.newCardsCard,
-.newCardsCardFront {
+.previewCardSurface,
+.questSelectionCard {
   position: absolute;
   display: block;
   inset: 0;
-}
-
-.newCardsCard[data-new-cards-phase="outgoing"] {
-  animation: questCardNewCardsDropOut 0.34s cubic-bezier(0.32, 0, 0.67, 0)
-    var(--new-cards-delay, 0s) both;
-  will-change: filter, opacity, rotate, scale, translate;
-}
-
-.newCardsCard[data-new-cards-phase="incoming"] {
-  animation: questCardNewCardsDropIn 0.44s cubic-bezier(0.22, 0.8, 0.24, 1)
-    var(--new-cards-delay, 0s) both;
-  will-change: filter, opacity, rotate, scale, translate;
-}
-
-.newCardsCardFront {
-  z-index: 2;
-}
-
-.newCardsShine {
-  position: absolute;
-  top: -8%;
-  bottom: -8%;
-  left: 0;
-  z-index: 6;
-  display: block;
-  width: 38%;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgb(255 255 255 / 0.03) 25%,
-    rgb(255 255 255 / 0.44) 47%,
-    rgb(255 255 255 / 0.1) 61%,
-    transparent 100%
-  );
-  mix-blend-mode: screen;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-135%);
-}
-
-.newCardsCard[data-new-cards-phase="incoming"] .newCardsShine {
-  animation: questCardNewCardsShine 0.24s cubic-bezier(0.18, 0.78, 0.25, 1)
-    calc(var(--new-cards-delay, 0s) + 0.44s) both;
 }
 
 @media (--hover) {
@@ -250,58 +207,6 @@
   transition: none;
 }
 
-@keyframes questCardNewCardsShine {
-  0% {
-    opacity: 0;
-    transform: translateX(-135%);
-  }
-
-  38% {
-    opacity: 0.9;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateX(235%);
-  }
-}
-
-@keyframes questCardNewCardsDropOut {
-  from {
-    filter: blur(0);
-    opacity: 1;
-    rotate: 0deg;
-    scale: 1;
-    translate: 0 0;
-  }
-
-  to {
-    filter: blur(7px);
-    opacity: 0;
-    rotate: var(--new-cards-drop-rotate, 0deg);
-    scale: 0.96;
-    translate: 0 96px;
-  }
-}
-
-@keyframes questCardNewCardsDropIn {
-  from {
-    filter: blur(7px);
-    opacity: 0;
-    rotate: var(--new-cards-enter-rotate, 0deg);
-    scale: 0.95;
-    translate: 0 -88px;
-  }
-
-  to {
-    filter: blur(0);
-    opacity: 1;
-    rotate: 0deg;
-    scale: 1;
-    translate: 0 0;
-  }
-}
-
 @media (--reduced-motion) {
   .questSelectionCard,
   .previewCardSlot,
@@ -312,4 +217,49 @@
   .previewCardHitArea:hover .questSelectionCard {
     scale: 1;
   }
+}
+
+.previewCardSurface[data-deal-phase="outgoing"] {
+  animation: dealOut 300ms cubic-bezier(0.42, 0, 0.73, 0.36) var(--deal-delay) both;
+}
+
+.previewCardSurface[data-deal-phase="incoming"] {
+  animation: dealIn 480ms cubic-bezier(0.22, 0.86, 0.26, 1) var(--deal-delay) both;
+}
+
+.dealShimmer {
+  position: absolute;
+  z-index: 8;
+  inset: -10% auto -10% 0;
+  width: 76%;
+  pointer-events: none;
+  background: linear-gradient(98deg,
+    transparent 12%, rgb(183 238 255 / 0.13) 32%, rgb(255 255 255 / 0.47) 48%,
+    rgb(255 255 255 / 0.75) 51%, rgb(249 214 255 / 0.16) 58%, transparent 76%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: sweepDealShimmer 475ms cubic-bezier(0.27, 0.65, 0.36, 1) calc(var(--deal-delay) + 115ms) both;
+}
+
+@keyframes dealOut {
+  from { opacity: 1; translate: 0 0; scale: 1; rotate: none; }
+  to { opacity: 0; translate: 0 82px; scale: 0.93; rotate: var(--deal-tilt); filter: blur(5px); }
+}
+
+@keyframes dealIn {
+  0% { opacity: 0; translate: 0 -73px; scale: 0.93; rotate: var(--deal-tilt); filter: blur(4px); }
+  68% { opacity: 1; translate: 0 6px; scale: 1.015; rotate: none; filter: none; }
+  100% { opacity: 1; translate: 0 0; scale: 1; rotate: none; }
+}
+
+@keyframes sweepDealShimmer {
+  0% { opacity: 0; transform: translateX(-119%) skewX(-17deg); }
+  27% { opacity: 0.58; }
+  55% { opacity: 0.92; }
+  100% { opacity: 0; transform: translateX(190%) skewX(-17deg); }
+}
+
+@media (--reduced-motion) {
+  .previewCardSurface[data-deal-phase],
+  .dealShimmer { animation: none; }
 }

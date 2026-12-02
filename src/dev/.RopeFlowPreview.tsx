@@ -29,7 +29,7 @@ function load(kind: string, elapsed = 0) {
   const now = Date.now();
   const duration = kind === 'countdown' || kind === 'speedrun' ? (quest.maximumDurationMinutes ?? quest.suggestedDurationMinutes) * 60000 : elapsed;
   const ready = kind === 'ready';
-  store.setState({ currentSession: { sessionId: `preview-${++sequence}`, moodId, questId: quest.id, game: null, snapshot: snapshotQuest(quest.id), revealedAt: now - 10000, startedAt: ready ? null : now - duration, pausedAt: ready || kind === 'running' ? null : now, pausedTotalMs: 0 }, selectedMoodId: moodId, moodSelectedAt: now, offeredQuests: offers, offerSetsByMoodId: { [moodId]: offers }, freeShufflesRemaining: 0, profile: { ...store.getState().profile, points: 0 }, completedSessions: [], questProgressById: {}, stats: { ...store.getState().stats, cancelledQuestCount: 0 } });
+  store.setState({ currentSession: { sessionId: `preview-${++sequence}`, moodId, questId: quest.id, game: null, snapshot: snapshotQuest(quest.id), revealedAt: now - 10000, startedAt: ready ? null : now - duration, pausedAt: ready || kind === 'running' ? null : now, pausedTotalMs: 0 }, selectedMoodId: moodId, offeredQuests: offers, offerSetsByMoodId: { [moodId]: offers }, playSession: null, completedSessions: [], questProgressById: {}, stats: { ...store.getState().stats, cancelledQuestCount: 0 } });
 }
 load('ready');
 function Preview() {
@@ -40,7 +40,7 @@ function Preview() {
   return <I18nextProvider i18n={previewI18n}>
     <nav style={{position:'fixed', top:0, left:0, zIndex:100, background:'white', color:'black', padding:8, fontSize:12}}>
       <button onClick={() => load('ready')}>Ready</button> <button onClick={() => load('running')}>Running</button> <button onClick={() => load('paused')}>Paused 0s</button> <button onClick={() => load('paused', 30000)}>Paused 30s</button> <button onClick={() => load('paused', 300000)}>Paused 5min</button> <button onClick={() => load('countdown')}>Countdown expired</button> <button onClick={() => load('speedrun')}>Speedrun late</button> <button onClick={() => { const next = language === 'en' ? 'de' : 'en'; void previewI18n.changeLanguage(next); setLanguage(next); }}>EN/DE</button>
-      <pre style={{margin:0}}>{JSON.stringify({coins:state.profile.points, freeShuffles:state.freeShufflesRemaining, cancelled:state.stats.cancelledQuestCount, completions:state.completedSessions.map(c => ({durationMs:c.durationMs, points:c.pointsAwarded})), offers:state.offeredQuests.map(o => o.questId)})}</pre>
+      <pre style={{margin:0}}>{JSON.stringify({coins:state.stats.totalCoinsCollected, cancelled:state.stats.cancelledQuestCount, completions:state.completedSessions.map(c => ({durationMs:c.durationMs, coin:c.coin})), offers:state.offeredQuests.map(o => o.questId)})}</pre>
     </nav>
     <PlayLayout className={flowStyles.screen}>
       {session && quest ? <ActiveQuestCard key={session.sessionId} quest={quest} session={session} layoutSessionId={session.sessionId} entryRotation={0} returnLabel="Back" reduceMotion={false} onDiscard={() => store.getState().discardCurrentSession()} onRequestBan={() => {}} onReturnToSelection={() => store.getState().returnCurrentSessionToSelection()} onStart={time => store.getState().startQuest(time)} onPause={time => store.getState().pauseQuest(time)} onResume={time => store.getState().resumeQuest(time)} onComplete={() => store.getState().completeQuest()} onCoinFlightStart={() => {}} onCoinHit={() => {}} onLayoutHandoffStart={() => {}} /> : <p style={{paddingTop:100}}>Session ended</p>}

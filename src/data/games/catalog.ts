@@ -157,8 +157,13 @@ export const CURATED_GAMES: readonly CuratedGameDefinition[] = [
       { id: "gta-sa", name: "Grand Theft Auto: San Andreas" },
       { id: "gta-iv", name: "Grand Theft Auto IV" },
       { id: "gta-v", name: "Grand Theft Auto V" },
+      { id: "gta-vi", name: "Grand Theft Auto VI" },
     ],
   ),
+  game("skyrim", "The Elder Scrolls V: Skyrim", [], { iconId: "dragon", colorId: "low-energy" }),
+  game("hitman-woa", "HITMAN World of Assassination", [], { iconId: "stealth", colorId: "challenge" }),
+  game("subnautica", "Subnautica", [], { iconId: "fishing", colorId: "progress" }),
+  game("sea-of-thieves", "Sea of Thieves", [], { iconId: "anchor", colorId: "teal" }),
   game("crimson-desert", "Crimson Desert", [], {
     iconId: "adventure",
     colorId: "explore",
