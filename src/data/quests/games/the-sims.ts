@@ -244,8 +244,7 @@ export const GamesTheSimsQuests = defineQuests([
           "formation": "none"
         }
       ]
-    },
-    "rarity": "special"
+    }
   },
   {
     "id": "the-sims-sims-4-emotional-conversation",
@@ -1427,6 +1426,7 @@ export const GamesTheSimsQuests = defineQuests([
   },
   {
     "id": "the-sims-s4-paint-the-view",
+    "rarity": "special",
     "moodIds": ["create", "focused"],
     "type": "creation",
     "tags": ["decorating"],

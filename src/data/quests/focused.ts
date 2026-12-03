@@ -1600,8 +1600,7 @@ export const FocusedQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["puzzle"],
-    "rarity": "special"
+    "gameGenreIds": ["puzzle"]
   },
   {
     "id": "focused-working-bridge",

@@ -56,13 +56,13 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "whiterun-alchemy", area: "whiterun", type: "experiment",
+    id: "whiterun-alchemy", rarity: "special", area: "whiterun", type: "experiment",
     title: ["A Potion From the Roadside", "Ein Trank vom Wegesrand"],
     moodIds: ["curious", "focused"], tags: ["crafting"], minutes: 5,
     setup: questSetup(["Blue Mountain Flower and Wheat owned", "Blaue Bergblume und Weizen im Inventar"], ["Flower and wheat", "Bergblume und Weizen"]),
     objective: [
-      "At Arcadia’s Cauldron in Whiterun, use the alchemy lab. **Mix a Blue Mountain Flower and Wheat and read the finished potion's effects.**",
-      "Nutze das Alchemielabor in Arcadias Kupferkessel in Weißlauf. **Misch eine Blaue Bergblume mit Weizen und lies die Effekte des fertigen Tranks.**",
+      "At Arcadia’s Cauldron in Whiterun, mix a Blue Mountain Flower and Wheat. **Read the finished potion, then find a moment when both effects would help.** Use it then, or pack it for the next trip if today stays quiet.",
+      "Misch in Arcadias Kupferkessel in Weißlauf eine Blaue Bergblume mit Weizen. **Lies die Effekte und überleg, wann dir beide gleichzeitig helfen.** Nutz den Trank dann oder pack ihn für den nächsten Ausflug ein.",
     ],
   },
   {
@@ -87,13 +87,13 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "anise-letter", area: firstRoad, type: "objective", repeatability: "one-time",
+    id: "anise-letter", rarity: "special", area: firstRoad, type: "objective", repeatability: "one-time",
     title: ["A Letter Below the Cabin", "Ein Brief unter der Hütte"],
     moodIds: ["explore", "curious"], tags: ["exploration", "story"], minutes: 10,
     followUps: ["guardian-stones", "white-river-bank"],
     objective: [
-      "Look across the river from the Guardian Stones for Anise’s Cabin. **Find the cellar hatch and read the letter downstairs.** Leave when you have the clue.",
-      "Such auf der anderen Flussseite der Wächtersteine nach Anises Hütte. **Finde die Kellerluke und lies den Brief unten.** Geh wieder, sobald du den Hinweis kennst.",
+      "From the Guardian Stones, use the far bank to find Anise’s Cabin without relying on the map. **Find the cellar hatch and read the letter downstairs.** Decide whether it changes how you read the room, then head back.",
+      "Such von den Wächtersteinen aus am anderen Ufer nach Anises Hütte, ohne die Karte zu benutzen. **Finde die Kellerluke und lies den Brief unten.** Schau, ob du den Raum danach anders siehst, und kehr um.",
     ],
     hint: ["Explore the floor of the cabin. The basement is accessed from inside.", "Schau dir den Boden der Hütte an. Der Keller ist von drinnen zugänglich."],
   },

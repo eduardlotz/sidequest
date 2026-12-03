@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { ShuffleIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import type { Quest } from "../../../../domain/quest/model";
@@ -30,6 +31,7 @@ type QuestEntryMotion = "bottom" | "shared" | "return";
 
 type Props = {
   items: readonly QuestOfferItem[];
+  quickScan?: boolean;
   dealPhase: QuestDealPhase;
   entryMotion: QuestEntryMotion;
   layoutSessionId: string;
@@ -115,6 +117,7 @@ function siblingExitPose(
 
 export function QuestOfferDeck({
   items,
+  quickScan = false,
   dealPhase,
   entryMotion,
   layoutSessionId,
@@ -232,6 +235,7 @@ export function QuestOfferDeck({
   return (
     <div
       className={styles.deck}
+      data-quick-scan={quickScan || undefined}
       aria-label={t("ui.offers.deckLabel")}
       aria-busy={dealing || undefined}
       ref={deckRef}
@@ -476,6 +480,7 @@ function QuestOfferCard({
           onPointerOut={handlePointerLeave}
           aria-label={[
             t("ui.offers.selectQuest", { name: item.name, title: plainObjectiveText(item.objective) }),
+            item.rarity === "special" ? t("ui.gallery.special") : null,
             item.sessionAlternative ? t("ui.session.randomAlternative") : null,
           ].filter(Boolean).join(" ")}
           aria-pressed={selected}
@@ -546,10 +551,24 @@ function QuestOfferCard({
                       : CARD_DISPLAY_TRANSITION.scale
                 }
               >
+                {item.sessionAlternative && (
+                  <motion.span
+                    className={styles.directionLabel}
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{
+                      opacity: selected || (isCompact && !isTopCard) ? 0 : 1,
+                      y: selected && !reduceMotion ? -6 : 0,
+                    }}
+                    transition={{ duration: reduceMotion ? 0 : 0.18 }}
+                  >
+                    <ShuffleIcon weight="bold" />
+                    {t("ui.session.directionChange")}
+                  </motion.span>
+                )}
                 <QuestCard
                   rarity={item.rarity}
                   repeatability={item.repeatability}
-                  sessionAlternative={item.sessionAlternative}
                   bestTimeMs={personalBest}
                   favorite={favorite}
                   className={styles.questSelectionCard}

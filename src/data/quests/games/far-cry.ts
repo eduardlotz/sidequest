@@ -395,6 +395,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-primal-cold-fire-route",
+    "rarity": "special",
     "moodIds": ["focused", "challenge"],
     "type": "challenge",
     "tags": ["traversal", "three-attempts"],
@@ -1165,6 +1166,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-primal-vision-return",
+    "rarity": "special",
     "moodIds": ["curious", "explore"],
     "type": "inspiration",
     "tags": ["story"],
@@ -1410,6 +1412,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-fc3-lost-letter",
+    "rarity": "special",
     "moodIds": ["explore", "curious"],
     "type": "objective",
     "tags": ["collectibles", "story"],
@@ -2912,8 +2915,7 @@ export const GamesFarCryQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "adventure"]
   },
   {
     "id": "far-cry-fc4-yogi-colors",
@@ -4037,8 +4039,7 @@ export const GamesFarCryQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "adventure"]
   },
   {
     "id": "far-cry-fc5-arcade-cover-check",
@@ -4870,6 +4871,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-fc3-hang-glider-coast",
+    "rarity": "special",
     "moodIds": ["restless"],
     "type": "objective",
     "tags": ["traversal"],
@@ -4883,13 +4885,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Coast by Air",
-        "objective": "Launch a hang glider from high ground and **land on a beach or road you picked before takeoff**.",
-        "gameObjective": "Launch a hang glider from high ground and **land on a beach or road you picked before takeoff**."
+        "objective": "In **Far Cry 3**, start at an available coastal hang glider. **Pick a landing spot and one landmark to glide around before you reach it.** Land at your chosen spot without bailing out early.",
+        "gameObjective": "In **Far Cry 3**, start at an available coastal hang glider. **Pick a landing spot and one landmark to glide around before you reach it.** Land at your chosen spot without bailing out early."
       },
       "de": {
         "name": "Über die Küste gleiten",
-        "objective": "Starte mit einem Hängegleiter von einer Anhöhe und **lande an einem Strand oder Weg, den du vorher ausgesucht hast**.",
-        "gameObjective": "Starte mit einem Hängegleiter von einer Anhöhe und **lande an einem Strand oder Weg, den du vorher ausgesucht hast**."
+        "objective": "Starte in **Far Cry 3** an einem verfügbaren Hängegleiter an der Küste. **Such dir einen Landeplatz und einen Orientierungspunkt aus, den du vorher umfliegst.** Lande am gewählten Ort, ohne vorher abzuspringen.",
+        "gameObjective": "Starte in **Far Cry 3** an einem verfügbaren Hängegleiter an der Küste. **Such dir einen Landeplatz und einen Orientierungspunkt aus, den du vorher umfliegst.** Lande am gewählten Ort, ohne vorher abzuspringen."
       }
     },
     "experience": {
@@ -5248,6 +5250,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-fc4-shangri-la",
+    "rarity": "special",
     "moodIds": ["curious"],
     "type": "objective",
     "tags": ["story"],
@@ -5395,6 +5398,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-fc5-prepper-stash",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "tags": ["puzzles"],
@@ -5408,13 +5412,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Follow the Prepper's Clue",
-        "objective": "Read a Prepper Stash note and **solve its local route or mechanism without a walkthrough**.",
-        "gameObjective": "Read a Prepper Stash note and **solve its local route or mechanism without a walkthrough**."
+        "objective": "In **Far Cry 5**, pick a Prepper Stash you haven’t solved. Read the note, **work out how the owner expected someone to get in, and follow that route to the stash.** Let the room and the clues do the explaining; skip the walkthrough.",
+        "gameObjective": "In **Far Cry 5**, pick a Prepper Stash you haven’t solved. Read the note, **work out how the owner expected someone to get in, and follow that route to the stash.** Let the room and the clues do the explaining; skip the walkthrough."
       },
       "de": {
         "name": "Dem Prepper-Hinweis folgen",
-        "objective": "Lies einen Hinweis zu einem Prepper-Versteck und **löse den Weg oder Mechanismus vor Ort ohne Lösungshilfe**.",
-        "gameObjective": "Lies einen Hinweis zu einem Prepper-Versteck und **löse den Weg oder Mechanismus vor Ort ohne Lösungshilfe**."
+        "objective": "Such in **Far Cry 5** ein Prepper-Versteck, das du noch nicht gelöst hast. Lies die Notiz, **finde heraus, welchen Zugang der Besitzer vorgesehen hat, und folge ihm bis zum Versteck.** Verlass dich auf den Ort und seine Hinweise statt auf eine Lösungshilfe.",
+        "gameObjective": "Such in **Far Cry 5** ein Prepper-Versteck, das du noch nicht gelöst hast. Lies die Notiz, **finde heraus, welchen Zugang der Besitzer vorgesehen hat, und folge ihm bis zum Versteck.** Verlass dich auf den Ort und seine Hinweise statt auf eine Lösungshilfe."
       }
     },
     "experience": {

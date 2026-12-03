@@ -1,11 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import {
   BookOpenIcon, FlaskIcon, GameControllerIcon, HandshakeIcon, LightbulbIcon,
   PaintBrushIcon, PlugsIcon, ShuffleIcon, SpeedometerIcon, TargetIcon, TimerIcon,
   TrophyIcon, UserIcon, UsersIcon, UsersThreeIcon, WifiHighIcon,
 } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
-import { Drawer } from "vaul";
 import { useShallow } from "zustand/react/shallow";
 import { GAME_GENRES, type GameGenreId } from "../../../../data/gameGenres";
 import { MOODS, type MoodId } from "../../../../data/moods";
@@ -15,16 +14,13 @@ import { QUEST_ORIGINS, QUEST_PEOPLE, QUEST_PARTICIPATION, QUEST_FORMATIONS } fr
 import { useQuestStore } from "../../../../stores/useQuestStore";
 import { useLibraryStore } from "../../../../stores/useLibraryStore";
 import { libraryGamesFromState } from "../../../../domain/library/rules";
-import { POOL_OPTIONS, defaultPoolPreferences, invalidPoolGroups, type PoolGroup } from "../../../../domain/quest/pool";
-import { questExclusions } from "../../../../domain/quest/progress";
+import { POOL_OPTIONS, defaultPoolPreferences, type PoolGroup } from "../../../../domain/quest/pool";
 import { gameSelectionFor, sameGame, SESSION_GAME_LIMIT } from "../../../../domain/quest/playSession";
-import { exactLibraryGames, preparePoolPreview, questGamesForSelection } from "../../../../domain/quest/rules";
-import type { GameSelection, QuestPoolPreferences } from "../../../../domain/quest/model";
+import { exactLibraryGames, questGamesForSelection, questOfferPools } from "../../../../domain/quest/rules";
 import { normalizeLanguage } from "../../../../localization/i18n";
 import { localizeMood } from "../../../../localization/catalog";
 import { SettingToggle } from "../../../../shared/ui/SettingToggle/SettingToggle";
 import { SelectionRow } from "../../../../shared/ui/SelectionRow/SelectionRow";
-import { CountBadge } from "../../../../shared/ui/CountBadge/CountBadge";
 import { FilterAccordion } from "../../../../shared/ui/FilterAccordion/FilterAccordion";
 import { GameGenreIcon } from "../../../../shared/ui/Icons/GameGenreIcon";
 import { GameVisual } from "../../../../shared/ui/GameVisual/GameVisual";
@@ -44,6 +40,7 @@ const GROUP_HINTS: Record<PoolGroup, string> = {
 };
 const CONTENT_GROUPS: readonly PoolGroup[] = ["typeIds", "originIds", "genreIds"];
 const PLAY_GROUPS: readonly PoolGroup[] = ["connectionModeIds", "peopleIds", "participationIds", "formationIds"];
+const ANY_MOOD: MoodId[] = [];
 
 function optionIcon(group: PoolGroup, id: string) {
   if (group === "genreIds") return <GameGenreIcon genre={id as GameGenreId} />;
@@ -61,45 +58,39 @@ function optionIcon(group: PoolGroup, id: string) {
 export function QuestPoolSettings() {
   const { t, i18n } = useTranslation();
   const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
-  const state = useQuestStore(useShallow((state) => ({
+  const { preferences, save, session, active, hasOffers } = useQuestStore(useShallow((state) => ({
     preferences: state.poolPreferences, save: state.savePoolPreferences,
-    initialMood: state.selectedMoodId, session: state.playSession, active: Boolean(state.currentSession),
-    setGame: state.setSessionGame, setMood: state.setSessionMood,
-    blacklistedQuestIds: state.blacklistedQuestIds, stats: state.stats, questProgressById: state.questProgressById,
+    session: state.playSession, active: Boolean(state.currentSession), hasOffers: state.offeredQuests.length > 0,
   })));
   const library = useLibraryStore(useShallow(({ selectedCuratedGameIds, curatedGamePreferences, customGames }) =>
     ({ selectedCuratedGameIds, curatedGamePreferences, customGames })));
-  const [draft, setDraft] = useState<QuestPoolPreferences>(() => structuredClone(state.preferences));
-  const [game, setGame] = useState<GameSelection | null>(state.session?.game ?? null);
-  const [mood, setMood] = useState<MoodId | null>(state.session?.moodId ?? null);
+  const game = session?.game ?? null;
+  const moodIds = session?.moodIds ?? ANY_MOOD;
   const allGames = useMemo(() => libraryGamesFromState(library), [library]);
-  const selection = state.active ? state.session?.game ?? null : game;
-  const games = useMemo(() => selection ? questGamesForSelection(selection, allGames) : allGames, [selection, allGames]);
-  const bans = useMemo(() => questExclusions(state), [state.blacklistedQuestIds, state.stats, state.questProgressById]);
-  const initialMood = state.session ? null : state.initialMood;
-  const count = useMemo(() => preparePoolPreview(games, initialMood, bans, Boolean(selection)), [games, initialMood, bans, selection]);
-  const totals = useMemo(() => count(draft), [count, draft]);
-  const invalid = invalidPoolGroups(draft);
+  const gameMoods = useMemo(() => game
+    ? new Set(questOfferPools(null, questGamesForSelection(game, allGames), defaultPoolPreferences())
+      .bound.map((offer) => offer.moodId))
+    : null, [allGames, game]);
+  const moodOptions = MOODS.filter(({ id }) => !gameMoods || gameMoods.has(id) || moodIds.includes(id));
   const availableGames = exactLibraryGames(allGames).filter((entry) =>
-    !state.session || state.session.visitedGames.length < SESSION_GAME_LIMIT
-    || state.session.visitedGames.some((seen) => sameGame(seen, gameSelectionFor(entry))));
+    !session || session.visitedGames.length < SESSION_GAME_LIMIT
+    || session.visitedGames.some((seen) => sameGame(seen, gameSelectionFor(entry))));
   const selectedGame = availableGames.find((entry) => sameGame(gameSelectionFor(entry), game));
-  const selectedMood = mood ? localizeMood(mood, language) : null;
+  const moodSummary = moodIds.length === 0 ? t("ui.pool.anyMood")
+    : moodIds.length === 1 ? localizeMood(moodIds[0], language)?.title
+    : `${moodIds.length} / ${moodOptions.length}`;
 
-  function apply() {
-    state.save(draft);
-    if (!state.active && state.session) {
-      if (game && !sameGame(state.session.game, game)) state.setGame(game.gameId, game.installmentId ?? undefined);
-      if (mood !== state.session.moodId) state.setMood(mood);
-    }
+  function setMoodIds(nextMoodIds: MoodId[]) {
+    save(preferences, { game, moodIds: nextMoodIds });
   }
 
   function change(group: PoolGroup, ids: string[]) {
-    setDraft((current) => ({
-      ...current, [group]: ids,
-      allGroups: ids.length === POOL_OPTIONS[group].length ? [...new Set([...current.allGroups, group])] : current.allGroups.filter((id) => id !== group),
+    const allGroups = preferences.allGroups.filter((id) => id !== group);
+    if (ids.length === POOL_OPTIONS[group].length) allGroups.push(group);
+    save({
+      ...preferences, [group]: ids, allGroups,
       ...(group === "peopleIds" || group === "participationIds" || group === "formationIds" ? { legacyStyleIds: undefined } : {}),
-    }));
+    });
   }
 
   function optionLabel(group: PoolGroup, id: string) {
@@ -117,12 +108,11 @@ export function QuestPoolSettings() {
   function filterGroup(group: PoolGroup) {
     const title = t(`ui.pool.${GROUP_LABELS[group]}`);
     const options = POOL_OPTIONS[group];
-    const selected = draft[group] as string[];
+    const selected: readonly string[] = preferences[group];
     const all = selected.length === options.length;
     return (
       <FilterAccordion key={group} title={title} hint={t(`ui.pool.${GROUP_HINTS[group]}`)}
-        summary={all ? t("ui.pool.all") : `${selected.length} / ${options.length}`}
-        forceOpen={invalid.includes(group)}>
+        summary={all ? t("ui.pool.all") : `${selected.length} / ${options.length}`}>
         {(group === "genreIds" || group === "typeIds") && (
           <div className={styles.selectAll}>
             <span>{t("ui.pool.selectAll")}</span>
@@ -132,14 +122,13 @@ export function QuestPoolSettings() {
         )}
         <div className={styles.choices}>
           {options.map((id) => (
-            <SelectionRow key={id} selected={selected.includes(id)} icon={optionIcon(group, id)}
+            <SelectionRow key={id} selected={selected.includes(id)} icon={optionIcon(group, id)} outline
               onClick={() => change(group, selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id])}>
               {optionLabel(group, id)}
               {group === "typeIds" && <small>{t(`ui.pool.typeDescription.${id}`)}</small>}
             </SelectionRow>
           ))}
         </div>
-        {invalid.includes(group) && <p className={styles.message} role="alert">{t("ui.pool.required", { group: title })}</p>}
       </FilterAccordion>
     );
   }
@@ -147,18 +136,9 @@ export function QuestPoolSettings() {
   return (
     <LibraryDrawerFrame title={t("ui.nav.options")}>
       <LibraryStep>
-        <FlowFrame footer={
-          <>
-            <Drawer.Close asChild>
-              <SolidButton size="large" variant="highlighted" disabled={invalid.length > 0} onClick={apply}>
-                {t("ui.pool.apply")} <CountBadge label={t("ui.library.questCount", { count: totals.quests })} />
-              </SolidButton>
-            </Drawer.Close>
-            <Drawer.Close asChild><SolidButton size="large" variant="ghost">{t("ui.pool.cancel")}</SolidButton></Drawer.Close>
-          </>
-        }>
+        <FlowFrame>
           <div className={styles.fields}>
-            {state.session && !state.active && (
+            {session && !active && (
               <section className={styles.section} aria-labelledby="options-session">
                 <h2 id="options-session">{t("ui.pool.session")}</h2>
                 <div className={styles.group}>
@@ -167,17 +147,23 @@ export function QuestPoolSettings() {
                       <div className={styles.choices}>
                         {availableGames.map((entry) => {
                           const choice = gameSelectionFor(entry);
-                          return <SelectionRow key={entry.installmentId ?? entry.id} selected={sameGame(choice, game)}
-                            icon={<GameVisual game={entry} />} onClick={() => setGame(choice)}>{entry.name}</SelectionRow>;
+                          return <SelectionRow key={entry.installmentId ?? entry.id} selected={sameGame(choice, game)} outline
+                            icon={<GameVisual game={entry} />} onClick={() => {
+                              if (!sameGame(choice, game)) save(preferences, { game: choice, moodIds });
+                            }}>{entry.name}</SelectionRow>;
                         })}
                       </div>
                     </FilterAccordion>
                   )}
-                  <FilterAccordion title={t("ui.task.mood")} summary={selectedMood?.title ?? t("ui.pool.anyMood")}>
+                  <FilterAccordion title={t("ui.task.mood")} summary={moodSummary}>
                     <div className={styles.choices}>
-                      <SelectionRow selected={!mood} onClick={() => setMood(null)}>{t("ui.pool.anyMood")}</SelectionRow>
-                      {MOODS.map(({ id }) =>
-                        <SelectionRow key={id} selected={mood === id} onClick={() => setMood(id)}>
+                      <SelectionRow selected={!moodIds.length} outline onClick={() => {
+                        if (moodIds.length) setMoodIds([]);
+                      }}>{t("ui.pool.anyMood")}</SelectionRow>
+                      {moodOptions.map(({ id }) =>
+                        <SelectionRow key={id} selected={moodIds.includes(id)} outline onClick={() => setMoodIds(
+                          moodIds.includes(id) ? moodIds.filter((moodId) => moodId !== id) : [...moodIds, id],
+                        )}>
                           {localizeMood(id, language)?.title}
                         </SelectionRow>)}
                     </div>
@@ -193,10 +179,12 @@ export function QuestPoolSettings() {
               <h2 id="options-play">{t("ui.pool.playSetup")}</h2>
               <div className={styles.group}>{PLAY_GROUPS.map(filterGroup)}</div>
             </section>
-            {draft.legacyStyleIds && <p className={styles.message}>{t("ui.pool.legacyContext")}</p>}
-            {!totals.quests && !invalid.length && <p className={styles.message} role="status">{t("ui.pool.zeroHelp")}</p>}
+            {preferences.legacyStyleIds && <p className={styles.message}>{t("ui.pool.legacyContext")}</p>}
+            {!hasOffers && <p className={styles.message} role="status">{t("ui.pool.zeroHelp")}</p>}
             <SolidButton className={styles.reset} size="medium" variant="soft"
-              onClick={() => setDraft(defaultPoolPreferences())}>{t("ui.pool.reset")}</SolidButton>
+              onClick={() => save(defaultPoolPreferences(), session && !active ? { game, moodIds: [] } : undefined)}>
+              {t("ui.pool.reset")}
+            </SolidButton>
           </div>
         </FlowFrame>
       </LibraryStep>

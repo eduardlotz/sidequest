@@ -6,7 +6,7 @@ import {
 } from "zustand/middleware";
 import { createStore, type StateCreator } from "zustand/vanilla";
 import { MOODS_BY_ID, type MoodId } from "../data/moods";
-import { defaultPoolPreferences, invalidPoolGroups, sanitizePoolPreferences } from "../domain/quest/pool";
+import { defaultPoolPreferences, sanitizePoolPreferences } from "../domain/quest/pool";
 import { snapshotQuest } from "../domain/quest/snapshot";
 import { QUEST_CORES_BY_ID } from "../data/quests";
 import { libraryGamesFromState } from "../domain/library/rules";
@@ -35,11 +35,11 @@ import {
   activeSessionDurationMs,
   canCompleteQuest,
   createDefaultQuestState,
+  galleryOfferForQuest,
   generateQuestOffers,
   isGameSelectionAvailable,
   refreshMoodQuestOffers,
   questGamesForSelection,
-  gameForInstallment,
   exactLibraryGames,
   rotateSessionOffer,
   safeAdd,
@@ -49,8 +49,8 @@ import {
   statsAfterCompletion,
 } from "../domain/quest/rules";
 import {
-  advancePlaySession, createPlaySession, playOffers, playSessionForOffer,
-  randomQuestOffer, sameSessionOffer, sessionDeck, sessionOfferForQuest, updateSessionGame,
+  advancePlaySession, createPlaySession, gameSelectionFor, playOffers, playSessionForOffer,
+  sameGame, sameSessionOffer, sessionDeck, sessionOfferForQuest, updateSessionGame,
 } from "../domain/quest/playSession";
 
 export * from "../domain/quest/model";
@@ -150,7 +150,7 @@ function createQuestState(
       if (state.currentSession || !isGameSelectionAvailable(
         gameSelection, options.getLibraryGames(), options.getCuratedGamePreferences(),
       )) return false;
-      const playSession = createPlaySession("game", gameSelection, null);
+      const playSession = createPlaySession("game", gameSelection);
       set({
         gameSelection,
         playSession,
@@ -164,59 +164,54 @@ function createQuestState(
     startRandomSession: () => {
       const state = get();
       if (state.currentSession || state.playSession) return false;
-      const games = options.getLibraryGames();
-      const offer = randomQuestOffer(state, games, options.random);
-      if (!offer) return false;
-
-      const playSession = playSessionForOffer(state, { ...offer, sessionAlternative: true });
-      const offeredQuests = sessionOffers(state, playSession, [offer]);
+      const playSession = createPlaySession("random", null);
+      const offeredQuests = sessionOffers(state, playSession);
       set({
         gameSelection: null, selectedMoodId: null, playSession, offeredQuests,
         offerLibraryRevision: options.getLibraryRevision(),
       });
-      return get().revealQuest(offer.id);
+      return true;
     },
     setSessionGame: (gameId, installmentId) => {
       const state = get();
       const game = { gameId, installmentId: installmentId ?? null };
-      if (state.currentSession || !state.playSession || !isGameSelectionAvailable(
-        game, options.getLibraryGames(), options.getCuratedGamePreferences(),
-      )) return false;
-      const playSession = updateSessionGame(state.playSession, game);
-      if (!playSession || playSession === state.playSession) return false;
-      set({
-        playSession,
-        gameSelection: state.playSession.source === "game" ? game : null,
-        offeredQuests: sessionOffers(state, playSession),
-      });
-      return true;
-    },
-    setSessionMood: (moodId) => {
-      const state = get();
-      if (state.currentSession || !state.playSession || (moodId !== null && !MOODS_BY_ID[moodId])
-        || state.playSession.moodId === moodId) return false;
-      const playSession = { ...state.playSession, moodId };
-      set({ playSession, offeredQuests: sessionOffers(state, playSession, state.offeredQuests) });
-      return true;
+      if (!state.playSession || sameGame(state.playSession.game, game)) return false;
+      return state.savePoolPreferences(state.poolPreferences, { game, moodIds: state.playSession.moodIds });
     },
     endPlaySession: () => {
       if (get().currentSession) return false;
       set({ playSession: null, gameSelection: null, selectedMoodId: null, offeredQuests: [] });
       return true;
     },
-    savePoolPreferences: (preferences) => {
+    savePoolPreferences: (preferences, sessionOptions) => {
       const state = get();
       const poolPreferences = sanitizePoolPreferences(preferences);
-      if (invalidPoolGroups(poolPreferences).length) return;
-      const nextState = { ...state, poolPreferences };
       const session = state.currentSession;
+      let playSession = state.playSession;
+      let offeredQuests = state.offeredQuests;
+      if (sessionOptions) {
+        if (!playSession || session) return false;
+        const { game, moodIds } = sessionOptions;
+        if (game && !sameGame(playSession.game, game)) {
+          if (!isGameSelectionAvailable(game, options.getLibraryGames(), options.getCuratedGamePreferences())) return false;
+          playSession = updateSessionGame(playSession, game);
+          if (!playSession) return false;
+          offeredQuests = [];
+        }
+        playSession = { ...playSession, moodIds: [...new Set(moodIds.filter((id) => Object.hasOwn(MOODS_BY_ID, id)))] };
+      }
+      const gameSelection = playSession?.source === "game" ? playSession.game : state.gameSelection;
+      const nextState = { ...state, poolPreferences, playSession, gameSelection, offeredQuests };
       set({
         poolPreferences,
+        playSession,
+        gameSelection,
         ...(session && !session.recovery ? {
           currentSession: { ...session, nextOffer: nextOffer(nextState, sessionOfferForQuest(session)) },
         } : {}),
         ...refreshSelectionOffers(nextState),
       });
+      return true;
     },
     recoverCurrentSession: () => {
       const state = get();
@@ -266,35 +261,37 @@ function createQuestState(
     },
     repeatQuest: (questId) => {
       const state = get();
-      const quest = QUEST_CORES_BY_ID[questId];
-      const identity =
-        state.questProgressById[questId]?.lastCompletion ??
-        state.questProgressById[questId]?.seenOffer;
-      if (state.currentSession || !quest || !identity || questExclusions(state).has(questId)) return false;
+      if (state.currentSession || questExclusions(state).has(questId)) return false;
+      const offer = galleryOfferForQuest(questId, state.questProgressById[questId], options.getLibraryGames());
+      if (!offer) return false;
+
       const now = options.now();
-      const selection = state.playSession?.game ?? state.gameSelection;
-      const availableGames = selection ? questGamesForSelection(selection, options.getLibraryGames()) : options.getLibraryGames();
-      const games = identity.game?.installmentId
-        ? availableGames.filter(game => game.id === identity.game!.id && game.installmentIds?.includes(identity.game!.installmentId!))
-          .flatMap(game => { const exact = gameForInstallment(game, identity.game!.installmentId!); return exact ? [exact] : []; })
-        : availableGames;
-      const pools = questOfferPools(null, games, state.poolPreferences);
-      const eligible = [...pools.bound, ...(!selection ? [...pools.directed, ...pools.inspiration] : [])]
-        .filter(offer => offer.questId === questId && (offer.game?.id ?? null) === (identity.game?.id ?? null)
-          && (!identity.game?.installmentId || offer.game?.installmentId === identity.game.installmentId))
-        .sort((a, b) => Number(b.moodId === identity.moodId) - Number(a.moodId === identity.moodId))[0];
-      if (!eligible) return false;
-      const moodId = eligible.moodId;
+      const game = gameSelectionFor(offer.game);
+      const existingSession = state.playSession;
+      const playSession = existingSession && sameGame(existingSession.game, game)
+        ? existingSession
+        : createPlaySession(game ? "game" : "mood", game);
+      const selection = playSession === existingSession ? {} : {
+        gameSelection: game,
+        selectedMoodId: null,
+        offeredQuests: sessionOffers(state, playSession),
+      };
       set({
+        ...selection,
+        playSession,
+        questProgressById: {
+          ...state.questProgressById,
+          [questId]: { ...state.questProgressById[questId], seenOffer: offer },
+        },
         currentSession: {
           sessionId: options.createSessionId(),
-          moodId,
+          moodId: offer.moodId,
           questId,
-          snapshot: snapshotQuest(questId, eligible.game),
-          game: eligible.game,
-          nextOffer: nextOffer(state, eligible),
+          snapshot: snapshotQuest(questId, offer.game),
+          game: offer.game,
+          nextOffer: nextOffer({ ...state, ...selection, playSession }, offer),
           revealedAt: now,
-          startedAt: null,
+          startedAt: now,
           pausedAt: null,
           pausedTotalMs: 0,
         },
@@ -331,8 +328,13 @@ function createQuestState(
     },
     selectMood: (moodId) => {
       const state = get();
-      if (state.playSession) return state.setSessionMood(moodId);
-      if (state.currentSession || !MOODS_BY_ID[moodId] || state.gameSelection) return false;
+      if (state.currentSession || !Object.hasOwn(MOODS_BY_ID, moodId)) return false;
+      if (state.playSession) {
+        const { game, moodIds } = state.playSession;
+        if (moodIds.length === 1 && moodIds[0] === moodId) return false;
+        return state.savePoolPreferences(state.poolPreferences, { game, moodIds: [moodId] });
+      }
+      if (state.gameSelection) return false;
 
       set({
         selectedMoodId: moodId,
@@ -414,7 +416,8 @@ function createQuestState(
         const playSession = advancePlaySession(state.playSession, offer, "skip");
         const keep = state.offeredQuests.filter((item) => item.id !== offer.id);
         const replacements = sessionDeck(state, playSession, options.getLibraryGames(), options.random, {
-          keep, skipPreference: preference, ...(preference ? { previousOffer: offer } : {}),
+          keep, avoid: new Set([offer.questId]), skipPreference: preference,
+          ...(preference ? { previousOffer: offer } : {}),
         });
         const nextIndex = replacements.findIndex((entry) => !entry.sessionAlternative && !keep.some((kept) => sameSessionOffer(kept, entry)));
         if (nextIndex >= 0 && !offer.sessionAlternative) {
@@ -443,7 +446,7 @@ function createQuestState(
       const selection = offer.sessionAlternative ? null : state.playSession?.game ?? state.gameSelection;
       const games = selection ? questGamesForSelection(selection, options.getLibraryGames())
         : exactLibraryGames(options.getLibraryGames());
-      const pools = questOfferPools(state.playSession ? null : state.selectedMoodId, games, state.poolPreferences);
+      const pools = questOfferPools(state.playSession?.moodIds ?? state.selectedMoodId, games, state.poolPreferences);
       const candidates = offer.game ? pools.bound : [...pools.directed, ...pools.inspiration];
       if (!candidates.some((candidate) => sameSessionOffer(candidate, offer))) return false;
 
@@ -555,8 +558,10 @@ function createQuestState(
       const offer = sessionOfferForQuest(session);
       const playSession = state.playSession ? advancePlaySession(state.playSession, offer, "skip") : null;
       const rotatedOffers = playSession ? {
-        offeredQuests: sessionOffers(state, playSession,
-          state.offeredQuests.filter((item) => !sameSessionOffer(item, offer))),
+        offeredQuests: sessionDeck(state, playSession, options.getLibraryGames(), options.random, {
+          keep: state.offeredQuests.filter((item) => !sameSessionOffer(item, offer)),
+          avoid: new Set([offer.questId]),
+        }),
       } : {
         ...rotateSessionOffer(state, offer, options.getLibraryGames(), options.random, moodExclusions(state, offer.moodId)),
         skippedOffersByMoodId: { ...state.skippedOffersByMoodId, [offer.moodId]:
@@ -603,9 +608,15 @@ function createQuestState(
       };
       const offer = sessionOfferForQuest(session);
       const playSession = advancePlaySession(playSessionForOffer(state, offer), offer, "complete");
+      const questProgressById = {
+        ...state.questProgressById,
+        [session.questId]: progressAfterCompletion(state.questProgressById[session.questId], completedSession),
+      };
+      const stats = statsAfterCompletion(state.stats, completedSession);
       set({
         playSession,
-        offeredQuests: sessionOffers(state, playSession, session.nextOffer ? [session.nextOffer] : []),
+        offeredQuests: sessionOffers({ ...state, questProgressById, stats }, playSession,
+          session.nextOffer ? [session.nextOffer] : []),
         currentSession: null,
         completedSessions: [
           completedSession,
@@ -613,14 +624,8 @@ function createQuestState(
             (completion) => completion.id !== completedSession.id,
           ),
         ].slice(0, STORED_COMPLETION_LIMIT),
-        questProgressById: {
-          ...state.questProgressById,
-          [session.questId]: progressAfterCompletion(
-            state.questProgressById[session.questId],
-            completedSession,
-          ),
-        },
-        stats: statsAfterCompletion(state.stats, completedSession),
+        questProgressById,
+        stats,
       });
       return completedSession;
     },
@@ -670,7 +675,7 @@ export function createQuestStore(
         if (state.playSession) {
           state.playSession = { ...state.playSession, game: valid(state.playSession.game) };
         } else if (state.gameSelection) {
-          state.playSession = createPlaySession("game", state.gameSelection, null);
+          state.playSession = createPlaySession("game", state.gameSelection);
         } else if (!state.selectedMoodId) {
           state.offeredQuests = [];
         }

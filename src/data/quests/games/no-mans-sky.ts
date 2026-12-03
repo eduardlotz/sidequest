@@ -412,8 +412,7 @@ export const GamesNoMansSkyQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["adventure", "sandbox", "survival"],
-    "rarity": "special"
+    "gameGenreIds": ["adventure", "sandbox", "survival"]
   },
   {
     "id": "no-mans-sky-short-range-home-link",
@@ -1012,13 +1011,15 @@ export const GamesNoMansSkyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "On the Other Side",
-        "objective": "In No Man’s Sky, with a black-hole system already reachable and a fueled ship, **head into the black hole and explore where it leaves you**. Keep your previous station in the teleporter list if you want an easy route back.",
-        "gameObjective": "In No Man’s Sky, with a black-hole system already reachable and a fueled ship, **head into the black hole and explore where it leaves you**. Keep your previous station in the teleporter list if you want an easy route back."
+        "objective": "Fuel up and pick a black hole you can already reach. **Fly through and look around on the other side.**",
+        "gameObjective": "Fuel up and pick a black hole you can already reach. **Fly through and look around on the other side.**",
+        "hint": "Keep your last station in the teleporter list so you can get back easily."
       },
       "de": {
         "name": "Auf der anderen Seite",
-        "objective": "No Man’s Sky: Flieg mit aufgetanktem Schiff zu einem bereits erreichbaren schwarzen Loch und **erkunde, wohin es dich bringt**. Behalte die vorherige Raumstation in deiner Teleporterliste, wenn du leicht zurückreisen möchtest.",
-        "gameObjective": "No Man’s Sky: Flieg mit aufgetanktem Schiff zu einem bereits erreichbaren schwarzen Loch und **erkunde, wohin es dich bringt**. Behalte die vorherige Raumstation in deiner Teleporterliste, wenn du leicht zurückreisen möchtest."
+        "objective": "Tank dein Schiff auf und such dir ein schwarzes Loch, das du schon erreichen kannst. **Flieg durch und schau dich auf der anderen Seite um.**",
+        "gameObjective": "Tank dein Schiff auf und such dir ein schwarzes Loch, das du schon erreichen kannst. **Flieg durch und schau dich auf der anderen Seite um.**",
+        "hint": "Lass die letzte Raumstation in deiner Teleporterliste, damit du leicht zurückkommst."
       }
     },
     "experience": {
@@ -1553,6 +1554,7 @@ export const GamesNoMansSkyQuests = defineQuests([
   },
   {
     "id": "no-mans-sky-derelict-one-room",
+    "rarity": "special",
     "moodIds": ["challenge"],
     "type": "challenge",
     "tags": ["space"],

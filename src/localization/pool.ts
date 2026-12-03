@@ -11,7 +11,8 @@ export const englishPool = {
     speedrun: "Finish a fixed task and record your time.",
   },
   title: "Quest pool",
-  apply: "Apply options",
+  activeFilters_one: "Filters, {{count}} active filter",
+  activeFilters_other: "Filters, {{count}} active filters",
   session: "Play session",
   questFilters: "Quest filters",
   playSetup: "Play setup",
@@ -20,13 +21,12 @@ export const englishPool = {
   legacyContext:
     "Your previous play-style restriction is preserved. Editing People, Participation, or Formation replaces it with your new choices.",
   zeroHelp:
-    "No sessions fit this combination. Broaden the selected groups below or choose another mood or library game.",
+    "No quests match. Select more options in a filter group or try another mood or game.",
   libraryCount_one:
     "{{quests}} quests across {{games}} playable game in your library",
   libraryCount_other:
     "{{quests}} quests across {{games}} playable games in your library",
   liveCount: "{{quests}} eligible quests for this selection",
-  required: "Select at least one option in {{group}}.",
   reset: "Reset pool settings",
   selectAll: "Select all",
   formationHint:
@@ -54,7 +54,6 @@ export const englishPool = {
     "Choose who you want to play with. Quests must also match your connection choice.",
   typeHint: "Types describe a quest’s goal or format.",
   save: "Save",
-  cancel: "Cancel",
   empty: "No quests match these settings. Change your pool settings.",
 };
 export const germanPool: {
@@ -74,7 +73,8 @@ export const germanPool: {
     speedrun: "Schließe eine feste Aufgabe ab und speichere deine Zeit.",
   },
   title: "Quest-Pool",
-  apply: "Optionen übernehmen",
+  activeFilters_one: "Filter, {{count}} aktiver Filter",
+  activeFilters_other: "Filter, {{count}} aktive Filter",
   session: "Spielsession",
   questFilters: "Quest-Filter",
   playSetup: "Spielweise",
@@ -83,13 +83,12 @@ export const germanPool: {
   legacyContext:
     "Deine bisherige Spielweisen-Einschränkung bleibt erhalten. Eine Änderung an Mit wem, Teilnahme oder Formation ersetzt sie durch deine neue Auswahl.",
   zeroHelp:
-    "Keine Session passt zu dieser Kombination. Öffne die Gruppen unten weiter oder wähle eine andere Stimmung oder ein anderes Spiel.",
+    "Keine Quests passen. Wähle mehr Filteroptionen oder probiere eine andere Stimmung oder ein anderes Spiel.",
   libraryCount_one:
     "{{quests}} Quests in {{games}} spielbarem Spiel deiner Sammlung",
   libraryCount_other:
     "{{quests}} Quests in {{games}} spielbaren Spielen deiner Sammlung",
   liveCount: "{{quests}} passende Quests für diese Auswahl",
-  required: "Wähle in {{group}} mindestens eine Option.",
   reset: "Pool-Einstellungen zurücksetzen",
   selectAll: "Alle auswählen",
   formationHint:
@@ -118,7 +117,6 @@ export const germanPool: {
     "Wähle, mit wem du spielen möchtest. Quests müssen auch zur gewählten Verbindung passen.",
   typeHint: "Typen beschreiben das Ziel oder Format einer Quest.",
   save: "Speichern",
-  cancel: "Abbrechen",
   empty: "Keine Quests passen zu diesen Einstellungen. Passe deinen Pool an.",
 };
 export const englishTimed = {

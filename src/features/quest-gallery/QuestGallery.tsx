@@ -18,6 +18,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type Dispatch,
   type SetStateAction,
 } from "react";
@@ -36,12 +37,14 @@ import { sortGamesByName } from "../../data/games/sort";
 import { getMoodAccentStyle } from "../../data/questColors";
 import { normalizeLanguage } from "../../localization/i18n";
 import { formatRunningDuration } from "../../lib/format";
+import type { LibraryGame } from "../../domain/library/model";
 import type {
   Quest,
   QuestProgress,
 } from "../../domain/quest/model";
-import { gameSelectionFor, sameGame } from "../../domain/quest/playSession";
 import { matchesQuestSource } from "../../domain/quest/pool";
+import { questCoinVariant } from "../../domain/quest/progress";
+import { galleryOfferForQuest } from "../../domain/quest/rules";
 import {
   CARD_LAYOUT_TRANSITION,
   CARD_RETURN_LAYOUT_TRANSITION,
@@ -74,8 +77,6 @@ import styles from "./QuestGallery.module.css";
 import { galleryQuestOfferId, hydrateGalleryQuest } from "./galleryCatalog";
 import unknownIllustration from "./assets/unknown-quest.svg";
 import unfinishedIllustration from "./assets/unfinished-quest.svg";
-import unknownStatusIcon from "./assets/unknown-status.svg";
-import unfinishedStatusIcon from "./assets/unfinished-status.svg";
 
 const GALLERY_FILTERS = [
   "all",
@@ -109,12 +110,15 @@ const WHEEL_SPEED = 1.35;
 const MOMENTUM_PROJECTION_MS = 240;
 const RENDER_CHUNK_SIZE = 3;
 const RENDER_OVERSCAN = 2;
+const CARD_ASPECT_RATIO = 0.7;
+const CLOSE_BUTTON_SPACE = 84;
 
 type FilterReset = { sequence: number };
 
 export function QuestGallery({
   view,
   onViewChange,
+  libraryGames,
   position,
   layoutSessionId,
   returnPose,
@@ -127,6 +131,7 @@ export function QuestGallery({
 }: {
   view: QuestGalleryView;
   onViewChange: Dispatch<SetStateAction<QuestGalleryView>>;
+  libraryGames: readonly LibraryGame[];
   position: MotionValue<number>;
   layoutSessionId: string;
   returnPose?: CardReturnPose;
@@ -164,7 +169,10 @@ export function QuestGallery({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selectionFrameRef = useRef<number | null>(null);
   const [filterReset, setFilterReset] = useState<FilterReset>({ sequence: 0 });
-  const [width, setWidth] = useState(() => window.innerWidth);
+  const [{ width, height }, setViewportSize] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }));
   const viewport = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
 
@@ -326,7 +334,16 @@ export function QuestGallery({
     return sortGamesByName([...games.values()], language, (game) => game.name);
   }, [catalog, language]);
 
-  const cardWidth = Math.min(desktop ? 300 : width * 0.76, 300);
+  const availableCardHeight = height - CLOSE_BUTTON_SPACE;
+  const cardHeight = Math.max(
+    100,
+    availableCardHeight - 76,
+    availableCardHeight * 0.8,
+  );
+  const cardWidth = Math.min(
+    desktop ? 380 : Math.min(width * 0.84, 350),
+    cardHeight * CARD_ASPECT_RATIO,
+  );
   const step = cardWidth * 0.76;
   const maxPosition = Math.max(
     0,
@@ -334,6 +351,10 @@ export function QuestGallery({
   );
   const focusedIndex = items.findIndex((item) => item.id === focusedId);
   const focusedQuest = items[focusedIndex];
+  const focusedProgress = focusedQuest && progress[focusedQuest.id];
+  const focusedOffer = useMemo(() => focusedQuest && galleryOfferForQuest(
+    focusedQuest.id, focusedProgress, libraryGames,
+  ), [focusedQuest, focusedProgress, libraryGames]);
   const [browseChunk, setBrowseChunk] = useState(() =>
     Math.floor(position.get() / step / RENDER_CHUNK_SIZE),
   );
@@ -448,9 +469,9 @@ export function QuestGallery({
   useLayoutEffect(() => {
     const element = viewport.current;
     if (!element) return;
-    const observer = new ResizeObserver(([entry]) =>
-      setWidth(entry.contentRect.width),
-    );
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      setViewportSize({ width: contentRect.width, height: contentRect.height });
+    });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
@@ -548,6 +569,7 @@ export function QuestGallery({
   function repeatFocusedQuest() {
     if (
       !focusedQuest ||
+      !focusedOffer ||
       !isPresent ||
       returning ||
       selectedId ||
@@ -576,10 +598,11 @@ export function QuestGallery({
   const info = focusedQuest && (
     <QuestInfo
       quest={focusedQuest}
-      progress={progress[focusedQuest.id]}
+      progress={focusedProgress}
       count={counts[focusedQuest.id] ?? 0}
       active={Boolean(currentSession)}
       blacklisted={blacklistedQuestIds.includes(focusedQuest.id)}
+      offerAvailable={Boolean(focusedOffer)}
       onBlacklist={() => setQuestBlacklisted(focusedQuest.id, !blacklistedQuestIds.includes(focusedQuest.id))}
       onFavorite={() => toggleFavorite(focusedQuest.id)}
       onRepeat={repeatFocusedQuest}
@@ -591,6 +614,10 @@ export function QuestGallery({
       className={styles.gallery}
       data-selecting={selectedId !== null || undefined}
       inert={!isPresent || returning || selectedId !== null}
+      style={{
+        "--gallery-card-width": `${cardWidth}px`,
+        "--gallery-close-space": `${CLOSE_BUTTON_SPACE}px`,
+      } as CSSProperties}
     >
       <header className={styles.header}>
         <h1 className={visuallyHiddenClassName}>{t("ui.gallery.title")}</h1>
@@ -872,6 +899,7 @@ export function QuestGallery({
             <motion.aside
               key={focusedQuest.id}
               className={styles.infoPanel}
+              data-gallery-details
               initial={{ opacity: 0, x: reduceMotion ? 0 : 16 }}
               animate={{ opacity: selectedId ? 0 : 1, x: 0 }}
               exit={{ opacity: 0, x: reduceMotion ? 0 : 10 }}
@@ -903,6 +931,7 @@ export function QuestGallery({
           <Drawer.Portal>
             <Drawer.Content
               className={styles.mobileInfo}
+              data-gallery-details
               inert={returning || !isPresent || selectedId !== null}
               aria-describedby="gallery-info-description"
             >
@@ -1104,8 +1133,7 @@ function GalleryCard({
       data-gallery-card
       data-selected={selected || undefined}
       data-focused={focused || undefined}
-      data-uncompleted={!completed || undefined}
-      data-blacklisted={blacklisted || undefined}
+      data-completed={completed || undefined}
       inert={!isPresent}
       style={{
         ...getMoodAccentStyle(quest.mood.id),
@@ -1187,7 +1215,11 @@ function GalleryCard({
               }
             >
               <InteractiveQuestCard
-                label={`${progress ? quest.name : t("ui.gallery.unknown")}${blacklisted ? ` · ${t("ui.gallery.excludedQuest")}` : ""}`}
+                label={[
+                  progress ? quest.name : t("ui.gallery.unknown"),
+                  progress && quest.rarity === "special" ? t("ui.gallery.special") : null,
+                  blacklisted ? t("ui.gallery.excludedQuest") : null,
+                ].filter(Boolean).join(" · ")}
                 onActivate={onActivate}
                 reduceMotion={reduceMotion}
                 hoverEnabled={!returning && !selected}
@@ -1195,6 +1227,7 @@ function GalleryCard({
                 showBack={false}
               >
                 <QuestCard
+                  className={styles.questSurface}
                   rarity={quest.rarity}
                   repeatability={QUEST_CORES_BY_ID[quest.id]?.repeatability ?? quest.repeatability}
                   unknown={!progress}
@@ -1240,6 +1273,7 @@ function QuestInfo({
   count,
   active,
   blacklisted,
+  offerAvailable,
   onBlacklist,
   onFavorite,
   onRepeat,
@@ -1249,15 +1283,19 @@ function QuestInfo({
   count: number;
   active: boolean;
   blacklisted: boolean;
+  offerAvailable: boolean;
   onBlacklist: () => void;
   onFavorite: () => void;
   onRepeat: () => void;
 }) {
   const { t, i18n } = useTranslation();
   const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
-  const exactGame = useQuestStore((state) => state.playSession?.game ?? null);
-  const otherGame = exactGame && !sameGame(exactGame, gameSelectionFor(quest.game));
-  const once = (QUEST_CORES_BY_ID[quest.id]?.repeatability ?? quest.repeatability) === "one-time";
+  const canPlay = offerAvailable && !active && !blacklisted;
+  const definition = QUEST_CORES_BY_ID[quest.id] ?? quest;
+  const once = definition.repeatability === "one-time";
+  const completed = count > 0;
+  const coin = progress?.coin ?? questCoinVariant(progress ? definition : undefined);
+  const placeholderIllustration = progress ? unfinishedIllustration : unknownIllustration;
   const time = (ms: number) => {
     const minutes = Math.floor(ms / 60_000);
     return minutes >= 60
@@ -1268,39 +1306,20 @@ function QuestInfo({
       : t("ui.profile.timePlayedMinutes", { minutes });
   };
   return (
-    <div className={styles.info} data-gallery-details>
-      <InfoText
-        completed={count > 0}
-        icon={
-          count > 0 ? undefined : (
-            <img
-              src={progress ? unfinishedStatusIcon : unknownStatusIcon}
-              alt=""
-            />
-          )
-        }
-      >
-        {t(
-          count > 0
-            ? "ui.gallery.questCompleted"
-            : progress
-              ? "ui.gallery.notCompleted"
-              : "ui.gallery.unknownCard",
-        )}
-      </InfoText>
+    <div className={styles.info}>
+      {completed && <InfoText completed>{t("ui.gallery.questCompleted")}</InfoText>}
       <div className={styles.actions}>
         <QuestFavoriteButton
           disabled={!progress}
           favorite={progress?.favorite ?? false}
           onToggle={onFavorite}
         />
-        {count > 0 && once ? (
+        {completed && once && (
           <span className={styles.oneTimeLabel}>{t("ui.session.oneTime")}</span>
-        ) : (
-          <SolidButton size="medium" variant="highlighted"
-            disabled={!progress || active || blacklisted || Boolean(otherGame)}
-            onClick={onRepeat}>
-            {t(count > 0 ? "ui.gallery.repeat" : "ui.gallery.start")}
+        )}
+        {completed && !once && (
+          <SolidButton size="medium" variant="highlighted" disabled={!canPlay} onClick={onRepeat}>
+            {t("ui.gallery.repeat")}
           </SolidButton>
         )}
       </div>
@@ -1310,61 +1329,61 @@ function QuestInfo({
         </SolidButton>
       ) : (
         <Tooltip content={t("ui.gallery.excludeTooltip")}>
-          <SolidButton size="medium" variant="soft" disabled={!progress} onClick={onBlacklist}>
+          <SolidButton size="medium" variant="danger" disabled={!progress} onClick={onBlacklist}>
             {t("ui.gallery.excludeQuest")}
           </SolidButton>
         </Tooltip>
       )}
       {active && <InfoText>{t("ui.gallery.activeQuest")}</InfoText>}
-      {otherGame && !active && progress && !(count > 0 && once) && <InfoText>{t("ui.session.otherGame")}</InfoText>}
-      {count === 0 && (
-        <div className={styles.statusData}>
-          <img
-            className={styles.statusIllustration}
-            src={progress ? unfinishedIllustration : unknownIllustration}
-            alt=""
-          />
-          <p>
-            {t(
-              progress
-                ? "ui.gallery.unfinishedDescription"
-                : "ui.gallery.unknownCard",
+      <div className={styles.infoData}>
+        {!completed && (
+          <div className={styles.statusData}>
+            <p>
+              {t(progress ? "ui.gallery.unfinishedDescription" : "ui.gallery.unknownCard")}
+            </p>
+            <SolidButton size="medium" variant="highlighted" disabled={!canPlay} onClick={onRepeat}>
+              {t("ui.gallery.start")}
+            </SolidButton>
+          </div>
+        )}
+        {completed && progress && (
+          <dl className={styles.metrics}>
+            <Metric label={t("ui.profile.timePlayed")}>
+              {time(progress.totalPlayedMs)}
+            </Metric>
+            {!once && (
+              <Metric label={t("ui.gallery.repeated")}>{Math.max(0, count - 1)}×</Metric>
             )}
-          </p>
+            <Metric label={t("ui.gallery.lastPlayed")}>
+              {progress.lastCompletion
+                ? new Intl.DateTimeFormat(language, {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                  }).format(progress.lastCompletion.completedAt)
+                : "—"}
+            </Metric>
+            <Metric label={t("ui.gallery.longest")}>
+              {time(progress.longestSessionMs)}
+            </Metric>
+            {progress.bestTimeMs != null && (
+              <Metric label={t("ui.gallery.personalBest")}>
+                {formatRunningDuration(progress.bestTimeMs)}
+              </Metric>
+            )}
+          </dl>
+        )}
+        <div className={styles.trophy}>
+          <span
+            className={styles.trophyCoin}
+            data-unearned={!completed || undefined}
+            role={completed ? "img" : undefined}
+            aria-label={completed ? t(`ui.session.coins.${coin}`) : undefined}
+          >
+            <QuestCoin variant={coin} faceImage={completed ? undefined : placeholderIllustration} />
+          </span>
         </div>
-      )}
-      {count > 0 && progress && (
-        <dl className={styles.metrics}>
-          <Metric label={t("ui.profile.timePlayed")}>
-            {time(progress.totalPlayedMs)}
-          </Metric>
-          {!once && (
-            <Metric label={t("ui.gallery.repeated")}>{Math.max(0, count - 1)}×</Metric>
-          )}
-          {progress.coin && (
-            <Metric label={t(`ui.session.coins.${progress.coin}`)}>
-              <QuestCoin variant={progress.coin} />
-            </Metric>
-          )}
-          <Metric label={t("ui.gallery.lastPlayed")}>
-            {progress.lastCompletion
-              ? new Intl.DateTimeFormat(language, {
-                  day: "2-digit",
-                  month: "2-digit",
-                  year: "numeric",
-                }).format(progress.lastCompletion.completedAt)
-              : "—"}
-          </Metric>
-          <Metric label={t("ui.gallery.longest")}>
-            {time(progress.longestSessionMs)}
-          </Metric>
-          {progress.bestTimeMs != null && (
-            <Metric label={t("ui.gallery.personalBest")}>
-              {formatRunningDuration(progress.bestTimeMs)}
-            </Metric>
-          )}
-        </dl>
-      )}
+      </div>
     </div>
   );
 }

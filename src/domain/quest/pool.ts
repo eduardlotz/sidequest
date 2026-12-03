@@ -24,16 +24,21 @@ export function defaultPoolPreferences(): QuestPoolPreferences {
     formationIds: [...POOL_OPTIONS.formationIds], allGroups: [...POOL_GROUPS],
   };
 }
-export function invalidPoolGroups(preferences: QuestPoolPreferences) {
-  return POOL_GROUPS.filter((group) => !preferences[group].length);
+export function activePoolFilterCount(preferences: QuestPoolPreferences) {
+  const restrictedGroups = POOL_GROUPS.filter((group) => preferences[group].length < POOL_OPTIONS[group].length);
+  const hasSeparateLegacyFilter = preferences.legacyStyleIds
+    && !restrictedGroups.includes("peopleIds") && !restrictedGroups.includes("formationIds");
+  return restrictedGroups.length + Number(Boolean(hasSeparateLegacyFilter));
 }
 export function matchesPoolPreferences(quest: QuestCoreDefinition, preferences: QuestPoolPreferences) {
   return preferences.originIds.includes(quest.curated ? "curated" : "flexible")
     && preferences.typeIds.includes(quest.type)
     && preferences.genreIds.length > 0
     && (!quest.gameGenreIds.length || quest.gameGenreIds.some((id) => preferences.genreIds.includes(id)))
-    && quest.experience.contexts.some((context) => matchesPlayContext(context, preferences)
-      && matchesLegacyContext(context, preferences));
+    && quest.experience.contexts.some((context) => matchesPoolContext(context, preferences));
+}
+export function matchesPoolContext(context: QuestPlayContext, preferences: QuestPoolPreferences) {
+  return matchesPlayContext(context, preferences) && matchesLegacyContext(context, preferences);
 }
 export function matchesLegacyContext(context: QuestPlayContext, preferences: QuestPoolPreferences) {
   return !preferences.legacyStyleIds || preferences.legacyStyleIds.some((id) =>

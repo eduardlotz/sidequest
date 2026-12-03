@@ -24,6 +24,7 @@ import {
 import {
   questTimeLimitMs,
 } from "../../../../domain/quest/rules";
+import { questCoinVariant } from "../../../../domain/quest/progress";
 import { useQuestStore } from "../../../../stores/useQuestStore";
 import { InfoText } from "../../../../shared/ui/InfoText/InfoText";
 import { getMoodAccentStyle } from "../../../../data/questColors";
@@ -34,14 +35,11 @@ import {
   questCardLayoutId,
   type CardReturnPose,
 } from "../../../../lib/cardMotion";
-import { formatRunningDuration } from "../../../../lib/format";
 import { playSound } from "../../../../lib/sound";
 import {
   isDownwardActivationPull,
 } from "../../../../lib/timerRopeRules";
 import { AnimatedElapsedTime } from "../AnimatedElapsedTime/AnimatedElapsedTime";
-import { QuestCoin } from "../../../../shared/quest-card/QuestCoin/QuestCoin";
-import { CheckCircleIcon } from "@phosphor-icons/react";
 import { InfoIcon } from "../../../../shared/ui/Icons/Icons";
 import { SolidButton } from "../../../../shared/ui/SolidButton/SolidButton";
 import { CardFocusBackdrop } from "../../../../shared/ui/CardFocusBackdrop/CardFocusBackdrop";
@@ -52,8 +50,12 @@ import {
   type InteractiveQuestCardHandle,
 } from "../../../../shared/quest-card/InteractiveQuestCard/InteractiveQuestCard";
 import { QuestCard } from "../../../../shared/quest-card/QuestCard/QuestCard";
+import { QuestCoin } from "../../../../shared/quest-card/QuestCoin/QuestCoin";
+import coinStyles from "../../../../shared/quest-card/QuestCoin/QuestCoin.module.css";
+import { useCardSpringDrag } from "../../../../shared/quest-card/useCardSpringDrag";
 import cardStyles from "../../../../shared/quest-card/QuestCard/QuestCard.module.css";
-import { FlyingCoin, type CoinImpact } from "../FlyingCoin/FlyingCoin";
+import { FlyingCoin, type CoinFlightPath, type CoinReward } from "../FlyingCoin/FlyingCoin";
+import { QuestHint } from "../QuestHint/QuestHint";
 import {
   MOBILE_PAUSED_TIMER_TOP_RATIO,
   MOBILE_READY_TIMER_TOP_RATIO,
@@ -102,17 +104,21 @@ type Props = {
   onResume: (resumedAt: number) => void;
   onComplete: () => CompletedSession | null;
   onCelebrated?: () => void;
-  onCoinFlightStart: () => void;
-  onCoinHit: (impact?: CoinImpact) => void;
+  onCoinCelebrationStart: () => void;
+  onCoinCelebrationSettle: (reward: CoinReward) => void;
   onLayoutHandoffStart: () => void;
 };
 
 type Phase = "ready" | "running" | "paused" | "cutting" | "completed";
+type CompletionCoin = {
+  variant: QuestCoinVariant;
+  flight: CoinFlightPath | "landed" | null;
+};
 const PAUSE_PULL_DISTANCE = 44;
+const COIN_REVEAL_DURATION = 0.8;
 const COMPLETION_HOLD_DURATION_MS = 280;
 const CUT_TRAIL_CLEAR_DELAY_MS = 210;
 const CUT_TRAIL_FADE_DURATION_MS = 60;
-const CARD_FOCUS_SCALE_MULTIPLIER = 1.02;
 
 const pausePanelVariants: Variants = {
   hidden: { opacity: 0 },
@@ -164,8 +170,8 @@ export function ActiveQuestCard({
   onResume,
   onComplete,
   onCelebrated,
-  onCoinFlightStart,
-  onCoinHit,
+  onCoinCelebrationStart,
+  onCoinCelebrationSettle,
   onLayoutHandoffStart,
 }: Props) {
   const { t } = useTranslation();
@@ -189,15 +195,6 @@ export function ActiveQuestCard({
   );
   const { isCompact: isMobileViewport } = usePlayLayout();
 
-  const dragRotationTarget = useMotionValue(0);
-
-  const dragRotation = useSpring(dragRotationTarget, {
-    stiffness: 300,
-    damping: 25,
-    mass: 0.6,
-  });
-
-  const activeCardScale = isMobileViewport ? 1.15 : 1.25;
   const [cardHoverArmed, setCardHoverArmed] = useState(false);
   const [ropeMode, setRopeMode] = useState<RopeMode>(
     initiallyReady ? "ready" : initiallyPaused ? "paused" : "running",
@@ -216,12 +213,7 @@ export function ActiveQuestCard({
   const [showFinishedFace, setShowFinishedFace] = useState(false);
   const [finishedFaceVisible, setFinishedFaceVisible] = useState(false);
   const [completionRigHidden, setCompletionRigHidden] = useState(false);
-  const [earnedCoin, setEarnedCoin] = useState<QuestCoinVariant>();
-  const [coinFlight, setCoinFlight] = useState<{
-    variant: QuestCoinVariant;
-    end: Point;
-    start: Point;
-  } | null>(null);
+  const [completionCoin, setCompletionCoin] = useState<CompletionCoin | null>(null);
   const [completionOffset, setCompletionOffset] = useState<Point>({
     x: 0,
     y: 0,
@@ -262,6 +254,7 @@ export function ActiveQuestCard({
   const rigRef = useRef<HTMLDivElement>(null);
   const cardProjectionRef = useRef<HTMLDivElement>(null);
   const cardHitAreaRef = useRef<HTMLElement>(null);
+  const rewardCoinRef = useRef<HTMLSpanElement>(null);
   const ropePointsRef = useRef<RopePoint[]>([]);
   const ropeTargetRef = useRef<RopePoint>(initialTimerOffsetRef.current);
   const timerDraggingRef = useRef(false);
@@ -287,9 +280,8 @@ export function ActiveQuestCard({
   const trailClearTimeoutRef = useRef<number | null>(null);
   const exitTimeoutRef = useRef<number | null>(null);
   const completionFinalizeTimeoutRef = useRef<number | null>(null);
-  const coinFlightFinishedRef = useRef(false);
+  const celebrationFinishedRef = useRef(false);
   const cardInteractionRef = useRef<InteractiveQuestCardHandle>(null);
-  const cardDisplayScale = useMotionValue(reduceMotion ? activeCardScale : 1);
   const cardDisplayRotation = useMotionValue(
     reduceMotion ? -3.5 : entryRotation,
   );
@@ -518,7 +510,6 @@ export function ActiveQuestCard({
     setTimerSettling(false);
     cardFocus.close();
     setElapsedMs(completion.durationMs);
-    setEarnedCoin(completion.coin);
 
     const cardRect = cardProjectionRef.current?.getBoundingClientRect();
     if (cardRect) {
@@ -527,41 +518,61 @@ export function ActiveQuestCard({
         y: window.innerHeight / 2 + 25 - (cardRect.top + cardRect.height / 2),
       });
     }
-    const triggerRect = document.querySelector<HTMLElement>("[data-profile-coin]")?.getBoundingClientRect();
-    const end = triggerRect
-      ? { x: triggerRect.left + triggerRect.width / 2, y: triggerRect.top + triggerRect.height / 2 }
-      : { x: window.innerWidth - 52, y: 50 };
-
     const variant = completion.coin;
-    coinFlightFinishedRef.current = false;
-    if (variant && !reduceMotion) onCoinFlightStart();
+    const reward = { variant: variant ?? questCoinVariant(quest), rarity: quest.rarity };
+    if (variant) setCompletionCoin({ variant, flight: null });
+    onCoinCelebrationStart();
     setPhase("completed");
     completionFinalizeTimeoutRef.current = window.setTimeout(
-      () => finishCelebration(Boolean(variant) && !reduceMotion),
-      reduceMotion ? 420 : variant ? 2_500 : 1_150,
+      () => finishCelebration(variant && !reduceMotion
+        ? { ...reward, impact: { xVelocity: 0, yVelocity: 0 } }
+        : reward),
+      reduceMotion ? 420 : 4_000,
     );
 
-    cardInteractionRef.current?.complete({
+    const revealResult = () => {
+      setFinishedFaceVisible(true);
+      playSound("completion");
+      if (variant && !reduceMotion) cardInteractionRef.current?.wobble();
+      if (!variant && !reduceMotion) {
+        window.clearTimeout(completionFinalizeTimeoutRef.current ?? undefined);
+        completionFinalizeTimeoutRef.current = window.setTimeout(
+          () => finishCelebration(reward),
+          COIN_REVEAL_DURATION * 1_000,
+        );
+      }
+    };
+
+    const card = cardInteractionRef.current;
+    if (!card) {
+      setShowFinishedFace(true);
+      revealResult();
+      return;
+    }
+
+    card.complete({
       onHidden: () => setShowFinishedFace(true),
-      onReveal: () => {
-        setFinishedFaceVisible(true);
-        playSound("completion");
-        if (!variant || reduceMotion) return;
-        const finishedCardRect = cardHitAreaRef.current?.getBoundingClientRect();
-        const start = finishedCardRect
-          ? { x: finishedCardRect.left + finishedCardRect.width / 2, y: finishedCardRect.top + finishedCardRect.height / 2 }
-          : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-        cardInteractionRef.current?.wobble();
-        setCoinFlight({ variant, start, end });
-      },
+      onReveal: revealResult,
     });
   }
 
-  function finishCelebration(collected: boolean, impact?: CoinImpact) {
-    if (coinFlightFinishedRef.current) return;
-    coinFlightFinishedRef.current = true;
+  function launchRewardCoin(variant: QuestCoinVariant) {
+    if (reduceMotion || celebrationFinishedRef.current) return;
+    const from = rewardCoinRef.current?.getBoundingClientRect();
+    const to = document.querySelector<HTMLElement>("[data-profile-coin]")?.getBoundingClientRect();
+    if (!from?.width || !to?.width) {
+      finishCelebration({ variant, rarity: quest.rarity, impact: { xVelocity: 0, yVelocity: 0 } });
+      return;
+    }
+    setCompletionCoin({ variant, flight: { from, to } });
+  }
+
+  function finishCelebration(reward: CoinReward) {
+    if (celebrationFinishedRef.current) return;
+    celebrationFinishedRef.current = true;
     if (completionFinalizeTimeoutRef.current !== null) window.clearTimeout(completionFinalizeTimeoutRef.current);
-    if (collected) onCoinHit(impact);
+    if (reward.impact) setCompletionCoin({ variant: reward.variant, flight: "landed" });
+    onCoinCelebrationSettle(reward);
     completionFinalizeTimeoutRef.current = window.setTimeout(() => {
       onCelebrated?.();
       completionFinalizeTimeoutRef.current = null;
@@ -582,7 +593,7 @@ export function ActiveQuestCard({
     if (
       !onReturnToSelection(
         {
-          scale: cardDisplayScale.get(),
+          scale: 1,
           rotate: cardDisplayRotation.get(),
           surface,
         },
@@ -836,6 +847,7 @@ export function ActiveQuestCard({
   const canComplete = !countdownExpired;
   const cardFocusAvailable = isMobileViewport && revealFinished && !exiting;
   const cardFocus = useCardFocus(cardFocusAvailable);
+  const cardDrag = useCardSpringDrag(reduceMotion, cardFocus.dismissFromDrag);
   const timerInteractionUiVisible =
     !exiting && !timerDragging && ropeMode !== "resumePullback";
   const readyUiVisible =
@@ -862,9 +874,14 @@ export function ActiveQuestCard({
           }}
         />
       )}
-      {completed && coinFlight && (
-        <FlyingCoin {...coinFlight} isMobileViewport={isMobileViewport}
-          onComplete={(impact) => finishCelebration(true, impact)} />
+      {completionCoin?.flight && completionCoin.flight !== "landed" && (
+        <FlyingCoin
+          {...completionCoin.flight}
+          variant={completionCoin.variant}
+          rarity={quest.rarity}
+          isMobileViewport={isMobileViewport}
+          onComplete={finishCelebration}
+        />
       )}
       {cardFocus.focused && (
         <CardFocusBackdrop
@@ -894,28 +911,7 @@ export function ActiveQuestCard({
             }
             setRevealFinished(true);
           }}
-          // drag={cardFocus.focused}
-          style={{
-            rotate: dragRotation,
-          }}
-          drag
-          dragConstraints={{ top: 0, right: 0, bottom: 0, left: 0 }}
-          dragElastic={0.5}
-          dragMomentum={true}
-          dragTransition={{ bounceStiffness: 320, bounceDamping: 28 }}
-          onDrag={(_, info) => {
-            if (reduceMotion) return;
-
-            dragRotationTarget.set(
-              Math.max(-7, Math.min(7, info.offset.x * 0.04)),
-            );
-          }}
-          // onDragEnd={cardFocus.dismissFromDrag}
-          onDragEnd={(event, info) => {
-            dragRotationTarget.set(0);
-            cardFocus.dismissFromDrag(event, info);
-          }}
-          whileDrag={{ scale: reduceMotion ? 1 : 1.018 }}
+          {...cardDrag}
           transition={
             reduceMotion
               ? { duration: 0 }
@@ -943,14 +939,10 @@ export function ActiveQuestCard({
         >
           <motion.div
             className={styles.activeCardDisplay}
-            style={{ scale: cardDisplayScale, rotate: cardDisplayRotation }}
-            initial={reduceMotion ? false : { scale: 1, rotate: entryRotation }}
+            style={{ rotate: cardDisplayRotation }}
+            initial={reduceMotion ? false : { rotate: entryRotation }}
             animate={{
-              scale: completed
-                ? activeCardScale * 0.96
-                : cardFocus.focused
-                  ? activeCardScale * CARD_FOCUS_SCALE_MULTIPLIER
-                  : activeCardScale,
+              scale: completed ? 0.96 : 1,
               rotate:
                 cardFocus.focused || completed || !revealFinished ? 0 : -3.5,
             }}
@@ -988,28 +980,45 @@ export function ActiveQuestCard({
                 title: quest.name,
                 game: quest.game?.name ?? "",
               })}
-              overlay={
-                <AnimatePresence initial={false}>
-                  {showFinishedFace && (
-                    <motion.div
-                      className={`${styles.completedCardResult} ${styles.completedFrontResult}`}
-                      key="completed-card-result"
-                      role={finishedFaceVisible ? "status" : undefined}
-                      aria-hidden={!finishedFaceVisible}
-                      aria-live="polite"
-                      initial={false}
-                      animate={{ opacity: finishedFaceVisible ? 1 : 0 }}
-                      transition={{ duration: reduceMotion ? 0 : 0.2 }}
-                    >
-                      <div className={styles.completedMedal}>
-                        {earnedCoin ? <QuestCoin variant={earnedCoin} /> : <CheckCircleIcon weight="fill" aria-hidden />}
-                      </div>
-                      <span>{t(earnedCoin ? `ui.session.coins.${earnedCoin}` : "ui.session.completed")}</span>
-                      {timed && <strong>{formatRunningDuration(elapsedMs)}</strong>}
-                    </motion.div>
+              overlay={showFinishedFace && (
+                <motion.div
+                  className={`${styles.completedCardResult} ${coinStyles.rewardPalette}`}
+                  data-rarity={quest.rarity}
+                  data-coin-variant={completionCoin?.variant}
+                  role="status"
+                  initial={false}
+                  animate={{ opacity: finishedFaceVisible ? 1 : 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                >
+                  {finishedFaceVisible && (
+                    <>
+                      <span className={styles.completionOutline} aria-hidden="true" />
+                      {completionCoin && !completionCoin.flight && (
+                        <motion.span
+                          ref={rewardCoinRef}
+                          className={styles.completionCoin}
+                          initial={reduceMotion ? false : { opacity: 0, scale: 0.16 }}
+                          animate={{ opacity: 1, scale: reduceMotion ? 1 : [0.16, 1.14, 0.94, 1.025, 1, 1] }}
+                          transition={reduceMotion ? { duration: 0 } : {
+                            opacity: { duration: 0.16 },
+                            scale: {
+                              duration: COIN_REVEAL_DURATION,
+                              times: [0, 0.27, 0.41, 0.54, 0.67, 1],
+                              ease: ["easeOut", "easeInOut", "easeInOut", "easeInOut", "linear"],
+                            },
+                          }}
+                          onAnimationComplete={() => launchRewardCoin(completionCoin.variant)}
+                        >
+                          <QuestCoin variant={completionCoin.variant} />
+                        </motion.span>
+                      )}
+                      <span className={styles.completionLabel} data-with-coin={Boolean(completionCoin)}>
+                        {t("ui.session.completed")}
+                      </span>
+                    </>
                   )}
-                </AnimatePresence>
-              }
+                </motion.div>
+              )}
               controls={
                 cardFocusAvailable &&
                 !cardFocus.focused && (
@@ -1027,6 +1036,7 @@ export function ActiveQuestCard({
             >
               <QuestCard
                 rarity={quest.rarity}
+                foilReveal={animateReveal && revealFinished && !completed}
                 repeatability={quest.repeatability}
                 bestTimeMs={personalBest}
                 className={styles.activeQuestCard}
@@ -1052,7 +1062,6 @@ export function ActiveQuestCard({
             size="small"
             variant="soft"
             aria-label={t("ui.gallery.excludeQuest")}
-            style={{ top: `calc(50% + 50% * ${activeCardScale * (cardFocus.focused ? CARD_FOCUS_SCALE_MULTIPLIER : 1)} + 32px)` }}
             onClick={() => {
               if (phase === "running") pause();
               cardFocus.close();
@@ -1308,7 +1317,6 @@ export function ActiveQuestCard({
                 <motion.div
                   className={styles.timerHint}
                   data-cut-ignore
-                  key={phase}
                   initial={reduceMotion ? false : { opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: reduceMotion ? 0 : -3 }}
@@ -1317,33 +1325,30 @@ export function ActiveQuestCard({
                     ease: "easeOut",
                   }}
                 >
-                  {phase === "ready" ? (
-                    <span className={styles.readyTimerInstructions}>
-                      {countdown ? (
-                        t("ui.timer.countdownReady", {
-                          minutes: quest.maximumDurationMinutes,
-                        })
-                      ) : quest.type === "speedrun" ? (
-                        t("ui.timer.speedrunReady")
-                      ) : (
-                        t("ui.timer.pullStart")
-                      )}
-                    </span>
-                  ) : !countdownExpired ? (
-                    <span>
-                      {phase === "paused"
-                        ? t("ui.timer.pullResume")
-                        : t("ui.timer.pullPause")}
-                    </span>
-                  ) : null}
-                  <span>{t("ui.timer.cutStopFree")}</span>
-                  {(quest.hint || quest.sourceUrl) && phase === "ready" && (
-                    <details className={styles.questHint}>
-                      <summary>{t(quest.hint ? "ui.session.hint" : "ui.session.community")}</summary>
-                      {quest.hint && <p>{quest.hint}</p>}
-                      {quest.sourceUrl && <a href={quest.sourceUrl} target="_blank" rel="noreferrer">{t("ui.session.communitySource")}</a>}
-                    </details>
+                  {(quest.hint || quest.sourceUrl) && (
+                    <QuestHint hint={quest.hint} sourceUrl={quest.sourceUrl} reduceMotion={reduceMotion} />
                   )}
+                  <AnimatePresence initial={false} mode="popLayout">
+                    <motion.div
+                      className={styles.timerInstructions}
+                      key={phase}
+                      initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: reduceMotion ? 0 : -3 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.16, ease: "easeOut" }}
+                    >
+                      {phase === "ready" ? (
+                        <span className={styles.readyTimerInstructions}>
+                          {countdown
+                            ? t("ui.timer.countdownReady", { minutes: quest.maximumDurationMinutes })
+                            : quest.type === "speedrun" ? t("ui.timer.speedrunReady") : t("ui.timer.pullStart")}
+                        </span>
+                      ) : !countdownExpired ? (
+                        <span>{t(phase === "paused" ? "ui.timer.pullResume" : "ui.timer.pullPause")}</span>
+                      ) : null}
+                      <span>{t("ui.timer.cutStopFree")}</span>
+                    </motion.div>
+                  </AnimatePresence>
                 </motion.div>
               )}
           </AnimatePresence>

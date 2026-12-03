@@ -103,6 +103,7 @@ export const GamesSkateQuests = defineQuests([
   },
   {
     "id": "skate-quick-drop-link",
+    "rarity": "special",
     "moodIds": ["create", "focused"],
     "type": "creation",
     "tags": ["skating", "building"],
@@ -2042,6 +2043,7 @@ export const GamesSkateQuests = defineQuests([
   },
   {
     "id": "skate-s3-hall-of-meat",
+    "rarity": "special",
     "moodIds": ["challenge"],
     "type": "challenge",
     "tags": ["three-attempts"],
@@ -2421,6 +2423,7 @@ export const GamesSkateQuests = defineQuests([
   },
   {
     "id": "skate-s25-rooftop-approach",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "tags": ["traversal"],

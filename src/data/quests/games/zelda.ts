@@ -2462,13 +2462,13 @@ export const GamesZeldaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Crystal’s Carrier",
-        "objective": "In **Tears of the Kingdom**, with a shrine-crystal quest already active and its crystal found, build a carrier from nearby parts. **Bring the crystal along its green beam to the shrine and place it at the entrance**. Choose a short ground route.",
-        "gameObjective": "In **Tears of the Kingdom**, with a shrine-crystal quest already active and its crystal found, build a carrier from nearby parts. **Bring the crystal along its green beam to the shrine and place it at the entrance**. Choose a short ground route."
+        "objective": "In **Tears of the Kingdom**, with an active shrine-crystal quest and its crystal found, pick a short ground route with a bend. **Build a carrier from nearby parts and deliver the crystal along its beam without taking it off the carrier at the bend.** Set it down at the shrine.",
+        "gameObjective": "In **Tears of the Kingdom**, with an active shrine-crystal quest and its crystal found, pick a short ground route with a bend. **Build a carrier from nearby parts and deliver the crystal along its beam without taking it off the carrier at the bend.** Set it down at the shrine."
       },
       "de": {
         "name": "Transport für den Kristall",
-        "objective": "**Tears of the Kingdom**: Baue bei einer laufenden Schreinkristall-Aufgabe und schon gefundenem Kristall aus nahen Teilen ein Transportmittel. **Bring den Kristall entlang seines grünen Strahls zum Schrein und setz ihn am Eingang ab**. Wähle eine kurze Bodenstrecke.",
-        "gameObjective": "**Tears of the Kingdom**: Baue bei einer laufenden Schreinkristall-Aufgabe und schon gefundenem Kristall aus nahen Teilen ein Transportmittel. **Bring den Kristall entlang seines grünen Strahls zum Schrein und setz ihn am Eingang ab**. Wähle eine kurze Bodenstrecke."
+        "objective": "Such in **Tears of the Kingdom** bei einer laufenden Schreinkristall-Aufgabe und gefundenem Kristall eine kurze Bodenstrecke mit einer Kurve. **Bau aus Teilen in der Nähe ein Transportmittel und folg dem Strahl, ohne den Kristall an der Kurve abzuladen.** Setz ihn am Schrein ab.",
+        "gameObjective": "Such in **Tears of the Kingdom** bei einer laufenden Schreinkristall-Aufgabe und gefundenem Kristall eine kurze Bodenstrecke mit einer Kurve. **Bau aus Teilen in der Nähe ein Transportmittel und folg dem Strahl, ohne den Kristall an der Kurve abzuladen.** Setz ihn am Schrein ab."
       }
     },
     "experience": {
@@ -2597,6 +2597,7 @@ export const GamesZeldaQuests = defineQuests([
   },
   {
     "id": "zelda-botw-stasis-launch",
+    "rarity": "special",
     "moodIds": ["challenge"],
     "type": "challenge",
     "tags": ["abilities", "three-attempts"],
@@ -2610,13 +2611,13 @@ export const GamesZeldaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Stasis Launch",
-        "objective": "Freeze a movable object with Stasis, strike it, and **use the launch to reach a useful place**. Stop after three launches.",
-        "gameObjective": "Freeze a movable object with Stasis, strike it, and **use the launch to reach a useful place**. Stop after three launches."
+        "objective": "In **Breath of the Wild**, pick a low ledge and a movable object on safe ground. Freeze and strike the object with Stasis, then **use the launch to reach that ledge**. Use the paraglider to land if needed; stop after three launches.",
+        "gameObjective": "In **Breath of the Wild**, pick a low ledge and a movable object on safe ground. Freeze and strike the object with Stasis, then **use the launch to reach that ledge**. Use the paraglider to land if needed; stop after three launches."
       },
       "de": {
         "name": "Stasis-Katapult",
-        "objective": "Halte ein bewegliches Objekt mit Stasis an, schlag dagegen und **nutze den Flug, um einen sinnvollen Ort zu erreichen**. Nach drei Starts ist Schluss.",
-        "gameObjective": "Halte ein bewegliches Objekt mit Stasis an, schlag dagegen und **nutze den Flug, um einen sinnvollen Ort zu erreichen**. Nach drei Starts ist Schluss."
+        "objective": "Wähl in **Breath of the Wild** eine niedrige Kante und ein bewegliches Objekt auf sicherem Boden. Halte das Objekt mit Stasis an und schlag dagegen. **Nutz den Schwung, um auf der Kante zu landen.** Nimm bei Bedarf das Parasegel und hör nach drei Starts auf.",
+        "gameObjective": "Wähl in **Breath of the Wild** eine niedrige Kante und ein bewegliches Objekt auf sicherem Boden. Halte das Objekt mit Stasis an und schlag dagegen. **Nutz den Schwung, um auf der Kante zu landen.** Nimm bei Bedarf das Parasegel und hör nach drei Starts auf."
       }
     },
     "experience": {

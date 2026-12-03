@@ -838,13 +838,13 @@ export const ConnectQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Couch Navigator",
-        "objective": "Sit down with someone for **a game with a freely explorable world**. One person controls while the other chooses a visible destination and calls the route. **Find your way there together**.",
-        "gameObjective": "Sit down together for **{{game}}**. One person controls while the other chooses a visible destination and calls the route. **Find your way there together**."
+        "objective": "Pick a game you can roam around in and sit down with someone. One of you plays. The other picks a spot you can see and calls the way. **Get there together.**",
+        "gameObjective": "Sit down together for {{game}}. One of you plays. The other picks a spot you can see and calls the way. **Get there together.**"
       },
       "de": {
         "name": "Navigation vom Sofa",
-        "objective": "Setz dich für **ein Spiel mit einer frei erkundbaren Welt** mit jemandem zusammen. Eine Person steuert, die andere wählt ein sichtbares Ziel und sagt den Weg an. **Findet gemeinsam dorthin**.",
-        "gameObjective": "Setzt euch für **{{game}}** zusammen. Eine Person steuert, die andere wählt ein sichtbares Ziel und sagt den Weg an. **Findet gemeinsam dorthin**."
+        "objective": "Setzt euch zu zweit an ein Spiel, in dem ihr euch frei bewegen könnt. Eine Person spielt, die andere sucht ein Ziel in Sichtweite aus und sagt den Weg an. **Kommt zusammen dort an.**",
+        "gameObjective": "Teilt euch in {{game}} die Rollen auf: Eine Person spielt, die andere sucht ein Ziel in Sichtweite und sagt den Weg an. **Kommt zusammen dort an.**"
       }
     },
     "customGameCompatibility": {
@@ -1256,8 +1256,7 @@ export const ConnectQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "moba", "sports"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "moba", "sports"]
   },
   {
     "id": "connect-team-photo",

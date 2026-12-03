@@ -49,14 +49,14 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     hint: ["Pick a sheltered stretch where you can still see your sloop.", "Such einen geschützten Abschnitt, von dem aus du deine Schaluppe noch siehst."],
   },
   {
-    id: "rowboat-cargo", area: "safer-seas-voyage", type: "objective",
-    title: ["A Rowboat Delivery", "Lieferung per Ruderboot"],
+    id: "rowboat-cargo", rarity: "special", area: "safer-seas-voyage", type: "objective",
+    title: ["The Shallows Delivery", "Die Lieferung durchs Flachwasser"],
     moodIds: ["progress", "restless"], tags: ["traversal", "exploration"], minutes: 10,
     setup: questSetup(["A rowboat and one piece of treasure ashore", "Ruderboot und ein Schatz an Land"], ["Rowboat", "Ruderboot"], ["Treasure", "Schatz"]),
     followUps: ["easy-cash-in"],
     objective: [
-      "Load one piece of treasure from the beach onto the rowboat. **Row it back to your sloop and bring the treasure aboard.**",
-      "Lad einen Schatz vom Strand ins Ruderboot. **Ruder zurück zur Schaluppe und hol den Schatz an Bord.**",
+      "Leave your sloop in open water and take the rowboat in for the treasure. **Bring one piece back aboard without moving the sloop.** Use the shore and shallows to choose a different course for the loaded return.",
+      "Lass die Schaluppe im offenen Wasser und hol den Schatz mit dem Ruderboot. **Bring ein Stück zurück an Bord, ohne die Schaluppe zu bewegen.** Such dir mit Blick auf Ufer und Untiefen einen anderen Rückweg mit der Fracht.",
     ],
   },
   {
@@ -100,13 +100,13 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "maiden-voyage-journal", area: "old-sailor-isle", type: "objective", repeatability: "one-time",
+    id: "maiden-voyage-journal", rarity: "special", area: "old-sailor-isle", type: "objective", repeatability: "one-time",
     title: ["A Page on Old Sailor Isle", "Eine Seite auf Old Sailor Isle"],
     moodIds: ["explore", "nostalgic", "curious"], tags: ["story", "exploration"], minutes: 10,
     setup: questSetup(["Maiden Voyage selected", "Jungfernfahrt ausgewählt"], ["Maiden Voyage", "Jungfernfahrt"]),
     objective: [
-      "Start the Maiden Voyage and explore on foot before sailing away. **Find a journal near the broken ship on Old Sailor Isle and read one page.**",
-      "Starte die Jungfernfahrt und erkunde die Insel zu Fuß, bevor du ablegst. **Such beim zerbrochenen Schiff auf Old Sailor Isle ein Tagebuch und lies eine Seite.**",
+      "Start the Maiden Voyage and explore on foot before sailing away. **Use the wreck as your landmark, find a journal nearby, and read one page.** Look back at the wreck and see whether the entry changes what you notice.",
+      "Starte die Jungfernfahrt und erkunde die Insel zu Fuß, bevor du ablegst. **Orientier dich am Wrack, such in seiner Nähe ein Tagebuch und lies eine Seite.** Schau zum Wrack zurück und achte darauf, was dir nach dem Lesen anders auffällt.",
     ],
     hint: ["Head toward the Magpie’s Fortune wreck and look around the ship and the rocks beside it.", "Geh zum Wrack der Magpie’s Fortune und such im Schiff und an den Felsen daneben."],
     context: { ...saferSeas, mode: "maiden-voyage" },

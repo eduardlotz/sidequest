@@ -1826,13 +1826,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Reverse the Spells",
-        "objective": "Open **a solo game with two damage spells you normally combine**. Try your usual two-spell combo on one enemy, then reverse the order on another of the same kind. **Finish the encounter and compare what changed** before switching back.",
-        "gameObjective": "Open **{{game}}**. Try your usual two-spell combo on one enemy, then reverse the order on another of the same kind. **Finish the encounter and compare what changed** before switching back."
+        "objective": "Pick a solo game with two damage spells you normally use together. Cast them in your usual order on one enemy. **Reverse the order on another of the same kind and see what changes.** Finish the fight before switching back.",
+        "gameObjective": "In {{game}}, use two damage spells in your usual order on one enemy. **Reverse the order on another of the same kind and see what changes.** Finish the fight before switching back."
       },
       "de": {
         "name": "Zauberfolge umkehren",
-        "objective": "Starte **ein Solo-Spiel mit zwei Schadenszaubern, die du normalerweise kombinierst**. Nutze deine gewohnte Zweierkombination an einem Gegner und kehre die Reihenfolge bei einem weiteren derselben Art um. **Beende den Kampf und vergleiche, was sich verändert hat**, bevor du zurückwechselst.",
-        "gameObjective": "Starte **{{game}}**. Nutze deine gewohnte Zweierkombination an einem Gegner und kehre die Reihenfolge bei einem weiteren derselben Art um. **Beende den Kampf und vergleiche, was sich verändert hat**, bevor du zurückwechselst."
+        "objective": "Nimm ein Solo-Spiel mit zwei Schadenszaubern, die du sonst zusammen einsetzt. Nutz sie bei einem Gegner wie gewohnt. **Tausch bei einem zweiten Gegner vom selben Typ die Reihenfolge und schau, was sich ändert.** Spiel den Kampf zu Ende, bevor du zurückwechselst.",
+        "gameObjective": "Nutz in {{game}} zwei Schadenszauber bei einem Gegner in deiner üblichen Reihenfolge. **Tausch bei einem zweiten Gegner vom selben Typ die Reihenfolge und schau, was sich ändert.** Spiel den Kampf zu Ende, bevor du zurückwechselst."
       }
     },
     "customGameCompatibility": {

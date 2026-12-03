@@ -3,6 +3,7 @@ import { defineQuests } from "../defineQuests";
 export const GamesGtaQuests = defineQuests([
   {
     "id": "gta-sa-road-signs",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "tags": ["driving", "no-fast-travel"],
@@ -1278,6 +1279,7 @@ export const GamesGtaQuests = defineQuests([
   },
   {
     "id": "gta-iv-subway-platform",
+    "rarity": "special",
     "moodIds": ["explore", "relax"],
     "type": "inspiration",
     "tags": ["on-foot"],
@@ -1291,13 +1293,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Liberty’s Underground",
-        "objective": "With the subway available in GTA IV story mode, enter a station and ride a train without skipping the journey. **Step off where the neighborhood looks unfamiliar** and explore around that exit.",
-        "gameObjective": "With the subway available in GTA IV story mode, enter a station and ride a train without skipping the journey. **Step off where the neighborhood looks unfamiliar** and explore around that exit."
+        "objective": "With the subway available in **GTA IV story mode**, pick a station name you don’t recognize and ride there without skipping. **Choose a landmark outside, then find your way back to the station by street signs alone.** No map or GPS on the walk.",
+        "gameObjective": "With the subway available in **GTA IV story mode**, pick a station name you don’t recognize and ride there without skipping. **Choose a landmark outside, then find your way back to the station by street signs alone.** No map or GPS on the walk."
       },
       "de": {
         "name": "Libertys Untergrund",
-        "objective": "Steig im Storymodus von GTA IV bei verfügbarer U-Bahn in einen Zug und überspring die Fahrt nicht. **Steig in einem ungewohnten Viertel aus und erkunde die Straßen am Ausgang**.",
-        "gameObjective": "Steig im Storymodus von GTA IV bei verfügbarer U-Bahn in einen Zug und überspring die Fahrt nicht. **Steig in einem ungewohnten Viertel aus und erkunde die Straßen am Ausgang**."
+        "objective": "Wähle im **Storymodus von GTA IV** eine verfügbare U-Bahn-Station, deren Namen du nicht kennst, und überspring die Fahrt nicht. **Such draußen einen markanten Ort und finde nur anhand der Straßenschilder zurück zur Station.** Lass Karte und Navi auf dem Fußweg aus.",
+        "gameObjective": "Wähle im **Storymodus von GTA IV** eine verfügbare U-Bahn-Station, deren Namen du nicht kennst, und überspring die Fahrt nicht. **Such draußen einen markanten Ort und finde nur anhand der Straßenschilder zurück zur Station.** Lass Karte und Navi auf dem Fußweg aus."
       }
     },
     "experience": {
@@ -1523,6 +1525,7 @@ export const GamesGtaQuests = defineQuests([
   },
   {
     "id": "gta-iv-stevie-message",
+    "rarity": "special",
     "moodIds": ["progress", "explore"],
     "type": "objective",
     "tags": ["driving"],
@@ -3985,6 +3988,7 @@ export const GamesGtaQuests = defineQuests([
   },
   {
     "id": "gta-v-character-handoff",
+    "rarity": "special",
     "moodIds": ["curious", "explore"],
     "type": "inspiration",
     "tags": ["story"],
@@ -3998,13 +4002,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Three Lives, One Afternoon",
-        "objective": "In GTA V Story Mode, switch to another available protagonist. **Take the nearest main road and stop somewhere you’ve always driven past.** Look around for as long as it interests you.",
-        "gameObjective": "In GTA V Story Mode, switch to another available protagonist. **Take the nearest main road and stop somewhere you’ve always driven past.** Look around for as long as it interests you."
+        "objective": "With all three protagonists available in **GTA V story mode**, switch between them in turn. At each handoff, **stay where the game drops you and pick one tiny errand that fits what the character was doing.** See what kind of afternoon the three scenes make together.",
+        "gameObjective": "With all three protagonists available in **GTA V story mode**, switch between them in turn. At each handoff, **stay where the game drops you and pick one tiny errand that fits what the character was doing.** See what kind of afternoon the three scenes make together."
       },
       "de": {
         "name": "Drei Leben, ein Nachmittag",
-        "objective": "Wechsle im GTA-V-Storymodus zu einer anderen verfügbaren Spielfigur. **Nimm die nächste Hauptstraße und halt irgendwo an, wo du sonst immer vorbeifährst.** Schau dich dort ein bisschen um.",
-        "gameObjective": "Wechsle im GTA-V-Storymodus zu einer anderen verfügbaren Spielfigur. **Nimm die nächste Hauptstraße und halt irgendwo an, wo du sonst immer vorbeifährst.** Schau dich dort ein bisschen um."
+        "objective": "Wechsle im **Storymodus von GTA V** nacheinander zu allen drei freigeschalteten Hauptfiguren. **Bleib bei jedem Wechsel dort, wo das Spiel dich absetzt, und such dir eine kleine Erledigung, die zur Szene passt.** Schau, was für einen Nachmittag die drei Szenen zusammen ergeben.",
+        "gameObjective": "Wechsle im **Storymodus von GTA V** nacheinander zu allen drei freigeschalteten Hauptfiguren. **Bleib bei jedem Wechsel dort, wo das Spiel dich absetzt, und such dir eine kleine Erledigung, die zur Szene passt.** Schau, was für einen Nachmittag die drei Szenen zusammen ergeben."
       }
     },
     "experience": {
@@ -4279,6 +4283,7 @@ export const GamesGtaQuests = defineQuests([
   },
   {
     "id": "gta-v-underwater-wreck",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "repeatability": "one-time",

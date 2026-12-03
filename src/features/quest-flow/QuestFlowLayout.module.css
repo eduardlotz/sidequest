@@ -31,13 +31,6 @@
       var(--quest-group-padding-top) - var(--quest-screen-bottom) -
       var(--quest-deck-overhang)
   );
-  --quest-card-width: min(
-    var(--quest-card-inline-size),
-    calc(var(--quest-card-available-height) * var(--quest-card-aspect-ratio))
-  );
-  --quest-card-height: calc(
-    var(--quest-card-width) / var(--quest-card-aspect-ratio)
-  );
   position: relative;
   container-type: inline-size;
 }
@@ -48,6 +41,14 @@
 
 .deckWrap,
 .activeWrap {
+  --quest-card-width: min(
+    var(--quest-card-inline-size),
+    calc(
+      (var(--quest-card-available-height) - var(--quest-notice-space, 0px) -
+        var(--quest-label-space, 0px)) * var(--quest-card-aspect-ratio)
+    )
+  );
+  --quest-card-height: calc(var(--quest-card-width) / var(--quest-card-aspect-ratio));
   position: absolute;
   inset: 0;
   width: 100%;
@@ -55,6 +56,14 @@
 
 .deckWrap {
   z-index: 0;
+}
+
+.deckWrap[data-short-hand] {
+  --quest-notice-space: 52px;
+}
+
+.deckWrap[data-direction-labels] {
+  --quest-label-space: max(0px, 58px - var(--quest-group-padding-top));
 }
 
 .activeWrap {
@@ -168,7 +177,7 @@
   min-height: var(--app-height);
   grid-template-rows: minmax(0, 1fr);
   align-items: start;
-  padding: var(--quest-screen-top) 0 var(--quest-screen-bottom);
+  padding: var(--quest-screen-top) 0 calc(var(--quest-screen-bottom) + var(--quest-notice-space, 0px));
   overflow-x: clip;
   overflow-y: hidden;
 }
@@ -178,7 +187,7 @@
   min-height: 0;
   align-self: flex-start;
   grid-template-rows: var(--quest-deck-height);
-  padding-top: var(--quest-group-padding-top);
+  padding-top: calc(var(--quest-group-padding-top) + var(--quest-label-space, 0px));
 }
 
 .questControls,
@@ -199,6 +208,27 @@
   z-index: 30;
 }
 
+.questPoolNotice {
+  display: flex;
+  max-width: 22rem;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.questPoolNotice svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+
 .pickerToggle {
   z-index: 70;
 }
@@ -211,9 +241,27 @@
   gap: 8px;
 }
 
-.questIconButton[data-size="medium"] {
-  min-width: var(--button-height);
-  padding-inline: 0;
+.questFiltersButton {
+  position: relative;
+}
+
+.questFilterCount {
+  position: absolute;
+  inset-block-start: -7px;
+  inset-inline-end: -7px;
+  display: grid;
+  min-width: 20px;
+  min-height: 20px;
+  padding-inline: 4px;
+  place-items: center;
+  border: 2px solid var(--color-canvas);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-brand), #000 28%);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
 @media (--mobile) {

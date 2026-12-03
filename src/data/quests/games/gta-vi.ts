@@ -381,7 +381,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "king-gator-clean-round", area: "indoor-leisure", type: "challenge",
+      id: "king-gator-clean-round", area: "indoor-leisure", type: "challenge", rarity: "special",
       title: ["Two Strokes at King Gator", "Mit zwei Schlägen bei King Gator"],
       moodIds: ["challenge", "focused"], tags: ["full-match", "one-round"], minutes: 15,
       setup: questSetup(["King Gator Adventure Golf open", "King Gator Adventure Golf offen"]),
@@ -447,7 +447,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "vice-city-car-detail", area: "vice-city", type: "creation",
+      id: "vice-city-car-detail", area: "vice-city", type: "creation", rarity: "special",
       title: ["A Fake Dealership Ad", "Eine Anzeige für deinen Wagen"],
       moodIds: ["create", "relax"], tags: ["driving", "photography"], minutes: 5,
       followUps: ["beach-side-street"],

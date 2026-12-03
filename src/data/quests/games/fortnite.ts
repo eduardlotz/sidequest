@@ -698,6 +698,7 @@ export const GamesFortniteQuests = defineQuests([
   },
   {
     "id": "fortnite-festival-bass-switch",
+    "rarity": "special",
     "moodIds": ["curious"],
     "type": "experiment",
     "tags": ["rhythm"],
@@ -1037,8 +1038,7 @@ export const GamesFortniteQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "sandbox"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "sandbox"]
   },
   {
     "id": "fortnite-duo-rescue-revive",

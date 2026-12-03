@@ -1399,9 +1399,10 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
   },
   {
     "id": "kingdom-come-deliverance-kcd2-popinjay-shots",
+    "rarity": "special",
     "moodIds": ["challenge", "restless"],
     "type": "challenge",
-    "tags": ["three-attempts"],
+    "tags": ["one-round"],
     "minimumDurationMinutes": 1,
     "suggestedDurationMinutes": 5,
     "universal": false,
@@ -1412,13 +1413,13 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Bird on the Pole",
-        "objective": "At an available popinjay archery contest in **Kingdom Come: Deliverance II**, **hit the bird target and finish the contest**. Stop after success or three contests.",
-        "gameObjective": "At an available popinjay archery contest in **Kingdom Come: Deliverance II**, **hit the bird target and finish the contest**. Stop after success or three contests."
+        "objective": "Enter an available popinjay contest in **Kingdom Come: Deliverance II**. **Hit the bird on the pole within your first three shots, then finish the contest.** Give yourself one scorecard, not endless retries.",
+        "gameObjective": "Enter an available popinjay contest in **Kingdom Come: Deliverance II**. **Hit the bird on the pole within your first three shots, then finish the contest.** Give yourself one scorecard, not endless retries."
       },
       "de": {
         "name": "Vogel auf dem Pfahl",
-        "objective": "Versuch in **Kingdom Come: Deliverance II** bei einem verfügbaren Papagei-Bogenturnier, **den Vogel auf dem Pfahl zu treffen und die Partie zu beenden**. Hör nach dem Erfolg oder drei Partien auf.",
-        "gameObjective": "Versuch in **Kingdom Come: Deliverance II** bei einem verfügbaren Papagei-Bogenturnier, **den Vogel auf dem Pfahl zu treffen und die Partie zu beenden**. Hör nach dem Erfolg oder drei Partien auf."
+        "objective": "Tritt in **Kingdom Come: Deliverance II** bei einem verfügbaren Vogelschießen an. **Triff den Vogel auf dem Pfahl mit einem deiner ersten drei Schüsse und beende den Wettbewerb.** Gib dir dafür nur eine Runde.",
+        "gameObjective": "Tritt in **Kingdom Come: Deliverance II** bei einem verfügbaren Vogelschießen an. **Triff den Vogel auf dem Pfahl mit einem deiner ersten drei Schüsse und beende den Wettbewerb.** Gib dir dafür nur eine Runde."
       }
     },
     "experience": {
@@ -1426,7 +1427,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": [],
-      "rules": ["three-attempts"],
+      "rules": ["one-round"],
       "prerequisites": [
         {
           "en": "Popinjay contest available",

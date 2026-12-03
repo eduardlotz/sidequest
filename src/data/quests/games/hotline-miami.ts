@@ -542,6 +542,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
   },
   {
     "id": "hotline-miami-hm1-ted-pass-the-dog",
+    "rarity": "special",
     "moodIds": ["explore", "curious"],
     "type": "experiment",
     "tags": ["abilities"],
@@ -2013,13 +2014,13 @@ export const GamesHotlineMiamiQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Call before Subway",
-        "objective": "With **Subway unlocked in Hotline Miami 2**, answer the phone in Evan’s home during its intro. **Finish the scene and meet Biker in the hidden bar sequence**, or stop after three scene attempts.",
-        "gameObjective": "With **Subway unlocked in Hotline Miami 2**, answer the phone in Evan’s home during its intro. **Finish the scene and meet Biker in the hidden bar sequence**, or stop after three scene attempts."
+        "objective": "With **Subway unlocked in Hotline Miami 2**, answer the phone in Evan’s home during its intro. **Finish the scene and follow the hidden detour opened by the call**, or stop after three scene attempts.",
+        "gameObjective": "With **Subway unlocked in Hotline Miami 2**, answer the phone in Evan’s home during its intro. **Finish the scene and follow the hidden detour opened by the call**, or stop after three scene attempts."
       },
       "de": {
         "name": "Der Anruf vor Subway",
-        "objective": "Nimm mit **freigeschaltetem Subway in Hotline Miami 2** im Intro den Anruf in Evans Wohnung an. **Beende die Szene und triff Biker in der versteckten Barsequenz**, oder hör nach drei Szenenversuchen auf.",
-        "gameObjective": "Nimm mit **freigeschaltetem Subway in Hotline Miami 2** im Intro den Anruf in Evans Wohnung an. **Beende die Szene und triff Biker in der versteckten Barsequenz**, oder hör nach drei Szenenversuchen auf."
+        "objective": "Nimm mit **freigeschaltetem Subway in Hotline Miami 2** im Intro den Anruf in Evans Wohnung an. **Beende die Szene und folge dem versteckten Abstecher, den der Anruf eröffnet**, oder hör nach drei Szenenversuchen auf.",
+        "gameObjective": "Nimm mit **freigeschaltetem Subway in Hotline Miami 2** im Intro den Anruf in Evans Wohnung an. **Beende die Szene und folge dem versteckten Abstecher, den der Anruf eröffnet**, oder hör nach drei Szenenversuchen auf."
       }
     },
     "experience": {
@@ -2243,8 +2244,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "sandbox"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "sandbox"]
   },
   {
     "id": "hotline-miami-hm2-workshop-new-author",

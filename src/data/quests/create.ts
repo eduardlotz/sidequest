@@ -151,8 +151,7 @@ export const CreateQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["simulation", "sandbox"],
-    "rarity": "special"
+    "gameGenreIds": ["simulation", "sandbox"]
   },
   {
     "id": "eight-bars",
@@ -197,8 +196,7 @@ export const CreateQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["rhythm"],
-    "customGameOverrideOnly": true,
-    "rarity": "special"
+    "customGameOverrideOnly": true
   },
   {
     "id": "workshop-inspiration",
@@ -1130,13 +1128,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Three-Frame Story",
-        "objective": "Open **a game with photo mode and a movable character**. Tell a tiny story without captions: set up a scene, change something, and show the aftermath. **Save three photos whose order makes the story clear**.",
-        "gameObjective": "Open **{{game}}**. Tell a tiny story without captions: set up a scene, change something, and show the aftermath. **Save three photos whose order makes the story clear**."
+        "objective": "Use a game with photo mode where you can move your character. Take three shots: before, as something changes, and after. **Save all three.** Let the photos tell the story without captions.",
+        "gameObjective": "Use photo mode in {{game}}. Take three shots: before, as something changes, and after. **Save all three.** Let the photos tell the story without captions."
       },
       "de": {
         "name": "Geschichte in drei Bildern",
-        "objective": "Starte **ein Spiel mit Fotomodus und beweglicher Figur**. Erzähl eine kleine Geschichte ohne Bildtext: Zeig eine Szene, verändere etwas und zeig die Folge. **Speichere drei Fotos, deren Reihenfolge die Geschichte verständlich macht**.",
-        "gameObjective": "Starte **{{game}}**. Erzähl eine kleine Geschichte ohne Bildtext: Zeig eine Szene, verändere etwas und zeig die Folge. **Speichere drei Fotos, deren Reihenfolge die Geschichte verständlich macht**."
+        "objective": "Nimm ein Spiel mit Fotomodus, in dem du deine Figur bewegen kannst. Mach drei Fotos: vorher, während sich etwas ändert und danach. **Speicher alle drei.** Die Fotos sollen die Geschichte ohne Bildtext erzählen.",
+        "gameObjective": "Nutz den Fotomodus in {{game}}. Mach drei Fotos: vorher, während sich etwas ändert und danach. **Speicher alle drei.** Die Fotos sollen die Geschichte ohne Bildtext erzählen."
       }
     },
     "customGameCompatibility": {

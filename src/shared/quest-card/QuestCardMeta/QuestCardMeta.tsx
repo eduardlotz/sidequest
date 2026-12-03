@@ -15,6 +15,7 @@ type Props = {
   maximumDurationMinutes?: number;
   moodTitle: string;
   name?: string;
+  special?: boolean;
   suggestedDurationMinutes: number;
 };
 
@@ -28,6 +29,7 @@ export function QuestCardMeta({
   minimumDurationMinutes,
   moodTitle,
   name,
+  special = false,
   suggestedDurationMinutes,
 }: Props) {
   const { t } = useTranslation();
@@ -41,7 +43,17 @@ export function QuestCardMeta({
     <>
       <span className={styles.questCardMeta}>
         <span className={styles.questCardIdentity}>
-          <strong className={styles.questCardMood}>{moodTitle}</strong>
+          {special ? (
+            <span className={styles.questCardMoodLine}>
+              <strong className={styles.questCardMood}>{moodTitle}</strong>
+              <span className={styles.questCardSpecial}>
+                <span aria-hidden="true">✦</span>
+                {t("ui.gallery.special")}
+              </span>
+            </span>
+          ) : (
+            <strong className={styles.questCardMood}>{moodTitle}</strong>
+          )}
           {game ? (
             <span className={styles.questCardGame}>
               <GameVisual game={game} size="card" />

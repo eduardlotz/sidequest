@@ -464,7 +464,7 @@ export const GamesRocketLeagueQuests = defineQuests([
     rarity: "special",
     moodIds: ["challenge", "focused"],
     type: "challenge",
-    tags: ["full-match", "three-attempts"],
+    tags: ["vs-bots"],
     minimumDurationMinutes: 3,
     suggestedDurationMinutes: 15,
     universal: false,
@@ -474,18 +474,14 @@ export const GamesRocketLeagueQuests = defineQuests([
     },
     translations: {
       en: {
-        name: "Reckless reverse driving",
-        objective:
-          "Stay in reverse during a Rocket League **casual match.** Get used to the reversed controls and **win one out of three matches.**",
-        gameObjective:
-          "Stay in reverse during a Rocket League **casual match.** Get used to the reversed controls and **win one out of three matches.**",
+        name: "The R Stands for Reverse",
+        objective: "Play a 1v1 exhibition against a bot. Drive only in reverse and try to score without using boost. **Stop when you score or the match ends, whichever comes first.**",
+        gameObjective: "Play a 1v1 exhibition against a bot. Drive only in reverse and try to score without using boost. **Stop when you score or the match ends, whichever comes first.**",
       },
       de: {
-        name: "Respektlos im Rückwärtsgang",
-        objective:
-          "Bleib in einem Rocket-League **Ranked-Match im Rückwärtsgang.** Mach dich mit der umgekehrten Steuerung vertraut und **gewinne eins von drei Matches.**",
-        gameObjective:
-          "Bleib in einem Rocket-League **Ranked-Match im Rückwärtsgang.** Mach dich mit der umgekehrten Steuerung vertraut und **gewinne eins von drei Matches.**",
+        name: "Das R steht für rückwärts",
+        objective: "Spiel ein 1-gegen-1 gegen einen Bot. Fahr nur rückwärts und versuch, ohne Boost ein Tor zu schießen. **Sobald du triffst oder das Match vorbei ist, bist du fertig.**",
+        gameObjective: "Spiel ein 1-gegen-1 gegen einen Bot. Fahr nur rückwärts und versuch, ohne Boost ein Tor zu schießen. **Sobald du triffst oder das Match vorbei ist, bist du fertig.**",
       },
     },
     experience: {
@@ -493,7 +489,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
       activities: [],
-      rules: ["full-match", "three-attempts"],
+      rules: [],
       prerequisites: [
         {
           en: "Solo / bot mode available",
@@ -506,9 +502,9 @@ export const GamesRocketLeagueQuests = defineQuests([
         {
           connection: "offline",
           people: "alone",
-          participation: "co-op",
-          formation: "team",
-          mode: "bot exhibition",
+          participation: "solo",
+          formation: "none",
+          mode: "1v1 bot exhibition",
         },
       ],
     },

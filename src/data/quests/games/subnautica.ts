@@ -56,13 +56,13 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "shallows-beacon", area: "safe-shallows", type: "creation",
-    title: ["Mark a Way Back", "Markier den Rückweg"],
+    id: "shallows-beacon", rarity: "special", area: "safe-shallows", type: "creation",
+    title: ["Chart a Way Back", "Eine Route zurück"],
     moodIds: ["create", "progress"], tags: ["scouting", "exploration"], minutes: 5,
     setup: questSetup(["A Beacon in your inventory", "Signalboje im Inventar"], ["Beacon", "Signalboje"]),
     objective: [
-      "Take a Beacon out to a familiar point near the Safe Shallows. **Drop it and name it after something you can recognize from the surface.**",
-      "Nimm eine Signalboje mit zu einer vertrauten Stelle am sicheren Flachwasser. **Setz sie aus und benenn sie nach etwas, das du von der Oberfläche erkennst.**",
+      "Take a Beacon to a reef or rock you can recognize from the surface. **Drop and name the Beacon after that landmark, swim out of sight, then use its signal to find the same spot again.** Stay close to Lifepod 5.",
+      "Bring eine Signalboje zu einem Riff oder Felsen, den du von der Oberfläche erkennst. **Setz die Boje aus, benenn sie nach dem Orientierungspunkt und schwimm außer Sicht. Finde die Stelle dann über ihr Signal wieder.** Bleib in der Nähe von Rettungskapsel 5.",
     ],
   },
   {
@@ -76,13 +76,13 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "seaglide-map", area: "safe-shallows", type: "experiment",
+    id: "seaglide-map", rarity: "special", area: "safe-shallows", type: "experiment",
     title: ["Read the Seafloor", "Den Meeresboden lesen"],
     moodIds: ["curious", "focused"], tags: ["scouting", "traversal"], minutes: 5,
     setup: questSetup(["A charged Seaglide", "Geladener Seegleiter"], ["Seaglide", "Seegleiter"]),
     objective: [
-      "In shallow water, turn on the Seaglide's terrain display. **Follow one ridge on the display, then look down and find the same ridge beneath you.**",
-      "Schalte im Flachwasser die Geländeanzeige des Seegleiters ein. **Folg einem Rücken auf der Anzeige und such denselben Rücken unter dir im Wasser.**",
+      "In shallow water, turn on the Seaglide’s terrain display. Pick a ridge and **predict which way it bends from the display before looking down to check.** Follow it to that bend and stop there.",
+      "Schalte im Flachwasser die Geländeanzeige des Seegleiters ein. Such dir einen Rücken aus und **sag anhand der Anzeige voraus, in welche Richtung er abknickt. Schau erst dann nach unten.** Folg ihm bis zur Biegung.",
     ],
   },
   {

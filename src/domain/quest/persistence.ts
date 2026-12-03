@@ -113,7 +113,9 @@ function playSession(value: unknown): PlaySession | null {
   const questIds = (ids: unknown) => Array.isArray(ids) ? [...new Set(ids.filter(quest))] : [];
   return {
     source: value.source, game, visitedGames,
-    moodId: mood(value.moodId) ? value.moodId : null,
+    moodIds: Array.isArray(value.moodIds)
+      ? [...new Set(value.moodIds.filter(mood))]
+      : mood(value.moodId) ? [value.moodId] : [],
     lastQuest: offer(value.lastQuest) ? value.lastQuest : null,
     completedQuestIds: questIds(value.completedQuestIds),
     skippedQuestIds: questIds(value.skippedQuestIds),
@@ -127,15 +129,16 @@ function completion(value: unknown): CompletedSession | null {
     && mood(value.moodId) && typeof value.questId === "string" && !!value.questId
     && count(value.durationMs, -1) >= 0
     && count(value.completedAt, -1) >= 0)) return null;
+  const game = archivedGame(value.game);
   return {
     id: value.id,
     moodId: value.moodId,
     questId: value.questId,
-    game: archivedGame(value.game),
+    game,
     durationMs: value.durationMs as number,
     coin: coin(value.coin),
     completedAt: value.completedAt as number,
-    snapshot: sanitizeSnapshot(value.snapshot, value.questId) ?? historicalQuest(value.questId),
+    snapshot: sanitizeSnapshot(value.snapshot, value.questId, game) ?? historicalQuest(value.questId, game),
   };
 }
 
@@ -236,6 +239,8 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
       bestTimeMs: null, lastCompletion: finished,
     };
   }
+  const savedSession = session(value.currentSession) ? value.currentSession : null;
+  const savedGame = archivedGame(savedSession?.game);
   return {
     playSession: playSession(value.playSession),
     blacklistedQuestIds,
@@ -253,12 +258,12 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
     offerSetsByMoodId,
     skippedOffersByMoodId,
     offerLibraryRevision: count(value.offerLibraryRevision),
-    currentSession: session(value.currentSession) ? { ...value.currentSession,
-      game: archivedGame(value.currentSession.game),
-      nextOffer: offer(value.currentSession.nextOffer) ? value.currentSession.nextOffer : undefined,
-      snapshot: refreshActiveQuestTiming(sanitizeSnapshot(value.currentSession.snapshot, value.currentSession.questId)
-        ?? historicalQuest(value.currentSession.questId)
-        ?? snapshotQuest(value.currentSession.questId, archivedGame(value.currentSession.game))),
+    currentSession: savedSession ? { ...savedSession,
+      game: savedGame,
+      nextOffer: offer(savedSession.nextOffer) ? savedSession.nextOffer : undefined,
+      snapshot: refreshActiveQuestTiming(sanitizeSnapshot(savedSession.snapshot, savedSession.questId, savedGame)
+        ?? historicalQuest(savedSession.questId, savedGame)
+        ?? snapshotQuest(savedSession.questId, savedGame)),
     } : null,
     completedSessions,
     questProgressById,

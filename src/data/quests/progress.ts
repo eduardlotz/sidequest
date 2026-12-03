@@ -191,8 +191,7 @@ export const ProgressQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["racing", "shooter", "fighting", "moba"],
-    "customGameOverrideOnly": true,
-    "rarity": "special"
+    "customGameOverrideOnly": true
   },
   {
     "id": "unfinished-small-adventure",
@@ -337,8 +336,7 @@ export const ProgressQuests = defineQuests([
     "gameGenreIds": ["adventure", "rpg", "narrative"],
     "customGameCompatibility": {
       "capabilityIds": ["missions-or-levels", "choices-or-lore"]
-    },
-    "rarity": "special"
+    }
   },
   {
     "id": "main-mission",
@@ -1317,8 +1315,7 @@ export const ProgressQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["racing"],
-    "rarity": "special"
+    "gameGenreIds": ["racing"]
   },
   {
     "id": "progress-reach-the-boss-door",

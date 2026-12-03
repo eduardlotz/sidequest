@@ -14,6 +14,7 @@ import {
   type QuestOfferRole,
   type CompletedSession,
   type QuestOffer,
+  type QuestProgress,
   type QuestSession,
   type QuestState,
   type QuestStats,
@@ -142,12 +143,18 @@ export function generateQuestOffers(
     return pick(pools.curated, "library") || pick(pools.bound, "library");
   }
 
+  const unfilledRoles: QuestOfferRole[] = [];
   for (const role of roles) {
     if (role === "library") {
       pickLibrary() ||
         (!boundOnly && (pick(pools.directed, role) || pick(pools.inspiration, role)));
-    } else {
-      pick(pools[role], role);
+    } else if (!pick(pools[role], role)) {
+      unfilledRoles.push(role);
+    }
+  }
+  if (!boundOnly) {
+    for (const role of unfilledRoles) {
+      pick(pools.bound, role) || pick(pools.directed, role) || pick(pools.inspiration, role);
     }
   }
   return selected;
@@ -177,8 +184,8 @@ export function generateGameQuestOffers(
   );
 }
 
-export function questOfferPools(moodId: MoodId | null, libraryGames: readonly LibraryGame[], preferences: QuestPoolPreferences) {
-  const moodIds = moodId ? [moodId] : MOODS.map((mood) => mood.id);
+export function questOfferPools(moods: MoodId | readonly MoodId[] | null, libraryGames: readonly LibraryGame[], preferences: QuestPoolPreferences) {
+  const moodIds = typeof moods === "string" ? [moods] : moods?.length ? moods : MOODS.map((mood) => mood.id);
   const eligible = moodIds.flatMap((id) =>
     questCoresForMood(id)
       .filter((quest) => matchesPoolPreferences(quest, preferences))
@@ -204,6 +211,22 @@ export function questOfferPools(moodId: MoodId | null, libraryGames: readonly Li
   };
 }
 
+export function galleryOfferForQuest(questId: string, progress: QuestProgress | undefined, libraryGames: readonly LibraryGame[]) {
+  if (!progress) return undefined;
+
+  const saved = progress.lastCompletion ?? progress.seenOffer;
+  const game = saved?.game;
+  const games = game
+    ? libraryGames.filter((entry) => entry.id === game.id)
+    : saved ? [] : libraryGames;
+  const pools = questOfferPools(null, games, defaultPoolPreferences());
+  const candidates = game ? pools.bound : [...pools.directed, ...pools.inspiration, ...pools.bound];
+  const matches = candidates.filter((offer) => offer.questId === questId &&
+    (!game?.installmentId || offer.game?.installmentId === game.installmentId));
+
+  return matches.find((offer) => offer.moodId === saved?.moodId) ?? matches[0];
+}
+
 export function isSessionEligible(session: QuestSession, selection: GameSelection | null,
   libraryGames: readonly LibraryGame[], preferences: QuestPoolPreferences, banned: ReadonlySet<string>) {
   if (banned.has(session.questId)) return false;
@@ -226,8 +249,8 @@ export function poolPreviewCounts(preferences: QuestPoolPreferences, libraryGame
 }
 
 /** Build the route's candidate set once; each draft/option count only filters it. */
-export function preparePoolPreview(libraryGames: readonly LibraryGame[], moodId: MoodId | null, banned: ReadonlySet<string>, boundOnly = false) {
-  const pools = questOfferPools(moodId, libraryGames, defaultPoolPreferences());
+export function preparePoolPreview(libraryGames: readonly LibraryGame[], moods: MoodId | readonly MoodId[] | null, banned: ReadonlySet<string>, boundOnly = false) {
+  const pools = questOfferPools(moods, libraryGames, defaultPoolPreferences());
   const candidates = [...pools.bound, ...(!boundOnly ? [...pools.inspiration, ...pools.directed] : [])]
     .filter(offer => !banned.has(offer.questId))
     .map(offer => {
@@ -283,11 +306,7 @@ export function refreshMoodQuestOffers(
   }
 
   const pools = questOfferPools(moodId, libraryGames, preferences);
-  const candidatesByRole = {
-    library: [...pools.bound, ...pools.directed, ...pools.inspiration],
-    inspiration: pools.inspiration,
-    directed: pools.directed,
-  };
+  const candidates = [...pools.bound, ...pools.directed, ...pools.inspiration];
   const keptByRole = new Map<QuestOfferRole, QuestOffer>();
   const occupiedIds = new Set(blacklistedQuestIds);
   const occupiedExperiences = new Set<string>();
@@ -296,7 +315,7 @@ export function refreshMoodQuestOffers(
     const experience = experienceKey(offer.questId);
     if (keptByRole.has(offer.role) || occupiedIds.has(offer.questId) ||
       occupiedExperiences.has(experience)) continue;
-    const candidate = candidatesByRole[offer.role].find(
+    const candidate = candidates.find(
       (entry) => entry.id === offer.id && entry.questId === offer.questId
         && (!offer.game?.installmentId || entry.game?.installmentId === offer.game.installmentId),
     );

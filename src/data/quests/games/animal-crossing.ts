@@ -936,8 +936,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["cozy", "simulation"],
-    "rarity": "special"
+    "gameGenreIds": ["cozy", "simulation"]
   },
   {
     "id": "animal-crossing-nh-sell-owned-turnips",
@@ -1137,6 +1136,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
   },
   {
     "id": "animal-crossing-nh-gyroid-garden",
+    "rarity": "special",
     "moodIds": ["create"],
     "type": "creation",
     "tags": ["decorating"],
@@ -1150,13 +1150,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Little Gyroid Band",
-        "objective": "Once gyroids are available, **place two different gyroids together and change the music near them** to hear their rhythm join in.",
-        "gameObjective": "Once gyroids are available, **place two different gyroids together and change the music near them** to hear their rhythm join in."
+        "objective": "Put two different gyroids next to a music player. Try two songs and hear how they play along. **Leave the better duet playing.**",
+        "gameObjective": "Put two different gyroids next to a music player. Try two songs and hear how they play along. **Leave the better duet playing.**"
       },
       "de": {
         "name": "Eine kleine Gyroid-Band",
-        "objective": "Sobald du Gyroide hast, **stelle zwei verschiedene zusammen und wechsle die Musik in ihrer Nähe**. Hör zu, wie sie mitspielen.",
-        "gameObjective": "Sobald du Gyroide hast, **stelle zwei verschiedene zusammen und wechsle die Musik in ihrer Nähe**. Hör zu, wie sie mitspielen."
+        "objective": "Stell zwei verschiedene Gyroide neben einen Musikspieler. Probier zwei Lieder aus und hör, wie sie mitspielen. **Lass das bessere Duett laufen.**",
+        "gameObjective": "Stell zwei verschiedene Gyroide neben einen Musikspieler. Probier zwei Lieder aus und hör, wie sie mitspielen. **Lass das bessere Duett laufen.**"
       }
     },
     "experience": {

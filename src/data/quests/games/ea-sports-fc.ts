@@ -251,14 +251,14 @@ export const GamesEaSportsFcQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "Two Match Presets",
-        "objective": "Play one **EA SPORTS FC 26 Kick Off** match against the CPU with Competitive and a second with Authentic, keeping the teams the same. **Finish both matches and compare the pace.**",
-        "gameObjective": "Play one **EA SPORTS FC 26 Kick Off** match against the CPU with Competitive and a second with Authentic, keeping the teams the same. **Finish both matches and compare the pace.**"
+        "name": "Same Teams, Different Tempo",
+        "objective": "Use the same teams and formation for two **FC 26 CPU Kick Off matches**, one Competitive and one Authentic. In both, work the ball down the same flank. **Finish both matches and decide which preset gives you a better opening for the cutback.** The score doesn’t matter.",
+        "gameObjective": "Use the same teams and formation for two **FC 26 CPU Kick Off matches**, one Competitive and one Authentic. In both, work the ball down the same flank. **Finish both matches and decide which preset gives you a better opening for the cutback.** The score doesn’t matter."
       },
       "de": {
-        "name": "Zwei Spielstile testen",
-        "objective": "Spiel in **EA SPORTS FC 26 Kick Off** erst mit Kompetitiv und dann mit Authentisch gegen die CPU, immer mit denselben Teams. **Beende beide Matches und vergleiche das Tempo.**",
-        "gameObjective": "Spiel in **EA SPORTS FC 26 Kick Off** erst mit Kompetitiv und dann mit Authentisch gegen die CPU, immer mit denselben Teams. **Beende beide Matches und vergleiche das Tempo.**"
+        "name": "Gleiche Teams, anderes Tempo",
+        "objective": "Spiel zwei **FC-26-Anstoßpartien gegen die CPU** mit denselben Teams und derselben Formation: eine kompetitiv, eine authentisch. Spiel in beiden über dieselbe Seite. **Beende beide Partien und entscheide, in welchem Spielstil sich mehr Platz für den Rückpass von der Grundlinie öffnet.** Das Ergebnis ist egal.",
+        "gameObjective": "Spiel zwei **FC-26-Anstoßpartien gegen die CPU** mit denselben Teams und derselben Formation: eine kompetitiv, eine authentisch. Spiel in beiden über dieselbe Seite. **Beende beide Partien und entscheide, in welchem Spielstil sich mehr Platz für den Rückpass von der Grundlinie öffnet.** Das Ergebnis ist egal."
       }
     },
     "experience": {
@@ -583,6 +583,7 @@ export const GamesEaSportsFcQuests = defineQuests([
   },
   {
     "id": "ea-sports-fc-fc25-wind-long-ball",
+    "rarity": "special",
     "moodIds": ["curious", "focused"],
     "type": "experiment",
     "tags": ["full-match", "vs-bots"],
@@ -595,14 +596,14 @@ export const GamesEaSportsFcQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "Playing with the Wind",
-        "objective": "Enable wind in **FC 25 offline Match settings** and play Kick Off against the CPU. **Try long passes in both halves and finish the match**, comparing the ball’s flight after the sides change.",
-        "gameObjective": "Enable wind in **FC 25 offline Match settings** and play Kick Off against the CPU. **Try long passes in both halves and finish the match**, comparing the ball’s flight after the sides change."
+        "name": "The Halftime Wind Test",
+        "objective": "Enable wind in **FC 25 offline Match settings** and play Kick Off against the CPU. **Try the same long diagonal pass from midfield in both halves.** See what changes when you switch ends, then use the flight you prefer to set up a shot before the final whistle.",
+        "gameObjective": "Enable wind in **FC 25 offline Match settings** and play Kick Off against the CPU. **Try the same long diagonal pass from midfield in both halves.** See what changes when you switch ends, then use the flight you prefer to set up a shot before the final whistle."
       },
       "de": {
-        "name": "Mit dem Wind spielen",
-        "objective": "Aktiviere den Wind in den **Offline-Partieeinstellungen von FC 25** und spiel Anstoß gegen die CPU. **Probier in beiden Halbzeiten lange Pässe und beende das Match**. Vergleiche nach dem Seitenwechsel die Flugbahn des Balls.",
-        "gameObjective": "Aktiviere den Wind in den **Offline-Partieeinstellungen von FC 25** und spiel Anstoß gegen die CPU. **Probier in beiden Halbzeiten lange Pässe und beende das Match**. Vergleiche nach dem Seitenwechsel die Flugbahn des Balls."
+        "name": "Der Windtest nach der Pause",
+        "objective": "Aktiviere den Wind in den **Offline-Partieeinstellungen von FC 25** und spiel Anstoß gegen die CPU. **Probier in beiden Halbzeiten denselben langen Diagonalpass aus dem Mittelfeld.** Achte auf den Unterschied nach dem Seitenwechsel und nutz die bessere Flugbahn vor dem Abpfiff für einen Torschuss.",
+        "gameObjective": "Aktiviere den Wind in den **Offline-Partieeinstellungen von FC 25** und spiel Anstoß gegen die CPU. **Probier in beiden Halbzeiten denselben langen Diagonalpass aus dem Mittelfeld.** Achte auf den Unterschied nach dem Seitenwechsel und nutz die bessere Flugbahn vor dem Abpfiff für einen Torschuss."
       }
     },
     "experience": {
@@ -1685,6 +1686,7 @@ export const GamesEaSportsFcQuests = defineQuests([
   },
   {
     "id": "ea-sports-fc-fc26-transfer-embargo-start",
+    "rarity": "special",
     "moodIds": ["challenge", "focused"],
     "type": "challenge",
     "tags": ["story", "full-match"],
@@ -1698,13 +1700,13 @@ export const GamesEaSportsFcQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Start under the Embargo",
-        "objective": "Choose an **available FC 26 Manager Live challenge with a transfer embargo**. **Win its first fixture using the inherited squad**, or stop after that fixture’s result.",
-        "gameObjective": "Choose an **available FC 26 Manager Live challenge with a transfer embargo**. **Win its first fixture using the inherited squad**, or stop after that fixture’s result."
+        "objective": "Choose an available **FC 26 Manager Live transfer-embargo challenge**. Pick a player from the inherited squad you wouldn’t normally build around. **Give them a clear job, such as starting attacks or arriving late in the box, and try to win the opening fixture through them.** Stop after that result.",
+        "gameObjective": "Choose an available **FC 26 Manager Live transfer-embargo challenge**. Pick a player from the inherited squad you wouldn’t normally build around. **Give them a clear job, such as starting attacks or arriving late in the box, and try to win the opening fixture through them.** Stop after that result."
       },
       "de": {
         "name": "Start mit Transfersperre",
-        "objective": "Wähl eine **verfügbare FC-26-Manager-Live-Aufgabe mit Transfersperre**. **Gewinne das erste Match mit dem übernommenen Kader** oder hör nach seinem Ergebnis auf.",
-        "gameObjective": "Wähl eine **verfügbare FC-26-Manager-Live-Aufgabe mit Transfersperre**. **Gewinne das erste Match mit dem übernommenen Kader** oder hör nach seinem Ergebnis auf."
+        "objective": "Wähl eine verfügbare **Manager-Live-Aufgabe mit Transfersperre in FC 26**. Such dir einen Spieler aus dem übernommenen Kader aus, um den du sonst kein Team bauen würdest. **Gib ihm eine klare Aufgabe, etwa Angriffe einzuleiten oder spät in den Strafraum zu stoßen, und versuch mit ihm das erste Match zu gewinnen.** Nach dem Abpfiff ist Schluss.",
+        "gameObjective": "Wähl eine verfügbare **Manager-Live-Aufgabe mit Transfersperre in FC 26**. Such dir einen Spieler aus dem übernommenen Kader aus, um den du sonst kein Team bauen würdest. **Gib ihm eine klare Aufgabe, etwa Angriffe einzuleiten oder spät in den Strafraum zu stoßen, und versuch mit ihm das erste Match zu gewinnen.** Nach dem Abpfiff ist Schluss."
       }
     },
     "experience": {
@@ -2564,6 +2566,7 @@ export const GamesEaSportsFcQuests = defineQuests([
   },
   {
     "id": "ea-sports-fc-fc27-bucket-lob",
+    "rarity": "special",
     "moodIds": ["curious"],
     "type": "experiment",
     "tags": ["new-approach", "full-match"],
@@ -2576,14 +2579,14 @@ export const GamesEaSportsFcQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "Lob toward the Hoop",
-        "objective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, play Bucket Ball. **Try a precision lob toward the opponent’s hoop and finish the match**, comparing the arc with an ordinary football shot.",
-        "gameObjective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, play Bucket Ball. **Try a precision lob toward the opponent’s hoop and finish the match**, comparing the arc with an ordinary football shot."
+        "name": "Above the Back Line",
+        "objective": "Play **Bucket Ball in FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. Instead of shooting straight away, wait until a defender closes the direct lane. **Try a precision lob over them toward the hoop and finish the match.** A basket is a bonus.",
+        "gameObjective": "Play **Bucket Ball in FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. Instead of shooting straight away, wait until a defender closes the direct lane. **Try a precision lob over them toward the hoop and finish the match.** A basket is a bonus."
       },
       "de": {
-        "name": "Ein Lob zum Korb",
-        "objective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Bucket Ball. **Probier einen gezielten Lob zum gegnerischen Korb und beende das Match**. Vergleiche den Bogen mit einem normalen Fußballschuss.",
-        "gameObjective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Bucket Ball. **Probier einen gezielten Lob zum gegnerischen Korb und beende das Match**. Vergleiche den Bogen mit einem normalen Fußballschuss."
+        "name": "Über die Abwehr hinweg",
+        "objective": "Spiel **Bucket Ball in FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2**. Warte, bis dir ein Verteidiger den direkten Weg zustellt, statt sofort abzuschließen. **Probier einen gezielten Lupfer über ihn zum Korb und spiel das Match zu Ende.** Ein Treffer ist Bonus.",
+        "gameObjective": "Spiel **Bucket Ball in FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2**. Warte, bis dir ein Verteidiger den direkten Weg zustellt, statt sofort abzuschließen. **Probier einen gezielten Lupfer über ihn zum Korb und spiel das Match zu Ende.** Ein Treffer ist Bonus."
       }
     },
     "experience": {

@@ -58,9 +58,9 @@ export function App() {
       </a> */}
 
       <AppHeader
-        coinImpact={coinBalanceAnimation.impact}
-        coinPulse={coinBalanceAnimation.pulse}
+        coinReward={coinBalanceAnimation.reward}
         displayedCoins={coinBalanceAnimation.displayedBalance}
+        showCoinCounter={coinBalanceAnimation.showCounter}
         profileTriggerRef={profileTriggerRef}
         reduceMotion={reduceMotion}
         setup={showSetup}
@@ -85,8 +85,8 @@ export function App() {
                 onOpenLibrary={() => profileTriggerRef.current?.click()}
                 optionsDrawerContainer={questPoolContainer}
                 reduceMotion={reduceMotion}
-                onCoinFlightStart={coinBalanceAnimation.startFlight}
-                onCoinHit={coinBalanceAnimation.landCoin}
+                onCoinCelebrationStart={coinBalanceAnimation.start}
+                onCoinCelebrationSettle={coinBalanceAnimation.settle}
               />
             ) : (
               <LibrarySetup

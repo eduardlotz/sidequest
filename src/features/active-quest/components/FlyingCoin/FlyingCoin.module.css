@@ -1,23 +1,26 @@
-.origin {
+.destination {
   position: fixed;
   z-index: 135;
   pointer-events: none;
-  color: #ffd26b;
+  color: var(--reward-main);
+}
+
+.launch {
+  position: absolute;
 }
 
 .flight,
 .tumble {
   display: grid;
   place-items: center;
-  font-size: 52px;
   transform-style: preserve-3d;
 }
 
 .flight {
   position: absolute;
-  inset: -26px auto auto -26px;
-  width: 52px;
-  height: 52px;
+  inset: -0.5em auto auto -0.5em;
+  width: 1em;
+  height: 1em;
   perspective: 540px;
 }
 

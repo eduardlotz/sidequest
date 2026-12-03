@@ -54,5 +54,4 @@
   line-height: 1.5;
 }
 
-.group .message { padding-block: 8px; }
-.reset { justify-self: start; }
+.reset { justify-self: center; }

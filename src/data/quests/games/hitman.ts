@@ -25,13 +25,13 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
-      id: "paris-meeting", area: "paris", type: "objective",
-      title: ["An Appointment Upstairs", "Ein Termin im Obergeschoss"],
+      id: "paris-meeting", rarity: "special", area: "paris", type: "objective",
+      title: ["The Runway Alibi", "Das Laufsteg-Alibi"],
       moodIds: ["progress", "curious"], tags: ["story", "outfit"], minutes: 15,
       setup: story("Paris"), followUps: ["paris-one-route"],
       objective: [
-        "In the Paris Mission Stories menu, follow the story involving fashion model Helmut Kruger. **Arrive at his private meeting with Dalia Margolis.** The meeting is the stopping point.",
-        "Verfolg in den Missionsgeschichten für Paris die Geschichte um das Model Helmut Kruger. **Komm bei seinem privaten Treffen mit Dalia Margolis an.** Beim Treffen kannst du aufhören.",
+        "In the Paris Mission Stories menu, follow the story involving fashion model Helmut Kruger. Stay in character from the public show to the private meeting. **Arrive at the appointment without breaking your cover.** Stop once the conversation starts.",
+        "Verfolg in den Missionsgeschichten für Paris die Geschichte um das Model Helmut Kruger. Bleib von der öffentlichen Show bis zum privaten Treffen in deiner Rolle. **Komm zum Termin, ohne deine Tarnung auffliegen zu lassen.** Sobald das Gespräch beginnt, ist Schluss.",
       ],
     },
     {
@@ -86,13 +86,13 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
-      id: "dartmoor-investigation", area: "dartmoor", type: "objective",
-      title: ["The First Clue at Thornbridge", "Die erste Spur in Thornbridge"],
+      id: "dartmoor-investigation", rarity: "special", area: "dartmoor", type: "objective",
+      title: ["The Detective’s First Theory", "Die erste Theorie des Detektivs"],
       moodIds: ["explore", "curious"], tags: ["story", "puzzles"], minutes: 10,
       setup: story("Dartmoor"), followUps: ["dartmoor-service-passage"],
       objective: [
-        "In Death in the Family, follow the Mission Story for the private investigator. **Inspect one clue in Zachary’s room as the detective.** Save the rest of the case for later if you like.",
-        "Verfolg in „Tod in der Familie“ die Missionsgeschichte um den Privatdetektiv. **Untersuch als Detektiv einen Hinweis in Zacharys Zimmer.** Den Rest des Falls kannst du später lösen.",
+        "In Death in the Family, follow the Mission Story for the private investigator. **Inspect two clues in Zachary’s room as the detective and form your own first theory.** Stop before the mission confirms what happened.",
+        "Verfolg in „Tod in der Familie“ die Missionsgeschichte um den Privatdetektiv. **Untersuch als Detektiv zwei Hinweise in Zacharys Zimmer und stell deine eigene erste Theorie auf.** Hör auf, bevor die Mission verrät, was passiert ist.",
       ],
     },
     {

@@ -8,7 +8,7 @@ import type { QuestConnectionModeId, QuestPlayStyleId } from "../../data/questPo
 import type { QuestOriginId, QuestPeopleId, QuestParticipationId, QuestFormationId } from "../../data/questContexts";
 
 export const STORE_KEY = "sidequest.quests";
-export const STORE_VERSION = 31;
+export const STORE_VERSION = 32;
 export const QUEST_OFFER_COUNT = 3;
 export const STORED_COMPLETION_LIMIT = 500;
 export const AVATAR_THEMES = [
@@ -103,7 +103,7 @@ export type PlaySession = {
   source: "game" | "mood" | "random";
   game: GameSelection | null;
   visitedGames: GameSelection[];
-  moodId: MoodId | null;
+  moodIds: MoodId[];
   lastQuest: QuestOffer | null;
   completedQuestIds: string[];
   skippedQuestIds: string[];
@@ -165,7 +165,10 @@ export type QuestActions = {
   repeatQuest: (questId: string) => boolean;
   restartCurrentQuest: () => boolean;
   recoverCurrentSession: () => boolean;
-  savePoolPreferences: (preferences: QuestPoolPreferences) => void;
+  savePoolPreferences: (
+    preferences: QuestPoolPreferences,
+    sessionOptions?: Pick<PlaySession, "game" | "moodIds">,
+  ) => boolean;
   selectMood: (moodId: MoodId) => boolean;
   editMood: () => boolean;
   refreshLibraryOffers: () => void;
@@ -173,7 +176,6 @@ export type QuestActions = {
   dealNewCards: (offerId?: string, preference?: QuestSkipPreference) => boolean;
   startRandomSession: () => boolean;
   setSessionGame: (gameId: string, installmentId?: string) => boolean;
-  setSessionMood: (moodId: MoodId | null) => boolean;
   endPlaySession: () => boolean;
   revealQuest: (offerId: string) => boolean;
   startQuest: (startedAt: number) => void;

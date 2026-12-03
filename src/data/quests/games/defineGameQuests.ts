@@ -5,7 +5,7 @@ import type { AuthoredQuestDefinition, QuestPrerequisite } from "../../questType
 import { defineQuests } from "../defineQuests";
 
 type Bilingual = readonly [en: string, de: string];
-type Entry = Pick<AuthoredQuestDefinition, "id" | "type" | "moodIds" | "repeatability" | "sourceUrl"> & {
+type Entry = Pick<AuthoredQuestDefinition, "id" | "type" | "moodIds" | "repeatability" | "sourceUrl" | "rarity"> & {
   title: Bilingual;
   objective: Bilingual;
   hint?: Bilingual;
@@ -43,6 +43,7 @@ export function defineGameQuests(
     minimumDurationMinutes: 0,
     suggestedDurationMinutes: entry.minutes,
     repeatability: entry.repeatability,
+    ...(entry.rarity ? { rarity: entry.rarity } : {}),
     sourceUrl: entry.sourceUrl,
     universal: false,
     curated: { gameId, installmentIds: installmentId ? [installmentId] : [] },

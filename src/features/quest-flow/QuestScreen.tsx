@@ -11,11 +11,19 @@ import { normalizeLanguage } from "../../localization/i18n";
 import { useQuestStore } from "../../stores/useQuestStore";
 import styles from "./QuestFlowLayout.module.css";
 import { useIntroReady } from "../../app/hooks/useIntroReady";
-import type { CoinImpact } from "../active-quest/components/FlyingCoin/FlyingCoin";
+import type { CoinReward } from "../active-quest/components/FlyingCoin/FlyingCoin";
 
 import { useLibraryStore } from "../../stores/useLibraryStore";
 import { libraryStore } from "../../stores/useLibraryStore";
 import { libraryGamesFromState } from "../../domain/library/rules";
+import { activePoolFilterCount, matchesPoolContext } from "../../domain/quest/pool";
+import type { Quest, QuestPoolPreferences } from "../../domain/quest/model";
+
+function filterPlayContexts(quest: Quest, preferences: QuestPoolPreferences): Quest {
+  const contexts = quest.experience.contexts.filter((context) => matchesPoolContext(context, preferences));
+  if (!contexts.length || contexts.length === quest.experience.contexts.length) return quest;
+  return { ...quest, experience: { ...quest.experience, contexts } };
+}
 
 type Props = {
   galleryOpen: boolean;
@@ -23,8 +31,8 @@ type Props = {
   onOpenLibrary: () => void;
   optionsDrawerContainer: HTMLDivElement | null;
   reduceMotion: boolean;
-  onCoinFlightStart: () => void;
-  onCoinHit: (impact?: CoinImpact) => void;
+  onCoinCelebrationStart: () => void;
+  onCoinCelebrationSettle: (reward: CoinReward) => void;
 };
 
 export function QuestScreen({
@@ -33,8 +41,8 @@ export function QuestScreen({
   onOpenLibrary,
   optionsDrawerContainer,
   reduceMotion,
-  onCoinFlightStart,
-  onCoinHit,
+  onCoinCelebrationStart,
+  onCoinCelebrationSettle,
 }: Props) {
   const { i18n, t } = useTranslation();
   const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
@@ -51,6 +59,7 @@ export function QuestScreen({
     editGame,
     gameSelection,
     offeredQuests,
+    poolPreferences,
     pauseQuest,
     refreshLibraryOffers,
     revealQuest,
@@ -77,6 +86,7 @@ export function QuestScreen({
       editGame: state.editGame,
       gameSelection: state.gameSelection,
       offeredQuests: state.offeredQuests,
+      poolPreferences: state.poolPreferences,
       pauseQuest: state.pauseQuest,
       refreshLibraryOffers: state.refreshLibraryOffers,
       revealQuest: state.revealQuest,
@@ -102,7 +112,7 @@ export function QuestScreen({
     refreshLibraryOffers();
   }, [hasCurrentSession, libraryRevision, refreshLibraryOffers]);
 
-  const currentQuest = currentSession
+  const hydratedQuest = currentSession
     ? hydrateQuest(
         currentSession.questId,
         currentSession.moodId,
@@ -111,6 +121,7 @@ export function QuestScreen({
         currentSession.snapshot,
       )
     : null;
+  const currentQuest = hydratedQuest && filterPlayContexts(hydratedQuest, poolPreferences);
   const selectedMood = selectedMoodId
     ? localizeMood(selectedMoodId, language)
     : null;
@@ -126,14 +137,14 @@ export function QuestScreen({
         return quest
           ? [
               {
-                ...quest,
+                ...filterPlayContexts(quest, poolPreferences),
                 offerId: offer.id,
                 sessionAlternative: offer.sessionAlternative,
               },
             ]
           : [];
       }),
-    [language, offeredQuests],
+    [language, offeredQuests, poolPreferences],
   );
   return (
     <motion.div
@@ -163,6 +174,7 @@ export function QuestScreen({
         currentSession={currentSession}
         selectedMood={selectedMood}
         offeredQuests={offeredQuestItems}
+        activeFilterCount={activePoolFilterCount(poolPreferences) + Number(Boolean(playSession?.moodIds.length))}
         playSession={playSession}
         onRandom={startRandomSession}
         onEndSession={endPlaySession}
@@ -187,8 +199,8 @@ export function QuestScreen({
         onPause={pauseQuest}
         onResume={resumeQuest}
         onComplete={completeQuest}
-        onCoinFlightStart={onCoinFlightStart}
-        onCoinHit={onCoinHit}
+        onCoinCelebrationStart={onCoinCelebrationStart}
+        onCoinCelebrationSettle={onCoinCelebrationSettle}
       />
       }
       <QuestExclusionDialog

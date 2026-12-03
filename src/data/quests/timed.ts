@@ -68,13 +68,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Five Colors",
-        "objective": "Open a game with **photo mode**. Take five pictures of **five differently colored subjects** within five minutes. Pause after the fifth photo.",
-        "gameObjective": "Open **{{game}}**. Take five pictures of **five differently colored subjects** within five minutes. Pause after the fifth photo."
+        "objective": "Pick a game with photo mode. **Take five photos of five subjects in five minutes, each a different color.** Pause the timer after the last shot.",
+        "gameObjective": "In {{game}}, **take five photos of five subjects in five minutes, each a different color.** Pause the timer after the last shot."
       },
       "de": {
         "name": "Fünf Farben",
-        "objective": "Starte ein Spiel mit **Fotomodus**. Fotografiere in fünf Minuten **fünf verschiedenfarbige Motive**. Pausiere nach dem fünften Bild.",
-        "gameObjective": "Starte **{{game}}**. Fotografiere in fünf Minuten **fünf verschiedenfarbige Motive**. Pausiere nach dem fünften Bild."
+        "objective": "Such dir ein Spiel mit Fotomodus. **Mach in fünf Minuten fünf Fotos von fünf Motiven, jedes in einer anderen Farbe.** Pausier den Timer nach dem letzten Foto.",
+        "gameObjective": "**Mach in {{game}} in fünf Minuten fünf Fotos von fünf Motiven, jedes in einer anderen Farbe.** Pausier den Timer nach dem letzten Foto."
       }
     },
     "customGameCompatibility": {
@@ -495,13 +495,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Opening Level",
-        "objective": "Open a **platformer you know** and select its first level. Start at the level entrance and **reach the exit as quickly as you can**. Pause as soon as you finish.",
-        "gameObjective": "Choose the **familiar first level in {{game}}**. Start at its entrance and **reach the exit as quickly as you can**. Pause as soon as you finish."
+        "objective": "Pick the first level of a platformer you know. **Go from the entrance to the exit as fast as you can.** Pause the timer at the exit.",
+        "gameObjective": "Replay the first level in {{game}}. **Go from the entrance to the exit as fast as you can.** Pause the timer at the exit."
       },
       "de": {
         "name": "Erstes Level",
-        "objective": "Starte einen **bekannten Plattformer** und wähle das erste Level. Beginne am Eingang und **erreiche den Ausgang so schnell wie möglich**. Pausiere direkt am Ziel.",
-        "gameObjective": "Wähle in **{{game}} das bekannte erste Level**. Beginne am Eingang und **erreiche den Ausgang so schnell wie möglich**. Pausiere direkt am Ziel."
+        "objective": "Nimm das erste Level eines Platformers, den du kennst. **Geh vom Eingang so schnell wie möglich zum Ausgang.** Pausier dort den Timer.",
+        "gameObjective": "Spiel das erste Level in {{game}} noch mal. **Geh vom Eingang so schnell wie möglich zum Ausgang.** Pausier dort den Timer."
       }
     },
     "customGameCompatibility": {
@@ -543,13 +543,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Fast Lap",
-        "objective": "Open **a racing game with time trials**. Choose a familiar track and car. **Drive one clean lap from the starting line as quickly as possible**, then pause at the finish. Keep the setup for future attempts.",
-        "gameObjective": "In **{{game}}** time trials, choose a familiar track and car. **Drive one clean lap from the starting line as quickly as possible**, then pause at the finish. Keep the setup for future attempts."
+        "objective": "Pick a racing game with time trials, then choose a track and car you know. **Drive one clean lap as fast as you can.** Start the timer at the line and pause at the finish. Use the same car and track if you try again.",
+        "gameObjective": "In {{game}}, choose a time-trial track and car you know. **Drive one clean lap as fast as you can.** Start the timer at the line and pause at the finish. Use the same car and track if you try again."
       },
       "de": {
         "name": "Eine schnelle Runde",
-        "objective": "Starte **ein Rennspiel mit Zeitfahren**. Wähle eine vertraute Strecke und einen Wagen. **Fahr ab der Startlinie eine saubere Runde so schnell wie möglich** und pausiere im Ziel. Behalte das Setup für weitere Versuche.",
-        "gameObjective": "Wähle in **{{game}}** im Zeitfahren eine vertraute Strecke und einen Wagen. **Fahr ab der Startlinie eine saubere Runde so schnell wie möglich** und pausiere im Ziel. Behalte das Setup für weitere Versuche."
+        "objective": "Nimm ein Rennspiel mit Zeitfahren. Wähl eine Strecke und ein Auto, die du kennst. **Fahr eine saubere Runde, so schnell du kannst.** Starte an der Startlinie und pausier den Timer im Ziel. Bleib beim nächsten Versuch bei Auto und Strecke.",
+        "gameObjective": "Wähl im Zeitfahren in {{game}} eine Strecke und ein Auto, die du kennst. **Fahr eine saubere Runde, so schnell du kannst.** Start den Timer an der Linie und pausier im Ziel. Bleib beim nächsten Versuch bei Auto und Strecke."
       }
     },
     "customGameCompatibility": {

@@ -7,12 +7,12 @@ import type { GameReference } from "../../../data/gameTypes";
 import type { QuestRarity } from "../../../data/questRarity";
 import type { QuestExperience, QuestRepeatability } from "../../../data/questTypes";
 
-const FOIL_SPARKLES = [
-  [9, 8, 2.4], [85, 12, 3.6], [31, 20, 1.6], [92, 33, 2.5],
-  [12, 42, 2], [76, 48, 3], [23, 58, 2.4], [87, 64, 1.8],
-  [49, 69, 3.8], [8, 76, 2.8], [69, 80, 2], [33, 87, 3],
-  [91, 91, 3.6], [56, 95, 2],
-] as const;
+// Keep the glint stable across renders without synchronizing different cards.
+function idleFoilPeriod(key: string) {
+  let hash = 0;
+  for (const char of key) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0;
+  return `${6000 + (hash % 3001)}ms`;
+}
 
 type Props = {
   experience?: QuestExperience;
@@ -23,8 +23,8 @@ type Props = {
   favoriteInteraction?: boolean;
   unknown?: boolean;
   rarity?: QuestRarity;
+  foilReveal?: boolean;
   repeatability?: QuestRepeatability;
-  sessionAlternative?: boolean;
   bestTimeMs?: number | null;
   game?: GameReference | null;
   type: QuestTypeId;
@@ -48,8 +48,8 @@ export function QuestCard({
   favoriteInteraction = false,
   unknown = false,
   rarity = "standard",
+  foilReveal = false,
   repeatability,
-  sessionAlternative,
   bestTimeMs,
   game = null,
   type,
@@ -63,48 +63,41 @@ export function QuestCard({
   maximumDurationMinutes,
   showWordmarkLogo = true,
 }: Props) {
+  const special = !unknown && rarity === "special";
   return (
     <motion.span
-      className={[styles.questCardSurface, !unknown && rarity === "special" && styles.specialCard, className].filter(Boolean).join(" ")}
+      className={[styles.questCardSurface, special && styles.specialCard, className].filter(Boolean).join(" ")}
       data-rarity={unknown ? undefined : rarity}
       data-completed={completed || undefined}
-      data-session-alternative={sessionAlternative || undefined}
+      data-foil-reveal={(special && foilReveal) || undefined}
       data-unknown={unknown || undefined}
       style={style}
     >
-      <span className={styles.cardShimmer} aria-hidden="true">
-        {!unknown && rarity === "special" && (
-          <>
-            <span className={styles.foilCorner} data-foil-corner="top-left" />
-            <span className={styles.foilCorner} data-foil-corner="top-right" />
-            <span className={styles.foilCorner} data-foil-corner="bottom-right" />
-            <span className={styles.foilCorner} data-foil-corner="bottom-left" />
-          </>
-        )}
-      </span>
-      {!unknown && rarity === "special" && (
-        <span className={styles.foilSparkles} aria-hidden="true">
-          {FOIL_SPARKLES.map(([x, y, size], index) => (
+      {special ? (
+        <span className={styles.foilPlane} aria-hidden="true">
+          {/* Invisible reference points track the perspective of the foil. */}
+          <span className={styles.foilProbe} data-foil-corner="top-left" />
+          <span className={styles.foilProbe} data-foil-corner="top-right" />
+          <span className={styles.foilProbe} data-foil-corner="bottom-right" />
+          <span className={styles.foilProbe} data-foil-corner="bottom-left" />
+          <span className={styles.foilPatch}>
+            <span className={styles.foilFlash} />
             <span
-              className={styles.foilSparkle}
-              key={index}
-              style={{
-                left: `${x}%`,
-                top: `${y}%`,
-                "--sparkle-size": `${size}cqw`,
-                "--sparkle-delay": `${-index * 0.47}s`,
-              } as CSSProperties}
+              className={styles.foilIdleGlint}
+              style={{ "--foil-idle-period": idleFoilPeriod(`${game?.id ?? ""}:${name}`) } as CSSProperties}
             />
-          ))}
+          </span>
         </span>
+      ) : (
+        <span className={styles.cardShimmer} aria-hidden="true" />
       )}
       <QuestCardFront
         experience={experience}
         favorite={favorite}
         favoriteInteraction={favoriteInteraction}
         unknown={unknown}
+        special={special}
         repeatability={repeatability}
-        sessionAlternative={sessionAlternative}
         bestTimeMs={bestTimeMs}
         game={game}
         type={type}

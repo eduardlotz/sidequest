@@ -392,8 +392,7 @@ export const GamesFalloutQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["rpg", "shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["rpg", "shooter", "adventure"]
   },
   {
     "id": "fallout-fo4-vegetable-adhesive",
@@ -642,6 +641,7 @@ export const GamesFalloutQuests = defineQuests([
   },
   {
     "id": "fallout-fo4-core-pickpocket",
+    "rarity": "special",
     "moodIds": ["challenge", "focused"],
     "type": "challenge",
     "tags": ["stealth", "three-attempts"],
@@ -883,8 +883,7 @@ export const GamesFalloutQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["rpg", "shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["rpg", "shooter", "adventure"]
   },
   {
     "id": "fallout-fo4-vault-soda-counter",
@@ -1624,6 +1623,7 @@ export const GamesFalloutQuests = defineQuests([
   },
   {
     "id": "fallout-fo76-treasure-map-ground",
+    "rarity": "special",
     "moodIds": ["explore", "focused"],
     "type": "objective",
     "tags": ["collectibles"],
@@ -1673,6 +1673,7 @@ export const GamesFalloutQuests = defineQuests([
   },
   {
     "id": "fallout-fo76-free-range-shepherd",
+    "rarity": "special",
     "moodIds": ["restless", "focused"],
     "type": "objective",
     "tags": ["animals", "support"],
@@ -1769,8 +1770,7 @@ export const GamesFalloutQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["rpg", "shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["rpg", "shooter", "adventure"]
   },
   {
     "id": "fallout-fo76-shelter-workshop-corner",
@@ -1868,8 +1868,7 @@ export const GamesFalloutQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["rpg", "shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["rpg", "shooter", "adventure"]
   },
   {
     "id": "fallout-fo76-treasury-notes-bullion",
@@ -2314,6 +2313,7 @@ export const GamesFalloutQuests = defineQuests([
   },
   {
     "id": "fallout-fo4-freedom-trail",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "tags": ["story"],

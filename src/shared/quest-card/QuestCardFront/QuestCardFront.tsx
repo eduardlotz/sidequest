@@ -1,4 +1,3 @@
-import { ShuffleIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import type { QuestTypeId } from "../../../data/questTraits";
 import styles from "../QuestCard/QuestCard.module.css";
@@ -15,8 +14,8 @@ type Props = {
   favorite?: boolean;
   favoriteInteraction?: boolean;
   unknown?: boolean;
+  special?: boolean;
   repeatability?: QuestRepeatability;
-  sessionAlternative?: boolean;
   bestTimeMs?: number | null;
   game: GameReference | null;
   type: QuestTypeId;
@@ -35,8 +34,8 @@ export function QuestCardFront({
   favorite = false,
   favoriteInteraction = false,
   unknown = false,
+  special = false,
   repeatability,
-  sessionAlternative,
   bestTimeMs,
   game,
   type,
@@ -78,15 +77,12 @@ export function QuestCardFront({
             minimumDurationMinutes={minimumDurationMinutes}
             durationPresentation={durationPresentation}
             moodTitle={moodTitle}
+            special={special}
             suggestedDurationMinutes={suggestedDurationMinutes}
             maximumDurationMinutes={maximumDurationMinutes}
           />
         )}
         <span className={styles.questCardFrontCopy}>
-          {sessionAlternative && <span className={styles.suggestionBadge}>
-            <ShuffleIcon aria-hidden weight="bold" />
-            <span>{t("ui.session.randomAlternative")}</span>
-          </span>}
           <strong className={styles.questCardFrontName}>
             {unknown ? t("ui.gallery.unknown") : name}
           </strong>

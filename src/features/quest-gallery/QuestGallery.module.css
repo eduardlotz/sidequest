@@ -1,33 +1,39 @@
 .gallery {
+  --gallery-header-top: 32px;
+  --gallery-gutter: 32px;
+  --gallery-deck-top: 120px;
+  --gallery-card-offset: max(
+    10px,
+    (var(--app-height) - var(--gallery-deck-top) - var(--gallery-close-space) - var(--gallery-card-width) / var(--quest-card-aspect-ratio)) / 2
+  );
+  --gallery-info-top: calc(var(--gallery-deck-top) + var(--gallery-card-offset) + 10px);
   position: relative;
   height: var(--app-height);
-  padding-top: 108px;
+
+  @media (--mobile) {
+    --gallery-header-top: 18px;
+    --gallery-gutter: 18px;
+    --gallery-deck-top: 104px;
+  }
 }
 
 .header {
   position: absolute;
-  top: 92px;
-  right: 32px;
-  left: 32px;
+  top: var(--gallery-header-top);
+  inset-inline: var(--gallery-gutter);
   z-index: 55;
   display: flex;
   align-items: center;
   flex-direction: column;
   justify-content: center;
   gap: 8px;
-
-  @media (--mobile) {
-    left: 18px;
-    top: 72px;
-    right: 18px;
-  }
 }
 .filters {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(100%, 520px);
-  gap: 12px;
+  width: min(100%, 420px);
+  gap: 8px;
 }
 .results {
   display: flex;
@@ -54,7 +60,7 @@
   --button-gap: 8px;
 }
 .search {
-  width: 200px;
+  flex: 1 1 0;
   min-width: 0;
   cursor: text;
 }
@@ -85,23 +91,19 @@
 }
 .viewport {
   position: absolute;
-  top: 200px;
+  top: var(--gallery-deck-top);
   bottom: 0;
   width: 100%;
   overflow-x: clip;
   touch-action: none;
   cursor: grab;
-
-  @media (--mobile) {
-    top: 172px;
-  }
 }
 .viewport:active {
   cursor: grabbing;
 }
 .card {
   position: absolute;
-  top: 18px;
+  top: var(--gallery-card-offset);
   left: 0;
 
   --quest-card-brand-opacity: 0.15;
@@ -119,11 +121,16 @@
 .cardSurface {
   transform-style: preserve-3d;
 }
-.card[data-uncompleted] {
-  --quest-card-content-opacity: 0.6;
+.card .questSurface {
+  --quest-card-content-opacity: 1;
 }
-.card[data-blacklisted] {
-  --quest-card-content-opacity: 0.35;
+.card[data-completed]:not([data-focused], :has(:focus-visible)) .questSurface {
+  --quest-card-content-opacity: 0.72;
+}
+@media (--hover) {
+  .card[data-completed]:hover .questSurface {
+    --quest-card-content-opacity: 1;
+  }
 }
 .hiddenMarker {
   position: absolute;
@@ -155,10 +162,14 @@
 }
 .infoPanel {
   position: absolute;
-  top: 245px;
+  top: var(--gallery-info-top);
   left: calc(50% + 130px);
   width: min(320px, calc(50% - 154px));
+  max-height: calc(var(--app-height) - var(--gallery-info-top) - 24px);
   z-index: 60;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
 }
 .info {
   display: grid;
@@ -167,28 +178,23 @@
 }
 .actions {
   display: flex;
-  width: 100%;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
 }
-.actions > button:last-child {
-  flex: 1;
+.infoData {
+  display: grid;
+  width: 100%;
+  padding: 8px 16px 16px;
+  border-radius: 20px;
+  background: var(--color-surface);
 }
 .statusData {
   display: flex;
-  width: 100%;
-  min-height: 164px;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 12px 20px 16px;
-  border-radius: 18px;
-  background: var(--color-surface);
-}
-.statusIllustration {
-  width: 80px;
-  height: 80px;
-  opacity: 0.35;
+  gap: 10px;
+  padding: 8px 0 12px;
 }
 .statusData p {
   max-width: 215px;
@@ -202,11 +208,8 @@
 
 .metrics {
   display: grid;
-  width: 100%;
   margin: 0;
-  padding: 8px 16px;
-  border-radius: 20px;
-  background: var(--color-surface);
+  padding-bottom: 8px;
 }
 .metrics > div {
   display: flex;
@@ -227,9 +230,19 @@
   text-align: right;
   font-weight: 600;
 }
-.metrics [data-coin-icon] {
-  width: 16px;
-  height: 16px;
+.trophy {
+  display: grid;
+  place-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgb(var(--color-text-rgb) / 0.08);
+}
+.trophyCoin {
+  display: inline-flex;
+  font-size: 88px;
+  filter: drop-shadow(0 4px 6px rgb(34 23 10 / 0.2));
+}
+.trophyCoin[data-unearned] {
+  filter: none;
 }
 .empty {
   display: flex;
@@ -256,27 +269,17 @@
   overscroll-behavior: contain;
   padding-top: 16px;
 }
-.mobileInfo .metrics {
+.mobileInfo .infoData {
   background: var(--color-surface-soft);
-}
-
-@media (--mobile) {
-  .card {
-    top: 10px;
-  }
-
-  .search {
-    flex: 1 1 0;
-  }
 }
 
 .collectibleCoin {
   position: absolute;
   z-index: 3;
-  inset: auto 16px 16px auto;
+  inset: auto auto 16px 16px;
   display: inline-flex;
-  font-size: clamp(24px, 11cqw, 38px);
-  transform: rotate(12deg);
+  font-size: 22cqw;
+  transform: rotate(-12deg);
   filter: drop-shadow(0 3px 4px rgb(34 23 10 / 0.28));
   pointer-events: none;
 }

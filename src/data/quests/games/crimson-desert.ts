@@ -1068,6 +1068,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
   },
   {
     "id": "crimson-desert-ore-force-current",
+    "rarity": "special",
     "moodIds": ["curious", "focused"],
     "type": "experiment",
     "tags": ["abilities", "crafting"],

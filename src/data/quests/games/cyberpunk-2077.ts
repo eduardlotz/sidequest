@@ -690,6 +690,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
   },
   {
     "id": "cyberpunk-2077-pacifica-coaster-repair",
+    "rarity": "special",
     "moodIds": ["curious", "explore"],
     "type": "objective",
     "tags": ["traversal"],

@@ -339,6 +339,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
   },
   {
     "id": "red-dead-redemption-rdr1-nightwatch-dog",
+    "rarity": "special",
     "moodIds": ["focused", "progress"],
     "type": "objective",
     "tags": ["on-foot"],
@@ -2271,6 +2272,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
   },
   {
     "id": "red-dead-redemption-rdr1-treasure-sketch",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "tags": ["exploration"],
@@ -2558,6 +2560,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
   },
   {
     "id": "red-dead-redemption-rdr2-arthur-journal",
+    "rarity": "special",
     "moodIds": ["curious"],
     "type": "objective",
     "tags": ["story"],

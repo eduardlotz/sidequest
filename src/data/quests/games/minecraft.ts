@@ -169,8 +169,7 @@ export const GamesMinecraftQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["survival", "sandbox"],
-    "rarity": "special"
+    "gameGenreIds": ["survival", "sandbox"]
   },
   {
     "id": "minecraft-note-block-doorbell",
@@ -188,13 +187,13 @@ export const GamesMinecraftQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Someone's Home",
-        "objective": "In **Minecraft**, build a three-note doorbell at your entrance using a button, note blocks and repeaters. Try two rhythms, keep your favorite, and **play the whole tune with one press from outside**.",
-        "gameObjective": "In **Minecraft**, build a three-note doorbell at your entrance using a button, note blocks and repeaters. Try two rhythms, keep your favorite, and **play the whole tune with one press from outside**."
+        "objective": "Build a three-note doorbell with a button, note blocks, and repeaters. Try two rhythms and keep your favorite. **Play the whole tune with one press from outside.**",
+        "gameObjective": "Build a three-note doorbell with a button, note blocks, and repeaters. Try two rhythms and keep your favorite. **Play the whole tune with one press from outside.**"
       },
       "de": {
         "name": "Jemand zu Hause",
-        "objective": "Bau in **Minecraft** mit Knopf, Notenblöcken und Verstärkern eine Dreiton-Klingel an deiner Eingangstür. Probiere zwei Rhythmen, behalte deinen Favoriten und **spiele die ganze Melodie mit einem Druck von draußen**.",
-        "gameObjective": "Bau in **Minecraft** mit Knopf, Notenblöcken und Verstärkern eine Dreiton-Klingel an deiner Eingangstür. Probiere zwei Rhythmen, behalte deinen Favoriten und **spiele die ganze Melodie mit einem Druck von draußen**."
+        "objective": "Bau aus einem Knopf, Notenblöcken und Verstärkern eine Klingel mit drei Tönen. Probier zwei Rhythmen und behalt den besseren. **Spiel die ganze Melodie von draußen mit einem Knopfdruck ab.**",
+        "gameObjective": "Bau aus einem Knopf, Notenblöcken und Verstärkern eine Klingel mit drei Tönen. Probier zwei Rhythmen und behalt den besseren. **Spiel die ganze Melodie von draußen mit einem Knopfdruck ab.**"
       }
     },
     "experience": {
@@ -900,8 +899,7 @@ export const GamesMinecraftQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["sandbox", "survival"],
-    "rarity": "special"
+    "gameGenreIds": ["sandbox", "survival"]
   },
   {
     "id": "minecraft-snow-golem-workshop",

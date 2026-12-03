@@ -31,9 +31,48 @@ export function refreshActiveQuestTiming(snapshot: QuestSnapshot | undefined): Q
   };
 }
 
-export function historicalQuest(id: string) { return ARCHIVED_QUESTS[id]; }
+/** Older snapshots can predate play contexts. Keep their saved copy and timing. */
+function normalizeSnapshotExperience(snapshot: QuestSnapshot, game?: GameReference | null): QuestSnapshot {
+  const { definition } = snapshot;
+  const saved = definition.experience;
+  if (saved && Array.isArray(saved.contexts) && Array.isArray(saved.activities)
+    && Array.isArray(saved.rules) && Array.isArray(saved.prerequisites)) return snapshot;
 
-export function sanitizeSnapshot(value: unknown, id: string): QuestSnapshot | undefined {
+  const live = QUESTS_BY_ID[definition.id];
+  const experience = live?.experience ?? {
+    family: definition.id,
+    finish: definition.type === "inspiration" ? "open" as const : "outcome" as const,
+    activities: [],
+    rules: [],
+    prerequisites: [],
+    // Retired quests may have no reliable context. Don't invent one.
+    contexts: [],
+  };
+  return {
+    ...snapshot,
+    definition: {
+      ...definition,
+      experience: live && game?.source === "curated" && !definition.curated
+        ? {
+            ...experience,
+            contexts: flexibleGameContexts(game.id, definition.id,
+              game.installmentId ? [game.installmentId] : game.installmentIds ?? []),
+          }
+        : experience,
+    },
+  };
+}
+
+export function historicalQuest(id: string, game?: GameReference | null): QuestSnapshot | undefined {
+  const snapshot = ARCHIVED_QUESTS[id];
+  return snapshot ? normalizeSnapshotExperience(snapshot, game) : undefined;
+}
+
+export function sanitizeSnapshot(
+  value: unknown,
+  id: string,
+  game?: GameReference | null,
+): QuestSnapshot | undefined {
   if (!value || typeof value !== "object") return undefined;
   const candidate = value as Partial<QuestSnapshot>;
   const definition = candidate.definition;
@@ -43,5 +82,5 @@ export function sanitizeSnapshot(value: unknown, id: string): QuestSnapshot | un
     || !candidate.translations?.en?.objective || !candidate.translations?.de?.objective
     || !candidate.translations.en.name || !candidate.translations.de.name
     || !["inspiration", "objective", "experiment", "creation", "challenge", "countdown", "speedrun"].includes(definition.type)) return undefined;
-  return candidate as QuestSnapshot;
+  return normalizeSnapshotExperience(candidate as QuestSnapshot, game);
 }

@@ -1,3 +1,7 @@
+.deck[data-quick-scan] {
+  --quest-card-details-display: none;
+}
+
 .deck {
   position: relative;
   z-index: 4;
@@ -121,6 +125,34 @@
   position: absolute;
   display: block;
   inset: 0;
+}
+
+.directionLabel {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 8px);
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+.directionLabel svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
 }
 
 @media (--hover) {

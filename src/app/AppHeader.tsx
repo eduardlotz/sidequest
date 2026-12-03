@@ -1,4 +1,4 @@
-import { animate, motion } from "motion/react";
+import { AnimatePresence, animate, motion } from "motion/react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
@@ -9,6 +9,7 @@ import { ProfileDrawer } from "../features/profile/components/ProfileDrawer/Prof
 import { useQuestStore } from "../stores/useQuestStore";
 import { NAV_ENTRY_SPRING } from "../shared/motion/transitions";
 import { CoinIcon } from "../shared/ui/Icons/Icons";
+import coinStyles from "../shared/quest-card/QuestCoin/QuestCoin.module.css";
 import { SolidButton } from "../shared/ui/SolidButton/SolidButton";
 import {
   ResponsiveDrawer,
@@ -16,16 +17,16 @@ import {
 } from "../shared/ui/ResponsiveDrawer/ResponsiveDrawer";
 import styles from "./AppHeader.module.css";
 import { AboutPanel } from "./AboutPanel";
-import type { CoinImpact } from "../features/active-quest/components/FlyingCoin/FlyingCoin";
+import type { CoinReward } from "../features/active-quest/components/FlyingCoin/FlyingCoin";
 import type { ThemeChoice } from "../lib/theme";
 import { BookBookmarkIcon, InfoIcon } from "@phosphor-icons/react";
 import { FullscreenDialog } from "../shared/ui/FullscreenDialog/FullscreenDialog";
 
 type Props = {
-  coinImpact: CoinImpact | null;
+  coinReward: CoinReward | null;
   displayedCoins: number;
+  showCoinCounter: boolean;
   profileTriggerRef: RefObject<HTMLButtonElement | null>;
-  coinPulse: number;
   reduceMotion: boolean;
   setup: boolean;
   themeChoice: ThemeChoice;
@@ -34,10 +35,10 @@ type Props = {
 };
 
 export function AppHeader({
-  coinImpact,
+  coinReward,
   displayedCoins,
+  showCoinCounter,
   profileTriggerRef,
-  coinPulse,
   reduceMotion,
   setup,
   themeChoice,
@@ -61,10 +62,11 @@ export function AppHeader({
   const [brandRotation, setBrandRotation] = useState(0);
   const totalCoinsCollected = stats.totalCoinsCollected;
   const formattedPoints = formatScore(displayedCoins, language);
+  const coinImpact = coinReward?.impact;
 
   useEffect(() => {
     const trigger = profileTriggerRef.current;
-    if (!trigger || !coinImpact || coinPulse === 0 || reduceMotion) return;
+    if (!trigger || !coinImpact || reduceMotion) return;
     const controls = animate(
       trigger,
       { rotate: 0, x: 0, y: 0 },
@@ -78,7 +80,7 @@ export function AppHeader({
       },
     );
     return () => controls.stop();
-  }, [coinImpact, coinPulse, profileTriggerRef, reduceMotion]);
+  }, [coinImpact, profileTriggerRef, reduceMotion]);
 
   return (
     <>
@@ -153,19 +155,59 @@ export function AppHeader({
                   })}
                 >
                   <span>{t("ui.nav.profile")}</span>
-                  <motion.span
-                    className={styles.coinTriggerIconImpact}
-                    key={coinPulse}
-                    initial={false}
-                    animate={coinPulse && !reduceMotion ? {
-                      rotate: [0, -11, 8, -4, 0],
-                      scale: [1, 1.26, 0.92, 1.08, 1],
-                    } : { rotate: 0, scale: 1 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.48 }}
-                  >
-                    <CoinIcon data-profile-coin />
-                    <strong className={styles.coinTriggerCount} aria-hidden="true">{formattedPoints}</strong>
-                  </motion.span>
+                  <span className={styles.coinTriggerIcon}>
+                    <motion.span
+                      className={styles.coinTriggerIconImpact}
+                      initial={false}
+                      animate={coinImpact && !reduceMotion ? {
+                        rotate: [0, -11, 8, -4, 0],
+                        scale: [1, 1.26, 0.92, 1.08, 1],
+                      } : { rotate: 0, scale: 1 }}
+                      transition={{ duration: coinImpact && !reduceMotion ? 0.48 : 0 }}
+                    >
+                      <CoinIcon data-profile-coin />
+                      {coinReward && !reduceMotion && (
+                        <span
+                          className={`${styles.coinTriggerFlash} ${coinStyles.rewardPalette}`}
+                          data-coin-variant={coinReward.variant}
+                          data-rarity={coinReward.rarity}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </motion.span>
+                    <AnimatePresence>
+                      {showCoinCounter && (
+                        <motion.span
+                          className={styles.coinTriggerBadge}
+                          aria-hidden="true"
+                          initial={reduceMotion ? false : { opacity: 0, scale: 0.35, y: 5 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={reduceMotion ? { opacity: 0 } : {
+                            opacity: [1, 1, 0],
+                            scale: [1, 1.18, 0.28],
+                            y: [0, -3, 5],
+                            transition: { duration: 0.24, times: [0, 0.3, 1], ease: ["easeOut", "easeIn"] },
+                          }}
+                          transition={reduceMotion ? { duration: 0 } : {
+                            type: "spring", duration: 0.38, bounce: 0.5,
+                            opacity: { duration: 0.13 },
+                          }}
+                        >
+                          <motion.strong
+                            className={styles.coinTriggerCount}
+                            initial={false}
+                            animate={coinImpact && !reduceMotion ? {
+                              scale: [1, 1.3, 0.93, 1],
+                              y: [0, -3, 1, 0],
+                            } : { scale: 1, y: 0 }}
+                            transition={{ duration: coinImpact && !reduceMotion ? 0.32 : 0 }}
+                          >
+                            {formattedPoints}
+                          </motion.strong>
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
                 </SolidButton>
               }
             >

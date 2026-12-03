@@ -291,6 +291,7 @@ export const GamesStardewValleyQuests = defineQuests([
   },
   {
     "id": "stardew-valley-mill-to-kitchen",
+    "rarity": "special",
     "moodIds": ["progress", "relax"],
     "type": "objective",
     "tags": ["cooking", "farming"],
@@ -303,14 +304,14 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "From Mill to Pan",
-        "objective": "In **Stardew Valley**, with a mill, kitchen and a known recipe using flour, put stored wheat in the mill. Sleep, collect the flour, and **cook that recipe with it**. Have the other ingredients ready.",
-        "gameObjective": "In **Stardew Valley**, with a mill, kitchen and a known recipe using flour, put stored wheat in the mill. Sleep, collect the flour, and **cook that recipe with it**. Have the other ingredients ready."
+        "name": "Flour for Tomorrow",
+        "objective": "Put wheat in the mill before bed and pick up the flour the next morning. In your kitchen, use it to make breakfast with what you already have. **Eat before you get to work.**",
+        "gameObjective": "Put wheat in the mill before bed and pick up the flour the next morning. In your kitchen, use it to make breakfast with what you already have. **Eat before you get to work.**"
       },
       "de": {
-        "name": "Mehl für die Pfanne",
-        "objective": "**Stardew Valley**: Gib mit vorhandener Mühle und Küche gelagerten Weizen in die Mühle. Schlaf, hol das Mehl ab und **koch damit ein bekanntes Rezept, das Mehl braucht**. Halte die übrigen Zutaten bereit.",
-        "gameObjective": "**Stardew Valley**: Gib mit vorhandener Mühle und Küche gelagerten Weizen in die Mühle. Schlaf, hol das Mehl ab und **koch damit ein bekanntes Rezept, das Mehl braucht**. Halte die übrigen Zutaten bereit."
+        "name": "Mehl für morgen",
+        "objective": "Gib vor dem Schlafengehen Weizen in die Mühle und hol das Mehl am nächsten Morgen ab. Koch dir damit in deiner Küche ein Frühstück aus Zutaten, die du schon hast. **Iss erst mal, bevor du dich an die Arbeit machst.**",
+        "gameObjective": "Gib vor dem Schlafengehen Weizen in die Mühle und hol das Mehl am nächsten Morgen ab. Koch dir damit in deiner Küche ein Frühstück aus Zutaten, die du schon hast. **Iss erst mal, bevor du dich an die Arbeit machst.**"
       }
     },
     "experience": {
@@ -934,13 +935,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Before You Leave",
-        "objective": "In **Stardew Valley**, on a dry morning with a pet and an empty water bowl, **pet your animal and fill its bowl** before leaving the farm.",
-        "gameObjective": "In **Stardew Valley**, on a dry morning with a pet and an empty water bowl, **pet your animal and fill its bowl** before leaving the farm."
+        "objective": "On a dry morning, **pet your animal and fill its empty water bowl** before you leave the farm.",
+        "gameObjective": "On a dry morning, **pet your animal and fill its empty water bowl** before you leave the farm."
       },
       "de": {
         "name": "Der volle Wassernapf",
-        "objective": "**Stardew Valley**: **Streichle an einem trockenen Morgen dein Haustier und fülle seinen leeren Wassernapf**, bevor du den Hof verlässt.",
-        "gameObjective": "**Stardew Valley**: **Streichle an einem trockenen Morgen dein Haustier und fülle seinen leeren Wassernapf**, bevor du den Hof verlässt."
+        "objective": "Wenn’s morgens trocken ist, **streichle dein Haustier und füll seinen leeren Wassernapf**, bevor du vom Hof gehst.",
+        "gameObjective": "Wenn’s morgens trocken ist, **streichle dein Haustier und füll seinen leeren Wassernapf**, bevor du vom Hof gehst."
       }
     },
     "experience": {

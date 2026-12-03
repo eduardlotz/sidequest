@@ -18,6 +18,7 @@
 .navActionSlot,
 .navActionGroup,
 .profileTriggerImpact,
+.coinTriggerIcon,
 .coinTriggerIconImpact {
   display: flex;
 
@@ -80,6 +81,7 @@
   padding-inline-end: 14px;
 }
 
+.coinTriggerIcon,
 .coinTriggerIconImpact {
   position: relative;
   flex: none;
@@ -91,9 +93,29 @@
   height: 22px;
 }
 
-.coinTriggerCount {
+.coinTriggerFlash {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--reward-light), var(--reward-main) 48%, var(--reward-accent));
+  box-shadow: -2px -1px 9px var(--reward-main), 2px 1px 9px var(--reward-accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: coinTriggerFlash 420ms ease-out;
+}
+
+@keyframes coinTriggerFlash {
+  0% { opacity: 0.86; scale: 0.85; }
+  100% { opacity: 0; scale: 1.45; }
+}
+
+.coinTriggerBadge {
   position: absolute;
   inset: -4px -7px auto auto;
+  pointer-events: none;
+}
+
+.coinTriggerCount {
   display: grid;
   min-width: 15px;
   min-height: 15px;
