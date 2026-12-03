@@ -17,7 +17,7 @@ export const NostalgicQuests = defineQuests([
       "de": {
         "name": "Spielstand von früher",
         "objective": "Starte **ein Lieblingsspiel aus deiner Kindheit**. Besuche das Level oder den Ort, der dir zuerst einfällt, und **spiele wie damals**. Fortschritt kann warten.",
-        "gameObjective": "Wenn **{{game}}** ein Liebling deiner Kindheit war, **besuch dein erstes erinnertes Level oder einen Ort von früher und spiel wie damals**."
+        "gameObjective": "Wenn **{{game}}** eins deiner Lieblingsspiele als Kind war, **kehr zu dem Level oder Ort zurück, der dir zuerst einfällt, und spiel wie damals**. Fortschritt kann warten."
       }
     },
     "experience": {
@@ -106,8 +106,8 @@ export const NostalgicQuests = defineQuests([
       },
       "de": {
         "name": "Wieder am selben Ort",
-        "objective": "Such **einen alten Screenshot aus einem Spiel, das du noch starten kannst**. Geh an denselben Ort und stell den Blickwinkel nach. **Mach ein neues Bild aus derselben Perspektive**.",
-        "gameObjective": "Nimm einen alten Screenshot aus **{{game}}** als Vorlage. Geh an denselben Ort und stell den Blickwinkel nach. **Speichere ein neues Bild aus derselben Perspektive**."
+        "objective": "Such **einen alten Screenshot aus einem Spiel, das du noch starten kannst**. Geh an denselben Ort, stell den Blickwinkel nach und **speicher einen neuen Screenshot zum Vergleich**.",
+        "gameObjective": "Nimm einen alten Screenshot aus **{{game}}** als Vorlage. Geh an denselben Ort, stell den Blickwinkel nach und **speicher einen neuen Screenshot zum Vergleich**."
       }
     },
     "experience": {
@@ -153,7 +153,7 @@ export const NostalgicQuests = defineQuests([
       "en": {
         "name": "The Old Route",
         "objective": "Open **an older racing game**. Take a car you used to drive to a familiar track and **finish one race**. Your placing does not matter.",
-        "gameObjective": "In **{{game}}**, take a car you used to drive onto a familiar track and **finish one full race**. Placement is optional."
+        "gameObjective": "Take a car you used to drive onto a familiar track in **{{game}}**. **Finish one full race.** Your placing doesn’t matter."
       },
       "de": {
         "name": "Die alte Strecke",
@@ -409,8 +409,8 @@ export const NostalgicQuests = defineQuests([
       },
       "de": {
         "name": "Dein Angelplatz",
-        "objective": "Starte ein **Spiel mit Angeln**. Kehre zu deinem vertrauten Angelplatz zurück und **wirf mit deiner üblichen Angel und deinem Köder aus**. Du musst keine bestimmte Fischart fangen.",
-        "gameObjective": "Starte **{{game}}**. Kehre zu deinem vertrauten Angelplatz zurück und **wirf mit deiner üblichen Angel und deinem Köder aus**. Du musst keine bestimmte Fischart fangen."
+        "objective": "Such dir ein **Spiel, in dem du angeln kannst**, und geh an einen Angelplatz, den du noch von früher kennst. Nimm deine übliche Angel und den Köder, den du sonst nimmst, und schau, was anbeißt.",
+        "gameObjective": "Geh in **{{game}}** an einen Angelplatz, den du noch von früher kennst. Nimm deine übliche Angel und den Köder, den du sonst nimmst, und schau, was anbeißt."
       }
     },
     "customGameCompatibility": {
@@ -455,8 +455,8 @@ export const NostalgicQuests = defineQuests([
       },
       "de": {
         "name": "Die alte Gegend",
-        "objective": "Starte ein **Spiel mit freien Autofahrten**. Fahre mit einem Lieblingsfahrzeug von früher in eine vertraute Gegend. **Fahr noch einmal deine Wege von damals** und folge bekannten Abzweigungen.",
-        "gameObjective": "Starte **{{game}}**. Fahre mit einem Lieblingsfahrzeug von früher in eine vertraute Gegend. **Fahr noch einmal deine Wege von damals** und folge bekannten Abzweigungen."
+        "objective": "Such dir ein **Spiel, in dem du frei herumfahren kannst**. Nimm ein Lieblingsfahrzeug von früher und fahr damit durch ein vertrautes Viertel oder über eine Straße, die du noch gut kennst.",
+        "gameObjective": "Hol in **{{game}}** ein Lieblingsfahrzeug von früher raus und fahr damit durch ein vertrautes Viertel oder über eine Straße, die du noch gut kennst."
       }
     },
     "customGameCompatibility": {
@@ -501,8 +501,8 @@ export const NostalgicQuests = defineQuests([
       },
       "de": {
         "name": "Ein vertrauter Ort",
-        "objective": "Starte ein **Spiel mit Fotomodus**. Kehre an einen Ort aus einem früheren Spielabschnitt zurück. **Fotografiere dein einprägsamstes Detail** und speichere das Bild.",
-        "gameObjective": "Starte **{{game}}**. Kehre an einen Ort aus einem früheren Spielabschnitt zurück. **Fotografiere dein einprägsamstes Detail** und speichere das Bild."
+        "objective": "Such dir **ein Spiel mit Fotomodus** und kehr an einen Ort zurück, den du von früher kennst. **Fotografier das Detail, das dir am besten im Kopf geblieben ist, und speicher das Bild.**",
+        "gameObjective": "Kehr in **{{game}}** an einen Ort zurück, den du von früher kennst. **Fotografier im Fotomodus das Detail, das dir am besten im Kopf geblieben ist, und speicher das Bild.**"
       }
     },
     "customGameCompatibility": {
@@ -663,13 +663,13 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "That Fast Route",
-        "objective": "Open a **game with a familiar time-trial route**. Return to an unlocked route you once practiced often. **Let your remembered shortcuts and timing come back in motion**, without needing to beat the old record.",
-        "gameObjective": "In **{{game}}**: Return to an unlocked route you once practiced often. **Let your remembered shortcuts and timing come back in motion**, without needing to beat the old record."
+        "objective": "Open a **game with a time trial you used to practice**. Pick an unlocked route you know well and **try the shortcuts and timing you remember**. Your old record can stand.",
+        "gameObjective": "Pick an unlocked time trial in **{{game}}** that you used to practice and **try the shortcuts and timing you remember**. Your old record can stand."
       },
       "de": {
         "name": "Die schnelle Strecke",
-        "objective": "Starte ein **Spiel mit einer vertrauten Zeitstrecke**. Kehre zu einer freigeschalteten Strecke zurück, die du früher oft geübt hast. **Lass dir Abkürzungen und Timing beim Spielen wieder einfallen**, ohne den alten Rekord schlagen zu müssen.",
-        "gameObjective": "In **{{game}}**: Kehre zu einer freigeschalteten Strecke zurück, die du früher oft geübt hast. **Lass dir Abkürzungen und Timing beim Spielen wieder einfallen**, ohne den alten Rekord schlagen zu müssen."
+        "objective": "Such dir ein **Spiel mit einem Zeitrennen, das du früher oft geübt hast**. Nimm eine freigeschaltete Strecke von damals und **probier die Abkürzungen und das Timing aus, an die du dich erinnerst**. Dein alter Rekord darf stehen bleiben.",
+        "gameObjective": "Nimm in **{{game}}** ein freigeschaltetes Zeitrennen, das du früher oft geübt hast. **Probier die Abkürzungen und das Timing aus, an die du dich erinnerst.** Dein alter Rekord darf stehen bleiben."
       }
     },
     "customGameCompatibility": {
@@ -708,8 +708,8 @@ export const NostalgicQuests = defineQuests([
       },
       "de": {
         "name": "Dein Song von damals",
-        "objective": "Starte ein **Rhythmusspiel mit einem Song von früher**. Wähle einen freigeschalteten Song, den du früher immer wieder gespielt hast. **Beende ihn einmal auf deinem heutigen Schwierigkeitsgrad**, ohne einen alten Punktestand erreichen zu müssen.",
-        "gameObjective": "In **{{game}}**: Wähle einen freigeschalteten Song, den du früher immer wieder gespielt hast. **Beende ihn einmal auf deinem heutigen Schwierigkeitsgrad**, ohne einen alten Punktestand erreichen zu müssen."
+        "objective": "Such dir ein **Rhythmusspiel mit einem freigeschalteten Song, den du früher oft gespielt hast**. **Spiel ihn einmal auf deiner heutigen Schwierigkeit zu Ende.** Du musst deine alte Punktzahl nicht erreichen.",
+        "gameObjective": "Wähl in **{{game}}** einen freigeschalteten Song, den du früher oft gespielt hast. **Spiel ihn einmal auf deiner heutigen Schwierigkeit zu Ende.** Du musst deine alte Punktzahl nicht erreichen."
       }
     },
     "customGameCompatibility": {
@@ -789,8 +789,8 @@ export const NostalgicQuests = defineQuests([
       },
       "de": {
         "name": "Familienerinnerung",
-        "objective": "Starte ein Spiel mit Verbindung zu einem Familienmitglied oder deinem früheren Zuhause. **Kehre zu dem Modus oder Ort zurück**, den du mit der Person verbindest. Schau, woran dich die Geräusche und vertrauten Abläufe erinnern.",
-        "gameObjective": "Wenn {{game}} dich an ein Familienmitglied oder dein früheres Zuhause erinnert, **kehr zu dem Modus oder Ort von damals zurück**. Schau, was die Geräusche und vertrauten Abläufe wieder wachrufen."
+        "objective": "Such dir ein Spiel, das dich an jemanden aus deiner Familie oder an dein Zuhause von früher erinnert. **Kehr zu dem Modus oder Ort von damals zurück.** Schau, was dir bei den vertrauten Geräuschen und Abläufen wieder einfällt.",
+        "gameObjective": "Wenn {{game}} dich an jemanden aus deiner Familie oder an dein Zuhause von früher erinnert, **kehr zu dem Modus oder Ort von damals zurück**. Schau, was dir bei den vertrauten Geräuschen und Abläufen wieder einfällt."
       }
     },
     "experience": {
@@ -982,13 +982,13 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Soundtrack Place",
-        "objective": "Open a game area remembered for its music. Return to that place and **spend time moving through it with the game audio clear**. No objective needs to interrupt the music.",
-        "gameObjective": "Open {{game}}. Return to that place and **spend time moving through it with the game audio clear**. No objective needs to interrupt the music."
+        "objective": "Pick a place you remember for its music. Go back there, make sure you can hear the game audio, and **wander around with the soundtrack on**. The next objective can wait.",
+        "gameObjective": "Head back to a place in {{game}} you remember for its music. Make sure you can hear the game audio and **wander around with the soundtrack on**. The next objective can wait."
       },
       "de": {
         "name": "Ort aus dem Soundtrack",
-        "objective": "Starte einen Spielort, dessen Musik dir im Kopf geblieben ist. Kehre an den Ort zurück und **hör dir die Musik dort in Ruhe an**, während du umhergehst. Du musst kein Ziel verfolgen.",
-        "gameObjective": "Starte {{game}}. Kehre an den Ort zurück und **hör dir die Musik dort in Ruhe an**, während du umhergehst. Du musst kein Ziel verfolgen."
+        "objective": "Denk an einen Ort im Spiel, dessen Musik dir im Kopf geblieben ist. Geh zurück, stell den Spielton so ein, dass du die Musik gut hörst, und **lauf ein bisschen herum, während sie spielt**. Das nächste Ziel kann warten.",
+        "gameObjective": "Kehr in {{game}} an einen Ort zurück, dessen Musik dir im Kopf geblieben ist. Stell den Spielton so ein, dass du sie gut hörst, und **lauf ein bisschen herum, während sie spielt**. Das nächste Ziel kann warten."
       }
     },
     "customGameCompatibility": {
@@ -1146,12 +1146,12 @@ export const NostalgicQuests = defineQuests([
       "en": {
         "name": "Old Home Hub",
         "objective": "Open a game with a hub you once knew well. Walk through it without opening the objective list. **Visit the rooms, vendors, or corners** that used to anchor your sessions.",
-        "gameObjective": "In {{game}}, walk through a hub you once knew well. **Revisit the rooms, vendors or corners** that were part of your old sessions."
+        "gameObjective": "Walk through a hub in {{game}} you used to know well without opening the objective list. **Revisit the rooms, vendors, or corners** that were part of your old sessions."
       },
       "de": {
         "name": "Alter Heimat-Hub",
         "objective": "Starte ein Spiel mit einem Hub, den du früher gut kanntest. Geh hindurch, ohne die Zielliste zu öffnen. **Besuche Räume, Händler oder Ecken**, die früher deine Sessions geprägt haben.",
-        "gameObjective": "Geh in {{game}} durch einen Hub, den du früher gut kanntest. **Besuche die Räume, Händler oder Ecken**, die zu deinen alten Sessions gehörten."
+        "gameObjective": "Bummel in {{game}} durch einen Hub, den du früher gut kanntest, und lass die Zielliste zu. **Schau in den Räumen, bei den Händlern oder in den Ecken vorbei**, in denen du früher Zeit verbracht hast."
       }
     },
     "customGameCompatibility": {
@@ -1204,9 +1204,9 @@ export const NostalgicQuests = defineQuests([
         "gameObjective": "Open **{{game}}**. Use the loading-screen image as your reference. Find its viewpoint, line up the same landmark and camera angle, and **save your own version of that view**."
       },
       "de": {
-        "name": "Ansicht vom Ladebild",
-        "objective": "Starte **ein Spiel, dessen Ladebildschirm einen erreichbaren Ort zeigt**. Nutze das Ladebild als Vorlage. Finde seinen Aussichtspunkt, richte Landmarke und Kamerawinkel wie auf dem Bild aus und **speichere deine eigene Version dieser Ansicht**.",
-        "gameObjective": "Starte **{{game}}**. Nutze das Ladebild als Vorlage. Finde seinen Aussichtspunkt, richte Landmarke und Kamerawinkel wie auf dem Bild aus und **speichere deine eigene Version dieser Ansicht**."
+        "name": "Wie auf dem Ladebild",
+        "objective": "Such dir **ein Spiel, dessen Ladebildschirm einen Ort zeigt, den du erreichen kannst**. Geh an die Stelle, von der aus das Ladebild aufgenommen ist. Richte die Kamera so aus, dass derselbe markante Ort aus demselben Winkel zu sehen ist, und **speicher dein eigenes Bild davon**.",
+        "gameObjective": "Geh in **{{game}}** an die Stelle, von der aus das Ladebild aufgenommen ist. Richte die Kamera so aus, dass derselbe markante Ort aus demselben Winkel zu sehen ist, und **speicher dein eigenes Bild davon**."
       }
     },
     "customGameCompatibility": {
@@ -1259,8 +1259,8 @@ export const NostalgicQuests = defineQuests([
       },
       "de": {
         "name": "Alte Steuerung",
-        "objective": "Starte **ein vertrautes Spiel mit ursprünglicher Steuerungsvorlage**. Wähle diese Vorlage und **beende ein vertrautes Level oder eine Runde**. Stelle danach bei Bedarf deine aktuellen Einstellungen wieder her.",
-        "gameObjective": "Starte **{{game}}**. Wähle diese Vorlage und **beende ein vertrautes Level oder eine Runde**. Stelle danach bei Bedarf deine aktuellen Einstellungen wieder her."
+        "objective": "Such dir **ein Spiel, das du kennst und das noch seine ursprünglichen Steuerungseinstellungen anbietet**. Stell sie ein und **spiel ein vertrautes Level oder eine Runde bis zum Ende**. Danach kannst du deine aktuellen Einstellungen wiederherstellen.",
+        "gameObjective": "Wähl in **{{game}}** die ursprünglichen Steuerungseinstellungen und **spiel ein vertrautes Level oder eine Runde bis zum Ende**. Danach kannst du deine aktuellen Einstellungen wiederherstellen."
       }
     },
     "experience": {

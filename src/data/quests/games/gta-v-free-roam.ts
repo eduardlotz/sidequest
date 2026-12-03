@@ -28,8 +28,8 @@ export const GamesGtaVFreeRoamQuests = defineGameQuests("gta", ["adventure", "sa
       moodIds: ["explore", "low-energy", "overwhelmed"], tags: ["on-foot", "exploration"], minutes: 5,
       setup: questSetup(["Already at the upper cable car station", "Bereits an der oberen Seilbahnstation"], ["Mount Chiliad", "Mount Chiliad"]),
       objective: [
-        "From the upper station at Mount Chiliad, **walk along one summit path until you get a different view of Blaine County.** Turn back whenever you like.",
-        "Geh von der Bergstation auf Mount Chiliad **ein Stück auf einem Gipfelpfad, bis du Blaine County aus einem anderen Winkel siehst.** Dreh um, wann du willst.",
+        "From the upper station at Mount Chiliad, **walk along one of the summit trails for a different view of Blaine County**. Turn back whenever you like.",
+        "Geh von der Bergstation auf Mount Chiliad **ein Stück zu Fuß über einen Gipfelpfad und schau dir Blaine County aus einem anderen Winkel an**. Dreh um, wann du willst.",
       ],
     },
   ], "gta-v");

@@ -21,8 +21,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Kaffee am Lager",
-        "objective": "Schlage in **Red Dead Redemption 2 im Storymodus** ein Lager auf und koche Kaffee. **Sitz eine Weile am Feuer** und reite weiter, wenn dir danach ist.",
-        "gameObjective": "Schlage in **Red Dead Redemption 2 im Storymodus** ein Lager auf und koche Kaffee. **Sitz eine Weile am Feuer** und reite weiter, wenn dir danach ist."
+        "objective": "Schlag im **Storymodus von Red Dead Redemption 2** dein Lager auf und koch dir einen Kaffee. Setz dich eine Weile ans Feuer und reite weiter, wenn dir danach ist.",
+        "gameObjective": "Schlag im **Storymodus von Red Dead Redemption 2** dein Lager auf und koch dir einen Kaffee. Setz dich eine Weile ans Feuer und reite weiter, wenn dir danach ist."
       }
     },
     "experience": {
@@ -70,8 +70,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Lebend abliefern",
-        "objective": "Nimm in **Red Dead Redemption im Storymodus** einen Steckbrief an. **Fange das Ziel mit dem Lasso und liefere es ohne Dead Eye lebend ab**. Schieße nicht auf das Ziel.",
-        "gameObjective": "Nimm in **Red Dead Redemption im Storymodus** einen Steckbrief an. **Fange das Ziel mit dem Lasso und liefere es ohne Dead Eye lebend ab**. Schieße nicht auf das Ziel."
+        "objective": "Nimm im **Storymodus von Red Dead Redemption** einen Kopfgeldauftrag an. **Fang die gesuchte Person mit dem Lasso und liefer sie lebend ab.** Benutz kein Dead Eye und schieß nicht auf sie.",
+        "gameObjective": "Nimm im **Storymodus von Red Dead Redemption** einen Kopfgeldauftrag an. **Fang die gesuchte Person mit dem Lasso und liefer sie lebend ab.** Benutz kein Dead Eye und schieß nicht auf sie."
       }
     },
     "experience": {
@@ -303,13 +303,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Catch and Release",
-        "objective": "Go fishing at a **river in Red Dead Redemption 2 story mode**. **Catch and release three fish** of any kind.",
-        "gameObjective": "Go fishing at a **river in Red Dead Redemption 2 story mode**. **Catch and release three fish** of any kind."
+        "objective": "Once fishing is unlocked in **Red Dead Redemption 2 story mode**, take your rod and bait to a river. **Catch three fish of any kind and throw each one back.**",
+        "gameObjective": "Once fishing is unlocked in **Red Dead Redemption 2 story mode**, take your rod and bait to a river. **Catch three fish of any kind and throw each one back.**"
       },
       "de": {
         "name": "Fangen und Freilassen",
-        "objective": "Geh in **Red Dead Redemption 2 im Storymodus** an einem Fluss angeln. **Fange drei beliebige Fische und setze sie wieder frei**.",
-        "gameObjective": "Geh in **Red Dead Redemption 2 im Storymodus** an einem Fluss angeln. **Fange drei beliebige Fische und setze sie wieder frei**."
+        "objective": "Sobald Angeln im **Storymodus von Red Dead Redemption 2** freigeschaltet ist, geh mit Angel und Köder an einen Fluss. **Fang drei Fische, egal welche, und lass sie alle wieder frei.**",
+        "gameObjective": "Sobald Angeln im **Storymodus von Red Dead Redemption 2** freigeschaltet ist, geh mit Angel und Köder an einen Fluss. **Fang drei Fische, egal welche, und lass sie alle wieder frei.**"
       }
     },
     "experience": {
@@ -358,8 +358,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Dem Wachhund nach",
-        "objective": "Starte im **Storymodus von Red Dead Redemption** einen verfügbaren Nachtwächterjob. Folge dem Hund, statt vorzulaufen, und **erledige den Vorfall der Runde bis zur Bezahlung**.",
-        "gameObjective": "Starte im **Storymodus von Red Dead Redemption** einen verfügbaren Nachtwächterjob. Folge dem Hund, statt vorzulaufen, und **erledige den Vorfall der Runde bis zur Bezahlung**."
+        "objective": "Nimm im **Storymodus von Red Dead Redemption** einen offenen Nachtwächterjob an. Bleib beim Hund und lauf ihm nicht voraus. **Kümmere dich um den Vorfall auf der Runde und hol deinen Lohn ab.**",
+        "gameObjective": "Nimm im **Storymodus von Red Dead Redemption** einen offenen Nachtwächterjob an. Bleib beim Hund und lauf ihm nicht voraus. **Kümmere dich um den Vorfall auf der Runde und hol deinen Lohn ab.**"
       }
     },
     "experience": {
@@ -456,8 +456,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Hufeisen werfen",
-        "objective": "Such im **Storymodus von Red Dead Redemption** ein Hufeisenwerfen. **Spiel eine Partie zu Ende** und passe den Schwung an deine Würfe an. Gewinnen ist optional.",
-        "gameObjective": "Such im **Storymodus von Red Dead Redemption** ein Hufeisenwerfen. **Spiel eine Partie zu Ende** und passe den Schwung an deine Würfe an. Gewinnen ist optional."
+        "objective": "Such im **Storymodus von Red Dead Redemption** nach einem Hufeisenwurfspiel. Schau, wo deine Würfe landen, und pass deinen Schwung daran an. **Spiel eine Partie bis zum Ende.** Gewinnen musst du nicht.",
+        "gameObjective": "Such im **Storymodus von Red Dead Redemption** nach einem Hufeisenwurfspiel. Schau, wo deine Würfe landen, und pass deinen Schwung daran an. **Spiel eine Partie bis zum Ende.** Gewinnen musst du nicht."
       }
     },
     "experience": {
@@ -493,8 +493,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Rathskeller Cards",
-        "objective": "Visit the blackjack table at Rathskeller Fork in Red Dead Redemption story mode. Bring a little money you can spare and **play at the pace of the table**.",
-        "gameObjective": "Visit the blackjack table at Rathskeller Fork in Red Dead Redemption story mode. Bring a little money you can spare and **play at the pace of the table**."
+        "objective": "Take a little money you can spare to the blackjack table at Rathskeller Fork in **Red Dead Redemption story mode**. Sit down and play a few hands at your own pace.",
+        "gameObjective": "Take a little money you can spare to the blackjack table at Rathskeller Fork in **Red Dead Redemption story mode**. Sit down and play a few hands at your own pace."
       },
       "de": {
         "name": "Karten am Rathskeller",
@@ -736,8 +736,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Ein fehlendes Stück",
-        "objective": "Verfolge im **Storymodus von Red Dead Redemption** ein unfertiges Outfit mit einer jetzt erreichbaren Aufgabe. **Erledige die Aufgabe und hol das fehlende Stoffstück**.",
-        "gameObjective": "Verfolge im **Storymodus von Red Dead Redemption** ein unfertiges Outfit mit einer jetzt erreichbaren Aufgabe. **Erledige die Aufgabe und hol das fehlende Stoffstück**."
+        "objective": "Markier im **Storymodus von Red Dead Redemption** ein Outfit, das dir noch fehlt und für das du schon eine Aufgabe erledigen kannst. **Spiel die Aufgabe und hol dir das fehlende Stoffstück.**",
+        "gameObjective": "Markier im **Storymodus von Red Dead Redemption** ein Outfit, das dir noch fehlt und für das du schon eine Aufgabe erledigen kannst. **Spiel die Aufgabe und hol dir das fehlende Stoffstück.**"
       }
     },
     "experience": {
@@ -834,8 +834,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Mit der Postkutsche",
-        "objective": "Fahr im Storymodus von Red Dead Redemption mit der Postkutsche durch eine freigeschaltete Gegend. Lass die Fahrt laufen und **schau vom Sitz aus auf die Landschaft**.",
-        "gameObjective": "Fahr im Storymodus von Red Dead Redemption mit der Postkutsche durch eine freigeschaltete Gegend. Lass die Fahrt laufen und **schau vom Sitz aus auf die Landschaft**."
+        "objective": "Nimm im **Storymodus von Red Dead Redemption** eine Postkutsche durch eine Gegend, die schon freigeschaltet ist. Lass die Fahrt laufen und schau dir unterwegs die Landschaft an.",
+        "gameObjective": "Nimm im **Storymodus von Red Dead Redemption** eine Postkutsche durch eine Gegend, die schon freigeschaltet ist. Lass die Fahrt laufen und schau dir unterwegs die Landschaft an."
       }
     },
     "experience": {
@@ -967,8 +967,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Winchester am Fort",
-        "objective": "Versuch im **Storymodus von Red Dead Redemption** bei verfügbarem Bandenversteck in Fort Mercer, **es nur mit einem Repetiergewehr und ohne Dead Eye zu räumen**. Ein Versuch, bis zum Erfolg oder Tod.",
-        "gameObjective": "Versuch im **Storymodus von Red Dead Redemption** bei verfügbarem Bandenversteck in Fort Mercer, **es nur mit einem Repetiergewehr und ohne Dead Eye zu räumen**. Ein Versuch, bis zum Erfolg oder Tod."
+        "objective": "Wenn das Bandenversteck in Fort Mercer im **Storymodus von Red Dead Redemption** verfügbar ist, nimm ein Repetiergewehr mit. **Versuch, das Versteck nur mit dem Gewehr und ohne Dead Eye zu räumen.** Du hast einen Versuch. Hör auf, wenn du es geschafft hast oder stirbst.",
+        "gameObjective": "Wenn das Bandenversteck in Fort Mercer im **Storymodus von Red Dead Redemption** verfügbar ist, nimm ein Repetiergewehr mit. **Versuch, das Versteck nur mit dem Gewehr und ohne Dead Eye zu räumen.** Du hast einen Versuch. Hör auf, wenn du es geschafft hast oder stirbst."
       }
     },
     "experience": {
@@ -1060,13 +1060,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Bedroll in the Desert",
-        "objective": "Away from combat and towns in **Red Dead Redemption story mode**, put down a basic campsite under open sky. **Give John a quiet pause in the desert** before riding on.",
-        "gameObjective": "Away from combat and towns in **Red Dead Redemption story mode**, put down a basic campsite under open sky. **Give John a quiet pause in the desert** before riding on."
+        "objective": "Set up a basic camp under the desert sky in **Red Dead Redemption story mode**, away from towns and fighting. Stay a while with John before riding on.",
+        "gameObjective": "Set up a basic camp under the desert sky in **Red Dead Redemption story mode**, away from towns and fighting. Stay a while with John before riding on."
       },
       "de": {
         "name": "Schlafplatz in der Wüste",
-        "objective": "Schlag im **Storymodus von Red Dead Redemption** abseits von Kämpfen und Städten ein einfaches Lager unter freiem Himmel auf. **Gönn John eine ruhige Pause in der Wüste**, bevor du weiterreitest.",
-        "gameObjective": "Schlag im **Storymodus von Red Dead Redemption** abseits von Kämpfen und Städten ein einfaches Lager unter freiem Himmel auf. **Gönn John eine ruhige Pause in der Wüste**, bevor du weiterreitest."
+        "objective": "Schlag mit John im **Storymodus von Red Dead Redemption** ein einfaches Lager in der Wüste auf, weit weg von Städten und Kämpfen. Bleib eine Weile unter freiem Himmel, bevor du weiterreitest.",
+        "gameObjective": "Schlag mit John im **Storymodus von Red Dead Redemption** ein einfaches Lager in der Wüste auf, weit weg von Städten und Kämpfen. Bleib eine Weile unter freiem Himmel, bevor du weiterreitest."
       }
     },
     "experience": {
@@ -1205,8 +1205,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Zurück zur Ranch",
-        "objective": "Kehre im Storymodus von Red Dead Redemption nach den frühen Missionen auf die MacFarlane-Ranch zurück. **Reite an den Pferchen und Feldern entlang, die Bonnie dir gezeigt hat**.",
-        "gameObjective": "Kehre im Storymodus von Red Dead Redemption nach den frühen Missionen auf die MacFarlane-Ranch zurück. **Reite an den Pferchen und Feldern entlang, die Bonnie dir gezeigt hat**."
+        "objective": "Wenn du im **Storymodus von Red Dead Redemption** die ersten Missionen auf MacFarlanes Ranch hinter dir hast, schau dort noch mal vorbei. Reit an den Pferchen und Feldern entlang, die Bonnie dir damals gezeigt hat.",
+        "gameObjective": "Wenn du im **Storymodus von Red Dead Redemption** die ersten Missionen auf MacFarlanes Ranch hinter dir hast, schau dort noch mal vorbei. Reit an den Pferchen und Feldern entlang, die Bonnie dir damals gezeigt hat."
       }
     },
     "experience": {
@@ -1345,8 +1345,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Kartenpause in Rhodes",
-        "objective": "Besuche im Storymodus von Red Dead Redemption 2 **den Blackjacktisch in Rhodes**. Setz einen kleinen Betrag, den du übrig hast, und lass den nächsten Ausritt noch warten.",
-        "gameObjective": "Besuche im Storymodus von Red Dead Redemption 2 **den Blackjacktisch in Rhodes**. Setz einen kleinen Betrag, den du übrig hast, und lass den nächsten Ausritt noch warten."
+        "objective": "Nimm im **Storymodus von Red Dead Redemption 2** etwas Geld mit, das du übrig hast, und setz dich in Rhodes an den Blackjacktisch. Spiel ein paar Hände. Der nächste Ausritt kann warten.",
+        "gameObjective": "Nimm im **Storymodus von Red Dead Redemption 2** etwas Geld mit, das du übrig hast, und setz dich in Rhodes an den Blackjacktisch. Spiel ein paar Hände. Der nächste Ausritt kann warten."
       }
     },
     "experience": {
@@ -1429,8 +1429,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Den Staub abwaschen",
-        "objective": "Besuche im **Storymodus von Red Dead Redemption 2** nach einem schlammigen Ausritt ein Hotel mit Bad. **Nimm ein bezahltes Bad bis zum Ende**, bevor du weiterreitest.",
-        "gameObjective": "Besuche im **Storymodus von Red Dead Redemption 2** nach einem schlammigen Ausritt ein Hotel mit Bad. **Nimm ein bezahltes Bad bis zum Ende**, bevor du weiterreitest."
+        "objective": "Geh nach einem schlammigen Ausritt im **Storymodus von Red Dead Redemption 2** in ein Hotel, das Bäder anbietet. **Bezahl ein Bad und bleib bis zum Ende in der Wanne**, bevor du wieder aufbrichst.",
+        "gameObjective": "Geh nach einem schlammigen Ausritt im **Storymodus von Red Dead Redemption 2** in ein Hotel, das Bäder anbietet. **Bezahl ein Bad und bleib bis zum Ende in der Wanne**, bevor du wieder aufbrichst."
       }
     },
     "experience": {
@@ -1478,8 +1478,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Bühne in Saint Denis",
-        "objective": "Kauf im Storymodus von Red Dead Redemption 2 eine Theaterkarte in Saint Denis. **Bleib für die Vorstellung** und hör neben den Auftritten auch dem Publikum zu.",
-        "gameObjective": "Kauf im Storymodus von Red Dead Redemption 2 eine Theaterkarte in Saint Denis. **Bleib für die Vorstellung** und hör neben den Auftritten auch dem Publikum zu."
+        "objective": "Wenn du im **Storymodus von Red Dead Redemption 2** nach Saint Denis kommst, kauf dir eine Theaterkarte. Bleib für die Vorstellung und hör auch mal darauf, was aus dem Publikum kommt.",
+        "gameObjective": "Wenn du im **Storymodus von Red Dead Redemption 2** nach Saint Denis kommst, kauf dir eine Theaterkarte. Bleib für die Vorstellung und hör auch mal darauf, was aus dem Publikum kommt."
       }
     },
     "experience": {
@@ -1576,8 +1576,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Etwas fürs Lager",
-        "objective": "Wähle im **Storymodus von Red Dead Redemption 2** bei Pearson eine Lagerdekoration, für die du alle Felle schon hast. **Spende sie zum Herstellen und lass ihn die Dekoration bauen**.",
-        "gameObjective": "Wähle im **Storymodus von Red Dead Redemption 2** bei Pearson eine Lagerdekoration, für die du alle Felle schon hast. **Spende sie zum Herstellen und lass ihn die Dekoration bauen**."
+        "objective": "Wenn Pearson im **Storymodus von Red Dead Redemption 2** da ist, such dir eine Lagerdeko aus, für die du schon alle Felle hast. **Gib ihm die Felle zum Verarbeiten und lass ihn die Deko anfertigen.**",
+        "gameObjective": "Wenn Pearson im **Storymodus von Red Dead Redemption 2** da ist, such dir eine Lagerdeko aus, für die du schon alle Felle hast. **Gib ihm die Felle zum Verarbeiten und lass ihn die Deko anfertigen.**"
       }
     },
     "experience": {
@@ -1723,8 +1723,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Dein Repetiergewehr",
-        "objective": "Bring im **Storymodus von Red Dead Redemption 2** dein Repetiergewehr zum Büchsenmacher. Wähle Metall, Holz oder Gravur und **geh mit der angepassten Waffe ausgerüstet wieder raus**.",
-        "gameObjective": "Bring im **Storymodus von Red Dead Redemption 2** dein Repetiergewehr zum Büchsenmacher. Wähle Metall, Holz oder Gravur und **geh mit der angepassten Waffe ausgerüstet wieder raus**."
+        "objective": "Bring im **Storymodus von Red Dead Redemption 2** ein Repetiergewehr, das dir gehört, zum Büchsenmacher. Such dir Metall, Holz oder eine Gravur aus. **Rüste das angepasste Gewehr aus und verlass damit den Laden.**",
+        "gameObjective": "Bring im **Storymodus von Red Dead Redemption 2** ein Repetiergewehr, das dir gehört, zum Büchsenmacher. Such dir Metall, Holz oder eine Gravur aus. **Rüste das angepasste Gewehr aus und verlass damit den Laden.**"
       }
     },
     "experience": {
@@ -1772,8 +1772,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Den Dakota hinunter",
-        "objective": "Nimm als Arthur im Storymodus von Red Dead Redemption 2 ein Kanu, das du an einem sicheren Ufer schon gefunden hast. **Paddel den Dakota entlang** und schau von unten auf die Felsen.",
-        "gameObjective": "Nimm als Arthur im Storymodus von Red Dead Redemption 2 ein Kanu, das du an einem sicheren Ufer schon gefunden hast. **Paddel den Dakota entlang** und schau von unten auf die Felsen."
+        "objective": "Wenn du als Arthur im **Storymodus von Red Dead Redemption 2** an einem sicheren Ufer schon ein Kanu gefunden hast, steig ein und paddel auf dem Dakota. Schau dir die Felsen vom Wasser aus an.",
+        "gameObjective": "Wenn du als Arthur im **Storymodus von Red Dead Redemption 2** an einem sicheren Ufer schon ein Kanu gefunden hast, steig ein und paddel auf dem Dakota. Schau dir die Felsen vom Wasser aus an."
       }
     },
     "experience": {
@@ -1914,13 +1914,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Morning Milk",
-        "objective": "After ranch chores unlock at Beecher’s Hope in the epilogue of **Red Dead Redemption 2 story mode**, **finish the cow-milking chore**. Leave the rest of the ranch for another day.",
-        "gameObjective": "After ranch chores unlock at Beecher’s Hope in the epilogue of **Red Dead Redemption 2 story mode**, **finish the cow-milking chore**. Leave the rest of the ranch for another day."
+        "objective": "Once ranch chores are unlocked at Beecher's Hope in the **Red Dead Redemption 2** story epilogue, **finish milking the cow**. Leave the other chores for another day.",
+        "gameObjective": "Once ranch chores are unlocked at Beecher's Hope in the **Red Dead Redemption 2** story epilogue, **finish milking the cow**. Leave the other chores for another day."
       },
       "de": {
         "name": "Milch am Morgen",
-        "objective": "Erledige im **Epilog von Red Dead Redemption 2 im Storymodus** bei freigeschalteten Rancharbeiten in Beecher’s Hope **das Melken der Kuh**. Der Rest der Ranch kann warten.",
-        "gameObjective": "Erledige im **Epilog von Red Dead Redemption 2 im Storymodus** bei freigeschalteten Rancharbeiten in Beecher’s Hope **das Melken der Kuh**. Der Rest der Ranch kann warten."
+        "objective": "Sobald die Rancharbeiten in Beecher’s Hope im **Story-Epilog von Red Dead Redemption 2** freigeschaltet sind, **melk die Kuh fertig**. Den Rest kannst du ein anderes Mal machen.",
+        "gameObjective": "Sobald die Rancharbeiten in Beecher’s Hope im **Story-Epilog von Red Dead Redemption 2** freigeschaltet sind, **melk die Kuh fertig**. Den Rest kannst du ein anderes Mal machen."
       }
     },
     "experience": {
@@ -2017,8 +2017,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Mit dem Zug durchs Land",
-        "objective": "Steig im Storymodus von Red Dead Redemption 2 an einem erreichbaren Bahnhof in einen Personenzug und bleib bei der Abfahrt an Bord. **Schau zu, wie Straßen in offene Landschaft übergehen**.",
-        "gameObjective": "Steig im Storymodus von Red Dead Redemption 2 an einem erreichbaren Bahnhof in einen Personenzug und bleib bei der Abfahrt an Bord. **Schau zu, wie Straßen in offene Landschaft übergehen**."
+        "objective": "Steig im **Storymodus von Red Dead Redemption 2** an einem erreichbaren Bahnhof in einen Personenzug und fahr aus der Stadt raus. Schau zu, wie draußen aus Straßen nach und nach offene Landschaft wird.",
+        "gameObjective": "Steig im **Storymodus von Red Dead Redemption 2** an einem erreichbaren Bahnhof in einen Personenzug und fahr aus der Stadt raus. Schau zu, wie draußen aus Straßen nach und nach offene Landschaft wird."
       }
     },
     "experience": {
@@ -2426,13 +2426,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Keep the Horse Safe",
-        "objective": "Clear an available gang hideout while **keeping your horse out of gunfire and returning to the same horse afterward**. One attempt.",
-        "gameObjective": "Clear an available gang hideout while **keeping your horse out of gunfire and returning to the same horse afterward**. One attempt."
+        "objective": "You have one attempt. **Keep your horse out of gunfire while you clear an available gang hideout, then return to the same horse.**",
+        "gameObjective": "You have one attempt. **Keep your horse out of gunfire while you clear an available gang hideout, then return to the same horse.**"
       },
       "de": {
         "name": "Das Pferd bleibt heil",
-        "objective": "Räume ein verfügbares Bandenversteck und **halte dein Pferd aus dem Schussfeld; kehre danach zu ihm zurück**. Ein Versuch.",
-        "gameObjective": "Räume ein verfügbares Bandenversteck und **halte dein Pferd aus dem Schussfeld; kehre danach zu ihm zurück**. Ein Versuch."
+        "objective": "Du hast einen Versuch. **Halt dein Pferd aus dem Schussfeld, während du ein verfügbares Bandenversteck räumst, und kehr danach zu demselben Pferd zurück.**",
+        "gameObjective": "Du hast einen Versuch. **Halt dein Pferd aus dem Schussfeld, während du ein verfügbares Bandenversteck räumst, und kehr danach zu demselben Pferd zurück.**"
       }
     },
     "experience": {
@@ -2623,13 +2623,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Morning for Camp",
-        "objective": "In **Red Dead Redemption 2 story mode**, **finish one available chore at the gang camp**. Give Arthur something ordinary to do between adventures.",
-        "gameObjective": "In **Red Dead Redemption 2 story mode**, **finish one available chore at the gang camp**. Give Arthur something ordinary to do between adventures."
+        "objective": "Back at the gang camp in **Red Dead Redemption 2 story mode**, pick one of the chores that's available and **have Arthur finish it**.",
+        "gameObjective": "Back at the gang camp in **Red Dead Redemption 2 story mode**, pick one of the chores that's available and **have Arthur finish it**."
       },
       "de": {
         "name": "Ein Morgen im Lager",
-        "objective": "Erledige im **Storymodus von Red Dead Redemption 2** **eine verfügbare Arbeit im Bandenlager**. Gönn Arthur zwischen den Abenteuern eine alltägliche Aufgabe.",
-        "gameObjective": "Erledige im **Storymodus von Red Dead Redemption 2** **eine verfügbare Arbeit im Bandenlager**. Gönn Arthur zwischen den Abenteuern eine alltägliche Aufgabe."
+        "objective": "Such dir im Lager der Bande im **Storymodus von Red Dead Redemption 2** eine Arbeit aus, die gerade ansteht, und **lass Arthur sie erledigen**.",
+        "gameObjective": "Such dir im Lager der Bande im **Storymodus von Red Dead Redemption 2** eine Arbeit aus, die gerade ansteht, und **lass Arthur sie erledigen**."
       }
     },
     "experience": {
@@ -2817,8 +2817,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       },
       "de": {
         "name": "Einander kennenlernen",
-        "objective": "**Mach mit deinem neuen Pferd einen ruhigen Ausritt** und lernt euch unterwegs kennen.",
-        "gameObjective": "**Mach mit deinem neuen Pferd einen ruhigen Ausritt** und lernt euch unterwegs kennen."
+        "objective": "Wenn du im Storymodus gerade ein neues Pferd bekommen hast, mach mit ihm einen ruhigen Ausritt und gewöhnt euch unterwegs aneinander.",
+        "gameObjective": "Wenn du im Storymodus gerade ein neues Pferd bekommen hast, mach mit ihm einen ruhigen Ausritt und gewöhnt euch unterwegs aneinander."
       }
     },
     "experience": {
@@ -2861,8 +2861,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     "translations": {
       "de": {
         "name": "Die legendäre Fährte",
-        "objective": "Geh in **Red Dead Redemption 2 im Storymodus** in das Gebiet eines noch nicht gejagten legendären Tiers. Lies seine Spurhinweise, folge der Fährte und jage es. **Bring das Fell zum Trapper**, damit aus der Jagd etwas für deine Ausrüstung wird.",
-        "gameObjective": "Geh in **Red Dead Redemption 2 im Storymodus** in das Gebiet eines noch nicht gejagten legendären Tiers. Lies seine Spurhinweise, folge der Fährte und jage es. **Bring das Fell zum Trapper**, damit aus der Jagd etwas für deine Ausrüstung wird."
+        "objective": "Such im **Storymodus von Red Dead Redemption 2** das Gebiet eines legendären Tiers auf, das du noch nicht gejagt hast. Untersuche die Spuren, folg der Fährte und erleg das Tier. **Bring das Fell zum Trapper**, damit du es für deine Ausrüstung verwenden kannst.",
+        "gameObjective": "Such im **Storymodus von Red Dead Redemption 2** das Gebiet eines legendären Tiers auf, das du noch nicht gejagt hast. Untersuche die Spuren, folg der Fährte und erleg das Tier. **Bring das Fell zum Trapper**, damit du es für deine Ausrüstung verwenden kannst."
       },
       "en": {
         "name": "The Legendary Trail",

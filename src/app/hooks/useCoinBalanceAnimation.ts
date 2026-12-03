@@ -3,16 +3,23 @@ import type { CoinReward } from "../../features/active-quest/components/FlyingCo
 import { playSound } from "../../lib/sound";
 
 type CoinCounter = { previousBalance: number | null };
+export const COIN_LANDING_SPIN_SECONDS = 0.72;
 
-export function useCoinBalanceAnimation(coins: number) {
+export function useCoinBalanceAnimation(coins: number, reduceMotion: boolean) {
   const [counter, setCounter] = useState<CoinCounter | null>(null);
   const [reward, setReward] = useState<CoinReward | null>(null);
 
   useEffect(() => {
     if (!counter) return;
-    const timeout = window.setTimeout(() => setCounter(null), counter.previousBalance === null ? 340 : 4_500);
+    const settledDuration = reward?.impact && !reduceMotion
+      ? COIN_LANDING_SPIN_SECONDS * 1_000 + 80
+      : 340;
+    const timeout = window.setTimeout(() => {
+      setCounter(null);
+      setReward(null);
+    }, counter.previousBalance === null ? settledDuration : 4_500);
     return () => window.clearTimeout(timeout);
-  }, [counter]);
+  }, [counter, reward, reduceMotion]);
 
   return {
     displayedBalance: counter?.previousBalance ?? coins,

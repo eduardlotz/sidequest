@@ -207,8 +207,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Authentisch spielen",
-        "objective": "Stell **EA SPORTS FC 26 Kick Off** auf den Authentisch-Spielstil und spiel gegen die CPU. **Beende das ganze Match** und achte darauf, wie das langsamere Tempo deine Angriffe verändert.",
-        "gameObjective": "Stell **EA SPORTS FC 26 Kick Off** auf den Authentisch-Spielstil und spiel gegen die CPU. **Beende das ganze Match** und achte darauf, wie das langsamere Tempo deine Angriffe verändert."
+        "objective": "Stell im Anstoß-Modus von **EA SPORTS FC 26** den Spielstil auf „Authentisch“ und spiel gegen die CPU. **Spiel die Partie bis zum Abpfiff** und schau, was sich durch das langsamere Tempo im Angriff ändert.",
+        "gameObjective": "Stell im Anstoß-Modus von **EA SPORTS FC 26** den Spielstil auf „Authentisch“ und spiel gegen die CPU. **Spiel die Partie bis zum Abpfiff** und schau, was sich durch das langsamere Tempo im Angriff ändert."
       }
     },
     "experience": {
@@ -551,8 +551,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "In eine Rolle hineinwachsen",
-        "objective": "**Gib in der FC-25-Managerkarriere einem vorhandenen Nachwuchsspieler einen Entwicklungsplan für die gewünschte Rolle**. Speichere den Plan; ein Wertungsanstieg darf später kommen.",
-        "gameObjective": "**Gib in der FC-25-Managerkarriere einem vorhandenen Nachwuchsspieler einen Entwicklungsplan für die gewünschte Rolle**. Speichere den Plan; ein Wertungsanstieg darf später kommen."
+        "objective": "Such dir in der FC-25-Managerkarriere einen Spieler aus deiner Jugend aus. **Weis ihm einen Entwicklungsplan für die Rolle zu, die er lernen soll, und speicher den Plan.** Seine Wertung muss heute noch nicht steigen.",
+        "gameObjective": "Such dir in der FC-25-Managerkarriere einen Spieler aus deiner Jugend aus. **Weis ihm einen Entwicklungsplan für die Rolle zu, die er lernen soll, und speicher den Plan.** Seine Wertung muss heute noch nicht steigen."
       }
     },
     "experience": {
@@ -695,8 +695,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Mitten in die Saison",
-        "objective": "Such in FC 25, wenn Live Start Points verfügbar sind, einen unterstützten Verein zu einem Zeitpunkt der Saison 2024/25, an den du dich erinnerst. Übernimm Verletzungen und Tabellenplatz und **schau, wohin du die offene Saison führen magst**.",
-        "gameObjective": "Such in FC 25, wenn Live Start Points verfügbar sind, einen unterstützten Verein zu einem Zeitpunkt der Saison 2024/25, an den du dich erinnerst. Übernimm Verletzungen und Tabellenplatz und **schau, wohin du die offene Saison führen magst**."
+        "objective": "Wenn die Live Start Points in FC 25 verfügbar sind, such dir einen unterstützten Verein und einen Moment aus der Saison 2024/25 aus, an den du dich erinnerst. **Spiel die Saison mit dem damaligen Tabellenplatz und den damaligen Verletzungen weiter**, solange du Lust hast.",
+        "gameObjective": "Wenn die Live Start Points in FC 25 verfügbar sind, such dir einen unterstützten Verein und einen Moment aus der Saison 2024/25 aus, an den du dich erinnerst. **Spiel die Saison mit dem damaligen Tabellenplatz und den damaligen Verletzungen weiter**, solange du Lust hast."
       }
     },
     "experience": {
@@ -845,8 +845,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Die Spitze fällt zurück",
-        "objective": "Nutze in **FC 25 Anstoß** gegen die CPU bei einer passenden Spitze die False-9-Rolle. **Probier einen Pass zu ihr beim Zurückfallen ins Mittelfeld** und schau auf den Raum dahinter.",
-        "gameObjective": "Nutze in **FC 25 Anstoß** gegen die CPU bei einer passenden Spitze die False-9-Rolle. **Probier einen Pass zu ihr beim Zurückfallen ins Mittelfeld** und schau auf den Raum dahinter."
+        "objective": "Gib deinem Stürmer in **FC 25 Anstoß** gegen die CPU die Rolle Falsche Neun, wenn sie für ihn verfügbar ist. **Versuch, ihn anzuspielen, wenn er sich ins Mittelfeld fallen lässt.** Schau, welcher Raum dadurch frei wird.",
+        "gameObjective": "Gib deinem Stürmer in **FC 25 Anstoß** gegen die CPU die Rolle Falsche Neun, wenn sie für ihn verfügbar ist. **Versuch, ihn anzuspielen, wenn er sich ins Mittelfeld fallen lässt.** Schau, welcher Raum dadurch frei wird."
       }
     },
     "experience": {
@@ -895,8 +895,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Wechsel ohne Pause",
-        "objective": "Leg für **FC 25 Anstoß** zwei Taktiken mit unterschiedlicher Abwehrhöhe an. Wechsle gegen die CPU nach der Halbzeit über die Spiel-Taktiksteuerung und **beende das Match mit beiden ausprobiert**.",
-        "gameObjective": "Leg für **FC 25 Anstoß** zwei Taktiken mit unterschiedlicher Abwehrhöhe an. Wechsle gegen die CPU nach der Halbzeit über die Spiel-Taktiksteuerung und **beende das Match mit beiden ausprobiert**."
+        "objective": "Leg für **FC 25 Anstoß** zwei Taktiken fest, bei denen die Abwehr unterschiedlich hoch steht. Starte gegen die CPU mit der ersten Taktik und wechsel nach der Halbzeit direkt im Spiel zur zweiten. **Spiel das Match mit beiden Taktiken bis zum Abpfiff.**",
+        "gameObjective": "Leg für **FC 25 Anstoß** zwei Taktiken fest, bei denen die Abwehr unterschiedlich hoch steht. Starte gegen die CPU mit der ersten Taktik und wechsel nach der Halbzeit direkt im Spiel zur zweiten. **Spiel das Match mit beiden Taktiken bis zum Abpfiff.**"
       }
     },
     "experience": {
@@ -1218,8 +1218,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Auf dem Platz ausgeben",
-        "objective": "Verbessere in einer **bestehenden FC-25-Spielerkarriere mit freiem Skillpunkt** einen Passwert. **Spiel das nächste Match und such Pässe, für die er hilft**, ohne dass eine Vorlage nötig ist.",
-        "gameObjective": "Verbessere in einer **bestehenden FC-25-Spielerkarriere mit freiem Skillpunkt** einen Passwert. **Spiel das nächste Match und such Pässe, für die er hilft**, ohne dass eine Vorlage nötig ist."
+        "objective": "Steck in deiner **FC-25-Spielerkarriere** einen freien Skillpunkt in einen Passwert. **Spiel das nächste Match zu Ende und such Gelegenheiten für die Pässe, die dir jetzt leichter fallen.** Du brauchst keine Torvorlage.",
+        "gameObjective": "Steck in deiner **FC-25-Spielerkarriere** einen freien Skillpunkt in einen Passwert. **Spiel das nächste Match zu Ende und such Gelegenheiten für die Pässe, die dir jetzt leichter fallen.** Du brauchst keine Torvorlage."
       }
     },
     "experience": {
@@ -1361,8 +1361,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Der Coach zur Rolle",
-        "objective": "Hol in der **FC-25-Managerkarriere mit freiem Platz und Budget für einen Coach** jemanden, der zu deiner Taktik und einer Rolle deiner Startelf passt. **Spiel das nächste Match mit dieser Rolle vergeben**.",
-        "gameObjective": "Hol in der **FC-25-Managerkarriere mit freiem Platz und Budget für einen Coach** jemanden, der zu deiner Taktik und einer Rolle deiner Startelf passt. **Spiel das nächste Match mit dieser Rolle vergeben**."
+        "objective": "Wenn du in der **FC-25-Managerkarriere** einen freien Trainerplatz und das Budget dafür hast, hol jemanden, der zu deiner Taktik und einer Rolle in der Startelf passt. **Vergib diese Rolle und spiel das nächste Match damit.**",
+        "gameObjective": "Wenn du in der **FC-25-Managerkarriere** einen freien Trainerplatz und das Budget dafür hast, hol jemanden, der zu deiner Taktik und einer Rolle in der Startelf passt. **Vergib diese Rolle und spiel das nächste Match damit.**"
       }
     },
     "experience": {
@@ -1406,13 +1406,13 @@ export const GamesEaSportsFcQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Let the Match Breathe",
-        "objective": "Use FC 25 Career’s Simulation gameplay preset on a difficulty you find comfortable. **Move the ball around with your familiar squad** and let the gaps open at the match’s own pace.",
-        "gameObjective": "Use FC 25 Career’s Simulation gameplay preset on a difficulty you find comfortable. **Move the ball around with your familiar squad** and let the gaps open at the match’s own pace."
+        "objective": "In your **FC 25** Career, pick the Simulation preset and a difficulty that feels right. Pass the ball around with the squad you know and wait for openings to come up.",
+        "gameObjective": "In your **FC 25** Career, pick the Simulation preset and a difficulty that feels right. Pass the ball around with the squad you know and wait for openings to come up."
       },
       "de": {
         "name": "Das Match laufen lassen",
-        "objective": "Nutze in der FC-25-Karriere die Simulationseinstellung auf einer angenehmen Schwierigkeit. **Lass den Ball mit deinem vertrauten Team laufen** und die Lücken im Tempo des Matches entstehen.",
-        "gameObjective": "Nutze in der FC-25-Karriere die Simulationseinstellung auf einer angenehmen Schwierigkeit. **Lass den Ball mit deinem vertrauten Team laufen** und die Lücken im Tempo des Matches entstehen."
+        "objective": "Stell in deiner **FC-25-Karriere** das Gameplay auf Simulation und wähl eine Schwierigkeit, die dir liegt. Lass mit deinem vertrauten Team den Ball laufen und warte, bis sich Räume auftun.",
+        "gameObjective": "Stell in deiner **FC-25-Karriere** das Gameplay auf Simulation und wähl eine Schwierigkeit, die dir liegt. Lass mit deinem vertrauten Team den Ball laufen und warte, bis sich Räume auftun."
       }
     },
     "experience": {
@@ -1855,8 +1855,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Frische Beine nutzen",
-        "objective": "Ersetz in der **FC-26-Managerkarriere mit authentischem Spielstil** in Hälfte zwei den müdesten Feldspieler der Startelf durch einen fitten Ersatz. **Beende das Match und schau auf dessen Spielnote**.",
-        "gameObjective": "Ersetz in der **FC-26-Managerkarriere mit authentischem Spielstil** in Hälfte zwei den müdesten Feldspieler der Startelf durch einen fitten Ersatz. **Beende das Match und schau auf dessen Spielnote**."
+        "objective": "Spiel in der **FC-26-Managerkarriere** mit dem authentischen Spielstil. Wechsel in der zweiten Halbzeit den müdesten Feldspieler deiner Startelf gegen einen fitten Spieler aus. **Spiel bis zum Abpfiff und schau dir die Note des Einwechselspielers an.**",
+        "gameObjective": "Spiel in der **FC-26-Managerkarriere** mit dem authentischen Spielstil. Wechsel in der zweiten Halbzeit den müdesten Feldspieler deiner Startelf gegen einen fitten Spieler aus. **Spiel bis zum Abpfiff und schau dir die Note des Einwechselspielers an.**"
       }
     },
     "experience": {
@@ -2048,8 +2048,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Halten und ablegen",
-        "objective": "**Triff in FC 26 Anstoß gegen die CPU, nachdem deine Spitze den Ball abgeschirmt und einem Mitspieler abgelegt hat**. Hör nach dem Tor oder drei Angriffen mit diesem Ablauf auf.",
-        "gameObjective": "**Triff in FC 26 Anstoß gegen die CPU, nachdem deine Spitze den Ball abgeschirmt und einem Mitspieler abgelegt hat**. Hör nach dem Tor oder drei Angriffen mit diesem Ablauf auf."
+        "objective": "Schirm in **FC 26 Anstoß gegen die CPU** mit deinem Stürmer den Ball ab und leg ihn einem Mitspieler auf. **Versuch, nach dieser Kombination ein Tor zu schießen.** Hör nach dem Treffer oder nach drei Angriffen mit diesem Ablauf auf.",
+        "gameObjective": "Schirm in **FC 26 Anstoß gegen die CPU** mit deinem Stürmer den Ball ab und leg ihn einem Mitspieler auf. **Versuch, nach dieser Kombination ein Tor zu schießen.** Hör nach dem Treffer oder nach drei Angriffen mit diesem Ablauf auf."
       }
     },
     "experience": {
@@ -2379,13 +2379,13 @@ export const GamesEaSportsFcQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Home Fixture",
-        "objective": "Load an FC 26 Manager Career you already know, with Authentic gameplay on a comfortable difficulty. **Stay with your usual lineup for a home fixture** and let the familiar stadium set the session’s pace.",
-        "gameObjective": "Load an FC 26 Manager Career you already know, with Authentic gameplay on a comfortable difficulty. **Stay with your usual lineup for a home fixture** and let the familiar stadium set the session’s pace."
+        "objective": "Load a familiar **FC 26 Manager Career** with the Authentic preset and a difficulty you like. Keep your usual lineup for a home game and settle back into a stadium you know.",
+        "gameObjective": "Load a familiar **FC 26 Manager Career** with the Authentic preset and a difficulty you like. Keep your usual lineup for a home game and settle back into a stadium you know."
       },
       "de": {
         "name": "Das Heimspiel",
-        "objective": "Lad eine vertraute FC-26-Managerkarriere mit authentischem Spielstil auf angenehmer Schwierigkeit. **Bleib fürs Heimspiel bei deiner gewohnten Elf** und lass das bekannte Stadion das Tempo der Session setzen.",
-        "gameObjective": "Lad eine vertraute FC-26-Managerkarriere mit authentischem Spielstil auf angenehmer Schwierigkeit. **Bleib fürs Heimspiel bei deiner gewohnten Elf** und lass das bekannte Stadion das Tempo der Session setzen."
+        "objective": "Lad eine vertraute **FC-26-Managerkarriere**, stell den Spielstil auf „Authentisch“ und wähl eine Schwierigkeit, die dir liegt. Bleib beim Heimspiel bei deiner gewohnten Elf und spiel dich im vertrauten Stadion wieder ein.",
+        "gameObjective": "Lad eine vertraute **FC-26-Managerkarriere**, stell den Spielstil auf „Authentisch“ und wähl eine Schwierigkeit, die dir liegt. Bleib beim Heimspiel bei deiner gewohnten Elf und spiel dich im vertrauten Stadion wieder ein."
       }
     },
     "experience": {
@@ -2630,13 +2630,13 @@ export const GamesEaSportsFcQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Pop from Cover",
-        "objective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, play Balloon Ball and **pop an opponent’s balloon while shooting from beside an obstacle**. Finish the game, or stop after three complete games.",
-        "gameObjective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, play Balloon Ball and **pop an opponent’s balloon while shooting from beside an obstacle**. Finish the game, or stop after three complete games."
+        "objective": "Play Balloon Ball in **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. **Try to pop an opponent’s balloon with a shot from beside an obstacle.** Finish each game and stop after the first one where it works or after three games.",
+        "gameObjective": "Play Balloon Ball in **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. **Try to pop an opponent’s balloon with a shot from beside an obstacle.** Finish each game and stop after the first one where it works or after three games."
       },
       "de": {
-        "name": "Aus der Deckung platzen",
-        "objective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Balloon Ball und **lass beim Schuss neben einem Hindernis einen gegnerischen Ballon platzen**. Beende das Spiel oder hör nach drei ganzen Spielen auf.",
-        "gameObjective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Balloon Ball und **lass beim Schuss neben einem Hindernis einen gegnerischen Ballon platzen**. Beende das Spiel oder hör nach drei ganzen Spielen auf."
+        "name": "Ein Ballon weniger",
+        "objective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Balloon Ball. **Stell dich neben ein Hindernis und versuch, von dort einen gegnerischen Ballon abzuschießen.** Spiel bis zum Ergebnis. Hör nach dem ersten Spiel auf, in dem das klappt, spätestens nach drei Spielen.",
+        "gameObjective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Balloon Ball. **Stell dich neben ein Hindernis und versuch, von dort einen gegnerischen Ballon abzuschießen.** Spiel bis zum Ergebnis. Hör nach dem ersten Spiel auf, in dem das klappt, spätestens nach drei Spielen."
       }
     },
     "experience": {
@@ -2880,13 +2880,13 @@ export const GamesEaSportsFcQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Street and Stadium",
-        "objective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, use owned clothing to make different street and stadium looks. **Save both and walk into your Clubhouse wearing the street look**.",
-        "gameObjective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, use owned clothing to make different street and stadium looks. **Save both and walk into your Clubhouse wearing the street look**."
+        "objective": "Go online in **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. With clothes you already own, make a street look and a different look for the stadium. **Save both and walk into your Clubhouse in the street outfit.**",
+        "gameObjective": "Go online in **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. With clothes you already own, make a street look and a different look for the stadium. **Save both and walk into your Clubhouse in the street outfit.**"
       },
       "de": {
         "name": "Straße und Stadion",
-        "objective": "Bau in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** mit vorhandener Kleidung unterschiedliche Straßen- und Stadionoutfits. **Speichere beide und geh im Straßenoutfit ins Clubhouse**.",
-        "gameObjective": "Bau in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** mit vorhandener Kleidung unterschiedliche Straßen- und Stadionoutfits. **Speichere beide und geh im Straßenoutfit ins Clubhouse**."
+        "objective": "Geh in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** online. Stell mit deiner eigenen Kleidung zwei verschiedene Outfits zusammen, eins für die Straße und eins fürs Stadion. **Speichere beide und geh im Straßenoutfit ins Clubhouse.**",
+        "gameObjective": "Geh in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** online. Stell mit deiner eigenen Kleidung zwei verschiedene Outfits zusammen, eins für die Straße und eins fürs Stadion. **Speichere beide und geh im Straßenoutfit ins Clubhouse.**"
       }
     },
     "experience": {
@@ -2941,8 +2941,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Einen Wert verschieben",
-        "objective": "Verschieb in **FC 27 Clubs auf PS5, Xbox Series, PC oder Switch 2** mit der kostenlosen Archetyp-Anpassung eine Werteverteilung Richtung Pässe. **Beende damit ein Rush-Match** und vergleiche dein Passspiel.",
-        "gameObjective": "Verschieb in **FC 27 Clubs auf PS5, Xbox Series, PC oder Switch 2** mit der kostenlosen Archetyp-Anpassung eine Werteverteilung Richtung Pässe. **Beende damit ein Rush-Match** und vergleiche dein Passspiel."
+        "objective": "Nutz in **FC 27 Clubs auf PS5, Xbox Series, PC oder Switch 2** die kostenlose Archetyp-Anpassung. Schicht Punkte bei einem Wert zugunsten des Passspiels um. **Spiel damit ein Rush-Match zu Ende** und vergleich deine Pässe.",
+        "gameObjective": "Nutz in **FC 27 Clubs auf PS5, Xbox Series, PC oder Switch 2** die kostenlose Archetyp-Anpassung. Schicht Punkte bei einem Wert zugunsten des Passspiels um. **Spiel damit ein Rush-Match zu Ende** und vergleich deine Pässe."
       }
     },
     "experience": {
@@ -3254,8 +3254,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Diese und letzte Saison",
-        "objective": "**Vergleiche in der tieferen Simulation der FC-27-Managerkarriere mit erfasster Vorsaison alte und aktuelle Statistiken eines Transferkandidaten und entscheide über einen Listenplatz**.",
-        "gameObjective": "**Vergleiche in der tieferen Simulation der FC-27-Managerkarriere mit erfasster Vorsaison alte und aktuelle Statistiken eines Transferkandidaten und entscheide über einen Listenplatz**."
+        "objective": "Wenn in der **tieferen Simulation der FC-27-Managerkarriere** schon Daten zur letzten Saison stehen, such dir einen Transferkandidaten aus. **Vergleich seine Zahlen aus beiden Saisons und entscheid, ob er auf deine Liste kommt.**",
+        "gameObjective": "Wenn in der **tieferen Simulation der FC-27-Managerkarriere** schon Daten zur letzten Saison stehen, such dir einen Transferkandidaten aus. **Vergleich seine Zahlen aus beiden Saisons und entscheid, ob er auf deine Liste kommt.**"
       }
     },
     "experience": {
@@ -3399,13 +3399,13 @@ export const GamesEaSportsFcQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Parkside Walk",
-        "objective": "In FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2, spend the session around Parkside’s streets and park. **Follow the football spaces that look inviting** and drop into a kickabout whenever you feel like it.",
-        "gameObjective": "In FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2, spend the session around Parkside’s streets and park. **Follow the football spaces that look inviting** and drop into a kickabout whenever you feel like it."
+        "objective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, wander through Parkside's streets and park. Walk over to pitches that catch your eye and join a kickabout if you feel like it.",
+        "gameObjective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, wander through Parkside's streets and park. Walk over to pitches that catch your eye and join a kickabout if you feel like it."
       },
       "de": {
         "name": "Rundgang durch Parkside",
-        "objective": "Verbring in FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2 die Session in Parksides Straßen und Park. **Folge den Fußballplätzen, die dich ansprechen**, und steig bei Lust in einen Kickabout ein.",
-        "gameObjective": "Verbring in FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2 die Session in Parksides Straßen und Park. **Folge den Fußballplätzen, die dich ansprechen**, und steig bei Lust in einen Kickabout ein."
+        "objective": "Schlender in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** durch die Straßen und den Park von Parkside. Schau bei den Plätzen vorbei, die dir gefallen, und kick eine Runde mit, wenn du Lust hast.",
+        "gameObjective": "Schlender in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** durch die Straßen und den Park von Parkside. Schau bei den Plätzen vorbei, die dir gefallen, und kick eine Runde mit, wenn du Lust hast."
       }
     },
     "experience": {
@@ -3447,8 +3447,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Sieben Minuten Rush",
-        "objective": "Spiel in FC 25 ein ganzes 5-gegen-5-Rush-Match im Anstoßmodus und **starte einmal einen hinterlaufenden Laufweg**.",
-        "gameObjective": "Spiel in FC 25 ein ganzes 5-gegen-5-Rush-Match im Anstoßmodus und **starte einmal einen hinterlaufenden Laufweg**."
+        "objective": "**Spiel in FC 25 ein ganzes 5-gegen-5-Rush-Match im Anstoßmodus. Hinterlauf dabei einmal einen Mitspieler.**",
+        "gameObjective": "**Spiel in FC 25 ein ganzes 5-gegen-5-Rush-Match im Anstoßmodus. Hinterlauf dabei einmal einen Mitspieler.**"
       }
     },
     "experience": {
@@ -3883,8 +3883,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Regeln eines Live-Events",
-        "objective": "Nimm an einem verfügbaren FUT-Live-Event teil und **beende ein Match mit seinen Sonderregeln für Team oder Spiel**. Drei Anläufe.",
-        "gameObjective": "Nimm an einem verfügbaren FUT-Live-Event teil und **beende ein Match mit seinen Sonderregeln für Team oder Spiel**. Drei Anläufe."
+        "objective": "**Spiel in einem verfügbaren FUT-Live-Event ein Match nach den Sonderregeln für Team oder Spiel bis zum Ende.** Hör nach einem abgeschlossenen Match oder nach drei Anläufen auf.",
+        "gameObjective": "**Spiel in einem verfügbaren FUT-Live-Event ein Match nach den Sonderregeln für Team oder Spiel bis zum Ende.** Hör nach einem abgeschlossenen Match oder nach drei Anläufen auf."
       }
     },
     "experience": {
@@ -4026,8 +4026,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Duell auf The Grounds",
-        "objective": "Spiel auf The Grounds **ein 1-gegen-1 und triff nach einem ausgespielten Gegner**. Drei Duelle.",
-        "gameObjective": "Spiel auf The Grounds **ein 1-gegen-1 und triff nach einem ausgespielten Gegner**. Drei Duelle."
+        "objective": "Spiel auf The Grounds ein 1-gegen-1 bis zum Ende und **versuch, nach einer Finte am Gegner vorbei ein Tor zu schießen**. Hör nach dem ersten Duell mit so einem Tor oder nach drei Duellen auf.",
+        "gameObjective": "Spiel auf The Grounds ein 1-gegen-1 bis zum Ende und **versuch, nach einer Finte am Gegner vorbei ein Tor zu schießen**. Hör nach dem ersten Duell mit so einem Tor oder nach drei Duellen auf."
       }
     },
     "experience": {
@@ -4326,8 +4326,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       },
       "de": {
         "name": "Die Ecke variieren",
-        "objective": "Nutze in einem Anstoßmatch **eine dynamische Ecke, um einen vor dem Anstoß ausgesuchten Spieler zu erreichen**.",
-        "gameObjective": "Nutze in einem Anstoßmatch **eine dynamische Ecke, um einen vor dem Anstoß ausgesuchten Spieler zu erreichen**."
+        "objective": "Wähl in einem Anstoßmatch vor einem Eckball einen Mitspieler aus. **Spiel ihn mit der dynamischen Eckballvariante an.**",
+        "gameObjective": "Wähl in einem Anstoßmatch vor einem Eckball einen Mitspieler aus. **Spiel ihn mit der dynamischen Eckballvariante an.**"
       }
     },
     "experience": {

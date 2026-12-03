@@ -117,13 +117,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Beyond That Door",
-        "objective": "Open a game with **unexplored exits marked on its map**. Enter the nearest reachable new room and **find its next exit** before checking the map again.",
-        "gameObjective": "With an unexplored exit marked on the map in **{{game}}**, enter its reachable new room and **find the next exit before checking the map again**."
+        "objective": "Find a game whose map shows **exits you haven’t explored**. Take the nearest one you can reach and **find the next exit from the new room before opening the map again**.",
+        "gameObjective": "On the map in **{{game}}**, pick the nearest unexplored exit you can reach. Go through and **find the next exit from the new room before checking the map again**."
       },
       "de": {
         "name": "Hinter der Tür",
-        "objective": "Starte ein Spiel, dessen Karte **einen noch unerforschten Ausgang** zeigt. Geh durch den nächsten erreichbaren Ausgang und **finde einen Weg aus dem neuen Raum**, bevor du wieder auf die Karte schaust.",
-        "gameObjective": "Betritt in **{{game}}** hinter einem markierten unerforschten Ausgang den erreichbaren neuen Raum und **finde den nächsten Ausgang, bevor du wieder auf die Karte schaust**."
+        "objective": "Such dir ein Spiel, dessen Karte **noch unerforschte Ausgänge** zeigt. Geh durch den nächsten, den du erreichen kannst. **Finde den nächsten Ausgang aus dem neuen Raum, bevor du wieder auf die Karte schaust.**",
+        "gameObjective": "Such auf der Karte in **{{game}}** den nächsten unerforschten Ausgang, den du erreichen kannst, und geh durch. **Finde den nächsten Ausgang aus dem neuen Raum, bevor du wieder auf die Karte schaust.**"
       }
     },
     "experience": {
@@ -167,8 +167,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Über die Dächer",
-        "objective": "Starte **ein Stadtspiel, in dem du auf Gebäude klettern kannst**. Steig auf ein Dach, auf dem du noch nicht warst, **gelang von dort auf ein zweites Gebäude** und such einen Weg nach unten.",
-        "gameObjective": "**Kletter in {{game}} auf ein unbekanntes Stadtdach, gelang auf ein zweites Gebäude und such einen Weg nach unten**."
+        "objective": "Such dir **ein Spiel, in dem du auf Stadtdächer klettern kannst**. Kletter auf ein Dach, auf dem du noch nicht warst. **Komm von dort auf ein zweites Gebäude und such einen Weg nach unten.**",
+        "gameObjective": "Kletter in **{{game}}** auf ein Stadtdach, auf dem du noch nicht warst. **Komm von dort auf ein zweites Gebäude und such einen Weg nach unten.**"
       }
     },
     "experience": {
@@ -221,7 +221,7 @@ export const ExploreQuests = defineQuests([
       "de": {
         "name": "Nächste Haltestelle",
         "objective": "Starte ein Spiel, in dem du **mit Bus oder Bahn neue Orte erreichen kannst**. Nimm eine Linie, die du noch nicht kennst, steig an einer neuen Haltestelle aus und **schau dich in den Straßen dort um**.",
-        "gameObjective": "Nimm in **{{game}}** eine unbekannte öffentliche Verkehrslinie mit erkundbaren Haltestellen. Steig an einem neuen Ort aus und **schau dich in den Straßen dort um**."
+        "gameObjective": "Nimm in **{{game}}** eine Bus- oder Bahnlinie, die du noch nicht kennst. Steig an einer Haltestelle aus, an der du noch nie warst, und **schau dich in den Straßen dort um**."
       }
     },
     "experience": {
@@ -430,8 +430,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Ein neuer Weg",
-        "objective": "Starte ein **Spiel mit Klettern oder Bewegungsfähigkeiten**. Wähle einen erreichbaren Vorsprung oder eine Plattform und **finde einen neuen Weg dorthin**.",
-        "gameObjective": "Starte **{{game}}**. Wähle einen erreichbaren Vorsprung oder eine Plattform und **finde einen neuen Weg dorthin**."
+        "objective": "Such dir ein **Spiel, in dem du klettern oder dich mit besonderen Fähigkeiten fortbewegen kannst**. Wähl einen Vorsprung oder eine Plattform, die du erreichen kannst, und **find einen neuen Weg dorthin**.",
+        "gameObjective": "Such dir in **{{game}}** einen Vorsprung oder eine Plattform aus, die du erreichen kannst. **Find einen neuen Weg dorthin.**"
       }
     },
     "customGameCompatibility": {
@@ -529,8 +529,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Jenseits des Landeplatzes",
-        "objective": "Starte ein **Weltraumspiel mit begehbaren Planeten**. **Geh auf einem sicheren Planeten auf die Formen am Horizont zu** und lass dich vom Gelände weiterführen.",
-        "gameObjective": "Starte **{{game}}**. **Geh auf einem sicheren Planeten auf die Formen am Horizont zu** und lass dich vom Gelände weiterführen."
+        "objective": "Such dir ein **Weltraumspiel, in dem du auf Planeten landen kannst**, und starte auf einem sicheren Planeten. **Geh auf das zu, was sich am Horizont abzeichnet**, und schau, wo dich das Gelände hinführt.",
+        "gameObjective": "Starte in **{{game}}** auf einem sicheren Planeten. **Geh auf das zu, was sich am Horizont abzeichnet**, und schau, wo dich das Gelände hinführt."
       }
     },
     "customGameCompatibility": {
@@ -682,8 +682,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Eine neue Ecke",
-        "objective": "Starte ein **frei erkundbares Spiel mit Sammelobjekten**. Wähle ein nahes Gebiet mit Lücken in seiner Sammlung. Suche an Seitenwegen und **finde ein Sammelobjekt, das dir noch fehlt**.",
-        "gameObjective": "Starte **{{game}}**. Wähle ein nahes Gebiet mit Lücken in seiner Sammlung. Suche an Seitenwegen und **finde ein Sammelobjekt, das dir noch fehlt**."
+        "objective": "Such dir ein **frei erkundbares Spiel mit Sammelobjekten**. Nimm ein Gebiet in der Nähe, in dem dir laut Sammlung noch etwas fehlt. Schau auf den Nebenwegen nach und **find eins der fehlenden Sammelobjekte**.",
+        "gameObjective": "Such dir in **{{game}}** ein Gebiet in der Nähe, in dem dir laut Sammlung noch etwas fehlt. Schau auf den Nebenwegen nach und **find eins der fehlenden Sammelobjekte**."
       }
     },
     "customGameCompatibility": {
@@ -735,8 +735,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Das Gelände lesen",
-        "objective": "Starte ein **Spiel mit Tierjagd**. Geh in ein bereits erreichbares Jagdgebiet. **Achte darauf, wo das Gelände Wildtieren Schutz bietet**, und folge Sichtungen beim Spielen. Seltene Tiere oder eine volle Tasche sind kein Ziel.",
-        "gameObjective": "In **{{game}}**: Geh in ein bereits erreichbares Jagdgebiet. **Achte darauf, wo das Gelände Wildtieren Schutz bietet**, und folge Sichtungen beim Spielen. Seltene Tiere oder eine volle Tasche sind kein Ziel."
+        "objective": "Such dir **ein Spiel, in dem du Tiere jagen kannst**, und geh in ein Jagdgebiet, das du schon erreichen kannst. **Schau, wo die Tiere im Gelände Deckung finden**, und folg ihnen, wenn du welche siehst. Dabei musst du nichts Seltenes jagen oder deine Taschen füllen.",
+        "gameObjective": "Geh in **{{game}}** in ein Jagdgebiet, das du schon erreichen kannst. **Schau, wo die Tiere im Gelände Deckung finden**, und folg ihnen, wenn du welche siehst. Dabei musst du nichts Seltenes jagen oder deine Taschen füllen."
       }
     },
     "customGameCompatibility": {
@@ -827,8 +827,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Ein Seitenweg",
-        "objective": "Starte ein **Spiel mit Solo-Extraktionsrunden**. Probiere auf einer bekannten Solo-Karte einen nahen Seitenweg abseits deiner üblichen Beuteroute aus. **Kehre auf einen bekannten Weg zurück und geh zur Extraktion**. Extraktion oder Ausscheiden beendet die Runde.",
-        "gameObjective": "In **{{game}}**: Probiere auf einer bekannten Solo-Karte einen nahen Seitenweg abseits deiner üblichen Beuteroute aus. **Kehre auf einen bekannten Weg zurück und geh zur Extraktion**. Extraktion oder Ausscheiden beendet die Runde."
+        "objective": "Such dir ein **Spiel mit Solo-Extraktion** und eine Solo-Karte, die du kennst. Probier neben deiner üblichen Loot-Route einen Seitenweg aus. **Kehr auf einen Weg zurück, den du kennst, und geh zum Ausgang.** Der Lauf endet, wenn du entkommst oder eliminiert wirst.",
+        "gameObjective": "Nimm in **{{game}}** eine Solo-Karte, die du kennst. Probier neben deiner üblichen Loot-Route einen Seitenweg aus. **Kehr auf einen Weg zurück, den du kennst, und geh zum Ausgang.** Der Lauf endet, wenn du entkommst oder eliminiert wirst."
       }
     },
     "customGameCompatibility": {
@@ -880,8 +880,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Neben der Hauptroute",
-        "objective": "Starte ein **Plattformer mit optionalen Wegen**. **Folge einem erreichbaren Vorsprung oder Seitengang, den du sonst auslässt, bis zum Ende**.",
-        "gameObjective": "Starte **{{game}}**. **Folge einem erreichbaren Vorsprung oder Seitengang, den du sonst auslässt, bis zum Ende**."
+        "objective": "Such dir **einen Plattformer mit Nebenwegen**. **Folg einem erreichbaren Vorsprung oder Seitengang, den du sonst auslässt, bis zum Ende.**",
+        "gameObjective": "**Folg in {{game}} einem erreichbaren Vorsprung oder Seitengang, den du sonst auslässt, bis zum Ende.**"
       }
     },
     "customGameCompatibility": {
@@ -924,12 +924,12 @@ export const ExploreQuests = defineQuests([
       "en": {
         "name": "A Different View",
         "objective": "Open a **game with a controllable scouting camera or drone**. View a room from two positions in solo or training play and **try an approach you discovered through those views**.",
-        "gameObjective": "In **{{game}}**, view a room from two positions with a camera or drone and **try an approach you discovered through those views**. Use solo or training play."
+        "gameObjective": "In solo or training play in **{{game}}**, use a controllable scouting camera or drone to view a room from two positions. **Try getting in from a route you spotted.**"
       },
       "de": {
         "name": "Ein anderer Blick",
         "objective": "Starte ein **Spiel mit einer steuerbaren Aufklärungskamera oder Drohne**. Sieh dir in einem Solo- oder Trainingsbereich einen Raum aus zwei Positionen an und **probier einen Zugang aus, den du dadurch entdeckt hast**.",
-        "gameObjective": "Sieh dir in **{{game}}** mit Kamera oder Drohne einen Raum aus zwei Positionen an. **Probier einen Zugang aus, den du dadurch entdeckt hast**. Bleib im Solo- oder Trainingsbereich."
+        "gameObjective": "Nutz in **{{game}}** eine steuerbare Aufklärungskamera oder Drohne im Solo- oder Trainingsmodus. Schau dir einen Raum aus zwei Positionen an und **probier einen Zugang aus, den du dabei entdeckt hast**."
       }
     },
     "customGameCompatibility": {
@@ -1077,13 +1077,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Cross a District",
-        "objective": "Open an open world with distinct districts or regions. Start near one border and **cross the neighboring district on foot**. Let its streets, terrain, and local activity decide the route.",
-        "gameObjective": "Open {{game}}. Start near one border and **cross the neighboring district on foot**. Let its streets, terrain, and local activity decide the route."
+        "objective": "Pick an open world with distinct districts or regions. Start near a border and **set off on foot across the next district**. Let the streets, terrain, and whatever’s going on there guide you.",
+        "gameObjective": "Start near a district border in {{game}} and **set off on foot across the next district**. Let the streets, terrain, and whatever’s going on there guide you."
       },
       "de": {
         "name": "Durch ein Viertel",
-        "objective": "Starte eine offene Welt mit mehreren Vierteln oder Regionen. Beginne nahe einer Grenze und **durchquere das benachbarte Viertel zu Fuß**. Lass Straßen, Gelände und lokale Ereignisse den Weg bestimmen.",
-        "gameObjective": "Starte {{game}}. Beginne nahe einer Grenze und **durchquere das benachbarte Viertel zu Fuß**. Lass Straßen, Gelände und lokale Ereignisse den Weg bestimmen."
+        "objective": "Such dir ein Open-World-Spiel mit verschiedenen Vierteln oder Regionen aus. Fang in der Nähe einer Grenze an und **mach dich zu Fuß durchs Nachbarviertel**. Schau, wohin dich die Straßen, das Gelände und das Treiben vor Ort führen.",
+        "gameObjective": "Fang in {{game}} in der Nähe einer Viertelgrenze an und **mach dich zu Fuß durchs Nachbarviertel**. Schau, wohin dich die Straßen, das Gelände und das Treiben vor Ort führen."
       }
     },
     "customGameCompatibility": {
@@ -1190,8 +1190,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Um die Landzunge",
-        "objective": "Starte **ein Spiel mit Schwimmen im offenen Wasser**. Such dir eine Landzunge, hinter die du noch nicht geschaut hast, und **schwimm bis zu ihrer anderen Seite**. Bleib in sicherem Wasser.",
-        "gameObjective": "Such dir in **{{game}}** eine Landzunge, hinter die du noch nicht geschaut hast, und **schwimm bis zu ihrer anderen Seite**. Bleib in sicherem Wasser."
+        "objective": "Such dir **ein Spiel, in dem du im offenen Wasser schwimmen kannst**. Nimm eine Landzunge, deren andere Seite du noch nicht kennst, und **schwimm außen herum bis dorthin**. Bleib in sicherem Wasser.",
+        "gameObjective": "Such dir in **{{game}}** eine Landzunge, deren andere Seite du noch nicht kennst. **Schwimm außen herum bis dorthin** und bleib in sicherem Wasser."
       }
     },
     "customGameCompatibility": {
@@ -1293,13 +1293,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Side Entrance",
-        "objective": "Open **a mission area with more than one approach**. Circle the outside before entering and **cross the boundary through a different entrance than the obvious one**.",
-        "gameObjective": "Open **{{game}}**. Circle the outside before entering and **cross the boundary through a different entrance than the obvious one**."
+        "objective": "Pick **a mission area with several ways in**. Walk around the outside first, then **go in through a less obvious entrance**.",
+        "gameObjective": "In **{{game}}**, pick a mission area with several ways in. Walk around the outside first, then **go in through a less obvious entrance**."
       },
       "de": {
         "name": "Seiteneingang",
-        "objective": "Starte **ein Missionsgebiet mit mehreren Zugängen**. Geh erst außen herum und **betritt das Gebiet durch einen anderen als den offensichtlichen Eingang**.",
-        "gameObjective": "Starte **{{game}}**. Geh erst außen herum und **betritt das Gebiet durch einen anderen als den offensichtlichen Eingang**."
+        "objective": "Such dir **ein Missionsgebiet mit mehreren Zugängen**. Schau dich zuerst außen herum um. **Geh dann durch einen weniger offensichtlichen Eingang rein.**",
+        "gameObjective": "Such dir in **{{game}}** ein Missionsgebiet mit mehreren Zugängen. Schau dich zuerst außen herum um. **Geh dann durch einen weniger offensichtlichen Eingang rein.**"
       }
     },
     "customGameCompatibility": {
@@ -1346,8 +1346,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Eine Höhlenkammer",
-        "objective": "Starte **ein Spiel mit einer erreichbaren Höhle oder Ruine**. Geh vorsichtig in die Höhle oder Ruine und **erreiche den ersten größeren Raum**. Den Rest kannst du ein andermal erkunden.",
-        "gameObjective": "Starte **{{game}}**. Geh vorsichtig in die Höhle oder Ruine und **erreiche den ersten größeren Raum**. Den Rest kannst du ein andermal erkunden."
+        "objective": "Such dir **ein Spiel mit einer Höhle oder Ruine, die du erreichen kannst**. Geh vorsichtig hinein und **hör im ersten klar erkennbaren Raum auf**. Den Rest kannst du ein andermal erkunden.",
+        "gameObjective": "Such dir in **{{game}}** eine erreichbare Höhle oder Ruine. Geh vorsichtig hinein und **hör im ersten klar erkennbaren Raum auf**. Den Rest kannst du ein andermal erkunden."
       }
     },
     "customGameCompatibility": {
@@ -1603,8 +1603,8 @@ export const ExploreQuests = defineQuests([
       },
       "de": {
         "name": "Alternative Route",
-        "objective": "Starte **einen Plattformabschnitt mit verzweigten Hindernissen**. Meide deine gewohnte Linie und **erreiche den nächsten Kontrollpunkt über einen anderen sichtbaren Weg**. Nutze bei Bedarf Hilfen.",
-        "gameObjective": "Starte **{{game}}**. Meide deine gewohnte Linie und **erreiche den nächsten Kontrollpunkt über einen anderen sichtbaren Weg**. Nutze bei Bedarf Hilfen."
+        "objective": "Such dir **einen Plattformer mit einem Abschnitt, in dem mehrere Wege am Hindernis vorbeiführen**. Lass deinen üblichen Weg aus und **komm auf einem anderen sichtbaren Weg bis zum nächsten Checkpoint**. Spielhilfen sind erlaubt.",
+        "gameObjective": "Such dir in **{{game}}** einen Sprungabschnitt mit mehreren Wegen. Lass deinen üblichen Weg aus und **komm auf einem anderen sichtbaren Weg bis zum nächsten Checkpoint**. Spielhilfen sind erlaubt."
       }
     },
     "customGameCompatibility": {
@@ -1753,13 +1753,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "New Biome Photo",
-        "objective": "Open **an explorable game with photo mode**. Enter a biome or district you have not photographed and **save one image that clearly shows its character**.",
-        "gameObjective": "Open **{{game}}**. Enter a biome or district you have not photographed and **save one image that clearly shows its character**."
+        "objective": "Pick a **game you can explore with photo mode**. Go to a biome or district you haven't photographed before and **save one photo that shows what makes the place distinct**.",
+        "gameObjective": "In **{{game}}**, go to a biome or district you haven't photographed before. Use photo mode to **save one photo that shows what makes the place distinct**."
       },
       "de": {
         "name": "Foto aus neuem Gebiet",
-        "objective": "Starte **ein erkundbares Spiel mit Fotomodus**. Betritt ein Biom oder Viertel, das du noch nicht fotografiert hast, und **mach ein Foto, an dem man das Gebiet sofort erkennt**.",
-        "gameObjective": "Starte **{{game}}**. Betritt ein Biom oder Viertel, das du noch nicht fotografiert hast, und **mach ein Foto, an dem man das Gebiet sofort erkennt**."
+        "objective": "Such dir ein **Spiel mit Fotomodus** und geh in ein Gebiet oder Viertel, das du noch nie fotografiert hast. **Speichere ein Foto, an dem man den Ort wiedererkennt.**",
+        "gameObjective": "Geh in **{{game}}** in ein Gebiet oder Viertel, das du noch nie fotografiert hast. **Speichere im Fotomodus ein Bild, an dem man den Ort wiedererkennt.**"
       }
     },
     "customGameCompatibility": {
@@ -1816,7 +1816,7 @@ export const ExploreQuests = defineQuests([
       "de": {
         "name": "Hinüber zur Insel",
         "objective": "Starte ein **Spiel mit einer erreichbaren Insel und Schwimmen**. **Schwimm hinüber und finde eine Stelle, an der du an Land kommst**.",
-        "gameObjective": "Mit einer erreichbaren Insel in **{{game}}**: **Schwimm hinüber und finde einen Platz zum Anlanden**."
+        "gameObjective": "Such dir in **{{game}}** eine Insel in Schwimmweite. **Schwimm hinüber und such eine Stelle, an der du an Land kommst.**"
       }
     },
     "experience": {

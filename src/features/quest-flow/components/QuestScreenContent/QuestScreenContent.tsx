@@ -27,8 +27,8 @@ import { ResponsiveDrawer } from "../../../../shared/ui/ResponsiveDrawer/Respons
 import {
   QuestOfferDeck,
   QUEST_CARD_PRESENCE_DURATION,
+  QUEST_SHUFFLE_DURATION_MS,
   type QuestOfferItem,
-  type QuestDealPhase,
 } from "../QuestOfferDeck/QuestOfferDeck";
 import { VisuallyHidden } from "../../../../shared/ui/VisuallyHidden/VisuallyHidden";
 import { PlayLayout } from "../../PlayLayout";
@@ -159,13 +159,14 @@ export function QuestScreenContent({
   const [celebrating, setCelebrating] = useState<{ quest: Quest; session: QuestSession } | null>(null);
   const currentQuest = liveQuest ?? celebrating?.quest ?? null;
   const currentSession = liveSession ?? celebrating?.session ?? null;
-  const [dealPhase, setDealPhase] = useState<QuestDealPhase>("idle");
-  const [outgoingOffers, setOutgoingOffers] = useState<readonly QuestOfferItem[]>([]);
-  const dealTimer = useRef<number | null>(null);
-  const dealing = dealPhase !== "idle";
-  const displayedOffers = dealPhase === "outgoing" ? outgoingOffers : offeredQuests;
-  const shortHand = displayedOffers.length > 0 && displayedOffers.length < QUEST_OFFER_COUNT;
-  const hasDirectionLabels = displayedOffers.some((offer) => offer.sessionAlternative);
+  const [shuffle, setShuffle] = useState<{
+    generation: number;
+    outgoingOffers?: readonly QuestOfferItem[];
+  }>({ generation: 0 });
+  const shuffleTimer = useRef<number | null>(null);
+  const dealing = shuffle.outgoingOffers !== undefined;
+  const shortHand = offeredQuests.length > 0 && offeredQuests.length < QUEST_OFFER_COUNT;
+  const hasDirectionLabels = offeredQuests.some((offer) => offer.sessionAlternative);
   const [pointedOffer, setPointedOffer] = useState<string>();
   const [selectedGame] = questGamesForSelection(
     playSession ? playSession.game : gameSelection,
@@ -288,7 +289,7 @@ export function QuestScreenContent({
       if (handoffFrameRef.current !== null) {
         window.cancelAnimationFrame(handoffFrameRef.current);
       }
-      if (dealTimer.current !== null) window.clearTimeout(dealTimer.current);
+      if (shuffleTimer.current !== null) window.clearTimeout(shuffleTimer.current);
     },
     [],
   );
@@ -296,21 +297,17 @@ export function QuestScreenContent({
   function shuffleQuests() {
     if (dealing || isReturning || !onShuffle()) return;
     setReturnTransition(null);
-    if (reduceMotion) {
-      playSound("newCards");
-      return;
-    }
-    setOutgoingOffers(offeredQuests);
-    setDealPhase("outgoing");
-    dealTimer.current = window.setTimeout(() => {
-      setDealPhase("incoming");
-      playSound("newCards");
-      dealTimer.current = window.setTimeout(() => {
-        setDealPhase("idle");
-        setOutgoingOffers([]);
-        dealTimer.current = null;
-      }, 720);
-    }, 420);
+    playSound("newCards");
+    if (reduceMotion) return;
+
+    setShuffle(({ generation }) => ({
+      generation: generation + 1,
+      outgoingOffers: offeredQuests,
+    }));
+    shuffleTimer.current = window.setTimeout(() => {
+      setShuffle(({ generation }) => ({ generation }));
+      shuffleTimer.current = null;
+    }, QUEST_SHUFFLE_DURATION_MS);
   }
 
   function skipQuest(preference?: QuestSkipPreference) {
@@ -654,10 +651,11 @@ export function QuestScreenContent({
                     zIndex={1}
                   >
                     <div className={styles.questDeckGroup}>
-                        {displayedOffers.length ? <QuestOfferDeck
-                          items={displayedOffers}
+                        {offeredQuests.length || dealing ? <QuestOfferDeck
+                          items={offeredQuests}
                           quickScan={surpriseHand}
-                          dealPhase={dealPhase}
+                          shuffleGeneration={shuffle.generation}
+                          outgoingItems={shuffle.outgoingOffers}
                           entryMotion={questEntryMotion}
                           layoutSessionId={questLayoutSessionId}
                           reduceMotion={reduceMotion}
@@ -705,7 +703,7 @@ export function QuestScreenContent({
                           {shortHand && (
                             <p className={styles.questPoolNotice} role="status">
                               <InfoIcon aria-hidden="true" />
-                              {t("ui.session.fewMatches", { count: displayedOffers.length })}
+                              {t("ui.session.fewMatches", { count: offeredQuests.length })}
                             </p>
                           )}
                           {showSkipSuggestions && (

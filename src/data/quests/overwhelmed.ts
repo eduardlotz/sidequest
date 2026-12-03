@@ -61,8 +61,8 @@ export const OverwhelmedQuests = defineQuests([
       },
       "de": {
         "name": "Zurück zum Anfang",
-        "objective": "Starte **ein vertrautes Spiel mit wiederholbarem Tutorial**. Nutze die Standardeinstellungen und **folge dem Tutorial in deinem Tempo**.",
-        "gameObjective": "**Folge in {{game}} einem wiederholbaren Tutorial in deinem Tempo** und nutze sein Standardsetup."
+        "objective": "Such dir **ein Spiel aus, das du kennst und dessen Tutorial du noch mal spielen kannst**. Lass die Standardeinstellungen drin und **spiel das Tutorial in deinem Tempo**.",
+        "gameObjective": "Lass im Tutorial von **{{game}}** die Standardeinstellungen drin und **spiel in deinem Tempo**."
       }
     },
     "experience": {
@@ -104,12 +104,12 @@ export const OverwhelmedQuests = defineQuests([
       "en": {
         "name": "Today’s Puzzle",
         "objective": "Open your last-played **puzzle game with an untimed daily puzzle**. **Solve today’s puzzle** with any hints you need. Ignore streaks and leaderboards.",
-        "gameObjective": "With an untimed daily puzzle in **{{game}}**, **solve today’s puzzle** with any hints you need."
+        "gameObjective": "**Solve today’s untimed puzzle** in **{{game}}**. Use any hints you need. Streaks and leaderboards can wait."
       },
       "de": {
         "name": "Das heutige Rätsel",
-        "objective": "Starte dein zuletzt gespieltes **Rätselspiel mit täglichem Rätsel ohne Zeitlimit**. **Löse das heutige Rätsel** mit beliebigen Hinweisen. Serien und Ranglisten sind egal.",
-        "gameObjective": "**Löse in {{game}} das heutige Tagesrätsel ohne Zeitlimit** mit beliebigen Hinweisen."
+        "objective": "Öffne dein zuletzt gespieltes **Rätselspiel mit einem Tagesrätsel ohne Zeitlimit**. **Lös das heutige Rätsel.** Hinweise sind erlaubt. Serien und Ranglisten sind egal.",
+        "gameObjective": "**Lös in {{game}} das heutige Tagesrätsel ohne Zeitlimit.** Hinweise sind erlaubt. Serien und Ranglisten sind egal."
       }
     },
     "experience": {
@@ -251,8 +251,8 @@ export const OverwhelmedQuests = defineQuests([
       },
       "de": {
         "name": "Eine Runde",
-        "objective": "Starte ein **vertrautes Spiel mit kurzen Runden**. Behalte dein Setup und **spiel eine ganze Runde**. Nimm das Ergebnis an und hör danach auf.",
-        "gameObjective": "Starte **{{game}}**. Behalte dein Setup und **spiel eine ganze Runde**. Nimm das Ergebnis an und hör danach auf."
+        "objective": "Such dir ein **vertrautes Spiel mit kurzen, eigenständigen Runden**. Behalt dein Setup und **spiel eine dieser Runden bis zum Ende**. Das Ergebnis ist egal.",
+        "gameObjective": "Behalt dein Setup in **{{game}}** und **spiel eine kurze, eigenständige Runde bis zum Ende**. Das Ergebnis ist egal."
       }
     },
     "customGameCompatibility": {
@@ -396,8 +396,8 @@ export const OverwhelmedQuests = defineQuests([
       },
       "de": {
         "name": "Vertraute Wahl",
-        "objective": "Starte **ein Spiel mit Figurenwahl und einem entspannten Modus**. Nimm die Figur, die du am besten kennst, und **spiel mit ihren vertrauten Fähigkeiten**.",
-        "gameObjective": "Nimm in **{{game}}** in einem entspannten Modus die Figur, die du am besten kennst, und **spiel mit ihren vertrauten Fähigkeiten**."
+        "objective": "Such dir **ein Spiel mit Figurenwahl und einem entspannten Modus**, den du schon kennst. Nimm die Figur, die du am besten kennst, und **spiel mit ihren vertrauten Fähigkeiten**. Lass die Suche nach einer anderen Figur oder einem Rekord für später. Angefangene Matches spielst du wie gewohnt zu Ende.",
+        "gameObjective": "Nimm in **{{game}}** einen entspannten Modus, den du schon kennst, und die Figur, die dir am vertrautesten ist. **Spiel mit ihren vertrauten Fähigkeiten** und lass die Suche nach einer anderen Figur oder einem Rekord für später. Angefangene Matches spielst du wie gewohnt zu Ende."
       }
     },
     "customGameCompatibility": {
@@ -443,8 +443,8 @@ export const OverwhelmedQuests = defineQuests([
       },
       "de": {
         "name": "Dein vertrautes Deck",
-        "objective": "Starte **ein Kartenspiel mit deinem vertrauten Deck**. Nimm einen entspannten Solo- oder Bot-Modus und **spiel die Kombinationen, die du schon kennst**.",
-        "gameObjective": "Nimm in **{{game}}** dein vertrautes Deck in einen entspannten Solo- oder Bot-Modus und **spiel die Kombinationen, die du schon kennst**."
+        "objective": "Nimm in **einem Kartenspiel ein gespeichertes Deck, das du gut kennst**, und einen entspannten Solo- oder Bot-Modus. **Spiel die Kombinationen, die du schon kennst.** Lass Umbauen und Decklisten für später.",
+        "gameObjective": "Nimm in **{{game}}** ein gespeichertes Deck, das du gut kennst, und einen entspannten Solo- oder Bot-Modus. **Spiel die Kombinationen, die du schon kennst.** Lass Umbauen und Decklisten für später."
       }
     },
     "customGameCompatibility": {
@@ -583,13 +583,13 @@ export const OverwhelmedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Familiar Fifteen",
-        "objective": "Open a game you can control without thinking. Return to a familiar mode or area and **let muscle memory choose the actions**. There is nothing to prepare or prove.",
-        "gameObjective": "Open {{game}}. Return to a familiar mode or area and **let muscle memory choose the actions**. There is nothing to prepare or prove."
+        "objective": "Open a game whose controls you know by heart. Head back to a familiar mode or area and **play the way you always have**.",
+        "gameObjective": "Head back to a familiar mode or area in {{game}} and **play the way you always have**."
       },
       "de": {
         "name": "Vertraute Viertelstunde",
-        "objective": "Starte ein Spiel, das du ohne Nachdenken steuern kannst. Kehre in einen vertrauten Modus oder Bereich zurück und **mach einfach das, was du noch aus Gewohnheit kannst**. Es gibt nichts vorzubereiten oder zu beweisen.",
-        "gameObjective": "Starte {{game}}. Kehre in einen vertrauten Modus oder Bereich zurück und **mach einfach das, was du noch aus Gewohnheit kannst**. Es gibt nichts vorzubereiten oder zu beweisen."
+        "objective": "Starte ein Spiel, bei dem dir die Steuerung vertraut ist. Geh zurück in einen Modus oder an einen Ort, den du gut kennst, und **spiel einfach so, wie du es gewohnt bist**.",
+        "gameObjective": "Geh in {{game}} zurück in einen Modus oder an einen Ort, den du gut kennst, und **spiel einfach so, wie du es gewohnt bist**."
       }
     },
     "experience": {
@@ -681,8 +681,8 @@ export const OverwhelmedQuests = defineQuests([
       },
       "de": {
         "name": "Angeheftetes Rezept",
-        "objective": "Starte **ein Spiel mit einem bereits angehefteten oder verfolgten Rezept**. Folge nur den aufgelisteten Materialien und **stelle dieses angeheftete Item einmal her**. Ignoriere alle anderen Rezepte und Upgrades.",
-        "gameObjective": "Starte **{{game}}**. Folge nur den aufgelisteten Materialien und **stelle dieses angeheftete Item einmal her**. Ignoriere alle anderen Rezepte und Upgrades."
+        "objective": "Öffne **ein Spiel, in dem du schon ein Rezept markiert hast**. Halt dich an die Materialliste und **stell den Gegenstand einmal her**. Andere Rezepte und Upgrades können warten.",
+        "gameObjective": "Öffne in **{{game}}** dein markiertes Rezept. Halt dich an die Materialliste und **stell den Gegenstand einmal her**. Andere Rezepte und Upgrades können warten."
       }
     },
     "experience": {
@@ -775,13 +775,13 @@ export const OverwhelmedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Assist Mode",
-        "objective": "Open **a platformer with accessibility assists**. Enable the assists that remove current friction and **finish one familiar level**. Ignore score and collectibles.",
-        "gameObjective": "Open **{{game}}**. Enable the assists that remove current friction and **finish one familiar level**. Ignore score and collectibles."
+        "objective": "Pick a **platformer with accessibility assists**. Turn on the assists that make the parts you struggle with easier, then **play a familiar level to the end**. Ignore score and collectibles.",
+        "gameObjective": "Turn on the assists in **{{game}}** that make the parts you struggle with easier, then **play a familiar level to the end**. Ignore score and collectibles."
       },
       "de": {
         "name": "Hilfsmodus",
-        "objective": "Starte **ein Plattformspiel mit Barrierefreiheitshilfen**. Aktiviere die Hilfen, die aktuelle Hürden senken, und **beende ein vertrautes Level**. Punkte und Sammelobjekte sind egal.",
-        "gameObjective": "Starte **{{game}}**. Aktiviere die Hilfen, die aktuelle Hürden senken, und **beende ein vertrautes Level**. Punkte und Sammelobjekte sind egal."
+        "objective": "Such dir einen **Plattformer mit Spielhilfen**. Schalt die Hilfen ein, die dir schwierige Stellen leichter machen, und **spiel ein vertrautes Level bis zum Ende**. Punkte und Sammelobjekte sind egal.",
+        "gameObjective": "Schalt in **{{game}}** die Hilfen ein, die dir schwierige Stellen leichter machen, und **spiel ein vertrautes Level bis zum Ende**. Punkte und Sammelobjekte sind egal."
       }
     },
     "experience": {
@@ -870,8 +870,8 @@ export const OverwhelmedQuests = defineQuests([
       },
       "de": {
         "name": "Jederzeit aufhören",
-        "objective": "Starte **ein unfertiges Spiel mit häufigen Checkpoints**. Lade deinen Spielstand und **spiel in kleinen Abschnitten weiter**. Die Checkpoints geben dir immer wieder eine Gelegenheit für eine Pause.",
-        "gameObjective": "Lade in **{{game}}** einen unfertigen Spielstand mit häufigen Checkpoints und **spiel in kleinen Abschnitten weiter**. Die Checkpoints geben dir immer wieder eine Gelegenheit für eine Pause."
+        "objective": "Öffne **ein Spiel mit häufigen Checkpoints, das du noch nicht durch hast**. Lad deinen Spielstand und **spiel in kleinen Abschnitten weiter**. An den Checkpoints kannst du jederzeit eine Pause machen.",
+        "gameObjective": "Lad in **{{game}}** deinen Spielstand, wenn du noch nicht durch bist und du oft an Checkpoints vorbeikommst. **Spiel in kleinen Abschnitten weiter.** An den Checkpoints kannst du jederzeit eine Pause machen."
       }
     },
     "customGameCompatibility": {

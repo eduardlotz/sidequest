@@ -1,4 +1,10 @@
-import { useRef, useState, type ReactElement, type ReactNode } from "react";
+import {
+  useRef,
+  useState,
+  type MouseEventHandler,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { Drawer } from "vaul";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
@@ -27,6 +33,7 @@ import { LibraryStep } from "../LibraryStep";
 import { CuratedGameEditor } from "../CuratedGameEditor/CuratedGameEditor";
 import { CustomGameEditor } from "../CustomGameEditor/CustomGameEditor";
 import { EditIcon, RemoveIcon } from "../LibraryIcons";
+import flowStyles from "../LibraryFlowElements.module.css";
 import styles from "./LibraryCollectionEditor.module.css";
 
 type EditorTarget =
@@ -66,6 +73,10 @@ export function LibraryCollectionEditor({
   const [editorTarget, setEditorTarget] = useState<EditorTarget>(null);
   const overviewScroll = useRef(0);
   const overviewScrollRef = useRef<HTMLDivElement>(null);
+  const curatedTriggerRef = useRef<HTMLButtonElement>(null);
+  const addTriggerRef = useRef<HTMLButtonElement>(null);
+  const editorOpener = useRef<"curated" | "new" | HTMLButtonElement | null>(null);
+  const SectionHeading = presentation === "drawer" ? "h4" : "h3";
   const selectedCuratedGames = sortGamesByName(
     CURATED_GAMES.filter((game) => selectedCuratedGameIds.includes(game.id)),
     language,
@@ -98,10 +109,27 @@ export function LibraryCollectionEditor({
     return Boolean(saved);
   }
 
-  function openEditor(target: Exclude<EditorTarget, null>) {
+  function openEditor(
+    target: Exclude<EditorTarget, null>,
+    trigger: HTMLButtonElement,
+  ) {
     overviewScroll.current =
       overviewScrollRef.current?.scrollTop ?? overviewScroll.current;
+    editorOpener.current = target.kind === "edit" ? trigger : target.kind;
     setEditorTarget(target);
+  }
+
+  function restoreEditorFocus(event: Event) {
+    const opener = editorOpener.current;
+    const trigger =
+      opener === "curated"
+        ? curatedTriggerRef.current
+        : opener === "new"
+          ? addTriggerRef.current
+          : opener;
+    if (!trigger?.isConnected) return;
+    event.preventDefault();
+    trigger.focus({ preventScroll: true });
   }
 
   const editor =
@@ -121,18 +149,21 @@ export function LibraryCollectionEditor({
     <div className={styles.collectionEditor}>
       <section className={styles.collectionSection}>
         <div className={styles.sectionHeader}>
-          <h3>
+          <SectionHeading>
             <InfoLabel
               label={t("ui.library.curatedHeading")}
               hint={t("ui.library.collectionHint")}
             />
-          </h3>
+          </SectionHeading>
           {selectedCuratedGames.length ? (
             <LibraryEditorTrigger presentation={presentation}>
               <SolidButton
+                ref={curatedTriggerRef}
                 size="small"
                 variant="highlighted"
-                onClick={() => openEditor({ kind: "curated" })}
+                onClick={(event) =>
+                  openEditor({ kind: "curated" }, event.currentTarget)
+                }
               >
                 {t("ui.library.adjust")}
               </SolidButton>
@@ -172,9 +203,12 @@ export function LibraryCollectionEditor({
             <strong>{t("ui.library.noCuratedGames")}</strong>
             <LibraryEditorTrigger presentation={presentation}>
               <SolidButton
+                ref={curatedTriggerRef}
                 size="medium"
                 variant="highlighted"
-                onClick={() => openEditor({ kind: "curated" })}
+                onClick={(event) =>
+                  openEditor({ kind: "curated" }, event.currentTarget)
+                }
               >
                 {t("ui.library.selectGame")}
               </SolidButton>
@@ -184,17 +218,20 @@ export function LibraryCollectionEditor({
       </section>
       <section className={styles.collectionSection}>
         <div className={styles.sectionHeader}>
-          <h3>
+          <SectionHeading>
             <InfoLabel
               label={t("ui.library.customHeading")}
             />
-          </h3>
+          </SectionHeading>
           {customGames.length ? (
             <LibraryEditorTrigger presentation={presentation}>
               <SolidButton
+                ref={addTriggerRef}
                 size="small"
                 variant="highlighted"
-                onClick={() => openEditor({ kind: "new" })}
+                onClick={(event) =>
+                  openEditor({ kind: "new" }, event.currentTarget)
+                }
               >
                 {t("ui.library.add")}
               </SolidButton>
@@ -210,7 +247,9 @@ export function LibraryCollectionEditor({
                 <CustomGameRow
                   game={game}
                   key={game.id}
-                  onEdit={() => openEditor({ kind: "edit", gameId: game.id })}
+                  onEdit={(event) =>
+                    openEditor({ kind: "edit", gameId: game.id }, event.currentTarget)
+                  }
                   presentation={presentation}
                   onRemove={() => removeCustomGame(game.id)}
                 />
@@ -223,9 +262,12 @@ export function LibraryCollectionEditor({
             <strong>{t("ui.library.noCustomGames")}</strong>
             <LibraryEditorTrigger presentation={presentation}>
               <SolidButton
+                ref={addTriggerRef}
                 size="medium"
                 variant="highlighted"
-                onClick={() => openEditor({ kind: "new" })}
+                onClick={(event) =>
+                  openEditor({ kind: "new" }, event.currentTarget)
+                }
               >
                 {t("ui.library.addGame")}
               </SolidButton>
@@ -236,49 +278,49 @@ export function LibraryCollectionEditor({
     </div>
   );
 
-  return (
-    <>
-      <AnimatePresence mode="wait" initial={false}>
-        <LibraryStep key={presentation === "drawer" ? "collection" : editorKey}>
-          {presentation !== "drawer" && editor ? (
-            editor
-          ) : (
-            <FlowFrame
-              titleInContent
-              title={title}
-              footer={footer}
-              initialScrollTop={overviewScroll.current}
-              scrollElementRef={overviewScrollRef}
-            >
-              {presentation === "drawer" ? (
-                <ResponsiveNestedDrawerRoot
-                  onAnimationEnd={(open) => {
-                    if (!open) setEditorTarget(null);
-                  }}
-                >
-                  {collection}
-                  <ResponsiveNestedDrawerContent>
-                    <LibraryDrawerFrame
-                      title={t(
-                        editorKey === "curated"
-                          ? "ui.library.curatedHeading"
-                          : editingGame
-                            ? "ui.library.editGameTitle"
-                            : "ui.library.addGame",
-                      )}
-                    >
-                      {editor}
-                    </LibraryDrawerFrame>
-                  </ResponsiveNestedDrawerContent>
-                </ResponsiveNestedDrawerRoot>
-              ) : (
-                collection
+  if (presentation === "drawer") {
+    return (
+      <div className={flowStyles.elements}>
+        <ResponsiveNestedDrawerRoot
+          onAnimationEnd={(open) => {
+            if (!open) setEditorTarget(null);
+          }}
+        >
+          {collection}
+          <ResponsiveNestedDrawerContent onCloseAutoFocus={restoreEditorFocus}>
+            <LibraryDrawerFrame
+              title={t(
+                editorKey === "curated"
+                  ? "ui.library.curatedHeading"
+                  : editingGame
+                    ? "ui.library.editGameTitle"
+                    : "ui.library.addGame",
               )}
-            </FlowFrame>
-          )}
-        </LibraryStep>
-      </AnimatePresence>
-    </>
+            >
+              {editor}
+            </LibraryDrawerFrame>
+          </ResponsiveNestedDrawerContent>
+        </ResponsiveNestedDrawerRoot>
+      </div>
+    );
+  }
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <LibraryStep key={editorKey}>
+        {editor ?? (
+          <FlowFrame
+            titleInContent
+            title={title}
+            footer={footer}
+            initialScrollTop={overviewScroll.current}
+            scrollElementRef={overviewScrollRef}
+          >
+            {collection}
+          </FlowFrame>
+        )}
+      </LibraryStep>
+    </AnimatePresence>
   );
 }
 
@@ -289,7 +331,7 @@ function CustomGameRow({
   presentation,
 }: {
   game: CustomGame;
-  onEdit: () => void;
+  onEdit: MouseEventHandler<HTMLButtonElement>;
   onRemove: () => void;
   presentation: "page" | "drawer";
 }) {

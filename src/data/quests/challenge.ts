@@ -17,7 +17,7 @@ export const ChallengeQuests = defineQuests([
       "de": {
         "name": "Ein Leben",
         "objective": "Starte **ein Roguelike, bei dem der Tod deinen Run beendet**. **Verbrauch die Vorräte, die du sonst für später aufhebst**, und schau, wie weit du kommst.",
-        "gameObjective": "**Verbrauch in {{game}} in einem Run, der mit dem Tod endet, die sonst gehorteten Vorräte** und schau, wie weit du kommst."
+        "gameObjective": "Nimm in **{{game}}** einen Run, der bei deinem Tod endet. **Verbrauch die Vorräte, die du sonst für später aufhebst**, und schau, wie weit du kommst."
       }
     },
     "experience": {
@@ -62,7 +62,7 @@ export const ChallengeQuests = defineQuests([
       "de": {
         "name": "Eine Stufe schwerer",
         "objective": "Starte **ein Rhythmusspiel**. Wähle Songs eine Stufe über deinem üblichen Schwierigkeitsgrad und **probier die schwereren Muster aus**. Du brauchst weder eine perfekte Kombo noch eine bestimmte Punktzahl.",
-        "gameObjective": "Wähle in **{{game}}** Rhythmussongs knapp über deiner üblichen Schwierigkeit und **probier ihre schwereren Muster aus**. Kombo und Punktzahl sind egal."
+        "gameObjective": "Wähl in **{{game}}** Songs, die etwas schwerer sind als deine üblichen. **Probier die kniffligeren Muster aus.** Kombo und Punktzahl sind egal."
       }
     },
     "experience": {
@@ -102,7 +102,7 @@ export const ChallengeQuests = defineQuests([
       "de": {
         "name": "Schlag deine Zeit",
         "objective": "Fahr im **Zeitfahren** eine saubere Runde auf einer vertrauten kurzen Strecke. Behalte dein Setup und **schlag deine Zeit in höchstens drei weiteren Versuchen**.",
-        "gameObjective": "Setz in **{{game}}** im Zeitfahren eine saubere Runde auf einer vertrauten kurzen Strecke. Behalte das Setup und **unterbiete deine Zeit in höchstens drei weiteren Versuchen** oder hör nach dem dritten Ergebnis auf."
+        "gameObjective": "Fahr im Zeitfahren in **{{game}}** eine saubere Runde auf einer kurzen Strecke, die du kennst. Behalt dein Setup und **versuch, die Zeit zu unterbieten**. Hör nach der ersten schnelleren Runde oder nach drei weiteren Versuchen auf."
       }
     },
     "experience": {
@@ -148,8 +148,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Die Kombo landen",
-        "objective": "Starte ein **Kampfspiel mit Kombo-Training und CPU-Matches**. Üb eine noch unsichere Kombo und **lande sie in einem CPU-Match, das du zu Ende spielst**, oder hör nach drei ganzen Matches auf.",
-        "gameObjective": "In **{{game}}**: Üb eine noch unsichere Kombo und **lande sie in einem CPU-Match, das du zu Ende spielst**, oder hör nach drei ganzen Matches auf."
+        "objective": "Such dir **ein Kampfspiel mit Kombo-Training und CPU-Matches**. Üb eine Kombo, die dir noch nicht sicher gelingt. **Versuch, sie im Match gegen die CPU einzusetzen, und spiel bis zum Ergebnis.** Hör nach dem ersten Match mit gelungener Kombo oder nach drei ganzen Matches auf.",
+        "gameObjective": "Üb in **{{game}}** eine Kombo, die dir noch nicht sicher gelingt. **Versuch, sie im Match gegen die CPU einzusetzen, und spiel bis zum Ergebnis.** Hör nach dem ersten Match mit gelungener Kombo oder nach drei ganzen Matches auf."
       }
     },
     "experience": {
@@ -360,8 +360,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Beute ohne Kampf",
-        "objective": "Starte ein **Spiel mit Schleichen und Beute**. Such einen bewachten Raum mit einem Gegenstand, den du mitnehmen kannst. **Stiehl ihn und komm ungesehen heraus, ohne anzugreifen**. Nach Erfolg oder drei Versuchen ist Schluss.",
-        "gameObjective": "Such in **{{game}}** einen bewachten Raum mit einem Gegenstand, den du mitnehmen kannst. **Stiehl ihn und komm ungesehen heraus, ohne anzugreifen**. Nach Erfolg oder drei Versuchen ist Schluss."
+        "objective": "Such dir **ein Spiel, in dem du schleichen und etwas stehlen kannst**. Such in einem bewachten Raum nach einem Gegenstand, den du mitnehmen kannst. **Stiehl ihn und komm ungesehen raus, ohne jemanden anzugreifen.** Hör nach dem ersten Erfolg oder nach drei Versuchen auf.",
+        "gameObjective": "Such in **{{game}}** einen bewachten Raum mit einem Gegenstand, den du mitnehmen kannst. **Stiehl ihn und komm ungesehen raus, ohne jemanden anzugreifen.** Hör nach dem ersten Erfolg oder nach drei Versuchen auf."
       }
     },
     "customGameCompatibility": {
@@ -407,8 +407,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Ohne Hinweise",
-        "objective": "Starte ein **Spiel mit Rätseln**. Nimm ein offenes Rätsel und **löse es ohne Hinweise oder Komplettlösung**. Neustart und Rückgängig sind erlaubt.",
-        "gameObjective": "Starte **{{game}}**. Nimm ein offenes Rätsel und **löse es ohne Hinweise oder Komplettlösung**. Neustart und Rückgängig sind erlaubt."
+        "objective": "Such dir ein **Spiel mit Rätseln** und nimm eins, das du noch nicht gelöst hast. **Lös es ohne Hinweise oder Komplettlösung.** Du kannst neu anfangen oder Züge rückgängig machen.",
+        "gameObjective": "Nimm in **{{game}}** ein Rätsel, das du noch nicht gelöst hast. **Lös es ohne Hinweise oder Komplettlösung.** Du kannst neu anfangen oder Züge rückgängig machen."
       }
     },
     "customGameCompatibility": {
@@ -589,8 +589,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Plätze gutmachen",
-        "objective": "Starte ein **Rennspiel mit CPU-Rennen**. Wähle ein CPU-Rennen mit wählbaren Startplätzen. Starte mit deinem üblichen Wagen als Letzter und **beende es mindestens einen Platz weiter vorn**. Nach Erfolg oder drei Rennen ist Schluss.",
-        "gameObjective": "Starte **{{game}}**. Wähle ein CPU-Rennen mit wählbaren Startplätzen. Starte mit deinem üblichen Wagen als Letzter und **beende es mindestens einen Platz weiter vorn**. Nach Erfolg oder drei Rennen ist Schluss."
+        "objective": "Such dir **ein Rennspiel, in dem du gegen die CPU fährst und deinen Startplatz wählen kannst**. Nimm deinen üblichen Wagen und starte als Letzter. **Komm mindestens einen Platz weiter vorn ins Ziel.** Hör nach dem ersten Erfolg oder nach drei Rennen auf.",
+        "gameObjective": "Wähl in **{{game}}** ein Rennen gegen die CPU, bei dem du den Startplatz wählen kannst. Nimm deinen üblichen Wagen und starte als Letzter. **Komm mindestens einen Platz weiter vorn ins Ziel.** Hör nach dem ersten Erfolg oder nach drei Rennen auf."
       }
     },
     "experience": {
@@ -674,8 +674,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Eine saubere Passage",
-        "objective": "Starte ein **Spiel mit Sprunghindernissen**. Wähle eine kurze Hindernispassage, die du wiederholen kannst. **Durchquere sie ohne Sturz oder Schaden** oder beende drei Versuche. Bleib bei jedem Versuch auf derselben Route.",
-        "gameObjective": "In **{{game}}**: Wähle eine kurze Hindernispassage, die du wiederholen kannst. **Durchquere sie ohne Sturz oder Schaden** oder beende drei Versuche. Bleib bei jedem Versuch auf derselben Route."
+        "objective": "Such dir **ein Spiel mit Sprungpassagen** und einen kurzen Abschnitt, den du wiederholen kannst. **Komm ohne Sturz oder Schaden durch.** Nimm bei jedem Versuch denselben Weg und hör auf, sobald es klappt oder du es dreimal versucht hast.",
+        "gameObjective": "Such dir in **{{game}}** einen kurzen Sprungabschnitt, den du wiederholen kannst. **Komm ohne Sturz oder Schaden durch.** Nimm bei jedem Versuch denselben Weg und hör auf, sobald es klappt oder du es dreimal versucht hast."
       }
     },
     "customGameCompatibility": {
@@ -714,8 +714,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Letzte Treffer",
-        "objective": "Starte ein **MOBA, in dem Last Hits Gold geben und du solo üben kannst**. Versuch im Übungsmodus, **fünf Lane-Minions hintereinander den letzten Treffer zu geben**. Wenn die Serie reißt, fang neu an. Hör nach drei Versuchen auf.",
-        "gameObjective": "In **{{game}}**: Versuch im Übungsmodus, **fünf Lane-Minions hintereinander den letzten Treffer zu geben**. Wenn die Serie reißt, fang neu an. Hör nach drei Versuchen auf."
+        "objective": "Such dir ein **MOBA mit einem Solo-Übungsmodus, in dem Last Hits Gold bringen**. **Gib fünf Lane-Minions hintereinander den letzten Treffer.** Reißt die Serie, fang neu an. Hör nach der ersten Fünferserie oder nach drei Versuchen auf.",
+        "gameObjective": "Wähl in **{{game}}** einen Solo-Übungsmodus, in dem Last Hits Gold bringen. **Gib fünf Lane-Minions hintereinander den letzten Treffer.** Reißt die Serie, fang neu an. Hör nach der ersten Fünferserie oder nach drei Versuchen auf."
       }
     },
     "experience": {
@@ -767,8 +767,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Weniger Fehler",
-        "objective": "Starte ein **Rhythmusspiel mit Fehleranzeige**. Spiel einen kurzen Song einmal durch. Versuch danach auf derselben Schwierigkeit, **innerhalb von drei weiteren Durchläufen weniger Noten zu verpassen**. Hör nach dem dritten Ergebnis auf.",
-        "gameObjective": "In **{{game}}**: Spiel einen kurzen Song einmal durch. Versuch danach auf derselben Schwierigkeit, **innerhalb von drei weiteren Durchläufen weniger Noten zu verpassen**. Hör nach dem dritten Ergebnis auf."
+        "objective": "Such dir ein **Rhythmusspiel, das verpasste Noten im Ergebnis anzeigt**, und spiel einen kurzen Song einmal durch. Spiel ihn auf derselben Schwierigkeit noch mal. **Hör nach dem ersten Durchlauf mit weniger verpassten Noten auf, spätestens nach drei weiteren Durchläufen.**",
+        "gameObjective": "Spiel in **{{game}}** einen kurzen Song, bei dem das Ergebnis die verpassten Noten anzeigt. Spiel ihn auf derselben Schwierigkeit noch mal. **Hör nach dem ersten Durchlauf mit weniger verpassten Noten auf, spätestens nach drei weiteren Durchläufen.**"
       }
     },
     "customGameCompatibility": {
@@ -807,8 +807,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Die Kombination schaffen",
-        "objective": "Starte ein **Kartenspiel mit einem vorhandenen Combo-Deck**. Nutze in Solo- oder Bot-Kämpfen ein verfügbares gültiges Deck mit einem bekannten Zusammenspiel zweier Karten. **Bring die beiden Karten in einem Kampf zusammen und spiel ihn zu Ende** oder hör nach drei Kämpfen auf, falls die Karten nie zusammenkommen.",
-        "gameObjective": "In **{{game}}**: Nutze in Solo- oder Bot-Kämpfen ein verfügbares gültiges Deck mit einem bekannten Zusammenspiel zweier Karten. **Bring die beiden Karten in einem Kampf zusammen und spiel ihn zu Ende** oder hör nach drei Kämpfen auf, falls die Karten nie zusammenkommen."
+        "objective": "Such dir **ein Kartenspiel mit einem vorhandenen Combo-Deck**. Nimm ein gültiges Deck, in dem sich zwei Karten auf eine Weise kombinieren lassen, die du schon kennst. **Spiel die Kombination in einem Solo- oder Bot-Kampf und bring den Kampf zu Ende.** Hör nach drei Kämpfen auf, falls die Karten nie zusammenkommen.",
+        "gameObjective": "Nimm in **{{game}}** ein verfügbares, gültiges Deck mit einer Kombination aus zwei Karten, die du schon kennst. **Spiel die Kombination in einem Solo- oder Bot-Kampf und bring den Kampf zu Ende.** Hör nach drei Kämpfen auf, falls die Karten nie zusammenkommen."
       }
     },
     "customGameCompatibility": {
@@ -902,8 +902,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Über dem Boden bleiben",
-        "objective": "Starte ein **Spiel mit Klettern oder Bewegungsfähigkeiten**. Such dir im Solo-Spiel drei Vorsprünge oder Plattformen in der Nähe aus. **Verbinde sie, ohne wieder auf den Boden am Start zu fallen**. Wenn es nicht klappt, hör nach drei Versuchen auf.",
-        "gameObjective": "In **{{game}}**: Such dir im Solo-Spiel drei Vorsprünge oder Plattformen in der Nähe aus. **Verbinde sie, ohne wieder auf den Boden am Start zu fallen**. Wenn es nicht klappt, hör nach drei Versuchen auf."
+        "objective": "Such dir **ein Spiel, in dem du klettern oder dich mit Fähigkeiten fortbewegen kannst**. Wähl in einem Solo-Bereich drei Vorsprünge oder Plattformen in der Nähe, die du mit deinen Fähigkeiten erreichst. **Komm über alle drei, ohne wieder auf den Boden am Start zu fallen.** Hör nach dem ersten Erfolg oder nach drei Versuchen auf.",
+        "gameObjective": "Wähl in **{{game}}** in einem Solo-Bereich drei Vorsprünge oder Plattformen in der Nähe, die du mit deinen Fähigkeiten erreichst. **Komm über alle drei, ohne wieder auf den Boden am Start zu fallen.** Hör nach dem ersten Erfolg oder nach drei Versuchen auf."
       }
     },
     "customGameCompatibility": {
@@ -1121,9 +1121,9 @@ export const ChallengeQuests = defineQuests([
         "gameObjective": "Open **{{game}}**. Use the normal movement settings and **reach the next checkpoint without assists, or finish three attempts**."
       },
       "de": {
-        "name": "Ohne Plattformhilfen",
-        "objective": "Starte **ein Plattformspiel mit einem vertrauten kurzen Abschnitt**. Nutze die normalen Bewegungseinstellungen und **erreiche den nächsten Checkpoint ohne Hilfen**. Wenn es nicht klappt, hör nach drei Versuchen auf.",
-        "gameObjective": "Starte **{{game}}**. Nutze die normalen Bewegungseinstellungen und **erreiche den nächsten Checkpoint ohne Hilfen**. Wenn es nicht klappt, hör nach drei Versuchen auf."
+        "name": "Ohne Sprunghilfen",
+        "objective": "Nimm **einen Plattformer mit einem kurzen Abschnitt, den du kennst**. Lass die Bewegungseinstellungen auf Standard und schalt die Hilfen aus. **Spiel bis zum nächsten Checkpoint** oder hör nach drei Versuchen auf.",
+        "gameObjective": "Nimm in **{{game}}** einen kurzen Abschnitt, den du kennst. Lass die Bewegungseinstellungen auf Standard und schalt die Hilfen aus. **Spiel bis zum nächsten Checkpoint** oder hör nach drei Versuchen auf."
       }
     },
     "customGameCompatibility": {
@@ -1215,8 +1215,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Eine Stufe schwerer",
-        "objective": "Starte **ein Rhythmusspiel mit einem Song, den du schaffst**. Stell einen Song, den du schon schaffst, eine Schwierigkeitsstufe höher und **spiel ihn bis zum Ende**. Wenn es nicht klappt, hör nach drei Versuchen auf.",
-        "gameObjective": "Starte **{{game}}**. Stell einen Song, den du schon schaffst, eine Schwierigkeitsstufe höher und **spiel ihn bis zum Ende**. Wenn es nicht klappt, hör nach drei Versuchen auf."
+        "objective": "Nimm **ein Rhythmusspiel mit einem Song, den du schon schaffst**. Stell ihn eine Schwierigkeitsstufe höher und **spiel ihn bis zum Ende**. Hör auf, sobald du ihn schaffst, spätestens nach drei Versuchen.",
+        "gameObjective": "Wähl in **{{game}}** einen Song, den du schon schaffst. Stell ihn eine Schwierigkeitsstufe höher und **spiel ihn bis zum Ende**. Hör auf, sobald du ihn schaffst, spätestens nach drei Versuchen."
       }
     },
     "customGameCompatibility": {
@@ -1357,9 +1357,9 @@ export const ChallengeQuests = defineQuests([
         "gameObjective": "Open **{{game}}**. Play solo or against bots and **win once with that deck, or finish three matches**. Do not edit it between matches."
       },
       "de": {
-        "name": "Deck von der Bank",
+        "name": "Das selten gespielte Deck",
         "objective": "Starte **ein Kartenspiel mit einem gültigen Deck, das du selten spielst**. Spiel solo oder gegen Bots und **gewinn ein Match mit diesem Deck**. Änder es zwischendurch nicht und hör nach drei Matches auf, falls es nicht klappt.",
-        "gameObjective": "Starte **{{game}}**. Spiel solo oder gegen Bots und **gewinn ein Match mit diesem Deck**. Änder es zwischendurch nicht und hör nach drei Matches auf, falls es nicht klappt."
+        "gameObjective": "Nimm in **{{game}}** ein gültiges Deck, das du selten spielst. **Gewinn damit ein Match solo oder gegen Bots.** Änder das Deck zwischendurch nicht und hör spätestens nach drei Matches auf."
       }
     },
     "customGameCompatibility": {
@@ -1545,8 +1545,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Ohne Verstärkung",
-        "objective": "Starte **ein Strategiespiel mit einem kurzen, erneut spielbaren Szenario und Rekrutierung**. Spiel nur mit den Einheiten, die du am Anfang hast, und **gewinn ohne neue Einheiten zu rekrutieren oder zu beschwören**. Wenn es nicht klappt, hör nach drei Versuchen auf.",
-        "gameObjective": "Starte **{{game}}**. Spiel nur mit den Einheiten, die du am Anfang hast, und **gewinn ohne neue Einheiten zu rekrutieren oder zu beschwören**. Wenn es nicht klappt, hör nach drei Versuchen auf."
+        "objective": "Such dir **ein Strategiespiel mit einem kurzen, wiederholbaren Szenario, in dem du rekrutieren kannst**. **Versuch, nur mit den Einheiten zu gewinnen, die du am Anfang hast.** Rekrutier und beschwör keine weiteren. Hör nach dem ersten Sieg oder nach drei Versuchen auf.",
+        "gameObjective": "Nimm in **{{game}}** ein kurzes, wiederholbares Szenario, in dem du rekrutieren kannst. **Versuch, nur mit den Einheiten zu gewinnen, die du am Anfang hast.** Rekrutier und beschwör keine weiteren. Hör nach dem ersten Sieg oder nach drei Versuchen auf."
       }
     },
     "customGameCompatibility": {
@@ -1684,8 +1684,8 @@ export const ChallengeQuests = defineQuests([
       },
       "de": {
         "name": "Eine Linie halten",
-        "objective": "Starte **ein Strategiespiel mit einem kurzen wiederholbaren Verteidigungsszenario**. Verteidige einen Zugang mit einer festen Einheitengruppe und **beende das Szenario, ohne die Gruppe auf eine andere Linie zu verlegen**, oder hör nach drei Versuchen auf.",
-        "gameObjective": "Starte **{{game}}**. Verteidige einen Zugang mit einer festen Einheitengruppe und **beende das Szenario, ohne die Gruppe auf eine andere Linie zu verlegen**, oder hör nach drei Versuchen auf."
+        "objective": "Such dir ein **Strategiespiel mit einem kurzen, wiederholbaren Verteidigungsszenario**. Verteidige einen Zugang mit einer festen Gruppe. **Spiel das Szenario zu Ende, ohne die Gruppe an einen anderen Zugang zu versetzen.** Hör spätestens nach drei Versuchen auf.",
+        "gameObjective": "Wähl in **{{game}}** ein kurzes, wiederholbares Verteidigungsszenario und setz eine feste Gruppe an einen Zugang. **Spiel das Szenario zu Ende, ohne die Gruppe an einen anderen Zugang zu versetzen.** Hör spätestens nach drei Versuchen auf."
       }
     },
     "customGameCompatibility": {

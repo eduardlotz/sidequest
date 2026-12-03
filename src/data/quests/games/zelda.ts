@@ -58,13 +58,13 @@ export const GamesZeldaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Three New Entries",
-        "objective": "In **Breath of the Wild**, with the Camera Rune unlocked, find a nearby creature, plant or material, and weapon missing from your Hyrule Compendium. **Photograph one of each and confirm all three new entries**.",
-        "gameObjective": "In **Breath of the Wild**, with the Camera Rune unlocked, find a nearby creature, plant or material, and weapon missing from your Hyrule Compendium. **Photograph one of each and confirm all three new entries**."
+        "objective": "With the Camera Rune unlocked in **Breath of the Wild**, find an animal, a plant or material, and a weapon nearby. Pick one of each that’s missing from your Hyrule Compendium. **Photograph all three and check that they’re logged.**",
+        "gameObjective": "With the Camera Rune unlocked in **Breath of the Wild**, find an animal, a plant or material, and a weapon nearby. Pick one of each that’s missing from your Hyrule Compendium. **Photograph all three and check that they’re logged.**"
       },
       "de": {
         "name": "Drei neue Einträge",
-        "objective": "Such in **Breath of the Wild** mit freigeschaltetem Kamera-Modul ein Tier, eine Pflanze oder Zutat und eine Waffe, die dir im Hyrule-Handbuch noch fehlen. **Fotografiere alle drei und prüfe die neuen Einträge**.",
-        "gameObjective": "Such in **Breath of the Wild** mit freigeschaltetem Kamera-Modul ein Tier, eine Pflanze oder Zutat und eine Waffe, die dir im Hyrule-Handbuch noch fehlen. **Fotografiere alle drei und prüfe die neuen Einträge**."
+        "objective": "Such in **Breath of the Wild** mit freigeschaltetem Kamera-Modul drei Motive, die im Hyrule-Handbuch fehlen: ein Tier, eine Pflanze oder Zutat und eine Waffe. **Fotografier alle drei und schau nach, ob sie im Handbuch stehen.**",
+        "gameObjective": "Such in **Breath of the Wild** mit freigeschaltetem Kamera-Modul drei Motive, die im Hyrule-Handbuch fehlen: ein Tier, eine Pflanze oder Zutat und eine Waffe. **Fotografier alle drei und schau nach, ob sie im Handbuch stehen.**"
       }
     },
     "experience": {
@@ -107,13 +107,13 @@ export const GamesZeldaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Snow Run",
-        "objective": "In **Breath of the Wild**, find a short snowy slope and mark a visible finish near its base. **Shield-surf from the top to that point without falling**, or stop after three tries. Bring a shield you can spare.",
-        "gameObjective": "In **Breath of the Wild**, find a short snowy slope and mark a visible finish near its base. **Shield-surf from the top to that point without falling**, or stop after three tries. Bring a shield you can spare."
+        "objective": "Bring a shield you can spare to a short snowy slope in **Breath of the Wild**. Mark a point near the bottom that you can see from the top. **Shield-surf from the top to that point without falling**, or stop after three tries.",
+        "gameObjective": "Bring a shield you can spare to a short snowy slope in **Breath of the Wild**. Mark a point near the bottom that you can see from the top. **Shield-surf from the top to that point without falling**, or stop after three tries."
       },
       "de": {
         "name": "Eine Abfahrt im Schnee",
-        "objective": "Such dir in **Breath of the Wild** einen kurzen Schneehang und ein Ziel, das du von oben sehen kannst. **Surfe auf deinem Schild bis dorthin, ohne zu stürzen**, oder hör nach drei Versuchen auf. Nimm ein Schild, das du nicht mehr brauchst.",
-        "gameObjective": "Such dir in **Breath of the Wild** einen kurzen Schneehang und ein Ziel, das du von oben sehen kannst. **Surfe auf deinem Schild bis dorthin, ohne zu stürzen**, oder hör nach drei Versuchen auf. Nimm ein Schild, das du nicht mehr brauchst."
+        "objective": "Nimm in **Breath of the Wild** ein Schild mit, das du nicht mehr brauchst. Such dir einen kurzen Schneehang und markier unten ein Ziel, das du von oben sehen kannst. **Surf auf dem Schild bis dorthin, ohne zu stürzen**, oder hör nach drei Versuchen auf.",
+        "gameObjective": "Nimm in **Breath of the Wild** ein Schild mit, das du nicht mehr brauchst. Such dir einen kurzen Schneehang und markier unten ein Ziel, das du von oben sehen kannst. **Surf auf dem Schild bis dorthin, ohne zu stürzen**, oder hör nach drei Versuchen auf."
       }
     },
     "experience": {
@@ -156,13 +156,13 @@ export const GamesZeldaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Korok Portrait",
-        "objective": "In **Breath of the Wild**, with the Camera Rune unlocked, reveal a reachable Korok you have not found yet. **Save a selfie with Link and the Korok in frame**. Pick a clue on safe ground.",
-        "gameObjective": "In **Breath of the Wild**, with the Camera Rune unlocked, reveal a reachable Korok you have not found yet. **Save a selfie with Link and the Korok in frame**. Pick a clue on safe ground."
+        "objective": "With the Camera Rune unlocked in **Breath of the Wild**, pick a reachable clue on safe ground and reveal a Korok you haven't found yet. **Save a selfie with Link and the Korok together.**",
+        "gameObjective": "With the Camera Rune unlocked in **Breath of the Wild**, pick a reachable clue on safe ground and reveal a Korok you haven't found yet. **Save a selfie with Link and the Korok together.**"
       },
       "de": {
         "name": "Krog-Porträt",
-        "objective": "Finde in **Breath of the Wild** mit freigeschaltetem Kamera-Modul einen noch unentdeckten Krog an einem gut erreichbaren Ort. **Speichere ein Selfie mit Link und dem Krog im Bild**.",
-        "gameObjective": "Finde in **Breath of the Wild** mit freigeschaltetem Kamera-Modul einen noch unentdeckten Krog an einem gut erreichbaren Ort. **Speichere ein Selfie mit Link und dem Krog im Bild**."
+        "objective": "Wenn das Kamera-Modul in **Breath of the Wild** schon frei ist, such dir an einem sicheren Ort einen erreichbaren Hinweis auf einen Krog, den du noch nicht entdeckt hast. Hol ihn aus seinem Versteck und **speichere ein Selfie mit Link und dem Krog**.",
+        "gameObjective": "Wenn das Kamera-Modul in **Breath of the Wild** schon frei ist, such dir an einem sicheren Ort einen erreichbaren Hinweis auf einen Krog, den du noch nicht entdeckt hast. Hol ihn aus seinem Versteck und **speichere ein Selfie mit Link und dem Krog**."
       }
     },
     "experience": {
@@ -205,13 +205,13 @@ export const GamesZeldaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Campfire Supper",
-        "objective": "In **Breath of the Wild**, start beside a safe cooking pot. Gather edible ingredients nearby, **cook one meal using only what you just found, and eat it beside the pot**.",
-        "gameObjective": "In **Breath of the Wild**, start beside a safe cooking pot. Gather edible ingredients nearby, **cook one meal using only what you just found, and eat it beside the pot**."
+        "objective": "Start at a lit cooking pot in a safe spot in **Breath of the Wild**. Gather edible ingredients nearby and use only what you found on this trip. **Cook one meal and eat it beside the pot.**",
+        "gameObjective": "Start at a lit cooking pot in a safe spot in **Breath of the Wild**. Gather edible ingredients nearby and use only what you found on this trip. **Cook one meal and eat it beside the pot.**"
       },
       "de": {
         "name": "Essen am Feuer",
-        "objective": "Beginne in **Breath of the Wild** an einer sicheren Kochstelle. Sammle essbare Zutaten in der Nähe, **koche daraus eine Mahlzeit und iss sie an der Kochstelle**. Nutze nur, was du gerade gefunden hast.",
-        "gameObjective": "Beginne in **Breath of the Wild** an einer sicheren Kochstelle. Sammle essbare Zutaten in der Nähe, **koche daraus eine Mahlzeit und iss sie an der Kochstelle**. Nutze nur, was du gerade gefunden hast."
+        "objective": "Such dir in **Breath of the Wild** eine sichere Kochstelle, an der das Feuer schon brennt. Sammle essbare Zutaten in der Nähe und nimm nur das, was du gerade gefunden hast. **Koch eine Mahlzeit und iss sie am Topf.**",
+        "gameObjective": "Such dir in **Breath of the Wild** eine sichere Kochstelle, an der das Feuer schon brennt. Sammle essbare Zutaten in der Nähe und nimm nur das, was du gerade gefunden hast. **Koch eine Mahlzeit und iss sie am Topf.**"
       }
     },
     "experience": {
@@ -308,8 +308,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Fusion vor Ort",
-        "objective": "Verbinde in **Tears of the Kingdom** mit freigeschalteter Synthese ein Material aus deiner Umgebung mit einer übrigen Waffe. **Probier sie in einem gewöhnlichen Kampf aus** und achte darauf, wie sich Reichweite oder Wirkung verändern. Gewinnen musst du nicht.",
-        "gameObjective": "Verbinde in **Tears of the Kingdom** mit freigeschalteter Synthese ein Material aus deiner Umgebung mit einer übrigen Waffe. **Probier sie in einem gewöhnlichen Kampf aus** und achte darauf, wie sich Reichweite oder Wirkung verändern. Gewinnen musst du nicht."
+        "objective": "Wenn du in **Tears of the Kingdom** die Synthese freigeschaltet hast, verbinde eine Waffe, die du übrig hast, mit Material aus der Umgebung. **Spiel damit einen normalen Kampf bis zum Ende** und schau, wie sich Reichweite oder Wirkung verändern. Du musst nicht gewinnen.",
+        "gameObjective": "Wenn du in **Tears of the Kingdom** die Synthese freigeschaltet hast, verbinde eine Waffe, die du übrig hast, mit Material aus der Umgebung. **Spiel damit einen normalen Kampf bis zum Ende** und schau, wie sich Reichweite oder Wirkung verändern. Du musst nicht gewinnen."
       }
     },
     "experience": {
@@ -947,8 +947,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Ein Name am Stall",
-        "objective": "**Breath of the Wild**: Zähme nahe einem Stall mit freiem Pferdeplatz und vorhandener Anmeldegebühr ein geschecktes Wildpferd. **Reite zum Stall, gib ihm einen Namen und registriere es**.",
-        "gameObjective": "**Breath of the Wild**: Zähme nahe einem Stall mit freiem Pferdeplatz und vorhandener Anmeldegebühr ein geschecktes Wildpferd. **Reite zum Stall, gib ihm einen Namen und registriere es**."
+        "objective": "Such in **Breath of the Wild** einen Stall mit einem freien Platz und nimm genug Geld für die Anmeldung mit. Zähm in der Nähe ein geschecktes Wildpferd. **Reit damit zum Stall, gib ihm einen Namen und meld es an.**",
+        "gameObjective": "Such in **Breath of the Wild** einen Stall mit einem freien Platz und nimm genug Geld für die Anmeldung mit. Zähm in der Nähe ein geschecktes Wildpferd. **Reit damit zum Stall, gib ihm einen Namen und meld es an.**"
       }
     },
     "experience": {
@@ -1143,8 +1143,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Monsterteile werden Mon",
-        "objective": "**Breath of the Wild**: **Tausch nach Einbruch der Dunkelheit bei Kiltons freigeschaltetem und nahe gelegenem Laden übrige Monsterteile gegen Mon und kauf einen bezahlbaren Gegenstand**. Schau dir vorher das Angebot an.",
-        "gameObjective": "**Breath of the Wild**: **Tausch nach Einbruch der Dunkelheit bei Kiltons freigeschaltetem und nahe gelegenem Laden übrige Monsterteile gegen Mon und kauf einen bezahlbaren Gegenstand**. Schau dir vorher das Angebot an."
+        "objective": "Wenn Kiltons Laden in **Breath of the Wild** schon freigeschaltet ist, such ihn nach Einbruch der Dunkelheit auf, wenn er schon in der Nähe ist. Schau dir erst sein Angebot an. **Tausch übrige Monsterteile gegen Mon und kauf etwas, das du dir leisten kannst.**",
+        "gameObjective": "Wenn Kiltons Laden in **Breath of the Wild** schon freigeschaltet ist, such ihn nach Einbruch der Dunkelheit auf, wenn er schon in der Nähe ist. Schau dir erst sein Angebot an. **Tausch übrige Monsterteile gegen Mon und kauf etwas, das du dir leisten kannst.**"
       }
     },
     "experience": {
@@ -1389,8 +1389,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Auf den Leunen",
-        "objective": "**Breath of the Wild**: **Betäube einen bekannten Leunen mit einem Kopftreffer, spring auf seinen Rücken und lande einen berittenen Angriff**, oder hör nach drei Kämpfen auf. Halte Bogen und Nahkampfwaffe bereit und wähle einen Leunen, gegen den du schon gekämpft hast.",
-        "gameObjective": "**Breath of the Wild**: **Betäube einen bekannten Leunen mit einem Kopftreffer, spring auf seinen Rücken und lande einen berittenen Angriff**, oder hör nach drei Kämpfen auf. Halte Bogen und Nahkampfwaffe bereit und wähle einen Leunen, gegen den du schon gekämpft hast."
+        "objective": "Nimm in **Breath of the Wild** einen Bogen und eine Nahkampfwaffe zu einem Leunen mit, gegen den du schon gekämpft hast. **Betäub ihn mit einem Kopftreffer, steig auf seinen Rücken und triff ihn von dort.** Hör nach dem Treffer oder nach drei Kämpfen auf.",
+        "gameObjective": "Nimm in **Breath of the Wild** einen Bogen und eine Nahkampfwaffe zu einem Leunen mit, gegen den du schon gekämpft hast. **Betäub ihn mit einem Kopftreffer, steig auf seinen Rücken und triff ihn von dort.** Hör nach dem Treffer oder nach drei Kämpfen auf."
       }
     },
     "experience": {
@@ -1438,8 +1438,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Holz für Taburasa",
-        "objective": "**Breath of the Wild**: **Liefere bei laufendem Aufbauspiel die von Dumsda gerade verlangte Holzmenge ab und hör dir seine nächste Bitte an**. Halte die ganze Menge schon bereit.",
-        "gameObjective": "**Breath of the Wild**: **Liefere bei laufendem Aufbauspiel die von Dumsda gerade verlangte Holzmenge ab und hör dir seine nächste Bitte an**. Halte die ganze Menge schon bereit."
+        "objective": "Wenn Dumsda in **Breath of the Wild** beim Aufbauspiel gerade nach Holz fragt, nimm die gesamte Menge mit, die er verlangt. **Gib ihm das Holz und hör dir an, worum er dich als Nächstes bittet.**",
+        "gameObjective": "Wenn Dumsda in **Breath of the Wild** beim Aufbauspiel gerade nach Holz fragt, nimm die gesamte Menge mit, die er verlangt. **Gib ihm das Holz und hör dir an, worum er dich als Nächstes bittet.**"
       }
     },
     "experience": {
@@ -1487,8 +1487,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Eine Farbe aus Hateno",
-        "objective": "**Breath of the Wild**: **Färbe in Hatenos Färberei dein färbbares Outfit und trag es im Dorf**, wenn Gebühr und fünf Zutaten für die gewählte Farbe bereitliegen.",
-        "gameObjective": "**Breath of the Wild**: **Färbe in Hatenos Färberei dein färbbares Outfit und trag es im Dorf**, wenn Gebühr und fünf Zutaten für die gewählte Farbe bereitliegen."
+        "objective": "Nimm in **Breath of the Wild** färbbare Kleidung, die Gebühr und fünf Zutaten für deine Wunschfarbe mit zur Färberei in Hateno. **Lass das Outfit färben und trag es bei einem Spaziergang durchs Dorf.**",
+        "gameObjective": "Nimm in **Breath of the Wild** färbbare Kleidung, die Gebühr und fünf Zutaten für deine Wunschfarbe mit zur Färberei in Hateno. **Lass das Outfit färben und trag es bei einem Spaziergang durchs Dorf.**"
       }
     },
     "experience": {
@@ -1531,13 +1531,13 @@ export const GamesZeldaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your Old Trail",
-        "objective": "In **Breath of the Wild**, with **The Master Trials DLC** and Hero’s Path Mode available on an old save, trace a familiar stretch of your recorded journey. Return to that area and follow the route again, stopping wherever you remember an earlier adventure.",
-        "gameObjective": "In **Breath of the Wild**, with **The Master Trials DLC** and Hero’s Path Mode available on an old save, trace a familiar stretch of your recorded journey. Return to that area and follow the route again, stopping wherever you remember an earlier adventure."
+        "objective": "With **The Master Trials DLC** in **Breath of the Wild**, load an old save and find a familiar stretch in Hero's Path Mode. Return to the area and follow the route again, stopping wherever you remember something from that first trip.",
+        "gameObjective": "With **The Master Trials DLC** in **Breath of the Wild**, load an old save and find a familiar stretch in Hero's Path Mode. Return to the area and follow the route again, stopping wherever you remember something from that first trip."
       },
       "de": {
         "name": "Deine alte Spur",
-        "objective": "**Breath of the Wild**: Folge mit **Die legendären Prüfungen DLC** und verfügbarem Pfad des Helden in einem alten Spielstand einem vertrauten Teil deiner aufgezeichneten Reise. Besuch das Gebiet wieder und mach Halt, wo du dich an frühere Abenteuer erinnerst.",
-        "gameObjective": "**Breath of the Wild**: Folge mit **Die legendären Prüfungen DLC** und verfügbarem Pfad des Helden in einem alten Spielstand einem vertrauten Teil deiner aufgezeichneten Reise. Besuch das Gebiet wieder und mach Halt, wo du dich an frühere Abenteuer erinnerst."
+        "objective": "Lad in **Breath of the Wild** mit dem DLC **Die legendären Prüfungen** einen alten Spielstand. Such im Pfad des Helden eine Strecke aus, die du wiedererkennst, und folg ihr noch mal. Halt an den Stellen, an denen du dich an etwas von damals erinnerst.",
+        "gameObjective": "Lad in **Breath of the Wild** mit dem DLC **Die legendären Prüfungen** einen alten Spielstand. Such im Pfad des Helden eine Strecke aus, die du wiedererkennst, und folg ihr noch mal. Halt an den Stellen, an denen du dich an etwas von damals erinnerst."
       }
     },
     "experience": {
@@ -1683,8 +1683,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Ein Schild mit Auftrieb",
-        "objective": "**Tears of the Kingdom**: **Verbinde mit freigeschalteter Synthese eine Rakete mit einem übrigen Schild, starte beim Hochhalten und lande mit dem Parasegel auf einem nahen Dach**. Halte die Teile bereit und wähle vor dem Start ein sicheres Dach.",
-        "gameObjective": "**Tears of the Kingdom**: **Verbinde mit freigeschalteter Synthese eine Rakete mit einem übrigen Schild, starte beim Hochhalten und lande mit dem Parasegel auf einem nahen Dach**. Halte die Teile bereit und wähle vor dem Start ein sicheres Dach."
+        "objective": "Halte in **Tears of the Kingdom** mit freigeschalteter Synthese einen Schild, den du übrig hast, eine Rakete und dein Parasegel bereit. Such dir zuerst ein sicheres Dach in der Nähe aus. **Verbinde Rakete und Schild, heb den Schild zum Start an und lande mit dem Parasegel auf dem Dach.**",
+        "gameObjective": "Halte in **Tears of the Kingdom** mit freigeschalteter Synthese einen Schild, den du übrig hast, eine Rakete und dein Parasegel bereit. Such dir zuerst ein sicheres Dach in der Nähe aus. **Verbinde Rakete und Schild, heb den Schild zum Start an und lande mit dem Parasegel auf dem Dach.**"
       }
     },
     "experience": {
@@ -1928,8 +1928,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Den Weg freispülen",
-        "objective": "**Tears of the Kingdom**: Such vor der vollständigen Schlamm-Beseitigung durch die Geschichte ein schlammverdecktes Objekt nahe dem Dorf der Zoras. **Reinige es mit vorhandenen Wasserfrüchten und prüfe, was darunter verborgen war**.",
-        "gameObjective": "**Tears of the Kingdom**: Such vor der vollständigen Schlamm-Beseitigung durch die Geschichte ein schlammverdecktes Objekt nahe dem Dorf der Zoras. **Reinige es mit vorhandenen Wasserfrüchten und prüfe, was darunter verborgen war**."
+        "objective": "Solange der Schlamm in Ranelle in **Tears of the Kingdom** noch nicht durch die Story verschwunden ist, such beim Dorf der Zoras etwas, das unter Schlamm steckt. **Spül es mit Wasserfrüchten frei und schau nach, was darunter war.**",
+        "gameObjective": "Solange der Schlamm in Ranelle in **Tears of the Kingdom** noch nicht durch die Story verschwunden ist, such beim Dorf der Zoras etwas, das unter Schlamm steckt. **Spül es mit Wasserfrüchten frei und schau nach, was darunter war.**"
       }
     },
     "experience": {
@@ -2222,8 +2222,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Eine Lore, die fährt",
-        "objective": "**Tears of the Kingdom**: **Befestige mit Ultra-Hand einen vorhandenen Ventilator an einer Lore und fahr über eine kurze intakte Schienenstrecke zur nächsten Plattform**. Prüfe vorher, ob die Strecke sicher endet.",
-        "gameObjective": "**Tears of the Kingdom**: **Befestige mit Ultra-Hand einen vorhandenen Ventilator an einer Lore und fahr über eine kurze intakte Schienenstrecke zur nächsten Plattform**. Prüfe vorher, ob die Strecke sicher endet."
+        "objective": "Such in **Tears of the Kingdom** eine kurze, intakte Schienenstrecke, die an einer sicheren Plattform endet. Halte Ultra-Hand, eine Lore und einen Ventilator bereit. **Befestige den Ventilator an der Lore und fahr bis zur nächsten Plattform.**",
+        "gameObjective": "Such in **Tears of the Kingdom** eine kurze, intakte Schienenstrecke, die an einer sicheren Plattform endet. Halte Ultra-Hand, eine Lore und einen Ventilator bereit. **Befestige den Ventilator an der Lore und fahr bis zur nächsten Plattform.**"
       }
     },
     "experience": {
@@ -2566,8 +2566,8 @@ export const GamesZeldaQuests = defineQuests([
       },
       "de": {
         "name": "Eine Brücke aus Metall",
-        "objective": "Such in **Breath of the Wild** mit freigeschaltetem Magnetmodul einen Bach oder Spalt mit einem beweglichen Metallteil. **Leg es als Brücke hin und überquere das Hindernis**.",
-        "gameObjective": "Such in **Breath of the Wild** mit freigeschaltetem Magnetmodul einen Bach oder Spalt mit einem beweglichen Metallteil. **Leg es als Brücke hin und überquere das Hindernis**."
+        "objective": "Such in **Breath of the Wild** mit freigeschaltetem Magnetmodul einen Bach oder Spalt und ein Metallteil, das du bewegen kannst. **Leg es als Brücke hin und geh hinüber.** Lass den markierten Weg aus.",
+        "gameObjective": "Such in **Breath of the Wild** mit freigeschaltetem Magnetmodul einen Bach oder Spalt und ein Metallteil, das du bewegen kannst. **Leg es als Brücke hin und geh hinüber.** Lass den markierten Weg aus."
       }
     },
     "experience": {

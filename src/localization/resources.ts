@@ -40,7 +40,7 @@ export const englishUi = {
       "Read the full objective before you start. Some quests require a mode, item, mechanic, or a save with enough progress.",
     libraryHeading: "Quests for your library",
     libraryBody:
-      "Choose from Eddie’s own games or add any game yourself. Games in Eddie’s Collection have their own quests, plus flexible quests that fit their features.",
+      "Choose curated games or add your own. Curated games have dedicated quests as well as flexible quests that match what you can do in the game.",
     libraryChoice:
       "For a series, select the entries you actually play so installment-specific quests stay accurate. You can edit the library later from your profile. Cards without a named game still work with any library.",
     coinsHeading: "Collect quest coins",
@@ -251,9 +251,9 @@ export const germanUi = {
       "Lies die ganze Aufgabe vor dem Start. Manche Quests brauchen einen Modus, Gegenstand, eine Mechanik oder einen ausreichend fortgeschrittenen Spielstand.",
     libraryHeading: "Quests für deine Bibliothek",
     libraryBody:
-      "Wähle Spiele aus Eddies eigener Sammlung oder füg eigene hinzu. Für Eddies Spiele gibt es speziell entwickelte Quests",
+      "Wähle kuratierte Spiele aus oder füge eigene hinzu. Kuratierte Spiele haben eigene Quests und passende flexible Quests.",
     libraryChoice:
-      "Bei einer Reihe wählst du die Teile, die du wirklich spielst, damit Quests für einzelne Teile stimmen. Die Bibliothek kannst du später im Profil",
+      "Wähle bei einer Reihe die Teile aus, die du spielst, damit du passende Quests bekommst. Deine Bibliothek kannst du direkt im Profil bearbeiten.",
     coinsHeading: "Sammle Quest-Münzen",
     coinEarning: "Beim ersten Abschluss jeder Quest landet eine Sammelmünze auf ihrer Karte in der Galerie. Einmalige Entdeckungen und Quests mit Zeitmessung haben eigene Designs.",
     feedbackBody:

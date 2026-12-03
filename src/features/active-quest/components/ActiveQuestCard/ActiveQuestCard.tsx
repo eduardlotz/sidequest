@@ -559,7 +559,7 @@ export function ActiveQuestCard({
   function launchRewardCoin(variant: QuestCoinVariant) {
     if (reduceMotion || celebrationFinishedRef.current) return;
     const from = rewardCoinRef.current?.getBoundingClientRect();
-    const to = document.querySelector<HTMLElement>("[data-profile-coin]")?.getBoundingClientRect();
+    const to = document.querySelector<HTMLElement>("[data-profile-coin-target]")?.getBoundingClientRect();
     if (!from?.width || !to?.width) {
       finishCelebration({ variant, rarity: quest.rarity, impact: { xVelocity: 0, yVelocity: 0 } });
       return;

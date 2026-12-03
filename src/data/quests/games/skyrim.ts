@@ -31,7 +31,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     followUps: ["white-river-bank"],
     objective: [
       "From Riverwood take the road toward Helgen to the three Guardian Stones. **Read what all three do and pick the one that fits how you actually play today.** Keep your current blessing if it fits better.",
-      "Nimm von Flusswald die Straße Richtung Helgen zu den drei Wächtersteinen. **Lies, was sie bewirken, und wähl den Stein, der zu deinem heutigen Spielstil passt.** Behalte deinen Segen, wenn er besser passt.",
+      "Nimm von Flusswald die Straße Richtung Helgen zu den drei Wächtersteinen. **Lies bei allen drei nach, was sie bewirken, und wähl den, der heute zu dir passt.** Wenn dein aktueller Segen besser passt, behalt ihn.",
     ],
   },
   {
@@ -42,7 +42,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     followUps: ["riverwood-to-whiterun"],
     objective: [
       "At the Riverwood Trader, **sell one thing you picked up along the road and buy one useful supply.** A healing potion or a snack is enough.",
-      "Verkauf im Flusswald-Handelskontor **einen Fund vom Weg und kauf eine Kleinigkeit für unterwegs.** Ein Heiltrank oder etwas zu essen reicht.",
+      "**Verkauf im Flusswald-Handelskontor etwas, das du unterwegs gefunden hast, und kauf dir etwas für die Weiterreise.** Ein Heiltrank oder was zu essen reicht.",
     ],
   },
   {
@@ -61,7 +61,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     moodIds: ["curious", "focused"], tags: ["crafting"], minutes: 5,
     setup: questSetup(["Blue Mountain Flower and Wheat owned", "Blaue Bergblume und Weizen im Inventar"], ["Flower and wheat", "Bergblume und Weizen"]),
     objective: [
-      "At Arcadia’s Cauldron in Whiterun, mix a Blue Mountain Flower and Wheat. **Read the finished potion, then find a moment when both effects would help.** Use it then, or pack it for the next trip if today stays quiet.",
+      "At Arcadia’s Cauldron in Whiterun, mix a Blue Mountain Flower and Wheat. **Check the potion’s two effects and see when both would come in handy.** Drink it then or save it for your next trip if you don’t need it today.",
       "Misch in Arcadias Kupferkessel in Weißlauf eine Blaue Bergblume mit Weizen. **Lies die Effekte und überleg, wann dir beide gleichzeitig helfen.** Nutz den Trank dann oder pack ihn für den nächsten Ausflug ein.",
     ],
   },

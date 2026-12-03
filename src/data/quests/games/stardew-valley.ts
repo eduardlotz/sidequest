@@ -21,8 +21,8 @@ export const GamesStardewValleyQuests = defineQuests([
       },
       "de": {
         "name": "Ein Tag, ein Talent",
-        "objective": "Wähle in **Stardew Valley** nach dem Aufwachen Angeln, Feldarbeit, Sammeln oder Bergbau. Kümmere dich um dringende Tiere und Pflanzen. Verbringe den Rest des Tages **mit dieser einen Tätigkeit** und geh dann schlafen.",
-        "gameObjective": "Wähle in **Stardew Valley** nach dem Aufwachen Angeln, Feldarbeit, Sammeln oder Bergbau. Kümmere dich um dringende Tiere und Pflanzen. Verbringe den Rest des Tages **mit dieser einen Tätigkeit** und geh dann schlafen."
+        "objective": "Such dir in **Stardew Valley** gleich nach dem Aufwachen eine Tätigkeit aus: Angeln, Feldarbeit, Sammeln oder Bergbau. Versorg zuerst Tiere und Pflanzen, die dich brauchen. **Mach den Rest des Tages nur das, was du dir ausgesucht hast**, und geh dann schlafen.",
+        "gameObjective": "Such dir in **Stardew Valley** gleich nach dem Aufwachen eine Tätigkeit aus: Angeln, Feldarbeit, Sammeln oder Bergbau. Versorg zuerst Tiere und Pflanzen, die dich brauchen. **Mach den Rest des Tages nur das, was du dir ausgesucht hast**, und geh dann schlafen."
       }
     },
     "experience": {
@@ -107,13 +107,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Little Corner",
-        "objective": "In **Stardew Valley**, choose one room or small farm corner. Use furniture and objects you already own to give it **one clear color or theme**, then leave the finished space in place.",
-        "gameObjective": "In **Stardew Valley**, choose one room or small farm corner. Use furniture and objects you already own to give it **one clear color or theme**, then leave the finished space in place."
+        "objective": "Pick one room or small farm corner in **Stardew Valley**. **Give it one color or theme with furniture and decorations you already own.** Leave the arrangement in place and the rest as it is.",
+        "gameObjective": "Pick one room or small farm corner in **Stardew Valley**. **Give it one color or theme with furniture and decorations you already own.** Leave the arrangement in place and the rest as it is."
       },
       "de": {
         "name": "Eine kleine Ecke",
-        "objective": "Such dir in **Stardew Valley** ein Zimmer oder eine kleine Ecke auf dem Hof aus. **Richte sie mit vorhandenen Möbeln in einer Farbe oder einem Thema ein** und lass den Rest unverändert.",
-        "gameObjective": "Such dir in **Stardew Valley** ein Zimmer oder eine kleine Ecke auf dem Hof aus. **Richte sie mit vorhandenen Möbeln in einer Farbe oder einem Thema ein** und lass den Rest unverändert."
+        "objective": "Such dir in **Stardew Valley** ein Zimmer oder eine kleine Ecke auf dem Hof aus. **Richte sie mit deinen Möbeln und deiner Deko in einer Farbe oder zu einem Thema ein.** Lass deine neue Einrichtung stehen und ändere sonst nichts.",
+        "gameObjective": "Such dir in **Stardew Valley** ein Zimmer oder eine kleine Ecke auf dem Hof aus. **Richte sie mit deinen Möbeln und deiner Deko in einer Farbe oder zu einem Thema ein.** Lass deine neue Einrichtung stehen und ändere sonst nichts."
       }
     },
     "experience": {
@@ -161,8 +161,8 @@ export const GamesStardewValleyQuests = defineQuests([
       },
       "de": {
         "name": "Marktmorgen",
-        "objective": "Ernte in **Stardew Valley** ein reifes Beet. Behalte etwas für später und **leg den Teil deiner Ernte, den du verkaufen möchtest, in die Versandkiste**.",
-        "gameObjective": "Ernte in **Stardew Valley** ein reifes Beet. Behalte etwas für später und **leg den Teil deiner Ernte, den du verkaufen möchtest, in die Versandkiste**."
+        "objective": "Ernte in **Stardew Valley** ein Beet, in dem die Pflanzen reif sind. Heb etwas für später auf und **leg den Teil, den du verkaufen willst, in die Versandkiste**.",
+        "gameObjective": "Ernte in **Stardew Valley** ein Beet, in dem die Pflanzen reif sind. Heb etwas für später auf und **leg den Teil, den du verkaufen willst, in die Versandkiste**."
       }
     },
     "experience": {
@@ -206,13 +206,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Farm-Made Clothing",
-        "objective": "In **Stardew Valley**, with tailoring unlocked, take Cloth and a spare crop from your farm to a sewing machine. **Turn your harvest into clothing and wear it back on the farm**. Check the preview before sewing.",
-        "gameObjective": "In **Stardew Valley**, with tailoring unlocked, take Cloth and a spare crop from your farm to a sewing machine. **Turn your harvest into clothing and wear it back on the farm**. Check the preview before sewing."
+        "objective": "Once you’ve unlocked tailoring in **Stardew Valley**, bring Cloth and a spare crop from your farm to a sewing machine. Check the preview, then **make a piece of clothing and wear it back to the farm**.",
+        "gameObjective": "Once you’ve unlocked tailoring in **Stardew Valley**, bring Cloth and a spare crop from your farm to a sewing machine. Check the preview, then **make a piece of clothing and wear it back to the farm**."
       },
       "de": {
         "name": "Kleidung vom Hof",
-        "objective": "Bring in **Stardew Valley** mit freigeschaltetem Schneidern Stoff und eine übrige Feldfrucht von deinem Hof zur Nähmaschine. **Mach aus deiner Ernte ein Kleidungsstück und trage es zurück auf den Hof**. Schau vor dem Nähen in die Vorschau.",
-        "gameObjective": "Bring in **Stardew Valley** mit freigeschaltetem Schneidern Stoff und eine übrige Feldfrucht von deinem Hof zur Nähmaschine. **Mach aus deiner Ernte ein Kleidungsstück und trage es zurück auf den Hof**. Schau vor dem Nähen in die Vorschau."
+        "objective": "Wenn du in **Stardew Valley** schon nähen kannst, bring Stoff und eine Feldfrucht vom Hof, die du übrig hast, zur Nähmaschine. Schau in die Vorschau, **näh daraus ein Kleidungsstück und trag es auf dem Rückweg zum Hof**.",
+        "gameObjective": "Wenn du in **Stardew Valley** schon nähen kannst, bring Stoff und eine Feldfrucht vom Hof, die du übrig hast, zur Nähmaschine. Schau in die Vorschau, **näh daraus ein Kleidungsstück und trag es auf dem Rückweg zum Hof**."
       }
     },
     "experience": {
@@ -255,13 +255,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Room in the Pond",
-        "objective": "In **Stardew Valley**, if an existing Fish Pond has an item request you can fill from storage, **deliver the requested items and check its new population limit**.",
-        "gameObjective": "In **Stardew Valley**, if an existing Fish Pond has an item request you can fill from storage, **deliver the requested items and check its new population limit**."
+        "objective": "Pick a Fish Pond in **Stardew Valley** that's asking for something you already have in storage. **Bring it the requested items and check how many fish it can hold now.**",
+        "gameObjective": "Pick a Fish Pond in **Stardew Valley** that's asking for something you already have in storage. **Bring it the requested items and check how many fish it can hold now.**"
       },
       "de": {
         "name": "Platz im Teich",
-        "objective": "**Stardew Valley**: **Erfülle die Bitte eines vorhandenen Fischteichs und prüfe sein neues Bewohnerlimit**, wenn du die gewünschten Gegenstände schon im Lager hast.",
-        "gameObjective": "**Stardew Valley**: **Erfülle die Bitte eines vorhandenen Fischteichs und prüfe sein neues Bewohnerlimit**, wenn du die gewünschten Gegenstände schon im Lager hast."
+        "objective": "Such dir in **Stardew Valley** einen Fischteich aus, der nach etwas fragt, das du schon auf Lager hast. **Bring ihm die gewünschten Sachen und schau, wie viele Fische jetzt in den Teich passen.**",
+        "gameObjective": "Such dir in **Stardew Valley** einen Fischteich aus, der nach etwas fragt, das du schon auf Lager hast. **Bring ihm die gewünschten Sachen und schau, wie viele Fische jetzt in den Teich passen.**"
       }
     },
     "experience": {
@@ -354,13 +354,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Check the Pots",
-        "objective": "In **Stardew Valley**, start with crab pots that already hold a catch. **Empty three pots and bait them again**. Keep whatever they caught. No particular catch is needed.",
-        "gameObjective": "In **Stardew Valley**, start with crab pots that already hold a catch. **Empty three pots and bait them again**. Keep whatever they caught. No particular catch is needed."
+        "objective": "Take bait to three crab pots in **Stardew Valley** that already have a catch. **Empty all three and bait them again.** Keep whatever was in them.",
+        "gameObjective": "Take bait to three crab pots in **Stardew Valley** that already have a catch. **Empty all three and bait them again.** Keep whatever was in them."
       },
       "de": {
         "name": "Reusenrunde",
-        "objective": "**Stardew Valley**: Starte bei Reusen, die schon einen Fang enthalten. **Leere drei Reusen und bestücke sie wieder mit Ködern**. Behalte ihre Fänge. Eine bestimmte Art brauchst du nicht.",
-        "gameObjective": "**Stardew Valley**: Starte bei Reusen, die schon einen Fang enthalten. **Leere drei Reusen und bestücke sie wieder mit Ködern**. Behalte ihre Fänge. Eine bestimmte Art brauchst du nicht."
+        "objective": "Nimm Köder mit zu drei Reusen in **Stardew Valley**, in denen schon etwas drin ist. **Leer die drei Reusen und leg neue Köder hinein.** Was du dabei rausholst, kannst du behalten.",
+        "gameObjective": "Nimm Köder mit zu drei Reusen in **Stardew Valley**, in denen schon etwas drin ist. **Leer die drei Reusen und leg neue Köder hinein.** Was du dabei rausholst, kannst du behalten."
       }
     },
     "experience": {
@@ -403,13 +403,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Useful Rubbish",
-        "objective": "In **Stardew Valley**, with a Recycling Machine ready, feed it one recyclable piece of fishing trash from storage. **Collect the finished material and use it in a known crafting recipe**. Have the other materials ready.",
-        "gameObjective": "In **Stardew Valley**, with a Recycling Machine ready, feed it one recyclable piece of fishing trash from storage. **Collect the finished material and use it in a known crafting recipe**. Have the other materials ready."
+        "objective": "In **Stardew Valley**, get a recyclable piece of fishing trash from storage and have a Recycling Machine ready. Pick a recipe you already know and lay out the other materials. Recycle the trash, **collect what comes out and use it in the recipe**.",
+        "gameObjective": "In **Stardew Valley**, get a recyclable piece of fishing trash from storage and have a Recycling Machine ready. Pick a recipe you already know and lay out the other materials. Recycle the trash, **collect what comes out and use it in the recipe**."
       },
       "de": {
         "name": "Nützlicher Müll",
-        "objective": "**Stardew Valley**: Gib mit vorhandener Recycling-Maschine ein verwertbares Stück Angelmüll aus dem Lager hinein. **Hol das fertige Material ab und nutze es für ein bekanntes Herstellungsrezept**. Halte die übrigen Materialien bereit.",
-        "gameObjective": "**Stardew Valley**: Gib mit vorhandener Recycling-Maschine ein verwertbares Stück Angelmüll aus dem Lager hinein. **Hol das fertige Material ab und nutze es für ein bekanntes Herstellungsrezept**. Halte die übrigen Materialien bereit."
+        "objective": "Nimm in **Stardew Valley** etwas Angelmüll aus dem Lager, den deine Recycling-Maschine verarbeiten kann. Such dir ein Rezept aus, das du schon kennst, und leg die übrigen Materialien bereit. Recycle den Müll, **hol das fertige Material ab und stell damit den Gegenstand her**.",
+        "gameObjective": "Nimm in **Stardew Valley** etwas Angelmüll aus dem Lager, den deine Recycling-Maschine verarbeiten kann. Such dir ein Rezept aus, das du schon kennst, und leg die übrigen Materialien bereit. Recycle den Müll, **hol das fertige Material ab und stell damit den Gegenstand her**."
       }
     },
     "experience": {
@@ -506,8 +506,8 @@ export const GamesStardewValleyQuests = defineQuests([
       },
       "de": {
         "name": "Gießen im Schlaf",
-        "objective": "**Stardew Valley**: Leg mit vorhandenem Sprinkler und pflanzbarer Saat ein kleines Beet in seinem Bewässerungsbereich an. Schlaf und **prüfe, ob jedes bepflanzte Feld bewässert wurde**. Versetze ihn bei Bedarf und prüfe am nächsten Morgen erneut.",
-        "gameObjective": "**Stardew Valley**: Leg mit vorhandenem Sprinkler und pflanzbarer Saat ein kleines Beet in seinem Bewässerungsbereich an. Schlaf und **prüfe, ob jedes bepflanzte Feld bewässert wurde**. Versetze ihn bei Bedarf und prüfe am nächsten Morgen erneut."
+        "objective": "Leg in **Stardew Valley** mit einem Sprinkler und Saatgut ein kleines Beet an, das komplett in seiner Reichweite liegt. Geh schlafen und **schau morgens nach, ob alle bepflanzten Felder nass sind**. Falls nicht, versetz den Sprinkler und schau am nächsten Morgen noch mal nach.",
+        "gameObjective": "Leg in **Stardew Valley** mit einem Sprinkler und Saatgut ein kleines Beet an, das komplett in seiner Reichweite liegt. Geh schlafen und **schau morgens nach, ob alle bepflanzten Felder nass sind**. Falls nicht, versetz den Sprinkler und schau am nächsten Morgen noch mal nach."
       }
     },
     "experience": {
@@ -599,13 +599,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Flower for Bees",
-        "objective": "In **Stardew Valley**, with a Bee House and flower seeds suitable for this season ready, **plant a flower within five tiles in a straight line of the Bee House and leave a clear route to collect honey**. The flower can grow later.",
-        "gameObjective": "In **Stardew Valley**, with a Bee House and flower seeds suitable for this season ready, **plant a flower within five tiles in a straight line of the Bee House and leave a clear route to collect honey**. The flower can grow later."
+        "objective": "In **Stardew Valley**, get a Bee House and flower seeds for the current season ready. **Plant the seeds within five tiles of the Bee House in a straight line and leave a path to collect honey.** You can let the flower grow later.",
+        "gameObjective": "In **Stardew Valley**, get a Bee House and flower seeds for the current season ready. **Plant the seeds within five tiles of the Bee House in a straight line and leave a path to collect honey.** You can let the flower grow later."
       },
       "de": {
         "name": "Eine Blume für Bienen",
-        "objective": "**Stardew Valley**: **Pflanze eine Blume in gerader Linie höchstens fünf Felder von einem Bienenhaus entfernt und halte den Weg zum Honigsammeln frei**. Halte Bienenhaus und passende Blumensaat bereit. Die Blume darf später wachsen.",
-        "gameObjective": "**Stardew Valley**: **Pflanze eine Blume in gerader Linie höchstens fünf Felder von einem Bienenhaus entfernt und halte den Weg zum Honigsammeln frei**. Halte Bienenhaus und passende Blumensaat bereit. Die Blume darf später wachsen."
+        "objective": "Hol in **Stardew Valley** ein Bienenhaus und Blumensamen für die aktuelle Jahreszeit. **Sä die Blume in gerader Linie höchstens fünf Felder vom Bienenhaus entfernt und lass den Weg zum Honig frei.** Die Blume kann später wachsen.",
+        "gameObjective": "Hol in **Stardew Valley** ein Bienenhaus und Blumensamen für die aktuelle Jahreszeit. **Sä die Blume in gerader Linie höchstens fünf Felder vom Bienenhaus entfernt und lass den Weg zum Honig frei.** Die Blume kann später wachsen."
       }
     },
     "experience": {
@@ -702,8 +702,8 @@ export const GamesStardewValleyQuests = defineQuests([
       },
       "de": {
         "name": "Wieder volle Energie",
-        "objective": "Besuche in **Stardew Valley** bei offener Bahnstrecke und verbrauchter Energie das Badehaus. **Ruh dich im Becken aus, bis deine Energie voll ist**.",
-        "gameObjective": "Besuche in **Stardew Valley** bei offener Bahnstrecke und verbrauchter Energie das Badehaus. **Ruh dich im Becken aus, bis deine Energie voll ist**."
+        "objective": "Wenn die Bahnstrecke in **Stardew Valley** offen ist und du schon etwas Energie verbraucht hast, geh ins Badehaus. **Bleib im Becken, bis deine Energie wieder voll ist.**",
+        "gameObjective": "Wenn die Bahnstrecke in **Stardew Valley** offen ist und du schon etwas Energie verbraucht hast, geh ins Badehaus. **Bleib im Becken, bis deine Energie wieder voll ist.**"
       }
     },
     "experience": {
@@ -751,8 +751,8 @@ export const GamesStardewValleyQuests = defineQuests([
       },
       "de": {
         "name": "Graben nach Hinweis",
-        "objective": "**Stardew Valley**: Nimm mit einer lesbaren Geheimnotiz über einen erreichbaren vergrabenen Gegenstand die Hacke mit. **Folge dem Hinweis und grabe den Gegenstand aus**. Nutze die Notiz statt einer Onlinekarte.",
-        "gameObjective": "**Stardew Valley**: Nimm mit einer lesbaren Geheimnotiz über einen erreichbaren vergrabenen Gegenstand die Hacke mit. **Folge dem Hinweis und grabe den Gegenstand aus**. Nutze die Notiz statt einer Onlinekarte."
+        "objective": "Nimm in **Stardew Valley** eine Hacke und eine lesbare Geheimnotiz mit, die zu einem vergrabenen Gegenstand an einem erreichbaren Ort führt. **Folg dem Hinweis und grab den Gegenstand aus.** Verlass dich auf die Notiz und schau auf keiner Online-Karte nach.",
+        "gameObjective": "Nimm in **Stardew Valley** eine Hacke und eine lesbare Geheimnotiz mit, die zu einem vergrabenen Gegenstand an einem erreichbaren Ort führt. **Folg dem Hinweis und grab den Gegenstand aus.** Verlass dich auf die Notiz und schau auf keiner Online-Karte nach."
       }
     },
     "experience": {
@@ -842,8 +842,8 @@ export const GamesStardewValleyQuests = defineQuests([
       },
       "de": {
         "name": "Eine Runde Darts",
-        "objective": "**Stardew Valley**: **Gewinne in der freigeschalteten Piratenbucht eine Partie Darts**, oder hör nach drei Partien auf. Starte an einem Abend, an dem die Piraten schon da sind.",
-        "gameObjective": "**Stardew Valley**: **Gewinne in der freigeschalteten Piratenbucht eine Partie Darts**, oder hör nach drei Partien auf. Starte an einem Abend, an dem die Piraten schon da sind."
+        "objective": "Spiel in **Stardew Valley** an einem Abend Darts, an dem die Piraten schon in deiner freigeschalteten Piratenbucht sind. **Hör nach dem ersten Sieg oder nach drei Partien auf.**",
+        "gameObjective": "Spiel in **Stardew Valley** an einem Abend Darts, an dem die Piraten schon in deiner freigeschalteten Piratenbucht sind. **Hör nach dem ersten Sieg oder nach drei Partien auf.**"
       }
     },
     "experience": {
@@ -886,13 +886,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Along the Glints",
-        "objective": "In Stardew Valley, with panning unlocked and a pan ready, wander beside the river and look for shimmering spots. **Pan when you find one** and follow the water wherever it takes you.",
-        "gameObjective": "In Stardew Valley, with panning unlocked and a pan ready, wander beside the river and look for shimmering spots. **Pan when you find one** and follow the water wherever it takes you."
+        "objective": "Once panning is unlocked in **Stardew Valley**, take your pan for a walk along the river. Try it wherever you see a glint on the water and keep walking as long as you like.",
+        "gameObjective": "Once panning is unlocked in **Stardew Valley**, take your pan for a walk along the river. Try it wherever you see a glint on the water and keep walking as long as you like."
       },
       "de": {
         "name": "Glitzern am Fluss",
-        "objective": "Stardew Valley: Lauf mit freigeschaltetem Goldwaschen und einer Pfanne am Fluss entlang. Achte auf glitzernde Stellen, **wasch dort nach Funden** und folge dem Wasser, solange du magst.",
-        "gameObjective": "Stardew Valley: Lauf mit freigeschaltetem Goldwaschen und einer Pfanne am Fluss entlang. Achte auf glitzernde Stellen, **wasch dort nach Funden** und folge dem Wasser, solange du magst."
+        "objective": "Wenn du in **Stardew Valley** schon Gold waschen kannst, nimm deine Pfanne mit an den Fluss. Bleib stehen und probier sie aus, wenn du es im Wasser glitzern siehst. Dann folg dem Ufer, solange du Lust hast.",
+        "gameObjective": "Wenn du in **Stardew Valley** schon Gold waschen kannst, nimm deine Pfanne mit an den Fluss. Bleib stehen und probier sie aus, wenn du es im Wasser glitzern siehst. Dann folg dem Ufer, solange du Lust hast."
       }
     },
     "experience": {
@@ -1038,8 +1038,8 @@ export const GamesStardewValleyQuests = defineQuests([
       },
       "de": {
         "name": "Stämme im Gehölz",
-        "objective": "Stell in **Stardew Valley ab Version 1.6** zwei Pilzstämme zwischen deine wilden Bäume. Such Plätze aus, an denen du später gut zum Sammeln hinkommst, und **leg ein kleines Pilzgehölz an**. Rezept und Materialien sollten bereitliegen; ernten musst du heute noch nicht.",
-        "gameObjective": "Stell in **Stardew Valley ab Version 1.6** zwei Pilzstämme zwischen deine wilden Bäume. Such Plätze aus, an denen du später gut zum Sammeln hinkommst, und **leg ein kleines Pilzgehölz an**. Rezept und Materialien sollten bereitliegen; ernten musst du heute noch nicht."
+        "objective": "Leg in **Stardew Valley ab Version 1.6** das Rezept und die Materialien für Pilzstämme bereit. **Stell zwei Pilzstämme zwischen deine wilden Bäume**, sodass du an beide gut rankommst. Schau, welche Bäume um jeden Stamm stehen. Ernten musst du heute noch nicht.",
+        "gameObjective": "Leg in **Stardew Valley ab Version 1.6** das Rezept und die Materialien für Pilzstämme bereit. **Stell zwei Pilzstämme zwischen deine wilden Bäume**, sodass du an beide gut rankommst. Schau, welche Bäume um jeden Stamm stehen. Ernten musst du heute noch nicht."
       }
     },
     "experience": {
@@ -1082,13 +1082,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Into the Smoker",
-        "objective": "In **Stardew Valley 1.6 or later**, smoke a fish in your Fish Smoker. Have the fish and coal ready and **collect the finished smoked fish**.",
-        "gameObjective": "In **Stardew Valley 1.6 or later**, smoke a fish in your Fish Smoker. Have the fish and coal ready and **collect the finished smoked fish**."
+        "objective": "Bring fish and coal to your Fish Smoker in **Stardew Valley 1.6 or later**. Smoke one fish and **pick it up when it's ready**.",
+        "gameObjective": "Bring fish and coal to your Fish Smoker in **Stardew Valley 1.6 or later**. Smoke one fish and **pick it up when it's ready**."
       },
       "de": {
         "name": "Ab in den Räucherofen",
-        "objective": "Räuchere in **Stardew Valley ab Version 1.6** einen Fisch in deinem Räucherofen. Halte Fisch und Kohle bereit und **hol den fertigen Räucherfisch ab**.",
-        "gameObjective": "Räuchere in **Stardew Valley ab Version 1.6** einen Fisch in deinem Räucherofen. Halte Fisch und Kohle bereit und **hol den fertigen Räucherfisch ab**."
+        "objective": "Nimm in **Stardew Valley ab Version 1.6** einen Fisch und Kohle mit zum Räucherofen. Räuchere den Fisch und **hol ihn ab, wenn er fertig ist**.",
+        "gameObjective": "Nimm in **Stardew Valley ab Version 1.6** einen Fisch und Kohle mit zum Räucherofen. Räuchere den Fisch und **hol ihn ab, wenn er fertig ist**."
       }
     },
     "experience": {
@@ -1278,13 +1278,13 @@ export const GamesStardewValleyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Five Floors Deeper",
-        "objective": "From an unlocked mine elevator floor, **reach the next elevator stop without eating**. Stop after three attempts if the mine wins.",
-        "gameObjective": "From an unlocked mine elevator floor, **reach the next elevator stop without eating**. Stop after three attempts if the mine wins."
+        "objective": "Start on a mine floor you’ve unlocked in the elevator. **Reach the next elevator floor without eating.** Stop once you reach it or after three tries.",
+        "gameObjective": "Start on a mine floor you’ve unlocked in the elevator. **Reach the next elevator floor without eating.** Stop once you reach it or after three tries."
       },
       "de": {
         "name": "Fünf Stockwerke tiefer",
-        "objective": "Starte an einem freigeschalteten Aufzug der Mine und **erreiche den nächsten Halt, ohne zu essen**. Nach drei Versuchen ist Schluss.",
-        "gameObjective": "Starte an einem freigeschalteten Aufzug der Mine und **erreiche den nächsten Halt, ohne zu essen**. Nach drei Versuchen ist Schluss."
+        "objective": "Starte in der Mine auf einem Stockwerk, das du schon mit dem Aufzug erreichst. **Schaff es bis zum nächsten Aufzughalt, ohne zu essen.** Hör dort auf oder nach drei Versuchen.",
+        "gameObjective": "Starte in der Mine auf einem Stockwerk, das du schon mit dem Aufzug erreichst. **Schaff es bis zum nächsten Aufzughalt, ohne zu essen.** Hör dort auf oder nach drei Versuchen."
       }
     },
     "experience": {
@@ -1332,8 +1332,8 @@ export const GamesStardewValleyQuests = defineQuests([
       },
       "de": {
         "name": "Ein Geschenk mit Hinweis",
-        "objective": "Nutze in **Stardew Valley** einen Geschmackshinweis aus einem Gespräch mit einer Person im Dorf. Such ein passendes Geschenk aus deinen Vorräten aus und **schenk es ihr ohne Blick in eine Geschenkliste**.",
-        "gameObjective": "Nutze in **Stardew Valley** einen Geschmackshinweis aus einem Gespräch mit einer Person im Dorf. Such ein passendes Geschenk aus deinen Vorräten aus und **schenk es ihr ohne Blick in eine Geschenkliste**."
+        "objective": "Denk in **Stardew Valley** an ein Gespräch, in dem dir jemand aus dem Dorf einen Hinweis auf seinen Geschmack gegeben hat. Such etwas Passendes aus deinen Vorräten und **schenk es der Person, ohne in einer Geschenkliste nachzuschauen**.",
+        "gameObjective": "Denk in **Stardew Valley** an ein Gespräch, in dem dir jemand aus dem Dorf einen Hinweis auf seinen Geschmack gegeben hat. Such etwas Passendes aus deinen Vorräten und **schenk es der Person, ohne in einer Geschenkliste nachzuschauen**."
       }
     },
     "experience": {

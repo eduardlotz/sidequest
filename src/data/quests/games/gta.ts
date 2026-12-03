@@ -22,8 +22,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Den Schildern nach",
-        "objective": "Starte in **GTA: San Andreas** nach Freischaltung des Umlands mit einem Auto in der Grove Street und schalte das Radar aus. **Fahre anhand von Straßenschildern und Orientierungspunkten zum Ortsschild von Blueberry**. Bleib auf Straßen und nutze dasselbe Auto.",
-        "gameObjective": "Starte in **GTA: San Andreas** nach Freischaltung des Umlands mit einem Auto in der Grove Street und schalte das Radar aus. **Fahre anhand von Straßenschildern und Orientierungspunkten zum Ortsschild von Blueberry**. Bleib auf Straßen und nutze dasselbe Auto."
+        "objective": "Wenn das Umland in **GTA: San Andreas** freigeschaltet ist, starte mit einem Auto in der Grove Street und schalt das Radar aus. Orientier dich an Straßenschildern und markanten Orten und **fahr bis zum Ortsschild von Blueberry**. Bleib auf den Straßen und wechsel das Auto nicht.",
+        "gameObjective": "Wenn das Umland in **GTA: San Andreas** freigeschaltet ist, starte mit einem Auto in der Grove Street und schalt das Radar aus. Orientier dich an Straßenschildern und markanten Orten und **fahr bis zum Ortsschild von Blueberry**. Bleib auf den Straßen und wechsel das Auto nicht."
       }
     },
     "experience": {
@@ -66,13 +66,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Pick Them Up",
-        "objective": "In **GTA IV story mode**, call an available friend for bowling. Pick them up yourself, drive to the alley without gaining a wanted level, and **finish one full bowling game before driving them home**. Use no taxi skips.",
-        "gameObjective": "In **GTA IV story mode**, call an available friend for bowling. Pick them up yourself, drive to the alley without gaining a wanted level, and **finish one full bowling game before driving them home**. Use no taxi skips."
+        "objective": "Call a friend who's available for bowling in **GTA IV story mode**. Pick them up yourself and drive to the alley without getting a wanted level. **Play one full game and drive them home.** Don't use taxi skips.",
+        "gameObjective": "Call a friend who's available for bowling in **GTA IV story mode**. Pick them up yourself and drive to the alley without getting a wanted level. **Play one full game and drive them home.** Don't use taxi skips."
       },
       "de": {
         "name": "Bowling mit Abholung",
-        "objective": "Ruf im **Story-Modus von GTA IV** einen verfügbaren Freund zum Bowling an. Hol ihn selbst ab, fahr ohne Fahndungssterne zur Bahn und **spiel eine ganze Partie, bevor du ihn nach Hause bringst**. Überspring die Fahrt nicht mit einem Taxi.",
-        "gameObjective": "Ruf im **Story-Modus von GTA IV** einen verfügbaren Freund zum Bowling an. Hol ihn selbst ab, fahr ohne Fahndungssterne zur Bahn und **spiel eine ganze Partie, bevor du ihn nach Hause bringst**. Überspring die Fahrt nicht mit einem Taxi."
+        "objective": "Ruf im **Storymodus von GTA IV** einen Freund an, der Zeit zum Bowling hat. Hol ihn selbst ab und fahr ohne Fahndungssterne zur Bowlingbahn. **Spiel eine ganze Partie und bring ihn danach nach Hause.** Überspring die Fahrten nicht mit dem Taxi.",
+        "gameObjective": "Ruf im **Storymodus von GTA IV** einen Freund an, der Zeit zum Bowling hat. Hol ihn selbst ab und fahr ohne Fahndungssterne zur Bowlingbahn. **Spiel eine ganze Partie und bring ihn danach nach Hause.** Überspring die Fahrten nicht mit dem Taxi."
       }
     },
     "experience": {
@@ -120,8 +120,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Drei Fahrgäste",
-        "objective": "Steig im **Storymodus von GTA V** in ein Taxi und nimm Fahraufträge an. **Bring drei Fahrgäste im selben Wagen ans Ziel, ohne Fahndungssterne zu bekommen**. Die Schicht endet nach der dritten Fahrt, bei Fahndung oder wenn das Taxi fahruntüchtig ist.",
-        "gameObjective": "Steig im **Storymodus von GTA V** in ein Taxi und nimm Fahraufträge an. **Bring drei Fahrgäste im selben Wagen ans Ziel, ohne Fahndungssterne zu bekommen**. Die Schicht endet nach der dritten Fahrt, bei Fahndung oder wenn das Taxi fahruntüchtig ist."
+        "objective": "Nimm im **Storymodus von GTA V** im Taxi Fahraufträge an. **Bring drei Fahrgäste im selben Wagen ans Ziel, ohne Fahndungssterne zu bekommen.** Hör nach der dritten Fahrt auf oder sobald du einen Stern bekommst oder das Taxi nicht mehr fährt.",
+        "gameObjective": "Nimm im **Storymodus von GTA V** im Taxi Fahraufträge an. **Bring drei Fahrgäste im selben Wagen ans Ziel, ohne Fahndungssterne zu bekommen.** Hör nach der dritten Fahrt auf oder sobald du einen Stern bekommst oder das Taxi nicht mehr fährt."
       }
     },
     "experience": {
@@ -218,8 +218,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Lieferung für Roboi",
-        "objective": "Steig in **GTA: San Andreas** bei Roboi’s Food Mart auf das Kurierfahrrad. **Fahr die erste Lieferstufe zu Ende und kehr mit zugestellten Paketen zum Laden zurück**.",
-        "gameObjective": "Steig in **GTA: San Andreas** bei Roboi’s Food Mart auf das Kurierfahrrad. **Fahr die erste Lieferstufe zu Ende und kehr mit zugestellten Paketen zum Laden zurück**."
+        "objective": "Steig in **GTA: San Andreas** bei Roboi’s Food Mart aufs Kurierfahrrad. **Schließ die Lieferungen der ersten Stufe ab und fahr zum Laden zurück.**",
+        "gameObjective": "Steig in **GTA: San Andreas** bei Roboi’s Food Mart aufs Kurierfahrrad. **Schließ die Lieferungen der ersten Stufe ab und fahr zum Laden zurück.**"
       }
     },
     "experience": {
@@ -267,8 +267,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Ein leises Haus",
-        "objective": "Starte in **GTA: San Andreas** während der Einbruchszeit im passenden Boxville den Job. **Stiehl zwei Gegenstände aus einem Haus, ohne Bewohner zu wecken, und liefere sie im Lager ab**. Ein Versuch, bei Alarm ist Schluss.",
-        "gameObjective": "Starte in **GTA: San Andreas** während der Einbruchszeit im passenden Boxville den Job. **Stiehl zwei Gegenstände aus einem Haus, ohne Bewohner zu wecken, und liefere sie im Lager ab**. Ein Versuch, bei Alarm ist Schluss."
+        "objective": "Warte in **GTA: San Andreas** auf die Einbruchszeit und starte den Job in einem geeigneten Boxville. **Stiehl zwei Gegenstände aus demselben Haus, ohne die Bewohner zu wecken, und bring sie zum Lager.** Du hast einen Versuch. Wenn der Alarm angeht, hör auf.",
+        "gameObjective": "Warte in **GTA: San Andreas** auf die Einbruchszeit und starte den Job in einem geeigneten Boxville. **Stiehl zwei Gegenstände aus demselben Haus, ohne die Bewohner zu wecken, und bring sie zum Lager.** Du hast einen Versuch. Wenn der Alarm angeht, hör auf."
       }
     },
     "experience": {
@@ -464,8 +464,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Ihre Wagen parken",
-        "objective": "Trag in **GTA: San Andreas** bei freigeschaltetem Einparkjob am Vank-Hoff-Hotel die Parkservice-Uniform. **Schaff eine Stufe ohne Schaden an Gästewagen** oder hör nach drei Schichten auf.",
-        "gameObjective": "Trag in **GTA: San Andreas** bei freigeschaltetem Einparkjob am Vank-Hoff-Hotel die Parkservice-Uniform. **Schaff eine Stufe ohne Schaden an Gästewagen** oder hör nach drei Schichten auf."
+        "objective": "Wenn der Parkservice in **GTA: San Andreas** freigeschaltet ist, zieh am Vank-Hoff-Hotel die Uniform an. **Schaff eine Stufe, ohne einen Wagen der Gäste zu beschädigen.** Hör nach der ersten Stufe ohne Schaden oder nach drei Schichten auf.",
+        "gameObjective": "Wenn der Parkservice in **GTA: San Andreas** freigeschaltet ist, zieh am Vank-Hoff-Hotel die Uniform an. **Schaff eine Stufe, ohne einen Wagen der Gäste zu beschädigen.** Hör nach der ersten Stufe ohne Schaden oder nach drei Schichten auf."
       }
     },
     "experience": {
@@ -807,8 +807,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Dein TransFender-Wagen",
-        "objective": "Bring in **GTA: San Andreas** bei freigeschaltetem TransFender ein unterstütztes Auto und genug Geld mit. **Baue eine sichtbare Änderung ein und stell den Wagen in deine Garage**.",
-        "gameObjective": "Bring in **GTA: San Andreas** bei freigeschaltetem TransFender ein unterstütztes Auto und genug Geld mit. **Baue eine sichtbare Änderung ein und stell den Wagen in deine Garage**."
+        "objective": "Wenn TransFender in **GTA: San Andreas** freigeschaltet ist, bring ein Auto mit, das sich dort umbauen lässt, und nimm genug Geld mit. **Bau eine sichtbare Änderung ein und park den Wagen danach in der Garage eines Unterschlupfs.**",
+        "gameObjective": "Wenn TransFender in **GTA: San Andreas** freigeschaltet ist, bring ein Auto mit, das sich dort umbauen lässt, und nimm genug Geld mit. **Bau eine sichtbare Änderung ein und park den Wagen danach in der Garage eines Unterschlupfs.**"
       }
     },
     "experience": {
@@ -1052,8 +1052,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Die Grove kommt mit",
-        "objective": "Wirb in **GTA: San Andreas** mit freigeschalteter Gangrekrutierung zwei verfügbare Grove-Street-Mitglieder an. **Kämpf mit ihnen in einer kleinen feindlichen Gangbegegnung**. Der Versuch endet nach dem Kampf oder bei CJs Niederlage.",
-        "gameObjective": "Wirb in **GTA: San Andreas** mit freigeschalteter Gangrekrutierung zwei verfügbare Grove-Street-Mitglieder an. **Kämpf mit ihnen in einer kleinen feindlichen Gangbegegnung**. Der Versuch endet nach dem Kampf oder bei CJs Niederlage."
+        "objective": "Wenn du in **GTA: San Andreas** schon Gangmitglieder anwerben kannst, hol zwei Mitglieder der Grove Street dazu. **Kämpf mit ihnen gegen eine kleine feindliche Gang.** Hör auf, wenn der Kampf vorbei ist oder CJ besiegt wird.",
+        "gameObjective": "Wenn du in **GTA: San Andreas** schon Gangmitglieder anwerben kannst, hol zwei Mitglieder der Grove Street dazu. **Kämpf mit ihnen gegen eine kleine feindliche Gang.** Hör auf, wenn der Kampf vorbei ist oder CJ besiegt wird."
       }
     },
     "experience": {
@@ -1145,13 +1145,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "CJ’s First Bicycle",
-        "objective": "Return to Grove Street with a BMX in GTA: San Andreas. **Ride the nearby streets from CJ’s first trip home** and let the old neighborhood set the pace.",
-        "gameObjective": "Return to Grove Street with a BMX in GTA: San Andreas. **Ride the nearby streets from CJ’s first trip home** and let the old neighborhood set the pace."
+        "objective": "Take a BMX back to Grove Street in **GTA: San Andreas** and ride the streets from CJ's first trip home. Take your time around the old neighborhood.",
+        "gameObjective": "Take a BMX back to Grove Street in **GTA: San Andreas** and ride the streets from CJ's first trip home. Take your time around the old neighborhood."
       },
       "de": {
         "name": "CJs erstes Fahrrad",
-        "objective": "Kehre in GTA: San Andreas mit einem BMX zur Grove Street zurück. **Fahr die Straßen von CJs erster Heimkehr entlang** und lass das alte Viertel das Tempo bestimmen.",
-        "gameObjective": "Kehre in GTA: San Andreas mit einem BMX zur Grove Street zurück. **Fahr die Straßen von CJs erster Heimkehr entlang** und lass das alte Viertel das Tempo bestimmen."
+        "objective": "Fahr in **GTA: San Andreas** mit einem BMX zurück zur Grove Street. Dreh in Ruhe eine Runde durch die Straßen, durch die CJ bei seiner ersten Heimkehr gefahren ist.",
+        "gameObjective": "Fahr in **GTA: San Andreas** mit einem BMX zurück zur Grove Street. Dreh in Ruhe eine Runde durch die Straßen, durch die CJ bei seiner ersten Heimkehr gefahren ist."
       }
     },
     "experience": {
@@ -1396,8 +1396,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Abend im Split Sides",
-        "objective": "Besuche im Storymodus von GTA IV bei zugänglichem Algonquin **eine Comedyvorstellung im Split Sides**. Lass die Telefonaufträge warten, während der Comedian auftritt.",
-        "gameObjective": "Besuche im Storymodus von GTA IV bei zugänglichem Algonquin **eine Comedyvorstellung im Split Sides**. Lass die Telefonaufträge warten, während der Comedian auftritt."
+        "objective": "Sobald du im **Storymodus von GTA IV** nach Algonquin kommst, schau für eine Show im Split Sides vorbei. Die Aufträge am Telefon können warten.",
+        "gameObjective": "Sobald du im **Storymodus von GTA IV** nach Algonquin kommst, schau für eine Show im Split Sides vorbei. Die Aufträge am Telefon können warten."
       }
     },
     "experience": {
@@ -1593,8 +1593,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Johnnys Biker",
-        "objective": "Beende in **GTA IV mit der Erweiterung The Lost and Damned** als Johnny bei freigeschalteten Gangkriegen **einen verfügbaren Gangkrieg an der Seite der Lost**. Bleib bis zum Ergebnis bei der Begegnung.",
-        "gameObjective": "Beende in **GTA IV mit der Erweiterung The Lost and Damned** als Johnny bei freigeschalteten Gangkriegen **einen verfügbaren Gangkrieg an der Seite der Lost**. Bleib bis zum Ergebnis bei der Begegnung."
+        "objective": "Wenn die Gangkriege für Johnny in **GTA IV: The Lost and Damned** freigeschaltet sind, such dir einen aus, der gerade verfügbar ist. **Kämpf an der Seite der Lost, bis das Ergebnis feststeht.**",
+        "gameObjective": "Wenn die Gangkriege für Johnny in **GTA IV: The Lost and Damned** freigeschaltet sind, such dir einen aus, der gerade verfügbar ist. **Kämpf an der Seite der Lost, bis das Ergebnis feststeht.**"
       }
     },
     "experience": {
@@ -1739,9 +1739,9 @@ export const GamesGtaQuests = defineQuests([
         "gameObjective": "With a wanted level already active outside a mission in **GTA IV story mode**, lose police sight and switch cars. **Escape the search zone without another crime**, or stop if Niko is arrested or killed. One attempt."
       },
       "de": {
-        "name": "Die Beschreibung wechseln",
-        "objective": "Verlier im **Storymodus von GTA IV** bei laufender Fahndung außerhalb einer Mission den Sichtkontakt und wechsle das Auto. **Entkomme der Suchzone ohne weiteres Verbrechen**. Ein Versuch, bis zur Flucht, Festnahme oder zum Tod.",
-        "gameObjective": "Verlier im **Storymodus von GTA IV** bei laufender Fahndung außerhalb einer Mission den Sichtkontakt und wechsle das Auto. **Entkomme der Suchzone ohne weiteres Verbrechen**. Ein Versuch, bis zur Flucht, Festnahme oder zum Tod."
+        "name": "Im anderen Wagen",
+        "objective": "Wenn du im **Storymodus von GTA IV** außerhalb einer Mission schon gesucht wirst, schüttel die Polizei ab, bis sie dich nicht mehr sieht, und wechsel das Auto. **Verlass die Suchzone, ohne ein weiteres Verbrechen zu begehen.** Du hast einen Versuch. Hör auf, wenn Niko entkommt, festgenommen wird oder stirbt.",
+        "gameObjective": "Wenn du im **Storymodus von GTA IV** außerhalb einer Mission schon gesucht wirst, schüttel die Polizei ab, bis sie dich nicht mehr sieht, und wechsel das Auto. **Verlass die Suchzone, ohne ein weiteres Verbrechen zu begehen.** Du hast einen Versuch. Hör auf, wenn Niko entkommt, festgenommen wird oder stirbt."
       }
     },
     "experience": {
@@ -1833,13 +1833,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Wash the City Off",
-        "objective": "With a dirty car in **GTA IV story mode**, drive to an available car wash. **Have the car washed**.",
-        "gameObjective": "With a dirty car in **GTA IV story mode**, drive to an available car wash. **Have the car washed**."
+        "objective": "Take a dirty car and enough cash to a working car wash in **GTA IV story mode**. **Get the car washed.**",
+        "gameObjective": "Take a dirty car and enough cash to a working car wash in **GTA IV story mode**. **Get the car washed.**"
       },
       "de": {
-        "name": "Die Stadt abwaschen",
-        "objective": "Fahr im **Storymodus von GTA IV** mit einem schmutzigen Auto zu einer verfügbaren Waschanlage. **Lass den Wagen waschen**.",
-        "gameObjective": "Fahr im **Storymodus von GTA IV** mit einem schmutzigen Auto zu einer verfügbaren Waschanlage. **Lass den Wagen waschen**."
+        "name": "Ab in die Waschanlage",
+        "objective": "Fahr im **Storymodus von GTA IV** mit einem dreckigen Auto und genug Geld zur Waschanlage. **Lass den Wagen waschen.**",
+        "gameObjective": "Fahr im **Storymodus von GTA IV** mit einem dreckigen Auto und genug Geld zur Waschanlage. **Lass den Wagen waschen.**"
       }
     },
     "experience": {
@@ -2029,13 +2029,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Broker’s Waterfront",
-        "objective": "Walk the Broker waterfront in GTA IV story mode, from Hove Beach toward the docks. **Look for the city’s working harbor** behind the streets you usually drive through.",
-        "gameObjective": "Walk the Broker waterfront in GTA IV story mode, from Hove Beach toward the docks. **Look for the city’s working harbor** behind the streets you usually drive through."
+        "objective": "In **GTA IV story mode**, walk along the Broker waterfront from Hove Beach toward the docks. Take a look at the working harbor behind the streets you normally drive through.",
+        "gameObjective": "In **GTA IV story mode**, walk along the Broker waterfront from Hove Beach toward the docks. Take a look at the working harbor behind the streets you normally drive through."
       },
       "de": {
         "name": "Brokers Ufer",
-        "objective": "Geh im Storymodus von GTA IV am Ufer von Broker von Hove Beach Richtung Hafen. **Schau hinter den sonst befahrenen Straßen auf den Arbeitshafen der Stadt**.",
-        "gameObjective": "Geh im Storymodus von GTA IV am Ufer von Broker von Hove Beach Richtung Hafen. **Schau hinter den sonst befahrenen Straßen auf den Arbeitshafen der Stadt**."
+        "objective": "Geh im **Storymodus von GTA IV** von Hove Beach am Wasser entlang Richtung Docks. Schau dir den Hafenbetrieb hinter den Straßen an, durch die du sonst nur durchfährst.",
+        "gameObjective": "Geh im **Storymodus von GTA IV** von Hove Beach am Wasser entlang Richtung Docks. Schau dir den Hafenbetrieb hinter den Straßen an, durch die du sonst nur durchfährst."
       }
     },
     "experience": {
@@ -2076,8 +2076,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Romans alter Block",
-        "objective": "Besuche im Storymodus von GTA IV nach dem Storyfortschritt die Straße von Romans erster Wohnung. **Geh um den Block** und schau auf das Viertel von Nikos ersten Tagen.",
-        "gameObjective": "Besuche im Storymodus von GTA IV nach dem Storyfortschritt die Straße von Romans erster Wohnung. **Geh um den Block** und schau auf das Viertel von Nikos ersten Tagen."
+        "objective": "Wenn die Story in **GTA IV** schon über Romans erste Wohnung hinaus ist, geh noch mal in seine alte Straße. Spazier um den Block und schau dir an, wie Liberty City in Nikos ersten Tagen aussah.",
+        "gameObjective": "Wenn die Story in **GTA IV** schon über Romans erste Wohnung hinaus ist, geh noch mal in seine alte Straße. Spazier um den Block und schau dir an, wie Liberty City in Nikos ersten Tagen aussah."
       }
     },
     "experience": {
@@ -2169,13 +2169,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Nine Holes",
-        "objective": "At Los Santos Golf Club in **GTA V story mode**, **finish a full nine-hole round**, choosing your clubs from the lie and wind. Your score can stay above par.",
-        "gameObjective": "At Los Santos Golf Club in **GTA V story mode**, **finish a full nine-hole round**, choosing your clubs from the lie and wind. Your score can stay above par."
+        "objective": "Head to Los Santos Golf Club in **GTA V story mode**. Pick your clubs based on where the ball lies and how the wind is blowing, then **play all nine holes**. Going over par is fine.",
+        "gameObjective": "Head to Los Santos Golf Club in **GTA V story mode**. Pick your clubs based on where the ball lies and how the wind is blowing, then **play all nine holes**. Going over par is fine."
       },
       "de": {
         "name": "Neun Löcher",
-        "objective": "Spiel im **Storymodus von GTA V** im Los Santos Golf Club **neun Löcher zu Ende**. Wähle die Schläger nach Lage und Wind. Dein Ergebnis darf über Par liegen.",
-        "gameObjective": "Spiel im **Storymodus von GTA V** im Los Santos Golf Club **neun Löcher zu Ende**. Wähle die Schläger nach Lage und Wind. Dein Ergebnis darf über Par liegen."
+        "objective": "Geh im **Storymodus von GTA V** zum Los Santos Golf Club. Wähl die Schläger danach, wo der Ball liegt und wie der Wind steht. **Spiel alle neun Löcher.** Über Par ist okay.",
+        "gameObjective": "Geh im **Storymodus von GTA V** zum Los Santos Golf Club. Wähl die Schläger danach, wo der Ball liegt und wie der Wind steht. **Spiel alle neun Löcher.** Über Par ist okay."
       }
     },
     "experience": {
@@ -2265,8 +2265,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Michaels Matte",
-        "objective": "Kehre im Storymodus von GTA V mit Michael nach Freischaltung von Yoga an einen verfügbaren Yogaplatz zurück. **Folge Atmung und Haltungen**, ohne dir ein Punkteziel zu setzen.",
-        "gameObjective": "Kehre im Storymodus von GTA V mit Michael nach Freischaltung von Yoga an einen verfügbaren Yogaplatz zurück. **Folge Atmung und Haltungen**, ohne dir ein Punkteziel zu setzen."
+        "objective": "Sobald Yoga für Michael im **Storymodus von GTA V** freigeschaltet ist, geh mit ihm zu einem freien Yogaplatz. Mach die Atemübungen und Posen mit. Punkte sind egal.",
+        "gameObjective": "Sobald Yoga für Michael im **Storymodus von GTA V** freigeschaltet ist, geh mit ihm zu einem freien Yogaplatz. Mach die Atemübungen und Posen mit. Punkte sind egal."
       }
     },
     "experience": {
@@ -2363,8 +2363,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Landung am LSIA",
-        "objective": "Starte im **Storymodus von GTA V** bei freigeschalteter Flugschule die Landebahn-Lektion. **Beende einen Landeversuch und schau sein Ergebnis an**. Achte darauf, wann du das Fahrwerk ausgefahren hast.",
-        "gameObjective": "Starte im **Storymodus von GTA V** bei freigeschalteter Flugschule die Landebahn-Lektion. **Beende einen Landeversuch und schau sein Ergebnis an**. Achte darauf, wann du das Fahrwerk ausgefahren hast."
+        "objective": "Wenn die Flugschule im **Storymodus von GTA V** freigeschaltet ist, wähl die Lektion, bei der du auf der Landebahn landest. **Mach einen Landeversuch bis zum Ende und schau aufs Ergebnis.** Merk dir, wann du das Fahrwerk ausgefahren hast.",
+        "gameObjective": "Wenn die Flugschule im **Storymodus von GTA V** freigeschaltet ist, wähl die Lektion, bei der du auf der Landebahn landest. **Mach einen Landeversuch bis zum Ende und schau aufs Ergebnis.** Merk dir, wann du das Fahrwerk ausgefahren hast."
       }
     },
     "experience": {
@@ -2756,8 +2756,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Ein Los-Santos-Build",
-        "objective": "Bring im **Storymodus von GTA V** ein unterstütztes Auto zu Los Santos Customs. Wähle passenden Lack und Räder und **stell den angepassten Wagen in die Garage deiner Figur**.",
-        "gameObjective": "Bring im **Storymodus von GTA V** ein unterstütztes Auto zu Los Santos Customs. Wähle passenden Lack und Räder und **stell den angepassten Wagen in die Garage deiner Figur**."
+        "objective": "Bring im **Storymodus von GTA V** ein Auto zu Los Santos Customs, das sich dort umbauen lässt. Such Lack und Räder aus, die zusammenpassen. **Stell den fertigen Wagen in die Garage deiner Figur.**",
+        "gameObjective": "Bring im **Storymodus von GTA V** ein Auto zu Los Santos Customs, das sich dort umbauen lässt. Such Lack und Räder aus, die zusammenpassen. **Stell den fertigen Wagen in die Garage deiner Figur.**"
       }
     },
     "experience": {
@@ -2805,8 +2805,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Vinewood im Bild",
-        "objective": "Benutze im **Storymodus von GTA V** an einem sicheren Blickpunkt zum Vinewood-Schild die Snapmatic-Kamera des Handys. **Speichere ein Foto mit Schild und geparktem Fahrzeug im selben Bild**.",
-        "gameObjective": "Benutze im **Storymodus von GTA V** an einem sicheren Blickpunkt zum Vinewood-Schild die Snapmatic-Kamera des Handys. **Speichere ein Foto mit Schild und geparktem Fahrzeug im selben Bild**."
+        "objective": "Park im **Storymodus von GTA V** an einem sicheren Ort mit Blick aufs Vinewood-Schild. **Speichere mit Snapmatic ein Foto, auf dem das Schild und dein geparktes Fahrzeug zusammen zu sehen sind.**",
+        "gameObjective": "Park im **Storymodus von GTA V** an einem sicheren Ort mit Blick aufs Vinewood-Schild. **Speichere mit Snapmatic ein Foto, auf dem das Schild und dein geparktes Fahrzeug zusammen zu sehen sind.**"
       }
     },
     "experience": {
@@ -2898,8 +2898,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Jahrmarkt in Del Perro",
-        "objective": "Besuche im Storymodus von GTA V den Del-Perro-Pier und **nimm die Jahrmarktfahrt, auf die du Lust hast**. Bleib noch auf der Promenade und erlebe Los Santos etwas langsamer.",
-        "gameObjective": "Besuche im Storymodus von GTA V den Del-Perro-Pier und **nimm die Jahrmarktfahrt, auf die du Lust hast**. Bleib noch auf der Promenade und erlebe Los Santos etwas langsamer."
+        "objective": "Schau im **Storymodus von GTA V** am Del Perro Pier vorbei und steig in ein Fahrgeschäft, auf das du Lust hast. Bummel danach noch ein bisschen über die Promenade.",
+        "gameObjective": "Schau im **Storymodus von GTA V** am Del Perro Pier vorbei und steig in ein Fahrgeschäft, auf das du Lust hast. Bummel danach noch ein bisschen über die Promenade."
       }
     },
     "experience": {
@@ -3035,13 +3035,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Franklin’s New Cut",
-        "objective": "As Franklin in **GTA V story mode**, visit an available barber with enough cash. **Choose and apply a haircut that works with your current outfit**.",
-        "gameObjective": "As Franklin in **GTA V story mode**, visit an available barber with enough cash. **Choose and apply a haircut that works with your current outfit**."
+        "objective": "Take Franklin to an open barbershop in **GTA V story mode** with enough cash for a cut. **Get a haircut that goes with what he's wearing.**",
+        "gameObjective": "Take Franklin to an open barbershop in **GTA V story mode** with enough cash for a cut. **Get a haircut that goes with what he's wearing.**"
       },
       "de": {
-        "name": "Franklins neuer Schnitt",
-        "objective": "Besuche im **Storymodus von GTA V** als Franklin mit genug Geld einen verfügbaren Friseur. **Wähle einen Haarschnitt zu deinem aktuellen Outfit und lass ihn anwenden**.",
-        "gameObjective": "Besuche im **Storymodus von GTA V** als Franklin mit genug Geld einen verfügbaren Friseur. **Wähle einen Haarschnitt zu deinem aktuellen Outfit und lass ihn anwenden**."
+        "name": "Franklins neuer Haarschnitt",
+        "objective": "Geh im **Storymodus von GTA V** mit Franklin und genug Geld zum Friseur. **Lass ihm einen Haarschnitt verpassen, der zu seinem aktuellen Outfit passt.**",
+        "gameObjective": "Geh im **Storymodus von GTA V** mit Franklin und genug Geld zum Friseur. **Lass ihm einen Haarschnitt verpassen, der zu seinem aktuellen Outfit passt.**"
       }
     },
     "experience": {
@@ -3285,8 +3285,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Schicht bei der Feuerwehr",
-        "objective": "Starte den Feuerwehr-Nebenjob und **lösche einen vollständigen Einsatz, auch brennende Personen**.",
-        "gameObjective": "Starte den Feuerwehr-Nebenjob und **lösche einen vollständigen Einsatz, auch brennende Personen**."
+        "objective": "Starte den Feuerwehr-Nebenjob und **schließ einen ganzen Einsatz ab. Lösch dabei auch alle Personen, die Feuer fangen.**",
+        "gameObjective": "Starte den Feuerwehr-Nebenjob und **schließ einen ganzen Einsatz ab. Lösch dabei auch alle Personen, die Feuer fangen.**"
       }
     },
     "experience": {
@@ -3383,8 +3383,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Revier halten",
-        "objective": "Wenn Gangkriege freigeschaltet sind, **verteidige ein Grove-Street-Revier ohne Fahrzeug im Kampf**. Ein Versuch.",
-        "gameObjective": "Wenn Gangkriege freigeschaltet sind, **verteidige ein Grove-Street-Revier ohne Fahrzeug im Kampf**. Ein Versuch."
+        "objective": "Wenn Gangkriege freigeschaltet sind, **versuch, ein Revier der Grove Street zu verteidigen.** Benutz beim Kampf kein Fahrzeug. Du hast einen Versuch.",
+        "gameObjective": "Wenn Gangkriege freigeschaltet sind, **versuch, ein Revier der Grove Street zu verteidigen.** Benutz beim Kampf kein Fahrzeug. Du hast einen Versuch."
       }
     },
     "experience": {
@@ -3432,8 +3432,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "CJs neuer Look",
-        "objective": "Stell in **GTA: San Andreas** in einem freigeschalteten Kleiderladen **ein Outfit für CJ zusammen und kauf es** mit deinem vorhandenen Geld.",
-        "gameObjective": "Stell in **GTA: San Andreas** in einem freigeschalteten Kleiderladen **ein Outfit für CJ zusammen und kauf es** mit deinem vorhandenen Geld."
+        "objective": "Geh in **GTA: San Andreas** in einen Kleiderladen, den du schon freigeschaltet hast. **Stell ein Outfit für CJ zusammen, das du dir leisten kannst, und kauf es.**",
+        "gameObjective": "Geh in **GTA: San Andreas** in einen Kleiderladen, den du schon freigeschaltet hast. **Stell ein Outfit für CJ zusammen, das du dir leisten kannst, und kauf es.**"
       }
     },
     "experience": {
@@ -3623,13 +3623,13 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "See Liberty City by Cab",
-        "objective": "In GTA IV story mode, **call a taxi and ride without skipping** to a district you rarely visit. Wander from the drop-off and see Liberty City at street level.",
-        "gameObjective": "In GTA IV story mode, **call a taxi and ride without skipping** to a district you rarely visit. Wander from the drop-off and see Liberty City at street level."
+        "objective": "Call a taxi in **GTA IV story mode** and ride to a district you rarely visit. Let the whole ride play out without skipping, then get out and explore the streets on foot.",
+        "gameObjective": "Call a taxi in **GTA IV story mode** and ride to a district you rarely visit. Let the whole ride play out without skipping, then get out and explore the streets on foot."
       },
       "de": {
         "name": "Liberty City per Taxi",
-        "objective": "Ruf im Storymodus von GTA IV ein Taxi und **fahr ohne Überspringen in einen selten besuchten Stadtteil**. Schlendere vom Ausstieg aus weiter und schau dir Liberty City auf Straßenhöhe an.",
-        "gameObjective": "Ruf im Storymodus von GTA IV ein Taxi und **fahr ohne Überspringen in einen selten besuchten Stadtteil**. Schlendere vom Ausstieg aus weiter und schau dir Liberty City auf Straßenhöhe an."
+        "objective": "Ruf dir im **Storymodus von GTA IV** ein Taxi und lass dich in ein Viertel fahren, in dem du selten bist. Überspring die Fahrt nicht und bummel nach dem Aussteigen zu Fuß weiter.",
+        "gameObjective": "Ruf dir im **Storymodus von GTA IV** ein Taxi und lass dich in ein Viertel fahren, in dem du selten bist. Überspring die Fahrt nicht und bummel nach dem Aussteigen zu Fuß weiter."
       }
     },
     "experience": {
@@ -3719,8 +3719,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Eine Einladung annehmen",
-        "objective": "Nimm den Anruf eines Freundes an und **mach seine vorgeschlagene Aktivität zu Ende, ohne abzusagen**.",
-        "gameObjective": "Nimm den Anruf eines Freundes an und **mach seine vorgeschlagene Aktivität zu Ende, ohne abzusagen**."
+        "objective": "Geh ran, wenn dich ein Freund anruft. Nimm die Einladung an und **mach die vorgeschlagene Aktivität zu Ende, ohne sie abzubrechen**.",
+        "gameObjective": "Geh ran, wenn dich ein Freund anruft. Nimm die Einladung an und **mach die vorgeschlagene Aktivität zu Ende, ohne sie abzubrechen**."
       }
     },
     "experience": {
@@ -4252,8 +4252,8 @@ export const GamesGtaQuests = defineQuests([
       },
       "de": {
         "name": "Eine Aktie beobachten",
-        "objective": "Kauf im **Storymodus von GTA V** eine kleine Menge einer Aktie. **Spiel eine kurze verfügbare Aktivität und schau danach, wie sich dein Investment verändert hat**, bevor du über einen Verkauf entscheidest.",
-        "gameObjective": "Kauf im **Storymodus von GTA V** eine kleine Menge einer Aktie. **Spiel eine kurze verfügbare Aktivität und schau danach, wie sich dein Investment verändert hat**, bevor du über einen Verkauf entscheidest."
+        "objective": "Kauf im **Storymodus von GTA V** für einen kleinen Betrag Anteile an einem Unternehmen. **Spiel eine kurze Aktivität, die gerade verfügbar ist, und schau danach, wie sich der Wert deiner Anteile verändert hat.** Entscheide dann, ob du verkaufst.",
+        "gameObjective": "Kauf im **Storymodus von GTA V** für einen kleinen Betrag Anteile an einem Unternehmen. **Spiel eine kurze Aktivität, die gerade verfügbar ist, und schau danach, wie sich der Wert deiner Anteile verändert hat.** Entscheide dann, ob du verkaufst."
       }
     },
     "experience": {

@@ -114,13 +114,13 @@ export const GamesCrimsonDesertQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Fish at Home",
-        "objective": "Use a fishing rod you already have in **Crimson Desert**. **Catch one fish and add it to your fish pond.**",
-        "gameObjective": "Use a fishing rod you already have in **Crimson Desert**. **Catch one fish and add it to your fish pond.**"
+        "objective": "In **Crimson Desert** on patch 1.08 or later, start with a fishing rod and room in your fish pond. **Catch one fish and put it in the pond.**",
+        "gameObjective": "In **Crimson Desert** on patch 1.08 or later, start with a fishing rod and room in your fish pond. **Catch one fish and put it in the pond.**"
       },
       "de": {
         "name": "Ein Fisch für den Teich",
-        "objective": "Angel in **Crimson Desert** mit einer Angel, die du schon besitzt. **Fang einen Fisch und setz ihn in deinen Fischteich.**",
-        "gameObjective": "Angel in **Crimson Desert** mit einer Angel, die du schon besitzt. **Fang einen Fisch und setz ihn in deinen Fischteich.**"
+        "objective": "Du brauchst in **Crimson Desert** ab Patch 1.08 eine Angel und Platz in deinem Fischteich. **Fang einen Fisch und setz ihn in den Teich.**",
+        "gameObjective": "Du brauchst in **Crimson Desert** ab Patch 1.08 eine Angel und Platz in deinem Fischteich. **Fang einen Fisch und setz ihn in den Teich.**"
       }
     },
     "experience": {
@@ -163,13 +163,13 @@ export const GamesCrimsonDesertQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Walk with a Pet",
-        "objective": "Spend this Crimson Desert session with a pet you have already registered. **Take it along while you explore nearby**, then follow whatever catches your eye.",
-        "gameObjective": "Spend this Crimson Desert session with a pet you have already registered. **Take it along while you explore nearby**, then follow whatever catches your eye."
+        "objective": "Take a pet you've already registered in **Crimson Desert** out to explore nearby. See what catches your eye as you go.",
+        "gameObjective": "Take a pet you've already registered in **Crimson Desert** out to explore nearby. See what catches your eye as you go."
       },
       "de": {
         "name": "Mit dem Tier unterwegs",
-        "objective": "Nimm in Crimson Desert ein Tier mit, das du bereits als Haustier hast. **Erkunde mit ihm die nähere Umgebung** und folge einfach dem, was dir auffällt.",
-        "gameObjective": "Nimm in Crimson Desert ein Tier mit, das du bereits als Haustier hast. **Erkunde mit ihm die nähere Umgebung** und folge einfach dem, was dir auffällt."
+        "objective": "Nimm in **Crimson Desert** ein Haustier mit, das du schon registriert hast. Zieh mit ihm ein bisschen durch die Gegend und schau, was dir unterwegs auffällt.",
+        "gameObjective": "Nimm in **Crimson Desert** ein Haustier mit, das du schon registriert hast. Zieh mit ihm ein bisschen durch die Gegend und schau, was dir unterwegs auffällt."
       }
     },
     "experience": {
@@ -266,8 +266,8 @@ export const GamesCrimsonDesertQuests = defineQuests([
       },
       "de": {
         "name": "Noch eine Runde",
-        "objective": "Öffne ein verfügbares Boss-Erinnerungsfragment in Crimson Desert und wähle **Resonanz**, damit der Boss mit dir skaliert. **Gewinne den Rückkampf oder beende deinen dritten Versuch.**",
-        "gameObjective": "Öffne ein verfügbares Boss-Erinnerungsfragment in Crimson Desert und wähle **Resonanz**, damit der Boss mit dir skaliert. **Gewinne den Rückkampf oder beende deinen dritten Versuch.**"
+        "objective": "Öffne in Crimson Desert ein verfügbares Boss-Erinnerungsfragment und wähl **Resonanz**. Der Boss passt sich dabei deinem Fortschritt an. **Hör nach dem ersten Sieg oder nach drei Versuchen auf.**",
+        "gameObjective": "Öffne in Crimson Desert ein verfügbares Boss-Erinnerungsfragment und wähl **Resonanz**. Der Boss passt sich dabei deinem Fortschritt an. **Hör nach dem ersten Sieg oder nach drei Versuchen auf.**"
       }
     },
     "experience": {
@@ -311,13 +311,13 @@ export const GamesCrimsonDesertQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Pywel Pinball",
-        "objective": "Find an available **pinball table in Crimson Desert** and **play one full round**, letting the score stand without restarting.",
-        "gameObjective": "Find an available **pinball table in Crimson Desert** and **play one full round**, letting the score stand without restarting."
+        "objective": "In **Crimson Desert** on patch 1.10 or later, find a pinball table you can use. **Play one full round and keep your score.** No restarting.",
+        "gameObjective": "In **Crimson Desert** on patch 1.10 or later, find a pinball table you can use. **Play one full round and keep your score.** No restarting."
       },
       "de": {
         "name": "Flipperpause in Pywel",
-        "objective": "Such einen verfügbaren **Flipper in Crimson Desert** und **spiel eine ganze Runde**, ohne den Punktestand durch Neustarten zu ändern.",
-        "gameObjective": "Such einen verfügbaren **Flipper in Crimson Desert** und **spiel eine ganze Runde**, ohne den Punktestand durch Neustarten zu ändern."
+        "objective": "Such in **Crimson Desert** ab Patch 1.10 einen Flipper, an dem du spielen kannst. **Spiel eine ganze Runde und lass den Punktestand stehen.** Fang zwischendurch nicht neu an.",
+        "gameObjective": "Such in **Crimson Desert** ab Patch 1.10 einen Flipper, an dem du spielen kannst. **Spiel eine ganze Runde und lass den Punktestand stehen.** Fang zwischendurch nicht neu an."
       }
     },
     "experience": {
@@ -407,8 +407,8 @@ export const GamesCrimsonDesertQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Skills verbinden",
-        "objective": "**Probier in Crimson Desert zwei freigeschaltete Kampfskills in einer gewöhnlichen Gegnerbegegnung nacheinander aus**. Schau, ob der zweite flüssig an den ersten anschließt.",
-        "gameObjective": "**Probier in Crimson Desert zwei freigeschaltete Kampfskills in einer gewöhnlichen Gegnerbegegnung nacheinander aus**. Schau, ob der zweite flüssig an den ersten anschließt."
+        "objective": "**Probier in Crimson Desert zwei freigeschaltete Kampfskills direkt nacheinander an einem normalen Gegner aus.** Schau, wie gut der zweite auf den ersten folgt.",
+        "gameObjective": "**Probier in Crimson Desert zwei freigeschaltete Kampfskills direkt nacheinander an einem normalen Gegner aus.** Schau, wie gut der zweite auf den ersten folgt."
       }
     },
     "experience": {
@@ -451,13 +451,13 @@ export const GamesCrimsonDesertQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Choose a Greymane Home",
-        "objective": "At the Greymane Camp, **switch to an unlocked house layout and arrange two owned furnishings to fit its new space**. Save the layout.",
-        "gameObjective": "At the Greymane Camp, **switch to an unlocked house layout and arrange two owned furnishings to fit its new space**. Save the layout."
+        "objective": "At the Greymane Camp, pick a house layout you've unlocked and arrange two pieces of furniture you already own to suit the new space. **Save the new layout.**",
+        "gameObjective": "At the Greymane Camp, pick a house layout you've unlocked and arrange two pieces of furniture you already own to suit the new space. **Save the new layout.**"
       },
       "de": {
         "name": "Ein Zuhause für die Graumähnen",
-        "objective": "Wechsle im Lager der Graumähnen **zu einem freigeschalteten Haustyp und richte zwei vorhandene Möbel passend zum neuen Grundriss ein**. Speichere die Änderung.",
-        "gameObjective": "Wechsle im Lager der Graumähnen **zu einem freigeschalteten Haustyp und richte zwei vorhandene Möbel passend zum neuen Grundriss ein**. Speichere die Änderung."
+        "objective": "Wähl im Lager der Graumähnen einen freigeschalteten Haustyp und stell zwei Möbel, die du schon hast, passend zum neuen Grundriss auf. **Speichere die Änderung.**",
+        "gameObjective": "Wähl im Lager der Graumähnen einen freigeschalteten Haustyp und stell zwei Möbel, die du schon hast, passend zum neuen Grundriss auf. **Speichere die Änderung.**"
       }
     },
     "experience": {
@@ -603,8 +603,8 @@ export const GamesCrimsonDesertQuests = defineQuests([
       },
       "de": {
         "name": "Holz fürs Lager",
-        "objective": "Wähl in **Crimson Desert** einen verfügbaren Lagerauftrag der Graumähnen, für den Holz fehlt und eine Quelle in der Nähe liegt. **Fäll das fehlende Holz und gib den Auftrag ab**.",
-        "gameObjective": "Wähl in **Crimson Desert** einen verfügbaren Lagerauftrag der Graumähnen, für den Holz fehlt und eine Quelle in der Nähe liegt. **Fäll das fehlende Holz und gib den Auftrag ab**."
+        "objective": "Such dir in **Crimson Desert** einen offenen Auftrag des Graumähnenlagers aus, für den du in der Nähe Holz schlagen kannst. **Hack so viel Holz, wie noch fehlt, und gib den Auftrag ab.**",
+        "gameObjective": "Such dir in **Crimson Desert** einen offenen Auftrag des Graumähnenlagers aus, für den du in der Nähe Holz schlagen kannst. **Hack so viel Holz, wie noch fehlt, und gib den Auftrag ab.**"
       }
     },
     "experience": {
@@ -696,13 +696,13 @@ export const GamesCrimsonDesertQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Light the Doorway",
-        "objective": "With outdoor housing decoration unlocked in **Crimson Desert**, place owned lights along the path to your door. **Save the arrangement and walk along the lit path after dark**.",
-        "gameObjective": "With outdoor housing decoration unlocked in **Crimson Desert**, place owned lights along the path to your door. **Save the arrangement and walk along the lit path after dark**."
+        "objective": "In **Crimson Desert** on patch 1.12 or later, use unlocked outdoor decoration to put lights you own along the path to your door. **Save the arrangement and walk the lit path after dark.**",
+        "gameObjective": "In **Crimson Desert** on patch 1.12 or later, use unlocked outdoor decoration to put lights you own along the path to your door. **Save the arrangement and walk the lit path after dark.**"
       },
       "de": {
         "name": "Licht vor der Tür",
-        "objective": "Stell in **Crimson Desert** mit freigeschalteter Außendekoration vorhandene Leuchten entlang des Wegs zu deiner Tür auf. **Speichere die Anordnung und geh bei Dunkelheit den beleuchteten Weg entlang**.",
-        "gameObjective": "Stell in **Crimson Desert** mit freigeschalteter Außendekoration vorhandene Leuchten entlang des Wegs zu deiner Tür auf. **Speichere die Anordnung und geh bei Dunkelheit den beleuchteten Weg entlang**."
+        "objective": "Wenn du die Außendeko in **Crimson Desert** ab Patch 1.12 freigeschaltet hast, stell Leuchten, die du schon besitzt, am Weg zu deiner Tür auf. **Speichere die Anordnung und geh den beleuchteten Weg bei Dunkelheit entlang.**",
+        "gameObjective": "Wenn du die Außendeko in **Crimson Desert** ab Patch 1.12 freigeschaltet hast, stell Leuchten, die du schon besitzt, am Weg zu deiner Tür auf. **Speichere die Anordnung und geh den beleuchteten Weg bei Dunkelheit entlang.**"
       }
     },
     "experience": {
@@ -750,8 +750,8 @@ export const GamesCrimsonDesertQuests = defineQuests([
       },
       "de": {
         "name": "Durch Visiones schauen",
-        "objective": "Such in **Crimson Desert mit verfügbaren Visiones** eine erreichbare ungelesene Erinnerung auf deinem Weg. **Sieh die Erinnerung bis zum Ende an** und schau, wessen Vergangenheit sie zeigt.",
-        "gameObjective": "Such in **Crimson Desert mit verfügbaren Visiones** eine erreichbare ungelesene Erinnerung auf deinem Weg. **Sieh die Erinnerung bis zum Ende an** und schau, wessen Vergangenheit sie zeigt."
+        "objective": "Wenn du in **Crimson Desert** Visiones nutzen kannst, such dir auf deinem Weg eine erreichbare Erinnerung aus, die du noch nicht kennst. **Schau sie bis zum Ende an** und sieh, wessen Vergangenheit sie zeigt.",
+        "gameObjective": "Wenn du in **Crimson Desert** Visiones nutzen kannst, such dir auf deinem Weg eine erreichbare Erinnerung aus, die du noch nicht kennst. **Schau sie bis zum Ende an** und sieh, wessen Vergangenheit sie zeigt."
       }
     },
     "experience": {
@@ -848,8 +848,8 @@ export const GamesCrimsonDesertQuests = defineQuests([
       },
       "de": {
         "name": "Zwischen den Hügeln",
-        "objective": "Starte in Crimson Desert mit freigeschaltetem Gleiten an einem erreichbaren hohen Punkt. Schau auf die Täler und Dächer darunter, **gleite zu einem noch unbekannten Ort** und lass den nächsten Aufstieg deinen Weg bestimmen.",
-        "gameObjective": "Starte in Crimson Desert mit freigeschaltetem Gleiten an einem erreichbaren hohen Punkt. Schau auf die Täler und Dächer darunter, **gleite zu einem noch unbekannten Ort** und lass den nächsten Aufstieg deinen Weg bestimmen."
+        "objective": "Wenn du in Crimson Desert schon gleiten kannst, such dir einen hohen Punkt, den du gut erreichst. Schau auf die Täler und Dächer unter dir und **gleite in Richtung eines Ortes, den du noch nicht kennst**. Schau von dort, wo es als Nächstes hochgeht.",
+        "gameObjective": "Wenn du in Crimson Desert schon gleiten kannst, such dir einen hohen Punkt, den du gut erreichst. Schau auf die Täler und Dächer unter dir und **gleite in Richtung eines Ortes, den du noch nicht kennst**. Schau von dort, wo es als Nächstes hochgeht."
       }
     },
     "experience": {
@@ -897,8 +897,8 @@ export const GamesCrimsonDesertQuests = defineQuests([
       },
       "de": {
         "name": "Der Straße folgen",
-        "objective": "Steig außerhalb einer sicheren Siedlung in Crimson Desert auf ein vorhandenes Pferd. Folge einer Straße durch vertraute Landschaft und **nimm die Abzweigung, die dich anspricht**, ohne vorher ein Ziel festzulegen.",
-        "gameObjective": "Steig außerhalb einer sicheren Siedlung in Crimson Desert auf ein vorhandenes Pferd. Folge einer Straße durch vertraute Landschaft und **nimm die Abzweigung, die dich anspricht**, ohne vorher ein Ziel festzulegen."
+        "objective": "Steig in **Crimson Desert** vor einer sicheren Siedlung auf eines deiner Pferde. Reit auf einer vertrauten Straße los und bieg ab, wo es gut aussieht. Ein Ziel brauchst du nicht.",
+        "gameObjective": "Steig in **Crimson Desert** vor einer sicheren Siedlung auf eines deiner Pferde. Reit auf einer vertrauten Straße los und bieg ab, wo es gut aussieht. Ein Ziel brauchst du nicht."
       }
     },
     "experience": {
@@ -1136,8 +1136,8 @@ export const GamesCrimsonDesertQuests = defineQuests([
       },
       "de": {
         "name": "Den Kern fern einsetzen",
-        "objective": "Probier an einem **offenen Crimson-Desert-Rätsel mit beweglichem Energiekern** und freigeschaltetem Force Current für Kliff, **den Kern aus der Ferne mit Axiom Force einzusetzen**. Hör nach aktivem Sockel oder drei Platzierungen auf.",
-        "gameObjective": "Probier an einem **offenen Crimson-Desert-Rätsel mit beweglichem Energiekern** und freigeschaltetem Force Current für Kliff, **den Kern aus der Ferne mit Axiom Force einzusetzen**. Hör nach aktivem Sockel oder drei Platzierungen auf."
+        "objective": "Wenn Kliff Force Current freigeschaltet hat, such dir ein **ungelöstes Rätsel mit beweglichem Energiekern in Crimson Desert**. **Versuch, den Kern mit Axiom Force aus der Ferne einzusetzen.** Hör auf, sobald der Sockel anspringt oder du es dreimal versucht hast.",
+        "gameObjective": "Wenn Kliff Force Current freigeschaltet hat, such dir ein **ungelöstes Rätsel mit beweglichem Energiekern in Crimson Desert**. **Versuch, den Kern mit Axiom Force aus der Ferne einzusetzen.** Hör auf, sobald der Sockel anspringt oder du es dreimal versucht hast."
       }
     },
     "experience": {
@@ -1332,8 +1332,8 @@ export const GamesCrimsonDesertQuests = defineQuests([
       },
       "de": {
         "name": "Pywel als Damiane",
-        "objective": "Reise in Crimson Desert mit freigeschalteter Damiane und Visiones als sie durch eine vertraute Gegend. Schau unterwegs nach Erinnerungen und **erkunde, wie ihr Movement deinen gewohnten Weg als Kliff verändert**.",
-        "gameObjective": "Reise in Crimson Desert mit freigeschalteter Damiane und Visiones als sie durch eine vertraute Gegend. Schau unterwegs nach Erinnerungen und **erkunde, wie ihr Movement deinen gewohnten Weg als Kliff verändert**."
+        "objective": "Wenn Damiane und Visiones in Crimson Desert freigeschaltet sind, geh als Damiane in eine Gegend, die du schon kennst. Halt unterwegs nach Erinnerungen Ausschau und **schau, welche anderen Wege sich mit ihrem Movement ergeben** als mit Kliff.",
+        "gameObjective": "Wenn Damiane und Visiones in Crimson Desert freigeschaltet sind, geh als Damiane in eine Gegend, die du schon kennst. Halt unterwegs nach Erinnerungen Ausschau und **schau, welche anderen Wege sich mit ihrem Movement ergeben** als mit Kliff."
       }
     },
     "experience": {
@@ -1418,13 +1418,13 @@ export const GamesCrimsonDesertQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Stay by the Campfire",
-        "objective": "Return to the Greymane Camp in Crimson Desert with cooking unlocked. **Work with recipes and ingredients you already know**, wander between the kitchen and your lodgings, and leave the next battle for later.",
-        "gameObjective": "Return to the Greymane Camp in Crimson Desert with cooking unlocked. **Work with recipes and ingredients you already know**, wander between the kitchen and your lodgings, and leave the next battle for later."
+        "objective": "Head back to the Greymane Camp in **Crimson Desert** once you've unlocked cooking there. Make something you know with what you already have, wander between the kitchen and your lodgings and leave the next fight for later.",
+        "gameObjective": "Head back to the Greymane Camp in **Crimson Desert** once you've unlocked cooking there. Make something you know with what you already have, wander between the kitchen and your lodgings and leave the next fight for later."
       },
       "de": {
         "name": "Am Lagerfeuer bleiben",
-        "objective": "Kehr in Crimson Desert mit freigeschaltetem Kochen ins Lager der Graumähnen zurück. **Beschäftige dich mit vertrauten Rezepten und Zutaten**, schlendere zwischen Küche und Unterkunft und lass den nächsten Kampf noch warten.",
-        "gameObjective": "Kehr in Crimson Desert mit freigeschaltetem Kochen ins Lager der Graumähnen zurück. **Beschäftige dich mit vertrauten Rezepten und Zutaten**, schlendere zwischen Küche und Unterkunft und lass den nächsten Kampf noch warten."
+        "objective": "Wenn du das Kochen im Lager der Graumähnen in **Crimson Desert** freigeschaltet hast, schau dort wieder vorbei. Koch etwas, das du schon kennst, mit Zutaten aus deinem Vorrat. Bummel zwischen Küche und Unterkunft hin und her und lass den nächsten Kampf warten.",
+        "gameObjective": "Wenn du das Kochen im Lager der Graumähnen in **Crimson Desert** freigeschaltet hast, schau dort wieder vorbei. Koch etwas, das du schon kennst, mit Zutaten aus deinem Vorrat. Bummel zwischen Küche und Unterkunft hin und her und lass den nächsten Kampf warten."
       }
     },
     "experience": {

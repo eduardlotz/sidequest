@@ -16,13 +16,15 @@ export const GamesMinecraftQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Open the Pier",
-        "objective": "Near home, **build a small fishing pier and catch a fish from it**. Leave open water in front of the casting spot. Add lighting or a storage barrel if you like.",
-        "gameObjective": "Near home, **build a small fishing pier and catch a fish from it**. Leave open water in front of the casting spot. Add lighting or a storage barrel if you like."
+        "objective": "Grab your building materials and fishing rod. Build a small pier near home with open water in front of the casting spot, then **catch one fish from the pier**.",
+        "gameObjective": "Grab your building materials and fishing rod. Build a small pier near home with open water in front of the casting spot, then **catch one fish from the pier**.",
+        "hint": "Add lighting or a storage barrel if you like."
       },
       "de": {
         "name": "Der Steg ist offen",
-        "objective": "**Bau nahe deinem Zuhause einen kleinen Angelsteg und fang von dort einen Fisch**. Lass vor dem Angelplatz Wasser frei. Licht oder ein Fass kannst du ergänzen.",
-        "gameObjective": "**Bau nahe deinem Zuhause einen kleinen Angelsteg und fang von dort einen Fisch**. Lass vor dem Angelplatz Wasser frei. Licht oder ein Fass kannst du ergänzen."
+        "objective": "Nimm Baumaterial und deine Angel mit. Bau in der Nähe deines Zuhauses einen kleinen Steg mit freiem Wasser davor und **fang vom Steg aus einen Fisch**.",
+        "gameObjective": "Nimm Baumaterial und deine Angel mit. Bau in der Nähe deines Zuhauses einen kleinen Steg mit freiem Wasser davor und **fang vom Steg aus einen Fisch**.",
+        "hint": "Wenn du magst, stell noch eine Lichtquelle oder ein Fass dazu."
       }
     },
     "experience": {
@@ -135,8 +137,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Ofendienst",
-        "objective": "Verbinde in **Minecraft** eine Truhe für Zutaten, eine für Brennstoff und eine für die Ausgabe über Trichter mit einem Ofen. Fülle acht rohe Lebensmittel und genug Brennstoff ein. **Hole alle acht fertigen Lebensmittel aus der Ausgabetruhe**, ohne sie von Hand durch den Ofen zu bewegen.",
-        "gameObjective": "Verbinde in **Minecraft** eine Truhe für Zutaten, eine für Brennstoff und eine für die Ausgabe über Trichter mit einem Ofen. Fülle acht rohe Lebensmittel und genug Brennstoff ein. **Hole alle acht fertigen Lebensmittel aus der Ausgabetruhe**, ohne sie von Hand durch den Ofen zu bewegen."
+        "objective": "Schließ in **Minecraft** mit Trichtern drei Truhen an einen Ofen an: für Zutaten, für Brennstoff und für das, was fertig ist. Füll acht rohe Lebensmittel und genug Brennstoff ein. **Hol alle acht gegarten Stücke aus der letzten Truhe**, ohne von Hand etwas durch den Ofen zu bewegen.",
+        "gameObjective": "Schließ in **Minecraft** mit Trichtern drei Truhen an einen Ofen an: für Zutaten, für Brennstoff und für das, was fertig ist. Füll acht rohe Lebensmittel und genug Brennstoff ein. **Hol alle acht gegarten Stücke aus der letzten Truhe**, ohne von Hand etwas durch den Ofen zu bewegen."
       }
     },
     "experience": {
@@ -304,8 +306,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Zweite Chance",
-        "objective": "Wenn in **Minecraft im Überlebensmodus** ein Zombiedorfbewohner, ein goldener Apfel und ein Wurftrank der Schwäche bereit sind, schütze den Dorfbewohner vor Sonnenlicht. Wirf den Trank, gib ihm den Apfel und **halte ihn bis zum Ende der Heilung sicher**.",
-        "gameObjective": "Wenn in **Minecraft im Überlebensmodus** ein Zombiedorfbewohner, ein goldener Apfel und ein Wurftrank der Schwäche bereit sind, schütze den Dorfbewohner vor Sonnenlicht. Wirf den Trank, gib ihm den Apfel und **halte ihn bis zum Ende der Heilung sicher**."
+        "objective": "Halte in **Minecraft im Überlebensmodus** einen goldenen Apfel und einen Wurftrank der Schwäche bereit. Bring einen Zombiedorfbewohner aus der Sonne, wirf den Trank auf ihn und gib ihm den Apfel. **Pass auf ihn auf, bis er geheilt ist.**",
+        "gameObjective": "Halte in **Minecraft im Überlebensmodus** einen goldenen Apfel und einen Wurftrank der Schwäche bereit. Bring einen Zombiedorfbewohner aus der Sonne, wirf den Trank auf ihn und gib ihm den Apfel. **Pass auf ihn auf, bis er geheilt ist.**"
       }
     },
     "experience": {
@@ -472,8 +474,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Die Kupferfarbe behalten",
-        "objective": "Wachse in **Minecraft** mit vorhandener Honigwabe einen oxidierten Kupferblock und **schabe mit einer Axt die Oxidation von einem anderen ab**. Stell beide nebeneinander und vergleiche die Oberflächen.",
-        "gameObjective": "Wachse in **Minecraft** mit vorhandener Honigwabe einen oxidierten Kupferblock und **schabe mit einer Axt die Oxidation von einem anderen ab**. Stell beide nebeneinander und vergleiche die Oberflächen."
+        "objective": "Nimm in **Minecraft** zwei oxidierte Kupferblöcke, eine Honigwabe und eine Axt. **Trag auf einen Block Wachs auf und schab vom anderen die Oxidschicht ab.** Stell die beiden nebeneinander und vergleich sie.",
+        "gameObjective": "Nimm in **Minecraft** zwei oxidierte Kupferblöcke, eine Honigwabe und eine Axt. **Trag auf einen Block Wachs auf und schab vom anderen die Oxidschicht ab.** Stell die beiden nebeneinander und vergleich sie."
       }
     },
     "experience": {
@@ -528,8 +530,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Ein Banner fürs Haus",
-        "objective": "**Minecraft**: Kombiniere mit vorhandenem Webstuhl, Banner und Farbstoffen mindestens zwei Muster zu einem Hausbanner. **Häng das fertige Banner an deinen Eingang**.",
-        "gameObjective": "**Minecraft**: Kombiniere mit vorhandenem Webstuhl, Banner und Farbstoffen mindestens zwei Muster zu einem Hausbanner. **Häng das fertige Banner an deinen Eingang**."
+        "objective": "Leg in **Minecraft** Webstuhl, Banner und Farbstoffe bereit. Kombinier mindestens zwei Muster und **häng das fertige Banner an deinen Eingang**.",
+        "gameObjective": "Leg in **Minecraft** Webstuhl, Banner und Farbstoffe bereit. Kombinier mindestens zwei Muster und **häng das fertige Banner an deinen Eingang**."
       }
     },
     "experience": {
@@ -584,8 +586,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Gleicher Stein, mehr Treppen",
-        "objective": "**Minecraft**: Nutze von zwölf vorhandenen Bruchsteinen sechs für Treppen an der Werkbank und sechs im Steinschneider. **Vergleiche die Treppenanzahl und verbaue beide Chargen in einer kleinen Treppe**.",
-        "gameObjective": "**Minecraft**: Nutze von zwölf vorhandenen Bruchsteinen sechs für Treppen an der Werkbank und sechs im Steinschneider. **Vergleiche die Treppenanzahl und verbaue beide Chargen in einer kleinen Treppe**."
+        "objective": "Nimm in **Minecraft** zwölf Bruchsteine. Mach aus sechs an der Werkbank Treppen und aus den anderen sechs im Steinschneider. **Vergleich, wie viele Stufen du jeweils bekommst, und bau aus allen eine kleine Treppe.**",
+        "gameObjective": "Nimm in **Minecraft** zwölf Bruchsteine. Mach aus sechs an der Werkbank Treppen und aus den anderen sechs im Steinschneider. **Vergleich, wie viele Stufen du jeweils bekommst, und bau aus allen eine kleine Treppe.**"
       }
     },
     "experience": {
@@ -747,13 +749,13 @@ export const GamesMinecraftQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Keepsake Pot",
-        "objective": "In **Minecraft**, with pottery sherds and bricks already owned, choose the four sides of a decorated pot. **Place it at home and put one keepsake item inside**.",
-        "gameObjective": "In **Minecraft**, with pottery sherds and bricks already owned, choose the four sides of a decorated pot. **Place it at home and put one keepsake item inside**."
+        "objective": "Use pottery sherds and bricks you already have in **Minecraft** to make a decorated pot with four sides of your choice. **Put it in your home and place a keepsake item inside.**",
+        "gameObjective": "Use pottery sherds and bricks you already have in **Minecraft** to make a decorated pot with four sides of your choice. **Put it in your home and place a keepsake item inside.**"
       },
       "de": {
         "name": "Ein Topf mit Geschichte",
-        "objective": "**Minecraft**: Wähle mit vorhandenen Keramikscherben und Ziegeln die vier Seiten eines verzierten Topfs. **Stell ihn zu Hause auf und leg ein Erinnerungsstück hinein**.",
-        "gameObjective": "**Minecraft**: Wähle mit vorhandenen Keramikscherben und Ziegeln die vier Seiten eines verzierten Topfs. **Stell ihn zu Hause auf und leg ein Erinnerungsstück hinein**."
+        "objective": "Bau in **Minecraft** aus vorhandenen Keramikscherben und Ziegeln einen verzierten Topf und such dir alle vier Seiten selbst aus. **Stell den Topf bei dir zu Hause auf und leg ein Erinnerungsstück hinein.**",
+        "gameObjective": "Bau in **Minecraft** aus vorhandenen Keramikscherben und Ziegeln einen verzierten Topf und such dir alle vier Seiten selbst aus. **Stell den Topf bei dir zu Hause auf und leg ein Erinnerungsstück hinein.**"
       }
     },
     "experience": {
@@ -808,8 +810,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Ein Kamel für zwei",
-        "objective": "**Minecraft**: **Reitet auf einer gemeinsamen Welt zu einer nahen Landmarke und auf demselben Kamel zurück**, wenn ein Freund schon da und ein gesatteltes Kamel bereit ist. Wechselt für den Rückweg den Fahrer.",
-        "gameObjective": "**Minecraft**: **Reitet auf einer gemeinsamen Welt zu einer nahen Landmarke und auf demselben Kamel zurück**, wenn ein Freund schon da und ein gesatteltes Kamel bereit ist. Wechselt für den Rückweg den Fahrer."
+        "objective": "Wenn ein Freund in eurer gemeinsamen **Minecraft**-Welt schon da ist und ihr ein gesatteltes Kamel habt, steigt zusammen auf. **Reitet zu einem markanten Ort in der Nähe und auf demselben Kamel zurück.** Eine Person steuert hin, die andere zurück.",
+        "gameObjective": "Wenn ein Freund in eurer gemeinsamen **Minecraft**-Welt schon da ist und ihr ein gesatteltes Kamel habt, steigt zusammen auf. **Reitet zu einem markanten Ort in der Nähe und auf demselben Kamel zurück.** Eine Person steuert hin, die andere zurück."
       }
     },
     "experience": {
@@ -865,8 +867,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Mit Blasen nach oben",
-        "objective": "Bau in **Minecraft** mit Seelensand, Wasser und Baublöcken **einen Blasenaufzug zwischen zwei Etagen und fahr damit hinauf**. Nutze in der ganzen Säule Wasserquellen und bau einen sicheren Ausstieg.",
-        "gameObjective": "Bau in **Minecraft** mit Seelensand, Wasser und Baublöcken **einen Blasenaufzug zwischen zwei Etagen und fahr damit hinauf**. Nutze in der ganzen Säule Wasserquellen und bau einen sicheren Ausstieg."
+        "objective": "Bau in **Minecraft** mit Seelensand, Wasser und Baublöcken **einen Blasenaufzug zwischen zwei Etagen**. Füll die ganze Säule mit Wasserquellen und bau oben einen sicheren Ausstieg. **Fahr einmal hinauf.**",
+        "gameObjective": "Bau in **Minecraft** mit Seelensand, Wasser und Baublöcken **einen Blasenaufzug zwischen zwei Etagen**. Füll die ganze Säule mit Wasserquellen und bau oben einen sicheren Ausstieg. **Fahr einmal hinauf.**"
       }
     },
     "experience": {
@@ -1034,8 +1036,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Sicherer ankommen",
-        "objective": "**Minecraft**: **Umbaue die Nether-Seite eines vorhandenen Portals mit einer überdachten Bruchsteinhütte und Tür**. Halte Bruchstein bereit, geh durchs Portal und prüfe den Eingang von innen.",
-        "gameObjective": "**Minecraft**: **Umbaue die Nether-Seite eines vorhandenen Portals mit einer überdachten Bruchsteinhütte und Tür**. Halte Bruchstein bereit, geh durchs Portal und prüfe den Eingang von innen."
+        "objective": "Nimm in **Minecraft** Bruchstein mit zu einem vorhandenen Netherportal. **Bau auf der Nether-Seite einen Unterschlupf aus Bruchstein mit Dach und Tür um das Portal.** Geh durchs Portal und schau dir den Eingang von innen an.",
+        "gameObjective": "Nimm in **Minecraft** Bruchstein mit zu einem vorhandenen Netherportal. **Bau auf der Nether-Seite einen Unterschlupf aus Bruchstein mit Dach und Tür um das Portal.** Geh durchs Portal und schau dir den Eingang von innen an."
       }
     },
     "experience": {
@@ -1141,13 +1143,13 @@ export const GamesMinecraftQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Slower Descent",
-        "objective": "In **Minecraft**, with a Potion of Slow Falling already brewed, choose a known drop with safe ground below. Drink it and **descend while steering toward a marked landing spot**. Check that the effect is active before stepping off.",
-        "gameObjective": "In **Minecraft**, with a Potion of Slow Falling already brewed, choose a known drop with safe ground below. Drink it and **descend while steering toward a marked landing spot**. Check that the effect is active before stepping off."
+        "objective": "In **Minecraft**, bring a Potion of Slow Falling you’ve already brewed to a drop you know with safe ground below. Mark a landing spot, drink the potion, and check that it’s active. **Step off and steer toward the marker as you fall.**",
+        "gameObjective": "In **Minecraft**, bring a Potion of Slow Falling you’ve already brewed to a drop you know with safe ground below. Mark a landing spot, drink the potion, and check that it’s active. **Step off and steer toward the marker as you fall.**"
       },
       "de": {
         "name": "Langsamer nach unten",
-        "objective": "**Minecraft**: Wähle mit einem vorhandenen Trank des sanften Falls einen bekannten Abstieg mit sicherem Boden. Trink ihn und **lenke beim Sinken auf einen markierten Landeplatz zu**. Prüfe vor dem Absprung, ob der Effekt aktiv ist.",
-        "gameObjective": "**Minecraft**: Wähle mit einem vorhandenen Trank des sanften Falls einen bekannten Abstieg mit sicherem Boden. Trink ihn und **lenke beim Sinken auf einen markierten Landeplatz zu**. Prüfe vor dem Absprung, ob der Effekt aktiv ist."
+        "objective": "Nimm in **Minecraft** einen fertig gebrauten Trank des sanften Falls zu einem Abstieg mit, den du kennst und unter dem du sicher landen kannst. Markier den Landeplatz, trink den Trank und prüf, ob er wirkt. **Geh erst dann über die Kante und lenk im Fallen auf die Markierung zu.**",
+        "gameObjective": "Nimm in **Minecraft** einen fertig gebrauten Trank des sanften Falls zu einem Abstieg mit, den du kennst und unter dem du sicher landen kannst. Markier den Landeplatz, trink den Trank und prüf, ob er wirkt. **Geh erst dann über die Kante und lenk im Fallen auf die Markierung zu.**"
       }
     },
     "experience": {
@@ -1202,8 +1204,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Schritte, die klingen",
-        "objective": "**Minecraft**: **Bau mit vorhandenen Amethystblöcken einen kurzen Weg im Wechsel mit gewöhnlichen Blöcken und geh darüber**. Behalte die Folge, deren Klang dir gefällt.",
-        "gameObjective": "**Minecraft**: **Bau mit vorhandenen Amethystblöcken einen kurzen Weg im Wechsel mit gewöhnlichen Blöcken und geh darüber**. Behalte die Folge, deren Klang dir gefällt."
+        "objective": "Bau in **Minecraft** einen kurzen Weg aus Amethystblöcken, die du schon hast, und normalen Blöcken im Wechsel. **Lauf darüber und behalte die Reihenfolge, die dir vom Klang her gefällt.**",
+        "gameObjective": "Bau in **Minecraft** einen kurzen Weg aus Amethystblöcken, die du schon hast, und normalen Blöcken im Wechsel. **Lauf darüber und behalte die Reihenfolge, die dir vom Klang her gefällt.**"
       }
     },
     "experience": {
@@ -1370,8 +1372,8 @@ export const GamesMinecraftQuests = defineQuests([
       },
       "de": {
         "name": "Was die Regale verändern",
-        "objective": "Schau in **Minecraft** an deinem eingerichteten Zaubertisch nach den Verzauberungsstufen für ein Werkzeug. Blockiere einige freie Stellen zwischen Tisch und Bücherregalen mit Fackeln und **vergleiche, wie sich die angebotenen Stufen ändern**. Mach die Stellen danach wieder frei; verzaubern musst du nichts.",
-        "gameObjective": "Schau in **Minecraft** an deinem eingerichteten Zaubertisch nach den Verzauberungsstufen für ein Werkzeug. Blockiere einige freie Stellen zwischen Tisch und Bücherregalen mit Fackeln und **vergleiche, wie sich die angebotenen Stufen ändern**. Mach die Stellen danach wieder frei; verzaubern musst du nichts."
+        "objective": "Schau in **Minecraft** an deinem Zaubertisch mit Bücherregalen nach, welche Stufen er für ein Werkzeug anbietet. Stell ein paar Fackeln zwischen Tisch und Regale und **vergleich die angebotenen Stufen**. Räum die Fackeln wieder weg. Du brauchst nichts zu verzaubern.",
+        "gameObjective": "Schau in **Minecraft** an deinem Zaubertisch mit Bücherregalen nach, welche Stufen er für ein Werkzeug anbietet. Stell ein paar Fackeln zwischen Tisch und Regale und **vergleich die angebotenen Stufen**. Räum die Fackeln wieder weg. Du brauchst nichts zu verzaubern."
       }
     },
     "experience": {
@@ -1421,13 +1423,13 @@ export const GamesMinecraftQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your Own Fireworks",
-        "objective": "In **Minecraft**, make two differently colored firework stars from materials you own, then craft a rocket from each. **Launch them after dark and enjoy their colors**.",
-        "gameObjective": "In **Minecraft**, make two differently colored firework stars from materials you own, then craft a rocket from each. **Launch them after dark and enjoy their colors**."
+        "objective": "Start after dark in **Minecraft** with gunpowder, paper and dyes ready. Make two firework stars of different colors and craft a rocket from each. **Launch both and watch the colors.**",
+        "gameObjective": "Start after dark in **Minecraft** with gunpowder, paper and dyes ready. Make two firework stars of different colors and craft a rocket from each. **Launch both and watch the colors.**"
       },
       "de": {
         "name": "Dein eigenes Feuerwerk",
-        "objective": "Stell in **Minecraft** aus vorhandenen Materialien zwei verschiedenfarbige Feuerwerkssterne her und bau daraus je eine Rakete. **Starte sie nach Einbruch der Dunkelheit und schau dir die Farben an**.",
-        "gameObjective": "Stell in **Minecraft** aus vorhandenen Materialien zwei verschiedenfarbige Feuerwerkssterne her und bau daraus je eine Rakete. **Starte sie nach Einbruch der Dunkelheit und schau dir die Farben an**."
+        "objective": "Leg in **Minecraft** nachts Schwarzpulver, Papier und Farbstoffe bereit. Bau zwei verschiedenfarbige Feuerwerkssterne und mach aus jedem eine Rakete. **Lass beide steigen und schau dir die Farben an.**",
+        "gameObjective": "Leg in **Minecraft** nachts Schwarzpulver, Papier und Farbstoffe bereit. Bau zwei verschiedenfarbige Feuerwerkssterne und mach aus jedem eine Rakete. **Lass beide steigen und schau dir die Farben an.**"
       }
     },
     "experience": {
@@ -1477,13 +1479,13 @@ export const GamesMinecraftQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Back into the Garden",
-        "objective": "In **Minecraft**, with a composter and spare compostable plants, **make one bone meal and use it on a growing crop**.",
-        "gameObjective": "In **Minecraft**, with a composter and spare compostable plants, **make one bone meal and use it on a growing crop**."
+        "objective": "Put spare plants into a composter in **Minecraft** to make one bone meal, then **use it on a crop that's still growing**.",
+        "gameObjective": "Put spare plants into a composter in **Minecraft** to make one bone meal, then **use it on a crop that's still growing**."
       },
       "de": {
         "name": "Zurück ins Beet",
-        "objective": "Stell in **Minecraft** mit einem Komposter und übrigen kompostierbaren Pflanzen **einmal Knochenmehl her und nutze es auf einer wachsenden Feldfrucht**.",
-        "gameObjective": "Stell in **Minecraft** mit einem Komposter und übrigen kompostierbaren Pflanzen **einmal Knochenmehl her und nutze es auf einer wachsenden Feldfrucht**."
+        "objective": "Gib in **Minecraft** Pflanzen, die du übrig hast und kompostieren kannst, in den Komposter. Stell damit einmal Knochenmehl her und **gib es auf eine Pflanze im Beet, die noch wächst**.",
+        "gameObjective": "Gib in **Minecraft** Pflanzen, die du übrig hast und kompostieren kannst, in den Komposter. Stell damit einmal Knochenmehl her und **gib es auf eine Pflanze im Beet, die noch wächst**."
       }
     },
     "experience": {

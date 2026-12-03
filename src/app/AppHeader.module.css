@@ -16,25 +16,13 @@
 }
 
 .navActionSlot,
-.navActionGroup,
-.profileTriggerImpact,
-.coinTriggerIcon,
-.coinTriggerIconImpact {
+.navActionGroup {
   display: flex;
-
-  /* svg {
-    filter: none;
-  } */
 }
 
 .navActionGroup {
   align-items: center;
   gap: 4px;
-}
-
-.profileTriggerImpact,
-.coinTriggerIconImpact {
-  transform-origin: center;
 }
 
 .brandMark {
@@ -76,21 +64,43 @@
   cursor: default;
 }
 
-.profileTriggerImpact {
+.profileTrigger {
   gap: 8px;
   padding-inline-end: 14px;
 }
 
-.coinTriggerIcon,
-.coinTriggerIconImpact {
+.profileIconSlot {
   position: relative;
+  display: grid;
   flex: none;
-  align-items: center;
-}
-
-.coinTriggerIconImpact [data-coin-icon] {
   width: 22px;
   height: 22px;
+  font-size: 22px;
+  place-items: center;
+}
+
+.profileIcon,
+.profileReward,
+.profileRewardSpin {
+  display: grid;
+  place-items: center;
+}
+
+.profileReward {
+  position: absolute;
+  inset: 0;
+  perspective: 205px;
+  pointer-events: none;
+}
+
+.profileRewardSpin {
+  transform-style: preserve-3d;
+}
+
+.profileRewardSpin > span[data-depth] svg {
+  width: 48%;
+  height: 48%;
+  color: inherit;
 }
 
 .coinTriggerFlash {

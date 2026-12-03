@@ -31,7 +31,7 @@ export function App() {
       selectedMoodId: state.selectedMoodId,
     })),
   );
-  const coinBalanceAnimation = useCoinBalanceAnimation(coins);
+  const coinBalanceAnimation = useCoinBalanceAnimation(coins, reduceMotion);
   const setupCompleted = useLibraryStore((state) => state.setupCompleted);
   const { changeTheme, themeChoice } = useThemeChoice();
   const showSetup = !setupCompleted;

@@ -54,4 +54,13 @@
   line-height: 1.5;
 }
 
-.reset { justify-self: center; }
+.actions {
+  width: 100%;
+  padding-block: 4px 8px;
+  text-align: center;
+}
+
+.actions .message:not(:empty) {
+  margin-bottom: 8px;
+  text-wrap: pretty;
+}

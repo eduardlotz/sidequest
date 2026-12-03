@@ -70,8 +70,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Quer durch die Stadt",
-        "objective": "Wähle in **Die Sims 3** ein nahes öffentliches Grundstück mit einem benutzbaren Gegenstand. Begleite deinen Sim durch die offene Stadt und **lass ihn den Gegenstand dort benutzen**.",
-        "gameObjective": "Wähle in **Die Sims 3** ein nahes öffentliches Grundstück mit einem benutzbaren Gegenstand. Begleite deinen Sim durch die offene Stadt und **lass ihn den Gegenstand dort benutzen**."
+        "objective": "Such dir in **Die Sims 3** ein öffentliches Grundstück in der Nähe aus, auf dem dein Sim etwas benutzen kann. Begleite ihn durch die Stadt und **lass ihn den Gegenstand vor Ort benutzen**.",
+        "gameObjective": "Such dir in **Die Sims 3** ein öffentliches Grundstück in der Nähe aus, auf dem dein Sim etwas benutzen kann. Begleite ihn durch die Stadt und **lass ihn den Gegenstand vor Ort benutzen**."
       }
     },
     "experience": {
@@ -114,13 +114,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Matching Pattern",
-        "objective": "In **The Sims 3**, use Create a Style on two pieces of furniture in the same room. Copy a color or pattern from one to the other, **save the room, and see both pieces together in Live Mode**.",
-        "gameObjective": "In **The Sims 3**, use Create a Style on two pieces of furniture in the same room. Copy a color or pattern from one to the other, **save the room, and see both pieces together in Live Mode**."
+        "objective": "In **The Sims 3**, pick two pieces of furniture in the same room that work with Create a Style. Copy a color or pattern from one to the other, then **save the room and see the two pieces together in Live Mode**.",
+        "gameObjective": "In **The Sims 3**, pick two pieces of furniture in the same room that work with Create a Style. Copy a color or pattern from one to the other, then **save the room and see the two pieces together in Live Mode**."
       },
       "de": {
         "name": "Passendes Muster",
-        "objective": "Nutze in **Die Sims 3** „Erstelle einen Stil“ für zwei Möbelstücke im selben Raum. Übertrage eine Farbe oder ein Muster von einem aufs andere, **speichere und sieh dir beide Möbelstücke im Live-Modus zusammen an**.",
-        "gameObjective": "Nutze in **Die Sims 3** „Erstelle einen Stil“ für zwei Möbelstücke im selben Raum. Übertrage eine Farbe oder ein Muster von einem aufs andere, **speichere und sieh dir beide Möbelstücke im Live-Modus zusammen an**."
+        "objective": "Such dir in **Die Sims 3** zwei Möbelstücke im selben Raum aus, die du mit „Erstelle einen Stil“ anpassen kannst. Übertrag eine Farbe oder ein Muster von einem aufs andere. **Speichere den Raum und schau dir beide Möbel im Live-Modus an.**",
+        "gameObjective": "Such dir in **Die Sims 3** zwei Möbelstücke im selben Raum aus, die du mit „Erstelle einen Stil“ anpassen kannst. Übertrag eine Farbe oder ein Muster von einem aufs andere. **Speichere den Raum und schau dir beide Möbel im Live-Modus an.**"
       }
     },
     "gameGenreIds": ["simulation", "management"],
@@ -216,9 +216,9 @@ export const GamesTheSimsQuests = defineQuests([
         "gameObjective": "In **The Sims 4**, use Build Mode to add a small room to a household with enough space and money. Give it a door and one usable object, then **save and have a Sim use that object**."
       },
       "de": {
-        "name": "Ein Raum zum Benutzen",
-        "objective": "Bau in **Die Sims 4** im Bau-Modus einen kleinen Raum an ein Haus mit genug Platz und Geld an. Setz eine Tür und einen benutzbaren Gegenstand hinein. **Speichere und lass einen Sim den Gegenstand benutzen**.",
-        "gameObjective": "Bau in **Die Sims 4** im Bau-Modus einen kleinen Raum an ein Haus mit genug Platz und Geld an. Setz eine Tür und einen benutzbaren Gegenstand hinein. **Speichere und lass einen Sim den Gegenstand benutzen**."
+        "name": "Ein Zimmer für deine Sims",
+        "objective": "Wähl in **Die Sims 4** einen Haushalt mit Platz und Geld für einen kleinen Anbau. Bau im Baumodus einen Raum mit Tür und einem Gegenstand, den ein Sim benutzen kann. **Speichere und lass einen Sim den Gegenstand ausprobieren.**",
+        "gameObjective": "Wähl in **Die Sims 4** einen Haushalt mit Platz und Geld für einen kleinen Anbau. Bau im Baumodus einen Raum mit Tür und einem Gegenstand, den ein Sim benutzen kann. **Speichere und lass einen Sim den Gegenstand ausprobieren.**"
       }
     },
     "gameGenreIds": ["simulation", "management"],
@@ -310,13 +310,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Their Favorite Meal",
-        "objective": "In **The Sims 3**, with your Sim’s favorite food recipe and ingredients available, **cook that food and have the Sim eat a serving**. Use a prepared kitchen.",
-        "gameObjective": "In **The Sims 3**, with your Sim’s favorite food recipe and ingredients available, **cook that food and have the Sim eat a serving**. Use a prepared kitchen."
+        "objective": "In **The Sims 3**, get the recipe and ingredients for your Sim's favorite meal ready in a working kitchen. **Cook it and have your Sim eat one serving.**",
+        "gameObjective": "In **The Sims 3**, get the recipe and ingredients for your Sim's favorite meal ready in a working kitchen. **Cook it and have your Sim eat one serving.**"
       },
       "de": {
         "name": "Das Lieblingsessen",
-        "objective": "**Die Sims 3**: **Koch das Lieblingsessen deines Sims und lass ihn eine Portion essen**, wenn Rezept, Zutaten und eine fertige Küche vorhanden sind.",
-        "gameObjective": "**Die Sims 3**: **Koch das Lieblingsessen deines Sims und lass ihn eine Portion essen**, wenn Rezept, Zutaten und eine fertige Küche vorhanden sind."
+        "objective": "Leg in einer fertigen Küche in **Die Sims 3** das Rezept und die Zutaten fürs Lieblingsessen deines Sims bereit. **Koch das Gericht und lass deinen Sim eine Portion davon essen.**",
+        "gameObjective": "Leg in einer fertigen Küche in **Die Sims 3** das Rezept und die Zutaten fürs Lieblingsessen deines Sims bereit. **Koch das Gericht und lass deinen Sim eine Portion davon essen.**"
       }
     },
     "experience": {
@@ -408,14 +408,14 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "Someone for the Wall",
-        "objective": "In **The Sims 3**, with Paint Portrait unlocked, an easel and another household Sim present, paint their portrait. **Hang the finished painting in the room that suits them best**, then return to Live Mode to see it there.",
-        "gameObjective": "In **The Sims 3**, with Paint Portrait unlocked, an easel and another household Sim present, paint their portrait. **Hang the finished painting in the room that suits them best**, then return to Live Mode to see it there."
+        "name": "A Portrait at Home",
+        "objective": "In **The Sims 3**, start with Paint Portrait unlocked, an easel and another Sim from the household nearby. Paint their portrait, hang it in the room that suits them best and **return to Live Mode to see it on the wall**.",
+        "gameObjective": "In **The Sims 3**, start with Paint Portrait unlocked, an easel and another Sim from the household nearby. Paint their portrait, hang it in the room that suits them best and **return to Live Mode to see it on the wall**."
       },
       "de": {
-        "name": "Jemand für die Wand",
-        "objective": "Male in **Die Sims 3** mit freigeschaltetem Porträtmalen und vorhandener Staffelei einen anderen anwesenden Haushaltssim. **Häng das fertige Bild in das Zimmer, das am besten zu ihm passt**, und schau es dir im Live-Modus dort an.",
-        "gameObjective": "Male in **Die Sims 3** mit freigeschaltetem Porträtmalen und vorhandener Staffelei einen anderen anwesenden Haushaltssim. **Häng das fertige Bild in das Zimmer, das am besten zu ihm passt**, und schau es dir im Live-Modus dort an."
+        "name": "Ein Porträt für zu Hause",
+        "objective": "Wenn Porträtmalen in **Die Sims 3** freigeschaltet ist, stell eine Staffelei auf und mal einen anderen Sim aus dem Haushalt, der gerade da ist. Häng das Bild in das Zimmer, das am besten zu ihm passt, und **schau es dir dort im Live-Modus an**.",
+        "gameObjective": "Wenn Porträtmalen in **Die Sims 3** freigeschaltet ist, stell eine Staffelei auf und mal einen anderen Sim aus dem Haushalt, der gerade da ist. Häng das Bild in das Zimmer, das am besten zu ihm passt, und **schau es dir dort im Live-Modus an**."
       }
     },
     "gameGenreIds": ["simulation", "management"],
@@ -463,8 +463,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Eine Gitarre im Park",
-        "objective": "Die Sims 3: Nimm mit einem Sim, der für Trinkgeld spielen kann, eine Gitarre in einen belebten Park mit. **Spiel für die Passanten** und schau dem Leben in der Stadt zu. Verdienen musst du nichts.",
-        "gameObjective": "Die Sims 3: Nimm mit einem Sim, der für Trinkgeld spielen kann, eine Gitarre in einen belebten Park mit. **Spiel für die Passanten** und schau dem Leben in der Stadt zu. Verdienen musst du nichts."
+        "objective": "Nimm in **Die Sims 3** einen Sim, der schon für Trinkgeld spielen kann, und geh mit seiner Gitarre in einen belebten Park. Spiel für die Leute, die vorbeilaufen, und schau, was im Park los ist. Trinkgeld musst du keins verdienen.",
+        "gameObjective": "Nimm in **Die Sims 3** einen Sim, der schon für Trinkgeld spielen kann, und geh mit seiner Gitarre in einen belebten Park. Spiel für die Leute, die vorbeilaufen, und schau, was im Park los ist. Trinkgeld musst du keins verdienen."
       }
     },
     "experience": {
@@ -512,8 +512,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Der nächste Schachgegner",
-        "objective": "**Die Sims 3**: **Lade mit vorhandenem Schachtisch und verfügbarer Telefonoption für ein Ranglistenspiel den nächsten Gegner ein und spiel eine ganze Partie**. Jedes Ergebnis zählt.",
-        "gameObjective": "**Die Sims 3**: **Lade mit vorhandenem Schachtisch und verfügbarer Telefonoption für ein Ranglistenspiel den nächsten Gegner ein und spiel eine ganze Partie**. Jedes Ergebnis zählt."
+        "objective": "Wenn du in **Die Sims 3** einen Schachtisch hast und am Telefon ein Ranglistenspiel auswählen kannst, **lad deinen nächsten Gegner ein und spiel eine ganze Partie**. Das Ergebnis ist egal.",
+        "gameObjective": "Wenn du in **Die Sims 3** einen Schachtisch hast und am Telefon ein Ranglistenspiel auswählen kannst, **lad deinen nächsten Gegner ein und spiel eine ganze Partie**. Das Ergebnis ist egal."
       }
     },
     "experience": {
@@ -561,8 +561,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Das Beet füttern",
-        "objective": "**Die Sims 3**: **Dünge mit freigeschaltetem Düngen drei wachsende Pflanzen mit vorhandenen Fischen**. Die Ernte kann warten.",
-        "gameObjective": "**Die Sims 3**: **Dünge mit freigeschaltetem Düngen drei wachsende Pflanzen mit vorhandenen Fischen**. Die Ernte kann warten."
+        "objective": "Wenn dein Sim in **Die Sims 3** schon düngen kann, nimm Fische aus seinem Inventar und **düng damit drei Pflanzen, die noch wachsen**. Die Ernte kann warten.",
+        "gameObjective": "Wenn dein Sim in **Die Sims 3** schon düngen kann, nimm Fische aus seinem Inventar und **düng damit drei Pflanzen, die noch wachsen**. Die Ernte kann warten."
       }
     },
     "experience": {
@@ -610,8 +610,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Angeln mit Hinweis",
-        "objective": "**Die Sims 3**: Besuche mit freigeschaltetem Köderangeln ein Gewässer für einen Fisch aus deinem Angeltagebuch. Halte seinen angegebenen Köder bereit. **Angle erst ohne und dann mit diesem Köder und vergleiche deine Fänge**. Ein seltener Fisch ist kein Muss.",
-        "gameObjective": "**Die Sims 3**: Besuche mit freigeschaltetem Köderangeln ein Gewässer für einen Fisch aus deinem Angeltagebuch. Halte seinen angegebenen Köder bereit. **Angle erst ohne und dann mit diesem Köder und vergleiche deine Fänge**. Ein seltener Fisch ist kein Muss."
+        "objective": "Wenn dein Sim in **Die Sims 3** schon Köder benutzen kann, such dir einen Fisch aus seinem Angeltagebuch aus. Nimm den angegebenen Köder zu einem Gewässer mit, in dem der Fisch vorkommt. **Angle einmal ohne und einmal mit diesem Köder und vergleich deine Fänge.** Ein seltener Fisch ist kein Muss.",
+        "gameObjective": "Wenn dein Sim in **Die Sims 3** schon Köder benutzen kann, such dir einen Fisch aus seinem Angeltagebuch aus. Nimm den angegebenen Köder zu einem Gewässer mit, in dem der Fisch vorkommt. **Angle einmal ohne und einmal mit diesem Köder und vergleich deine Fänge.** Ein seltener Fisch ist kein Muss."
       }
     },
     "experience": {
@@ -659,8 +659,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Putzt sich selbst",
-        "objective": "**Die Sims 3**: **Bau ein eigenes Waschbecken oder eine Toilette mit verfügbarer Selbstreinigungs-Option um und benutze es einmal**. Starte mit der schon erreichten nötigen Geschicklichkeitsstufe.",
-        "gameObjective": "**Die Sims 3**: **Bau ein eigenes Waschbecken oder eine Toilette mit verfügbarer Selbstreinigungs-Option um und benutze es einmal**. Starte mit der schon erreichten nötigen Geschicklichkeitsstufe."
+        "objective": "Schau in **Die Sims 3**, ob dein Sim an seinem Waschbecken oder seiner Toilette die Selbstreinigung schon freigeschaltet hat. **Bau die Selbstreinigung ein und lass deinen Sim das Waschbecken oder die Toilette einmal benutzen.**",
+        "gameObjective": "Schau in **Die Sims 3**, ob dein Sim an seinem Waschbecken oder seiner Toilette die Selbstreinigung schon freigeschaltet hat. **Bau die Selbstreinigung ein und lass deinen Sim das Waschbecken oder die Toilette einmal benutzen.**"
       }
     },
     "experience": {
@@ -708,8 +708,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Zum Schmelzen schicken",
-        "objective": "**Schick in Die Sims 3 ein gefundenes Metall zum Schmelzen**, um es für deine Sammlung verarbeiten zu lassen. Halte die Versandgebühr bereit; der Barren kommt später mit der Post.",
-        "gameObjective": "**Schick in Die Sims 3 ein gefundenes Metall zum Schmelzen**, um es für deine Sammlung verarbeiten zu lassen. Halte die Versandgebühr bereit; der Barren kommt später mit der Post."
+        "objective": "Halte in Die Sims 3 das Porto bereit und **schick ein gefundenes Metall zum Schmelzen ein**. Der Barren für deine Sammlung kommt später mit der Post.",
+        "gameObjective": "Halte in Die Sims 3 das Porto bereit und **schick ein gefundenes Metall zum Schmelzen ein**. Der Barren für deine Sammlung kommt später mit der Post."
       }
     },
     "experience": {
@@ -757,8 +757,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Ein Fund für Forscher",
-        "objective": "**Bring in Die Sims 3 ein vorhandenes Insekt zur Forschungseinrichtung der Stadt und verkaufe es dort an die Forschung**.",
-        "gameObjective": "**Bring in Die Sims 3 ein vorhandenes Insekt zur Forschungseinrichtung der Stadt und verkaufe es dort an die Forschung**."
+        "objective": "**Bring in Die Sims 3 ein Insekt aus deinem Inventar zum Forschungsinstitut der Stadt und verkauf es dort.**",
+        "gameObjective": "**Bring in Die Sims 3 ein Insekt aus deinem Inventar zum Forschungsinstitut der Stadt und verkauf es dort.**"
       }
     },
     "experience": {
@@ -850,13 +850,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your Own Blend",
-        "objective": "In **The Sims 3**, with **World Adventures**, a Nectar Maker and ten fruits ready, choose a fruit blend. **Make one batch, name it and put its bottles in a nectar rack**. Any quality counts.",
-        "gameObjective": "In **The Sims 3**, with **World Adventures**, a Nectar Maker and ten fruits ready, choose a fruit blend. **Make one batch, name it and put its bottles in a nectar rack**. Any quality counts."
+        "objective": "In **The Sims 3** with **World Adventures**, bring ten pieces of fruit to your Nectar Maker and have a rack ready. Pick a blend, make one batch and give it a name. **Put the bottles in the nectar rack.** Any quality counts.",
+        "gameObjective": "In **The Sims 3** with **World Adventures**, bring ten pieces of fruit to your Nectar Maker and have a rack ready. Pick a blend, make one batch and give it a name. **Put the bottles in the nectar rack.** Any quality counts."
       },
       "de": {
         "name": "Deine eigene Mischung",
-        "objective": "**Die Sims 3**: Wähle mit **Reiseabenteuer**, Nektarmaschine und zehn vorhandenen Früchten eine Mischung. **Stell eine Charge her, benenne sie und lagere die Flaschen im Nektarregal**. Jede Qualität zählt.",
-        "gameObjective": "**Die Sims 3**: Wähle mit **Reiseabenteuer**, Nektarmaschine und zehn vorhandenen Früchten eine Mischung. **Stell eine Charge her, benenne sie und lagere die Flaschen im Nektarregal**. Jede Qualität zählt."
+        "objective": "Für diese Runde in **Die Sims 3** brauchst du **Reiseabenteuer**, eine Nektarmaschine, zehn Früchte und ein Nektarregal. Such dir eine Mischung aus, mach daraus eine Ladung Nektar und gib ihr einen Namen. **Stell die Flaschen ins Nektarregal.** Die Qualität ist egal.",
+        "gameObjective": "Für diese Runde in **Die Sims 3** brauchst du **Reiseabenteuer**, eine Nektarmaschine, zehn Früchte und ein Nektarregal. Such dir eine Mischung aus, mach daraus eine Ladung Nektar und gib ihr einen Namen. **Stell die Flaschen ins Nektarregal.** Die Qualität ist egal."
       }
     },
     "experience": {
@@ -1047,13 +1047,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Together on a Card",
-        "objective": "In **The Sims 3**, with **Seasons**, an open festival and at least two household Sims present, **take a greeting-card photo together and display the card at home**.",
-        "gameObjective": "In **The Sims 3**, with **Seasons**, an open festival and at least two household Sims present, **take a greeting-card photo together and display the card at home**."
+        "objective": "With **Seasons** in **The Sims 3**, take at least two Sims from your household to a festival that's open. **Take a greeting-card photo together and display the card at home.**",
+        "gameObjective": "With **Seasons** in **The Sims 3**, take at least two Sims from your household to a festival that's open. **Take a greeting-card photo together and display the card at home.**"
       },
       "de": {
         "name": "Zusammen auf einer Karte",
-        "objective": "**Die Sims 3**: **Macht mit Jahreszeiten, einem offenen Fest und mindestens zwei anwesenden Haushaltssims gemeinsam ein Grußkartenfoto und stellt die Karte zu Hause auf**.",
-        "gameObjective": "**Die Sims 3**: **Macht mit Jahreszeiten, einem offenen Fest und mindestens zwei anwesenden Haushaltssims gemeinsam ein Grußkartenfoto und stellt die Karte zu Hause auf**."
+        "objective": "Geh in **Die Sims 3** mit **Jahreszeiten** und mindestens zwei Sims aus deinem Haushalt zu einem Fest, das gerade geöffnet ist. **Macht zusammen ein Foto für die Grußkarte und stellt die Karte zu Hause auf.**",
+        "gameObjective": "Geh in **Die Sims 3** mit **Jahreszeiten** und mindestens zwei Sims aus deinem Haushalt zu einem Fest, das gerade geöffnet ist. **Macht zusammen ein Foto für die Grußkarte und stellt die Karte zu Hause auf.**"
       }
     },
     "experience": {
@@ -1101,8 +1101,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Zeig den Trick",
-        "objective": "**Die Sims 3**: **Lass mit Einfach tierisch einen Hund einen schon gelernten Trick zeigen und lobe ihn danach**. Bleib im eigenen Garten.",
-        "gameObjective": "**Die Sims 3**: **Lass mit Einfach tierisch einen Hund einen schon gelernten Trick zeigen und lobe ihn danach**. Bleib im eigenen Garten."
+        "objective": "Geh in **Die Sims 3** mit **Einfach tierisch** und deinem Hund in den eigenen Garten. **Lass ihn einen Trick zeigen, den er schon kann, und lob ihn danach.**",
+        "gameObjective": "Geh in **Die Sims 3** mit **Einfach tierisch** und deinem Hund in den eigenen Garten. **Lass ihn einen Trick zeigen, den er schon kann, und lob ihn danach.**"
       }
     },
     "experience": {
@@ -1145,13 +1145,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Bottled Change",
-        "objective": "In **The Sims 3**, with **Supernatural**, an alchemy station and the recipe and ingredients for a beneficial elixir ready, **brew it and use it on your own Sim**. Check its effect before choosing the recipe.",
-        "gameObjective": "In **The Sims 3**, with **Supernatural**, an alchemy station and the recipe and ingredients for a beneficial elixir ready, **brew it and use it on your own Sim**. Check its effect before choosing the recipe."
+        "objective": "With **Supernatural** in **The Sims 3**, start at an alchemy station with the recipe and ingredients for a beneficial elixir. Read its effect before selecting the recipe. **Brew the elixir and use it on your own Sim.**",
+        "gameObjective": "With **Supernatural** in **The Sims 3**, start at an alchemy station with the recipe and ingredients for a beneficial elixir. Read its effect before selecting the recipe. **Brew the elixir and use it on your own Sim.**"
       },
       "de": {
         "name": "Veränderung in der Flasche",
-        "objective": "**Die Sims 3**: **Braue mit Supernatural an der Alchemiestation ein hilfreiches Elixier und nutze es auf deinem eigenen Sim**. Halte Rezept und Zutaten bereit und lies die Wirkung, bevor du das Rezept auswählst.",
-        "gameObjective": "**Die Sims 3**: **Braue mit Supernatural an der Alchemiestation ein hilfreiches Elixier und nutze es auf deinem eigenen Sim**. Halte Rezept und Zutaten bereit und lies die Wirkung, bevor du das Rezept auswählst."
+        "objective": "Halte in **Die Sims 3** mit **Supernatural** an der Alchemiestation das Rezept und die Zutaten für ein hilfreiches Elixier bereit. Lies nach, was es bewirkt, bevor du das Rezept auswählst. **Brau das Elixier und wende es bei deinem eigenen Sim an.**",
+        "gameObjective": "Halte in **Die Sims 3** mit **Supernatural** an der Alchemiestation das Rezept und die Zutaten für ein hilfreiches Elixier bereit. Lies nach, was es bewirkt, bevor du das Rezept auswählst. **Brau das Elixier und wende es bei deinem eigenen Sim an.**"
       }
     },
     "experience": {
@@ -1199,8 +1199,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Unter Isla Paradiso",
-        "objective": "**Die Sims 3**: Tauche mit **Inselparadies** und schon ausreichender Tauchstufe am Bojenmarker eines nahen Tauchgebiets ab. Schau dich am Meeresboden und bei den Meerestieren um und tauch auf, bevor die Luft ausgeht.",
-        "gameObjective": "**Die Sims 3**: Tauche mit **Inselparadies** und schon ausreichender Tauchstufe am Bojenmarker eines nahen Tauchgebiets ab. Schau dich am Meeresboden und bei den Meerestieren um und tauch auf, bevor die Luft ausgeht."
+        "objective": "Wenn du in **Die Sims 3** mit **Inselparadies** die nötige Tauchstufe für ein Tauchgebiet in der Nähe erreicht hast, tauch an der Boje ab. Schau dir in Ruhe den Meeresboden und die Tiere an. Tauch wieder auf, bevor dir die Luft ausgeht.",
+        "gameObjective": "Wenn du in **Die Sims 3** mit **Inselparadies** die nötige Tauchstufe für ein Tauchgebiet in der Nähe erreicht hast, tauch an der Boje ab. Schau dir in Ruhe den Meeresboden und die Tiere an. Tauch wieder auf, bevor dir die Luft ausgeht."
       }
     },
     "experience": {
@@ -1248,8 +1248,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Das Bild vorm Haus",
-        "objective": "**Die Sims 3**: **Stell mit Wildes Studentenleben, Street-Art-Ausrüstung und freigeschalteter Bodenbild-Option ein Bodenbild auf deinem Wohngrundstück fertig**. Wähle eine Stelle, an der es sichtbar bleibt.",
-        "gameObjective": "**Die Sims 3**: **Stell mit Wildes Studentenleben, Street-Art-Ausrüstung und freigeschalteter Bodenbild-Option ein Bodenbild auf deinem Wohngrundstück fertig**. Wähle eine Stelle, an der es sichtbar bleibt."
+        "objective": "Wenn dein Sim in **Die Sims 3** mit Wildes Studentenleben schon Bodenbilder malen kann, nimm seine Street-Art-Ausrüstung mit auf das eigene Grundstück. Such eine Stelle aus, an der das Bild sichtbar bleibt, und **mal dort ein Bodenbild fertig**.",
+        "gameObjective": "Wenn dein Sim in **Die Sims 3** mit Wildes Studentenleben schon Bodenbilder malen kann, nimm seine Street-Art-Ausrüstung mit auf das eigene Grundstück. Such eine Stelle aus, an der das Bild sichtbar bleibt, und **mal dort ein Bodenbild fertig**."
       }
     },
     "gameGenreIds": ["simulation", "management"],
@@ -1297,8 +1297,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Pflanzen, ein Zweig",
-        "objective": "**Die Sims 4**: **Nimm mit freigeschaltetem Abschneiden und Veredeln von einer ausgewachsenen Gartenpflanze einen Ableger und veredle damit eine andere Pflanzenart**. Prüfe den neuen Pflanzennamen. Früchte dürfen später wachsen.",
-        "gameObjective": "**Die Sims 4**: **Nimm mit freigeschaltetem Abschneiden und Veredeln von einer ausgewachsenen Gartenpflanze einen Ableger und veredle damit eine andere Pflanzenart**. Prüfe den neuen Pflanzennamen. Früchte dürfen später wachsen."
+        "objective": "Wenn dein Sim in **Die Sims 4** schon Ableger schneiden und Pflanzen veredeln kann, such zwei ausgewachsene Pflanzen verschiedener Arten aus. **Schneid einen Ableger von der einen und veredle damit die andere.** Schau nach, wie die Pflanze jetzt heißt. Die Früchte können später wachsen.",
+        "gameObjective": "Wenn dein Sim in **Die Sims 4** schon Ableger schneiden und Pflanzen veredeln kann, such zwei ausgewachsene Pflanzen verschiedener Arten aus. **Schneid einen Ableger von der einen und veredle damit die andere.** Schau nach, wie die Pflanze jetzt heißt. Die Früchte können später wachsen."
       }
     },
     "experience": {
@@ -1390,13 +1390,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Stool from Scratch",
-        "objective": "In **The Sims 4**, with a woodworking table and the barstool recipe unlocked, **craft a barstool, place it at home and have a Sim sit on it**. Have the crafting fee ready.",
-        "gameObjective": "In **The Sims 4**, with a woodworking table and the barstool recipe unlocked, **craft a barstool, place it at home and have a Sim sit on it**. Have the crafting fee ready."
+        "objective": "In **The Sims 4**, get a woodworking table and enough money to make an unlocked barstool recipe. Build one and put it in your home, then **have a Sim sit on it**.",
+        "gameObjective": "In **The Sims 4**, get a woodworking table and enough money to make an unlocked barstool recipe. Build one and put it in your home, then **have a Sim sit on it**."
       },
       "de": {
         "name": "Ein selbstgebauter Hocker",
-        "objective": "**Die Sims 4**: **Stell mit Holzwerkbank und freigeschaltetem Barhocker-Rezept einen Barhocker her, stell ihn zu Hause auf und lass einen Sim darauf sitzen**. Halte die Herstellungskosten bereit.",
-        "gameObjective": "**Die Sims 4**: **Stell mit Holzwerkbank und freigeschaltetem Barhocker-Rezept einen Barhocker her, stell ihn zu Hause auf und lass einen Sim darauf sitzen**. Halte die Herstellungskosten bereit."
+        "objective": "Geh in **Die Sims 4** mit freigeschaltetem Barhocker-Rezept und genug Geld für die Herstellung an die Holzwerkbank. Bau einen Barhocker, stell ihn zu Hause auf und **lass einen Sim darauf sitzen**.",
+        "gameObjective": "Geh in **Die Sims 4** mit freigeschaltetem Barhocker-Rezept und genug Geld für die Herstellung an die Holzwerkbank. Bau einen Barhocker, stell ihn zu Hause auf und **lass einen Sim darauf sitzen**."
       }
     },
     "gameGenreIds": ["simulation", "management"],
@@ -1445,8 +1445,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Diese Aussicht malen",
-        "objective": "**Die Sims 4**: Wähle mit freigeschaltetem Malen nach Vorlage und vorhandener Staffelei eine Ecke deines Hauses im Kameraausschnitt. **Stell das Bild fertig und häng es nahe der gezeigten Aussicht auf**.",
-        "gameObjective": "**Die Sims 4**: Wähle mit freigeschaltetem Malen nach Vorlage und vorhandener Staffelei eine Ecke deines Hauses im Kameraausschnitt. **Stell das Bild fertig und häng es nahe der gezeigten Aussicht auf**."
+        "objective": "Wenn dein Sim in **Die Sims 4** an der Staffelei schon nach Vorlage malen kann, nimm mit der Kamera eine Ecke seines Zuhauses ins Bild. **Mal das Bild fertig und häng es in der Nähe der gemalten Ecke auf.**",
+        "gameObjective": "Wenn dein Sim in **Die Sims 4** an der Staffelei schon nach Vorlage malen kann, nimm mit der Kamera eine Ecke seines Zuhauses ins Bild. **Mal das Bild fertig und häng es in der Nähe der gemalten Ecke auf.**"
       }
     },
     "gameGenreIds": ["simulation", "management"],
@@ -1543,8 +1543,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Das Programm deines Sims",
-        "objective": "**Die Sims 4**: Schreib mit freigeschaltetem Schreiben und Vortragen von Comedy-Programmen ein kurzes Programm am Computer. **Trag es an einem Mikrofon auf einem öffentlichen Grundstück vor**. Eine bestimmte Publikumsreaktion brauchst du nicht.",
-        "gameObjective": "**Die Sims 4**: Schreib mit freigeschaltetem Schreiben und Vortragen von Comedy-Programmen ein kurzes Programm am Computer. **Trag es an einem Mikrofon auf einem öffentlichen Grundstück vor**. Eine bestimmte Publikumsreaktion brauchst du nicht."
+        "objective": "Wenn dein Sim in **Die Sims 4** schon Comedy-Programme schreiben und vortragen kann, schreib am Computer ein kurzes Programm. **Führ es an einem Mikrofon auf einem öffentlichen Grundstück auf.** Wie das Publikum reagiert, ist egal.",
+        "gameObjective": "Wenn dein Sim in **Die Sims 4** schon Comedy-Programme schreiben und vortragen kann, schreib am Computer ein kurzes Programm. **Führ es an einem Mikrofon auf einem öffentlichen Grundstück auf.** Wie das Publikum reagiert, ist egal."
       }
     },
     "experience": {
@@ -1587,13 +1587,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Above the Neighborhood",
-        "objective": "In The Sims 4, with an observatory available after dark, **spend the evening looking at the sky** with a Sim. Watch their reactions and see whether they find a new space print. The print is optional.",
-        "gameObjective": "In The Sims 4, with an observatory available after dark, **spend the evening looking at the sky** with a Sim. Watch their reactions and see whether they find a new space print. The print is optional."
+        "objective": "Take a Sim to an observatory that's available after dark in **The Sims 4** and spend the evening stargazing. See how your Sim reacts and whether they find a space print. The print is optional.",
+        "gameObjective": "Take a Sim to an observatory that's available after dark in **The Sims 4** and spend the evening stargazing. See how your Sim reacts and whether they find a space print. The print is optional."
       },
       "de": {
         "name": "Über der Nachbarschaft",
-        "objective": "Die Sims 4: Verbringe mit einem nachts verfügbaren Observatorium **den Abend beim Blick in den Himmel**. Schau den Reaktionen deines Sims zu und ob ein neues Weltraumbild auftaucht. Das Bild ist optional.",
-        "gameObjective": "Die Sims 4: Verbringe mit einem nachts verfügbaren Observatorium **den Abend beim Blick in den Himmel**. Schau den Reaktionen deines Sims zu und ob ein neues Weltraumbild auftaucht. Das Bild ist optional."
+        "objective": "Geh nach Einbruch der Dunkelheit in **Die Sims 4** mit deinem Sim zu einem Observatorium, das du benutzen kannst. Schau zu, wie dein Sim den Himmel beobachtet und darauf reagiert. Ein Weltraumbild ist ein Bonus.",
+        "gameObjective": "Geh nach Einbruch der Dunkelheit in **Die Sims 4** mit deinem Sim zu einem Observatorium, das du benutzen kannst. Schau zu, wie dein Sim den Himmel beobachtet und darauf reagiert. Ein Weltraumbild ist ein Bonus."
       }
     },
     "experience": {
@@ -1641,8 +1641,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Hin und zurück",
-        "objective": "**Die Sims 4**: **Schick mit fertiger Rakete einen Sim ins All, wähle die Optionen des Abenteuers und bring ihn nach Hause zurück**. Ein bestimmtes Mitbringsel brauchst du nicht.",
-        "gameObjective": "**Die Sims 4**: **Schick mit fertiger Rakete einen Sim ins All, wähle die Optionen des Abenteuers und bring ihn nach Hause zurück**. Ein bestimmtes Mitbringsel brauchst du nicht."
+        "objective": "Wenn du in **Die Sims 4** eine fertige Rakete hast, **schick deinen Sim ins All, triff unterwegs die Entscheidungen und bring ihn wieder nach Hause.** Was er mitbringt, spielt keine Rolle.",
+        "gameObjective": "Wenn du in **Die Sims 4** eine fertige Rakete hast, **schick deinen Sim ins All, triff unterwegs die Entscheidungen und bring ihn wieder nach Hause.** Was er mitbringt, spielt keine Rolle."
       }
     },
     "experience": {
@@ -1838,8 +1838,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Durch Essen lernen",
-        "objective": "**Die Sims 4**: Kauf mit **Großstadtleben** an einem schon offenen Festivalstand ein Gericht, dessen Rezept dein Sim noch nicht kennt. **Iss es auf und prüfe die Meldung zum gelernten Rezept**. Halte den Preis bereit.",
-        "gameObjective": "**Die Sims 4**: Kauf mit **Großstadtleben** an einem schon offenen Festivalstand ein Gericht, dessen Rezept dein Sim noch nicht kennt. **Iss es auf und prüfe die Meldung zum gelernten Rezept**. Halte den Preis bereit."
+        "objective": "Geh in **Die Sims 4** mit **Großstadtleben** zu einem Festivalstand, der schon offen hat. Kauf dort ein Gericht, das sich dein Sim leisten kann und dessen Rezept er noch nicht kennt. **Iss es auf und schau dir die Meldung zum neuen Rezept an.**",
+        "gameObjective": "Geh in **Die Sims 4** mit **Großstadtleben** zu einem Festivalstand, der schon offen hat. Kauf dort ein Gericht, das sich dein Sim leisten kann und dessen Rezept er noch nicht kennt. **Iss es auf und schau dir die Meldung zum neuen Rezept an.**"
       }
     },
     "experience": {
@@ -1931,13 +1931,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Flowers for the Table",
-        "objective": "In **The Sims 4**, with **Seasons**, a flower-arranging table and an affordable arrangement recipe available, **finish one arrangement and display it on your dining table**. Use owned flowers or pay for the missing ones.",
-        "gameObjective": "In **The Sims 4**, with **Seasons**, a flower-arranging table and an affordable arrangement recipe available, **finish one arrangement and display it on your dining table**. Use owned flowers or pay for the missing ones."
+        "objective": "In **The Sims 4** with **Seasons**, pick an affordable recipe at a flower-arranging table. Use flowers you have or pay for any you're missing. **Make one arrangement and put it on your dining table.**",
+        "gameObjective": "In **The Sims 4** with **Seasons**, pick an affordable recipe at a flower-arranging table. Use flowers you have or pay for any you're missing. **Make one arrangement and put it on your dining table.**"
       },
       "de": {
         "name": "Blumen für den Tisch",
-        "objective": "**Die Sims 4**: **Stell mit Jahreszeiten, Blumentisch und einem bezahlbaren Rezept ein Blumengesteck fertig und stell es auf deinen Esstisch**. Nutze eigene Blumen oder bezahle die fehlenden.",
-        "gameObjective": "**Die Sims 4**: **Stell mit Jahreszeiten, Blumentisch und einem bezahlbaren Rezept ein Blumengesteck fertig und stell es auf deinen Esstisch**. Nutze eigene Blumen oder bezahle die fehlenden."
+        "objective": "Such dir in **Die Sims 4** mit **Jahreszeiten** am Blumentisch ein Gesteck aus, das du dir leisten kannst. Nimm eigene Blumen oder bezahl die fehlenden. **Mach ein Gesteck fertig und stell es auf den Esstisch.**",
+        "gameObjective": "Such dir in **Die Sims 4** mit **Jahreszeiten** am Blumentisch ein Gesteck aus, das du dir leisten kannst. Nimm eigene Blumen oder bezahl die fehlenden. **Mach ein Gesteck fertig und stell es auf den Esstisch.**"
       }
     },
     "gameGenreIds": ["simulation", "management"],
@@ -1985,8 +1985,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Ein saubereres Ufer",
-        "objective": "**Die Sims 4**: **Räume mit Inselleben drei sichtbare Müllhaufen an einem Strand von Sulani weg**. Die gesamte Inselpflege kann warten.",
-        "gameObjective": "**Die Sims 4**: **Räume mit Inselleben drei sichtbare Müllhaufen an einem Strand von Sulani weg**. Die gesamte Inselpflege kann warten."
+        "objective": "Such in **Die Sims 4** mit **Inselleben** einen Strand auf Sulani, an dem Müll liegt. **Räum drei sichtbare Müllhaufen weg.** Um den Rest der Insel kannst du dich später kümmern.",
+        "gameObjective": "Such in **Die Sims 4** mit **Inselleben** einen Strand auf Sulani, an dem Müll liegt. **Räum drei sichtbare Müllhaufen weg.** Um den Rest der Insel kannst du dich später kümmern."
       }
     },
     "experience": {
@@ -2078,13 +2078,13 @@ export const GamesTheSimsQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Light You Made",
-        "objective": "In **The Sims 4**, with **Eco Lifestyle**, a candle-making table, wax and candle materials ready, **make one candle, place it at home and light it**.",
-        "gameObjective": "In **The Sims 4**, with **Eco Lifestyle**, a candle-making table, wax and candle materials ready, **make one candle, place it at home and light it**."
+        "objective": "In **The Sims 4** with **Eco Lifestyle**, bring wax and the other materials to a candle-making table. Make one candle, put it somewhere at home and **light it**.",
+        "gameObjective": "In **The Sims 4** with **Eco Lifestyle**, bring wax and the other materials to a candle-making table. Make one candle, put it somewhere at home and **light it**."
       },
       "de": {
         "name": "Selbst gemachtes Licht",
-        "objective": "**Die Sims 4**: **Stell mit Nachhaltig leben, Kerzentisch, Wachs und den übrigen Kerzenmaterialien eine Kerze her, stell sie zu Hause auf und zünde sie an**.",
-        "gameObjective": "**Die Sims 4**: **Stell mit Nachhaltig leben, Kerzentisch, Wachs und den übrigen Kerzenmaterialien eine Kerze her, stell sie zu Hause auf und zünde sie an**."
+        "objective": "Nimm in **Die Sims 4** mit **Nachhaltig leben** Wachs und das restliche Material mit zum Kerzentisch. Mach eine Kerze, stell sie zu Hause auf und **zünde sie an**.",
+        "gameObjective": "Nimm in **Die Sims 4** mit **Nachhaltig leben** Wachs und das restliche Material mit zum Kerzentisch. Mach eine Kerze, stell sie zu Hause auf und **zünde sie an**."
       }
     },
     "gameGenreIds": ["simulation", "management"],
@@ -2181,8 +2181,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Der kurze Aufstieg",
-        "objective": "**Die Sims 4**: **Schaffe mit Ab ins Schneeparadies an einer Felswand passend zur aktuellen Kletterstufe deines Sims einen Aufstieg**, oder hör nach drei Versuchen auf. Nutze Kletterausrüstung, falls du sie hast.",
-        "gameObjective": "**Die Sims 4**: **Schaffe mit Ab ins Schneeparadies an einer Felswand passend zur aktuellen Kletterstufe deines Sims einen Aufstieg**, oder hör nach drei Versuchen auf. Nutze Kletterausrüstung, falls du sie hast."
+        "objective": "Such dir in **Die Sims 4** mit Ab ins Schneeparadies eine Felswand, die zur Kletterstufe deines Sims passt. Nutze Kletterausrüstung, falls er welche hat. **Hör nach dem ersten geschafften Aufstieg oder nach drei Versuchen auf.**",
+        "gameObjective": "Such dir in **Die Sims 4** mit Ab ins Schneeparadies eine Felswand, die zur Kletterstufe deines Sims passt. Nutze Kletterausrüstung, falls er welche hat. **Hör nach dem ersten geschafften Aufstieg oder nach drei Versuchen auf.**"
       }
     },
     "experience": {
@@ -2230,8 +2230,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Auf die Cheerleading-Matte",
-        "objective": "**Die Sims 4**: **Lass mit Highschool-Jahre einen Teenager an einer vorhandenen Cheerleading-Matte ein Soloprogramm vorführen und schau bis zum Ende zu**. Jede Qualität zählt.",
-        "gameObjective": "**Die Sims 4**: **Lass mit Highschool-Jahre einen Teenager an einer vorhandenen Cheerleading-Matte ein Soloprogramm vorführen und schau bis zum Ende zu**. Jede Qualität zählt."
+        "objective": "Wenn du in **Die Sims 4** mit Highschool-Jahre eine Cheerleading-Matte hast, **lass einen Teenager darauf eine Solo-Übung machen und schau bis zum Ende zu.** Wie gut sie klappt, ist egal.",
+        "gameObjective": "Wenn du in **Die Sims 4** mit Highschool-Jahre eine Cheerleading-Matte hast, **lass einen Teenager darauf eine Solo-Übung machen und schau bis zum Ende zu.** Wie gut sie klappt, ist egal."
       }
     },
     "experience": {
@@ -2607,9 +2607,9 @@ export const GamesTheSimsQuests = defineQuests([
         "gameObjective": "Earn enough Satisfaction Points from a visible goal and **buy one reward trait for the Sim who earned them**."
       },
       "de": {
-        "name": "Zufriedenheit ausgeben",
-        "objective": "Verdiene mit einem sichtbaren Ziel genug Zufriedenheitspunkte und **kaufe dem betreffenden Sim eine Belohnungseigenschaft**.",
-        "gameObjective": "Verdiene mit einem sichtbaren Ziel genug Zufriedenheitspunkte und **kaufe dem betreffenden Sim eine Belohnungseigenschaft**."
+        "name": "Ein Merkmal zur Belohnung",
+        "objective": "Spiel auf ein angezeigtes Ziel hin, bis dein Sim genug Zufriedenheitspunkte hat. **Kauf mit den Punkten ein Belohnungsmerkmal für diesen Sim.**",
+        "gameObjective": "Spiel auf ein angezeigtes Ziel hin, bis dein Sim genug Zufriedenheitspunkte hat. **Kauf mit den Punkten ein Belohnungsmerkmal für diesen Sim.**"
       }
     },
     "experience": {
@@ -2853,8 +2853,8 @@ export const GamesTheSimsQuests = defineQuests([
       },
       "de": {
         "name": "Ein Schritt im Beruf",
-        "objective": "Schau dir die nächste Beförderung an und **erledige genau einen Schritt bei Fähigkeit oder Tagesaufgabe**.",
-        "gameObjective": "Schau dir die nächste Beförderung an und **erledige genau einen Schritt bei Fähigkeit oder Tagesaufgabe**."
+        "objective": "Schau nach, was dein Sim für seine nächste Beförderung braucht. **Mach dafür einen konkreten Schritt bei einer Fähigkeit oder erledige eine Tagesaufgabe.**",
+        "gameObjective": "Schau nach, was dein Sim für seine nächste Beförderung braucht. **Mach dafür einen konkreten Schritt bei einer Fähigkeit oder erledige eine Tagesaufgabe.**"
       }
     },
     "experience": {

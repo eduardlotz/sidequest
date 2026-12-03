@@ -13,13 +13,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Pocket Shelter",
-        "objective": "Open a **building game**. Build a shelter with **a roof, a door, and a light** before eight minutes are up. Pause the timer when it's ready.",
-        "gameObjective": "Open **{{game}}**. Build a shelter with **a roof, a door, and a light** before eight minutes are up. Pause the timer when it's ready."
+        "objective": "Pick a **game where you can build** and have roof, door, and light parts ready. Build **a shelter with a roof, a door, and a light** in eight minutes. Stop the timer when the shelter is ready.",
+        "gameObjective": "Have roof, door, and light parts ready in **{{game}}**. Build **a shelter with a roof, a door, and a light** in eight minutes. Stop the timer when the shelter is ready."
       },
       "de": {
         "name": "Mini-Unterschlupf",
-        "objective": "Starte ein **Bauspiel**. Baue in acht Minuten einen Unterschlupf mit **Dach, Tür und Licht**. Pausiere den Timer, sobald er fertig ist.",
-        "gameObjective": "Starte **{{game}}**. Baue in acht Minuten einen Unterschlupf mit **Dach, Tür und Licht**. Pausiere den Timer, sobald er fertig ist."
+        "objective": "Such dir ein **Spiel, in dem du bauen kannst**, und leg die Teile für Dach, Tür und Licht bereit. Bau in acht Minuten **einen Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald er fertig ist.",
+        "gameObjective": "Leg in **{{game}}** die Teile für Dach, Tür und Licht bereit. Bau in acht Minuten **einen Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald er fertig ist."
       }
     },
     "customGameCompatibility": {
@@ -68,13 +68,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Five Colors",
-        "objective": "Pick a game with photo mode. **Take five photos of five subjects in five minutes, each a different color.** Pause the timer after the last shot.",
-        "gameObjective": "In {{game}}, **take five photos of five subjects in five minutes, each a different color.** Pause the timer after the last shot."
+        "objective": "Pick a game with photo mode. **Take five photos of five subjects in five minutes, each a different color.** Stop the timer after the last shot.",
+        "gameObjective": "In {{game}}, **take five photos of five subjects in five minutes, each a different color.** Stop the timer after the last shot."
       },
       "de": {
         "name": "Fünf Farben",
-        "objective": "Such dir ein Spiel mit Fotomodus. **Mach in fünf Minuten fünf Fotos von fünf Motiven, jedes in einer anderen Farbe.** Pausier den Timer nach dem letzten Foto.",
-        "gameObjective": "**Mach in {{game}} in fünf Minuten fünf Fotos von fünf Motiven, jedes in einer anderen Farbe.** Pausier den Timer nach dem letzten Foto."
+        "objective": "Such dir ein Spiel mit Fotomodus. **Mach in fünf Minuten fünf Fotos von fünf Motiven, jedes in einer anderen Farbe.** Stopp den Timer nach dem letzten Foto.",
+        "gameObjective": "**Mach in {{game}} in fünf Minuten fünf Fotos von fünf Motiven, jedes in einer anderen Farbe.** Stopp den Timer nach dem letzten Foto."
       }
     },
     "customGameCompatibility": {
@@ -123,13 +123,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Clear the Clutter",
-        "objective": "Open a game with **inventory storage**. Put **ten unused items into storage** before three minutes are up. Pause once the tenth item is stored.",
-        "gameObjective": "Open **{{game}}**. Put **ten unused items into storage** before three minutes are up. Pause once the tenth item is stored."
+        "objective": "Open a game with **inventory storage**. Put **ten unused items into storage** before three minutes are up. Stop the timer once the tenth item is stored.",
+        "gameObjective": "Open **{{game}}**. Put **ten unused items into storage** before three minutes are up. Stop the timer once the tenth item is stored."
       },
       "de": {
         "name": "Platz schaffen",
-        "objective": "Starte ein Spiel mit **Lager und Inventar**. Verstaue in drei Minuten **zehn ungenutzte Gegenstände** im Lager. Pausiere nach dem zehnten Gegenstand.",
-        "gameObjective": "Starte **{{game}}**. Verstaue in drei Minuten **zehn ungenutzte Gegenstände** im Lager. Pausiere nach dem zehnten Gegenstand."
+        "objective": "Such dir ein Spiel, in dem du Sachen aus deinem **Inventar einlagern kannst**. **Räum in drei Minuten zehn ungenutzte Sachen aus deinem Inventar ins Lager.** Stopp den Timer, sobald du die zehnte verstaut hast.",
+        "gameObjective": "**Räum in {{game}} in drei Minuten zehn ungenutzte Sachen aus deinem Inventar ins Lager.** Stopp den Timer, sobald du die zehnte verstaut hast."
       }
     },
     "customGameCompatibility": {
@@ -178,13 +178,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Puzzle Sprint",
-        "objective": "Open a **short-puzzle game**. Solve **three puzzles without hints** within ten minutes. Pause the timer after the third solution.",
-        "gameObjective": "Open **{{game}}**. Solve **three puzzles without hints** within ten minutes. Pause the timer after the third solution."
+        "objective": "Pick a game with **short puzzles**. Solve **three puzzles in ten minutes without using hints**. Stop the timer after the third solution.",
+        "gameObjective": "In **{{game}}**, solve **three short puzzles in ten minutes without using hints**. Stop the timer after the third solution."
       },
       "de": {
         "name": "Rätsel-Sprint",
-        "objective": "Starte ein Spiel mit **kurzen Rätseln**. Löse in zehn Minuten **drei Rätsel ohne Hinweise**. Pausiere nach der dritten Lösung.",
-        "gameObjective": "Starte **{{game}}**. Löse in zehn Minuten **drei Rätsel ohne Hinweise**. Pausiere nach der dritten Lösung."
+        "objective": "Such dir ein Spiel mit **kurzen Rätseln**. Löse **drei Rätsel in zehn Minuten, ohne Hinweise zu benutzen**. Stopp den Timer, sobald du das dritte gelöst hast.",
+        "gameObjective": "Löse in **{{game}}** in zehn Minuten **drei kurze Rätsel ohne Hinweise**. Stopp den Timer, sobald du das dritte gelöst hast."
       }
     },
     "customGameCompatibility": {
@@ -227,13 +227,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Quick Catch",
-        "objective": "Open a game with **fishing** and stand by the water. Catch **three fish** within eight minutes. Pause after landing the third.",
-        "gameObjective": "Open **{{game}}**. Catch **three fish** within eight minutes. Pause after landing the third."
+        "objective": "Pick a game with **fishing** and head to the water. Catch **three fish in eight minutes**. Stop the timer as soon as you land the third.",
+        "gameObjective": "Head to the water in **{{game}}** and catch **three fish in eight minutes**. Stop the timer as soon as you land the third."
       },
       "de": {
         "name": "Schneller Fang",
-        "objective": "Starte ein Spiel mit **Angeln** und stell dich ans Wasser. Fange in acht Minuten **drei Fische**. Pausiere nach dem dritten Fang.",
-        "gameObjective": "Starte **{{game}}**. Fange in acht Minuten **drei Fische**. Pausiere nach dem dritten Fang."
+        "objective": "Such dir ein Spiel, in dem du **angeln** kannst, und geh ans Wasser. Fang **drei Fische in acht Minuten**. Stopp den Timer, sobald du den dritten an Land gezogen hast.",
+        "gameObjective": "Geh in **{{game}}** ans Wasser und fang **drei Fische in acht Minuten**. Stopp den Timer, sobald du den dritten an Land gezogen hast."
       }
     },
     "customGameCompatibility": {
@@ -282,13 +282,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Rooftop Rush",
-        "objective": "Open a game with **climbing**. Pick a visible rooftop from street level, then start the timer. **Reach that roof on foot** within five minutes and pause.",
-        "gameObjective": "Open **{{game}}**. Pick a visible rooftop from street level, then start the timer. **Reach that roof on foot** within five minutes and pause."
+        "objective": "Open a game with **climbing**. Pick a visible rooftop from street level, then start the timer. **Reach that roof on foot** within five minutes. Stop the timer when you get there.",
+        "gameObjective": "Open **{{game}}**. Pick a visible rooftop from street level, then start the timer. **Reach that roof on foot** within five minutes. Stop the timer when you get there."
       },
       "de": {
         "name": "Aufs Dach",
-        "objective": "Starte ein Spiel mit **Klettern**. Wähle von der Straße aus ein sichtbares Dach und starte den Timer. **Erreiche das Dach zu Fuß** in fünf Minuten und pausiere.",
-        "gameObjective": "Starte **{{game}}**. Wähle von der Straße aus ein sichtbares Dach und starte den Timer. **Erreiche das Dach zu Fuß** in fünf Minuten und pausiere."
+        "objective": "Nimm ein Spiel, in dem du **klettern** kannst. Such dir von der Straße aus ein Dach aus, das du sehen kannst. Starte den Timer und **erreich das Dach in fünf Minuten zu Fuß**. Stopp den Timer, sobald du oben bist.",
+        "gameObjective": "Such dir in **{{game}}** von der Straße aus ein Dach aus, das du sehen kannst. Starte den Timer und **erreich das Dach in fünf Minuten zu Fuß**. Stopp den Timer, sobald du oben bist."
       }
     },
     "customGameCompatibility": {
@@ -337,13 +337,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Three-Course Dash",
-        "objective": "Open a game with **cooking**. With ingredients ready for three unlocked recipes, **cook three different dishes within seven minutes**.",
-        "gameObjective": "Open **{{game}}**. With ingredients ready for three unlocked recipes, **cook three different dishes within seven minutes**."
+        "objective": "Open a game with **cooking**. With ingredients ready for three unlocked recipes, **cook three different dishes within seven minutes**. Stop the timer after the third dish.",
+        "gameObjective": "Open **{{game}}**. With ingredients ready for three unlocked recipes, **cook three different dishes within seven minutes**. Stop the timer after the third dish."
       },
       "de": {
         "name": "Küchen-Sprint",
-        "objective": "Starte ein Spiel mit **Kochen**. Halte die Zutaten für drei freigeschaltete Rezepte bereit und **koche drei verschiedene Gerichte in sieben Minuten**.",
-        "gameObjective": "Starte **{{game}}**. Halte die Zutaten für drei freigeschaltete Rezepte bereit und **koche drei verschiedene Gerichte in sieben Minuten**."
+        "objective": "Such dir ein Spiel, in dem du **kochen** kannst. Leg die Zutaten für drei Rezepte bereit, die du schon freigeschaltet hast. **Koch in sieben Minuten drei verschiedene Gerichte.** Stopp den Timer nach dem dritten Gericht.",
+        "gameObjective": "Leg in **{{game}}** die Zutaten für drei Rezepte bereit, die du schon freigeschaltet hast. **Koch in sieben Minuten drei verschiedene Gerichte.** Stopp den Timer nach dem dritten Gericht."
       }
     },
     "customGameCompatibility": {
@@ -392,13 +392,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Quick Heist",
-        "objective": "Open a **stealth game with theft**. Pick one reachable item in a nearby guarded room. **Steal that item and leave unseen within six minutes**.",
-        "gameObjective": "Open **{{game}}**. Pick one reachable item in a nearby guarded room. **Steal that item and leave unseen within six minutes**."
+        "objective": "Open a **stealth game with theft**. Pick one reachable item in a nearby guarded room. **Steal that item and leave unseen within six minutes**. Stop the timer once you’re out.",
+        "gameObjective": "Open **{{game}}**. Pick one reachable item in a nearby guarded room. **Steal that item and leave unseen within six minutes**. Stop the timer once you’re out."
       },
       "de": {
         "name": "Schneller Beutezug",
-        "objective": "Starte ein **Schleichspiel mit Diebstahl**. Wähle einen erreichbaren Gegenstand in einem bewachten Raum in der Nähe. **Stiehl ihn und verlasse den Raum in sechs Minuten unentdeckt**.",
-        "gameObjective": "Starte **{{game}}**. Wähle einen erreichbaren Gegenstand in einem bewachten Raum in der Nähe. **Stiehl ihn und verlasse den Raum in sechs Minuten unentdeckt**."
+        "objective": "Such dir ein **Spiel, in dem du schleichen und etwas stehlen kannst**. Such dir in einem bewachten Raum in der Nähe einen Gegenstand aus, an den du rankommst. **Stiehl ihn und komm innerhalb von sechs Minuten unbemerkt wieder aus dem Raum.** Stopp den Timer, sobald du draußen bist.",
+        "gameObjective": "Such dir in **{{game}}** in einem bewachten Raum in der Nähe einen Gegenstand aus, an den du rankommst. **Stiehl ihn und komm innerhalb von sechs Minuten unbemerkt wieder aus dem Raum.** Stopp den Timer, sobald du draußen bist."
       }
     },
     "customGameCompatibility": {
@@ -441,13 +441,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Garden Dash",
-        "objective": "Open a game with **crop planting**. Prepare soil, then **plant and water nine crops** within five minutes. Pause after watering the last one.",
-        "gameObjective": "Open **{{game}}**. Prepare soil, then **plant and water nine crops** within five minutes. Pause after watering the last one."
+        "objective": "Pick a game where you can **plant crops**. Prepare a small patch and **plant and water nine crops in five minutes**. Stop the timer after you water the ninth.",
+        "gameObjective": "Prepare a small patch in **{{game}}** and **plant and water nine crops in five minutes**. Stop the timer after you water the ninth."
       },
       "de": {
         "name": "Garten-Sprint",
-        "objective": "Starte ein **Farmspiel**. Bereite ein kleines Beet vor und **pflanz und gieß neun Pflanzen in fünf Minuten**. Pausiere nach der letzten Pflanze.",
-        "gameObjective": "Starte **{{game}}**. Bereite ein kleines Beet vor und **pflanz und gieß neun Pflanzen in fünf Minuten**. Pausiere nach der letzten Pflanze."
+        "objective": "Such dir ein **Farmspiel** und bereite ein kleines Beet vor. **Setz und gieß in fünf Minuten neun Pflanzen.** Stopp den Timer, sobald du die neunte gegossen hast.",
+        "gameObjective": "Bereite in **{{game}}** ein kleines Beet vor. **Setz und gieß in fünf Minuten neun Pflanzen.** Stopp den Timer, sobald du die neunte gegossen hast."
       }
     },
     "customGameCompatibility": {
@@ -495,13 +495,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Opening Level",
-        "objective": "Pick the first level of a platformer you know. **Go from the entrance to the exit as fast as you can.** Pause the timer at the exit.",
-        "gameObjective": "Replay the first level in {{game}}. **Go from the entrance to the exit as fast as you can.** Pause the timer at the exit."
+        "objective": "Pick the first level of a platformer you know. **Go from the entrance to the exit as fast as you can.** Stop the timer at the exit.",
+        "gameObjective": "Replay the first level in {{game}}. **Go from the entrance to the exit as fast as you can.** Stop the timer at the exit."
       },
       "de": {
         "name": "Erstes Level",
-        "objective": "Nimm das erste Level eines Platformers, den du kennst. **Geh vom Eingang so schnell wie möglich zum Ausgang.** Pausier dort den Timer.",
-        "gameObjective": "Spiel das erste Level in {{game}} noch mal. **Geh vom Eingang so schnell wie möglich zum Ausgang.** Pausier dort den Timer."
+        "objective": "Nimm das erste Level eines Platformers, den du kennst. **Komm so schnell wie möglich vom Eingang zum Ausgang.** Stopp dort den Timer.",
+        "gameObjective": "Spiel in {{game}} das erste Level noch mal. **Komm so schnell wie möglich vom Eingang zum Ausgang.** Stopp dort den Timer."
       }
     },
     "customGameCompatibility": {
@@ -543,13 +543,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Fast Lap",
-        "objective": "Pick a racing game with time trials, then choose a track and car you know. **Drive one clean lap as fast as you can.** Start the timer at the line and pause at the finish. Use the same car and track if you try again.",
-        "gameObjective": "In {{game}}, choose a time-trial track and car you know. **Drive one clean lap as fast as you can.** Start the timer at the line and pause at the finish. Use the same car and track if you try again."
+        "objective": "Pick a racing game with time trials and choose a car and track you know. Start the timer at the line and **drive one clean lap as fast as you can**. Stop the timer at the finish. Use the same car and track if you try again.",
+        "gameObjective": "Pick a car and a time-trial track you know in {{game}}. Start the timer at the line and **drive one clean lap as fast as you can**. Stop the timer at the finish. Use the same car and track if you try again."
       },
       "de": {
         "name": "Eine schnelle Runde",
-        "objective": "Nimm ein Rennspiel mit Zeitfahren. Wähl eine Strecke und ein Auto, die du kennst. **Fahr eine saubere Runde, so schnell du kannst.** Starte an der Startlinie und pausier den Timer im Ziel. Bleib beim nächsten Versuch bei Auto und Strecke.",
-        "gameObjective": "Wähl im Zeitfahren in {{game}} eine Strecke und ein Auto, die du kennst. **Fahr eine saubere Runde, so schnell du kannst.** Start den Timer an der Linie und pausier im Ziel. Bleib beim nächsten Versuch bei Auto und Strecke."
+        "objective": "Wähl in einem Rennspiel mit Zeitfahren eine Strecke und ein Auto, die du kennst. Starte den Timer an der Startlinie und **fahr eine saubere Runde, so schnell du kannst**. Stopp den Timer im Ziel. Nimm beim nächsten Versuch dieselbe Strecke und dasselbe Auto.",
+        "gameObjective": "Wähl fürs Zeitfahren in {{game}} eine Strecke und ein Auto, die du kennst. Starte den Timer an der Startlinie und **fahr eine saubere Runde, so schnell du kannst**. Stopp den Timer im Ziel. Nimm beim nächsten Versuch dieselbe Strecke und dasselbe Auto."
       }
     },
     "customGameCompatibility": {
@@ -597,13 +597,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Town Circuit",
-        "objective": "Open an **open-world game**. Pick two landmarks in one town. Start at the first, **run to the second and back without fast travel**, then pause. Keep this route for repeats.",
-        "gameObjective": "Open **{{game}}**. Pick two landmarks in one town. Start at the first, **run to the second and back without fast travel**, then pause. Keep this route for repeats."
+        "objective": "Open an **open-world game**. Pick two landmarks in one town. Start at the first, **run to the second and back without fast travel**. Stop the timer when you get back. Keep this route for repeats.",
+        "gameObjective": "Open **{{game}}**. Pick two landmarks in one town. Start at the first, **run to the second and back without fast travel**. Stop the timer when you get back. Keep this route for repeats."
       },
       "de": {
         "name": "Ortsrunde",
-        "objective": "Starte ein **Open-World-Spiel**. Wähle zwei Orte in einer Stadt. **Laufe vom ersten zum zweiten und zurück, ohne Schnellreise**, und pausiere. Nutze bei Wiederholungen dieselbe Strecke.",
-        "gameObjective": "Starte **{{game}}**. Wähle zwei Orte in einer Stadt. **Laufe vom ersten zum zweiten und zurück, ohne Schnellreise**, und pausiere. Nutze bei Wiederholungen dieselbe Strecke."
+        "objective": "Such dir in einem **Open-World-Spiel** zwei markante Orte in derselben Stadt aus. **Lauf vom ersten zum zweiten und wieder zurück, ohne Schnellreise.** Stopp den Timer, sobald du zurück bist. Nimm beim nächsten Versuch dieselbe Strecke.",
+        "gameObjective": "Such dir in **{{game}}** zwei markante Orte in derselben Stadt aus. **Lauf vom ersten zum zweiten und wieder zurück, ohne Schnellreise.** Stopp den Timer, sobald du zurück bist. Nimm beim nächsten Versuch dieselbe Strecke."
       }
     },
     "customGameCompatibility": {
@@ -645,13 +645,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Target Circuit",
-        "objective": "Open a **shooter with a training range**. Choose one weapon and five targets. **Hit all five once**, then pause. Repeat with the same weapon and targets.",
-        "gameObjective": "At the training range in **{{game}}**, choose a weapon and five fixed targets. **Hit all five once as quickly as possible**, then pause. Keep the weapon and targets for repeats."
+        "objective": "Pick a **shooter with a training range**, then choose one weapon and five fixed targets. **Hit each target once as fast as you can.** Stop the timer when you've hit all five. Use the same weapon and targets if you try again.",
+        "gameObjective": "At the training range in **{{game}}**, choose one weapon and five fixed targets. **Hit each target once as fast as you can.** Stop the timer when you've hit all five. Use the same weapon and targets if you try again."
       },
       "de": {
         "name": "Zielparcours",
-        "objective": "Starte einen **Shooter mit Schießstand**. Wähle eine Waffe und fünf Ziele. **Triff jedes Ziel einmal** und pausiere. Behalte Waffe und Ziele bei Wiederholungen bei.",
-        "gameObjective": "Wähle im Schießstand von **{{game}}** eine Waffe und fünf feste Ziele. **Triff jedes Ziel einmal so schnell wie möglich** und pausiere. Behalte Waffe und Ziele bei Wiederholungen bei."
+        "objective": "Such dir einen **Shooter mit Schießstand** und wähl eine Waffe und fünf feste Ziele. **Triff jedes Ziel einmal, so schnell du kannst.** Stopp den Timer, sobald du alle fünf getroffen hast. Nimm beim nächsten Versuch dieselbe Waffe und dieselben Ziele.",
+        "gameObjective": "Wähl am Schießstand in **{{game}}** eine Waffe und fünf feste Ziele. **Triff jedes Ziel einmal, so schnell du kannst.** Stopp den Timer, sobald du alle fünf getroffen hast. Nimm beim nächsten Versuch dieselbe Waffe und dieselben Ziele."
       }
     },
     "customGameCompatibility": {
@@ -693,13 +693,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Familiar Puzzle",
-        "objective": "Open a **replayable puzzle** and choose a familiar level. Reset it, start the timer, and **solve it without hints**. Pause on the solution and replay this level to improve.",
-        "gameObjective": "In **{{game}}**, choose a familiar resettable puzzle. Reset it, start the timer, and **solve it without hints**. Keep that puzzle for later attempts."
+        "objective": "Pick a puzzle level you know in a **game that lets you reset puzzles**. Reset it, start the timer, and **solve it without hints**. Stop the timer when you solve it. Use the same puzzle if you try again.",
+        "gameObjective": "Pick a familiar puzzle level you can reset in **{{game}}**. Reset it, start the timer, and **solve it without hints**. Stop the timer when you solve it. Use the same puzzle if you try again."
       },
       "de": {
         "name": "Bekanntes Rätsel",
-        "objective": "Wähle in einem **Rätselspiel, in dem du Level erneut spielen kannst**, ein bekanntes Level. Setz es zurück, starte den Timer und **löse es ohne Hinweise**. Pausier die Zeit und spiel dasselbe Level erneut, wenn du schneller werden willst.",
-        "gameObjective": "Wähle in **{{game}}** ein bekanntes zurücksetzbares Rätsel. Setz es zurück, starte den Timer und **löse es ohne Hinweise**. Behalte dasselbe Rätsel für spätere Versuche."
+        "objective": "Nimm ein bekanntes Level aus einem **Spiel, in dem du Rätsel zurücksetzen kannst**. Setz es zurück, starte den Timer und **lös es ohne Hinweise**. Stopp den Timer, sobald du das Rätsel gelöst hast. Nimm beim nächsten Versuch dasselbe Rätsel.",
+        "gameObjective": "Nimm in **{{game}}** ein bekanntes Rätsel, das du zurücksetzen kannst. Setz es zurück, starte den Timer und **lös es ohne Hinweise**. Stopp den Timer, sobald du das Rätsel gelöst hast. Nimm beim nächsten Versuch dasselbe Rätsel."
       }
     },
     "customGameCompatibility": {
@@ -741,13 +741,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Boss Rematch",
-        "objective": "Open a game with **repeatable boss fights**. Choose one boss, difficulty, and loadout. **Defeat that boss**, then pause immediately. Keep the same conditions for repeats.",
-        "gameObjective": "Open **{{game}}**. Choose one boss, difficulty, and loadout. **Defeat that boss**, then pause immediately. Keep the same conditions for repeats."
+        "objective": "Open a game with **repeatable boss fights**. Choose one boss, difficulty, and loadout. **Defeat that boss**. Stop the timer as soon as the boss goes down. Keep the same conditions for repeats.",
+        "gameObjective": "Open **{{game}}**. Choose one boss, difficulty, and loadout. **Defeat that boss**. Stop the timer as soon as the boss goes down. Keep the same conditions for repeats."
       },
       "de": {
         "name": "Boss-Revanche",
-        "objective": "Starte ein Spiel mit **wiederholbaren Bosskämpfen**. Wähle Boss, Schwierigkeit und Ausrüstung. **Besiege den Boss** und pausiere sofort. Behalte die Bedingungen bei Wiederholungen bei.",
-        "gameObjective": "Starte **{{game}}**. Wähle Boss, Schwierigkeit und Ausrüstung. **Besiege den Boss** und pausiere sofort. Behalte die Bedingungen bei Wiederholungen bei."
+        "objective": "Such dir ein Spiel mit **wiederholbaren Bosskämpfen**. Leg Boss, Schwierigkeitsgrad und Ausrüstung fest. **Besieg den Boss** und stopp sofort den Timer. Lass beim nächsten Versuch alles so eingestellt.",
+        "gameObjective": "Leg in **{{game}}** einen Boss für den Rückkampf, den Schwierigkeitsgrad und deine Ausrüstung fest. **Besieg den Boss** und stopp sofort den Timer. Lass beim nächsten Versuch alles so eingestellt."
       }
     },
     "customGameCompatibility": {
@@ -789,13 +789,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Ten to Gather",
-        "objective": "Open a game with **gatherable resources**. Choose a resource and starting spot. **Gather ten fresh units**, then pause. Start repeats at the same spot without using stored resources.",
-        "gameObjective": "Open **{{game}}**. Choose a resource and starting spot. **Gather ten fresh units**, then pause. Start repeats at the same spot without using stored resources."
+        "objective": "Pick a game where you can **gather resources** and choose a resource and a starting spot. **Gather ten of that resource without using anything from storage**. Stop the timer when you’ve gathered all ten. Start at the same spot if you try again.",
+        "gameObjective": "Choose a resource and a starting spot in **{{game}}**. **Gather ten of that resource without using anything from storage**. Stop the timer when you’ve gathered all ten. Start at the same spot if you try again."
       },
       "de": {
         "name": "Zehn sammeln",
-        "objective": "Starte ein Spiel, in dem du **Rohstoffe sammeln kannst**. Leg Rohstoff und Startpunkt fest. **Sammle zehn Stück davon**, ohne Vorräte zu verwenden, und pausiere. Beginne weitere Läufe am selben Ort.",
-        "gameObjective": "Starte **{{game}}**. Leg Rohstoff und Startpunkt fest. **Sammle zehn Stück davon**, ohne Vorräte zu verwenden, und pausiere. Beginne weitere Läufe am selben Ort."
+        "objective": "Such dir ein Spiel, in dem du **Rohstoffe sammeln kannst**. Leg einen Rohstoff und einen Startpunkt fest. **Sammle zehn davon, ohne Vorräte anzutasten**, und stopp den Timer. Lauf beim nächsten Versuch am selben Ort los.",
+        "gameObjective": "Leg in **{{game}}** einen Rohstoff und einen Startpunkt fest. **Sammle zehn davon, ohne Vorräte anzutasten**, und stopp den Timer. Lauf beim nächsten Versuch am selben Ort los."
       }
     },
     "customGameCompatibility": {
@@ -843,13 +843,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Movement Course",
-        "objective": "Open a game with a **fixed movement course**. Start at its entrance and **reach the finish without skipping checkpoints**. Pause at the end and keep the same course for repeats.",
-        "gameObjective": "Open **{{game}}**. Start at its entrance and **reach the finish without skipping checkpoints**. Pause at the end and keep the same course for repeats."
+        "objective": "Open a game with a **fixed movement course**. Start at its entrance and **reach the finish without skipping checkpoints**. Stop the timer at the finish and keep the same course for repeats.",
+        "gameObjective": "Open **{{game}}**. Start at its entrance and **reach the finish without skipping checkpoints**. Stop the timer at the finish and keep the same course for repeats."
       },
       "de": {
         "name": "Bewegungsparcours",
-        "objective": "Starte ein Spiel mit einem **festen Bewegungsparcours**. Lauf am Eingang los und **erreiche das Ziel, ohne einen Checkpoint auszulassen**. Pausier dort und nutze denselben Parcours für weitere Läufe.",
-        "gameObjective": "Starte **{{game}}**. Lauf am Eingang los und **erreiche das Ziel, ohne einen Checkpoint auszulassen**. Pausier dort und nutze denselben Parcours für weitere Läufe."
+        "objective": "Starte ein Spiel mit einem **festen Bewegungsparcours**. Lauf am Eingang los und **erreiche das Ziel, ohne einen Checkpoint auszulassen**. Stopp dort den Timer und nutz denselben Parcours für weitere Läufe.",
+        "gameObjective": "Starte **{{game}}**. Lauf am Eingang los und **erreiche das Ziel, ohne einen Checkpoint auszulassen**. Stopp dort den Timer und nutz denselben Parcours für weitere Läufe."
       }
     },
     "customGameCompatibility": {
@@ -891,13 +891,13 @@ export const TimedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Room Clear",
-        "objective": "Open a game with **replayable combat rooms**. Pick one room and a fixed loadout. **Defeat every enemy in the room**, then pause. Keep the same room and loadout for repeats.",
-        "gameObjective": "Open **{{game}}**. Pick one room and a fixed loadout. **Defeat every enemy in the room**, then pause. Keep the same room and loadout for repeats."
+        "objective": "Open a game with **replayable combat rooms**. Pick one room and a fixed loadout. **Defeat every enemy in the room**. Stop the timer after the last enemy. Keep the same room and loadout for repeats.",
+        "gameObjective": "Open **{{game}}**. Pick one room and a fixed loadout. **Defeat every enemy in the room**. Stop the timer after the last enemy. Keep the same room and loadout for repeats."
       },
       "de": {
         "name": "Raum räumen",
-        "objective": "Starte ein Spiel mit **wiederholbaren Kampfräumen**. Wähle einen Raum und feste Ausrüstung. **Besiege alle Gegner im Raum** und pausiere. Behalte Raum und Ausrüstung bei Wiederholungen bei.",
-        "gameObjective": "Starte **{{game}}**. Wähle einen Raum und feste Ausrüstung. **Besiege alle Gegner im Raum** und pausiere. Behalte Raum und Ausrüstung bei Wiederholungen bei."
+        "objective": "Such dir ein Spiel, in dem du **denselben Kampfraum noch mal spielen** kannst. Wähl einen Raum und leg dein Loadout fest. **Besieg alle Gegner im Raum** und stopp den Timer. Nimm beim nächsten Versuch denselben Raum und dasselbe Loadout.",
+        "gameObjective": "Wähl in **{{game}}** einen Kampfraum, den du wiederholen kannst, und leg dein Loadout fest. **Besieg alle Gegner im Raum** und stopp den Timer. Nimm beim nächsten Versuch denselben Raum und dasselbe Loadout."
       }
     },
     "customGameCompatibility": {

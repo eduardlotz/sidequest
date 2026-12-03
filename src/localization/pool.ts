@@ -38,7 +38,7 @@ export const englishPool = {
   participation: "Participation",
   people: "People",
   description:
-    "Choose which quests can appear. Pick at least one choice in each group.",
+    "Choose which quests can appear. Changes apply immediately.",
   questSource: "Quest source",
   all: "All",
   curated: "Curated",
@@ -101,7 +101,7 @@ export const germanPool: {
   participation: "Teilnahme",
   people: "Mit wem",
   description:
-    "Wähle, welche Quests erscheinen dürfen. Wähle in jeder Gruppe mindestens eine Option.",
+    "Wähle, welche Quests erscheinen dürfen. Änderungen gelten sofort.",
   questSource: "Quest-Herkunft",
   all: "Alle",
   curated: "Kuratiert",

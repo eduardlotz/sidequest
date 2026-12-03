@@ -1,11 +1,9 @@
 import { SegmentedControl } from "../../../../shared/ui/SegmentedControl/SegmentedControl";
-import { SolidButton } from "../../../../shared/ui/SolidButton/SolidButton";
 import {
   CircleHalfIcon,
   CoffeeIcon,
   DevicesIcon,
   EarIcon,
-  GameControllerIcon,
   GlobeIcon,
   MoonIcon,
   SunIcon,
@@ -24,9 +22,8 @@ import {
 } from "../../../../localization/i18n";
 import type { ThemeChoice } from "../../../../lib/theme";
 import type { QuestStats, UserProfile } from "../../../../domain/quest/model";
-import { ChevronLeftIcon, CoinIcon } from "../../../../shared/ui/Icons/Icons";
-import { ResponsiveNestedDrawer } from "../../../../shared/ui/ResponsiveDrawer/ResponsiveDrawer";
-import { GameLibraryDrawer } from "../GameLibraryDrawer/GameLibraryDrawer";
+import { CoinIcon } from "../../../../shared/ui/Icons/Icons";
+import { LibraryCollectionEditor } from "../../../library/components/LibraryCollectionEditor/LibraryCollectionEditor";
 import { ProfilePanel } from "./ProfilePanel";
 
 const THEME_ICONS = {
@@ -139,25 +136,6 @@ export function ProfileDrawer({
         </div> */}
       </section>
       <section className={styles.profileSection}>
-        <div className={styles.profileNavigation}>
-          <ResponsiveNestedDrawer
-            trigger={
-              <SolidButton
-                size="medium"
-                variant="soft"
-                iconLeft={<GameControllerIcon weight="bold" />}
-                iconRight={<ChevronLeftIcon className={styles.forwardIcon} />}
-              >
-                {t("ui.library.drawerTitle")}
-              </SolidButton>
-            }
-          >
-            <GameLibraryDrawer />
-          </ResponsiveNestedDrawer>
-        </div>
-      </section>
-
-      <section className={styles.profileSection}>
         <dl className={styles.profileMetrics}>
           <ProfileMetric
             label={t("ui.profile.completedQuests")}
@@ -186,6 +164,13 @@ export function ProfileDrawer({
         </dl>
       </section>
 
+      <section
+        className={styles.profileLibrary}
+        aria-labelledby="profile-library-title"
+      >
+        <h3 id="profile-library-title">{t("ui.library.title")}</h3>
+        <LibraryCollectionEditor presentation="drawer" />
+      </section>
     </ProfilePanel>
   );
 }

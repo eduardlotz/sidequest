@@ -3,17 +3,36 @@
 }
 
 .deck {
+  --reel-angle: 74deg;
   position: relative;
   z-index: 4;
-  display: flex;
   width: 100%;
   height: var(--quest-deck-height);
   min-height: 0;
   padding-top: 0;
   align-self: center;
+}
+
+.hand {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
   align-items: flex-start;
   justify-content: center;
-  perspective: 1400px;
+}
+
+.hand[data-deal-phase="outgoing"] {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  --reel-start-angle: 0deg;
+  --reel-end-angle: calc(-1 * var(--reel-angle));
+}
+
+.hand[data-deal-phase="incoming"] {
+  --reel-start-angle: var(--reel-angle);
+  --reel-end-angle: 0deg;
 }
 
 .previewCardSlot {
@@ -170,6 +189,7 @@
 }
 
 :global([data-play-layout="compact"]) .deck {
+  --reel-angle: 64deg;
   touch-action: pan-y;
 }
 
@@ -251,12 +271,47 @@
   }
 }
 
-.previewCardSurface[data-deal-phase="outgoing"] {
-  animation: dealOut 300ms cubic-bezier(0.42, 0, 0.73, 0.36) var(--deal-delay) both;
+.hand:not([data-deal-phase="idle"]) .previewCardPresence {
+  --reel-radius: calc(var(--quest-card-height) * 0.31);
+  --reel-perspective: max(850px, calc(var(--quest-card-height) * 3));
+  backface-visibility: hidden;
+  animation-duration: var(--reel-duration);
+  animation-timing-function: cubic-bezier(0.5, 0, 0.24, 1), linear, cubic-bezier(0.42, 0, 0.3, 1);
+  animation-delay: var(--reel-delay);
+  animation-fill-mode: both;
 }
 
-.previewCardSurface[data-deal-phase="incoming"] {
-  animation: dealIn 480ms cubic-bezier(0.22, 0.86, 0.26, 1) var(--deal-delay) both;
+.hand[data-deal-phase="outgoing"] .previewCardPresence {
+  animation-name: rollReel, fadeReelOut, travelReelOut;
+}
+
+.hand[data-deal-phase="incoming"] .previewCardPresence {
+  animation-name: rollReel, fadeReelIn, travelReelIn;
+}
+
+/* Fade the compact hand as a unit so the stacked cards keep occluding each other. */
+:where(:global([data-play-layout="compact"])) .hand[data-deal-phase="outgoing"] {
+  animation: fadeReelOut var(--reel-duration) linear both;
+}
+
+:where(:global([data-play-layout="compact"])) .hand[data-deal-phase="incoming"] {
+  animation: fadeReelIn var(--reel-duration) linear both;
+}
+
+:where(:global([data-play-layout="compact"])) .hand[data-deal-phase="outgoing"] .previewCardPresence {
+  animation-name: rollReel, none, travelReelOut;
+}
+
+:where(:global([data-play-layout="compact"])) .hand[data-deal-phase="incoming"] .previewCardPresence {
+  animation-name: rollReel, none, travelReelIn;
+}
+
+.hand[data-deal-phase="outgoing"] .previewCardDisplay {
+  animation: straightenReel var(--reel-duration) ease-out var(--reel-delay) both;
+}
+
+.hand[data-deal-phase="incoming"] .previewCardDisplay {
+  animation: restoreReelFan var(--reel-duration) ease-out var(--reel-delay) both;
 }
 
 .dealShimmer {
@@ -270,18 +325,51 @@
     rgb(255 255 255 / 0.75) 51%, rgb(249 214 255 / 0.16) 58%, transparent 76%);
   mix-blend-mode: screen;
   opacity: 0;
-  animation: sweepDealShimmer 475ms cubic-bezier(0.27, 0.65, 0.36, 1) calc(var(--deal-delay) + 115ms) both;
+  animation: sweepDealShimmer 375ms cubic-bezier(0.27, 0.65, 0.36, 1) calc(var(--reel-delay) + 210ms) both;
 }
 
-@keyframes dealOut {
-  from { opacity: 1; translate: 0 0; scale: 1; rotate: none; }
-  to { opacity: 0; translate: 0 82px; scale: 0.93; rotate: var(--deal-tilt); filter: blur(5px); }
+@keyframes rollReel {
+  /* Move the pivot back, so the rotation also carries the card along the reel. */
+  from {
+    transform: perspective(var(--reel-perspective)) translateZ(calc(-1 * var(--reel-radius)))
+      rotateX(var(--reel-start-angle)) translateZ(var(--reel-radius));
+  }
+  76%, 100% {
+    transform: perspective(var(--reel-perspective)) translateZ(calc(-1 * var(--reel-radius)))
+      rotateX(var(--reel-end-angle)) translateZ(var(--reel-radius));
+  }
 }
 
-@keyframes dealIn {
-  0% { opacity: 0; translate: 0 -73px; scale: 0.93; rotate: var(--deal-tilt); filter: blur(4px); }
-  68% { opacity: 1; translate: 0 6px; scale: 1.015; rotate: none; filter: none; }
-  100% { opacity: 1; translate: 0 0; scale: 1; rotate: none; }
+@keyframes fadeReelOut {
+  0%, 22% { opacity: 1; }
+  64%, 100% { opacity: 0; }
+}
+
+@keyframes fadeReelIn {
+  0%, 15% { opacity: 0; }
+  57%, 100% { opacity: 1; }
+}
+
+@keyframes travelReelOut {
+  from { translate: 0 0; }
+  to { translate: 0 calc(var(--quest-card-height) * 0.32); }
+}
+
+@keyframes travelReelIn {
+  0% { translate: 0 calc(var(--quest-card-height) * -0.26); }
+  75% { translate: 0 clamp(6px, calc(var(--quest-card-height) * 0.024), 12px); }
+  90% { translate: 0 -3px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes straightenReel {
+  from { transform: rotate(var(--reel-fan-angle, 0deg)); }
+  45%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes restoreReelFan {
+  0%, 42% { transform: rotate(0deg); }
+  86%, 100% { transform: rotate(var(--reel-fan-angle, 0deg)); }
 }
 
 @keyframes sweepDealShimmer {
@@ -292,6 +380,9 @@
 }
 
 @media (--reduced-motion) {
-  .previewCardSurface[data-deal-phase],
+  .hand[data-deal-phase="outgoing"] { visibility: hidden; }
+  .hand[data-deal-phase],
+  .hand:not([data-deal-phase="idle"]) .previewCardPresence,
+  .hand:not([data-deal-phase="idle"]) .previewCardDisplay,
   .dealShimmer { animation: none; }
 }

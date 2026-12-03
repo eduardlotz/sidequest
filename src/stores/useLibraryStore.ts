@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { useStore } from "zustand";
+import { shallow } from "zustand/shallow";
 import {
   createJSONStorage,
   persist,
@@ -88,11 +89,19 @@ function createLibraryState(
     },
     updateCustomGame: (gameId, input) => {
       const normalized = sanitizeCustomGameInput(input);
-      if (
-        !normalized || !hasCustomGameActivities(normalized) ||
-        !get().customGames.some((game) => game.id === gameId)
-      ) {
+      const current = get().customGames.find((game) => game.id === gameId);
+      if (!current || !normalized || !hasCustomGameActivities(normalized)) {
         return false;
+      }
+      if (
+        current.name === normalized.name &&
+        current.iconId === normalized.iconId &&
+        current.colorId === normalized.colorId &&
+        shallow(new Set(current.capabilityIds), new Set(normalized.capabilityIds)) &&
+        shallow(current.genreIds, normalized.genreIds) &&
+        shallow(current.questOverrides, normalized.questOverrides)
+      ) {
+        return true;
       }
       set((state) => ({
         customGames: state.customGames.map((game) =>

@@ -30,8 +30,8 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       moodIds: ["progress", "curious"], tags: ["story", "outfit"], minutes: 15,
       setup: story("Paris"), followUps: ["paris-one-route"],
       objective: [
-        "In the Paris Mission Stories menu, follow the story involving fashion model Helmut Kruger. Stay in character from the public show to the private meeting. **Arrive at the appointment without breaking your cover.** Stop once the conversation starts.",
-        "Verfolg in den Missionsgeschichten für Paris die Geschichte um das Model Helmut Kruger. Bleib von der öffentlichen Show bis zum privaten Treffen in deiner Rolle. **Komm zum Termin, ohne deine Tarnung auffliegen zu lassen.** Sobald das Gespräch beginnt, ist Schluss.",
+        "In the Paris Mission Stories menu, follow the story about Helmut Kruger. Stay in character from the public show to the private meeting. **Get to the appointment without blowing your cover.** Stop once the conversation starts.",
+        "Wähl in Paris die Missionsgeschichte um das Model Helmut Kruger. Bleib von der Modenschau bis zum privaten Treffen in deiner Rolle. **Komm zum Termin, ohne dass deine Tarnung auffliegt.** Sobald das Gespräch beginnt, bist du fertig.",
       ],
     },
     {
@@ -52,7 +52,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       setup: story("Sapienza"), followUps: ["sapienza-villa", "sapienza-coin"],
       objective: [
         "Load World of Tomorrow with the default town start. **Walk down through Sapienza to the waterfront.** Look back at the rooftops before moving on.",
-        "Starte „Die Welt von morgen“ am Standardstartpunkt. **Geh durch Sapienza hinunter ans Wasser.** Schau von dort noch einmal auf die Dächer zurück.",
+        "Starte „Die Welt von morgen“ am Standardstartpunkt in der Stadt. **Geh durch Sapienza hinunter ans Wasser.** Schau von dort noch einmal auf die Dächer zurück.",
       ],
     },
     {
@@ -71,8 +71,8 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       moodIds: ["curious", "focused"], tags: ["stealth", "gadgets"], minutes: 5,
       setup: questSetup(["Sapienza and a coin available", "Sapienza und eine Münze verfügbar"], ["Coin in loadout", "Münze dabeihaben"]),
       objective: [
-        "Find a lone guard in Sapienza. **Toss a coin out of sight and see which route the guard takes to investigate.** That observation is the whole experiment.",
-        "Such in Sapienza eine einzelne Wache. **Wirf außer Sicht eine Münze und beobachte, welchen Weg die Wache zur Geräuschquelle nimmt.** Damit ist das Experiment erledigt.",
+        "Find a guard on their own in Sapienza. **Toss a coin without being seen and watch which way the guard goes to check the noise.**",
+        "Such in Sapienza eine Wache, die allein ist. **Wirf ungesehen eine Münze und schau, welchen Weg die Wache nimmt, um dem Geräusch nachzugehen.**",
       ],
     },
     {

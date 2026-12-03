@@ -21,8 +21,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Ehrlich verdient",
-        "objective": "Wenn du in **Kingdom Come: Deliverance (1)** das Rezept für Ringelblumentrank kennst, sammle Brennnesseln und Ringelblumen und brau den Trank selbst. Verkaufe die Tränke und **bezahle von den Einnahmen ein verfügbares Bett im Gasthaus**. Keine gekauften Kräuter oder gestohlenen Waren.",
-        "gameObjective": "Wenn du in **Kingdom Come: Deliverance (1)** das Rezept für Ringelblumentrank kennst, sammle Brennnesseln und Ringelblumen und brau den Trank selbst. Verkaufe die Tränke und **bezahle von den Einnahmen ein verfügbares Bett im Gasthaus**. Keine gekauften Kräuter oder gestohlenen Waren."
+        "objective": "Wenn du in **Kingdom Come: Deliverance (1)** das Rezept für Ringelblumentrank kennst, sammle Brennnesseln und Ringelblumen und brau den Trank selbst. Verkauf deine Tränke und **zahl mit dem Erlös für ein freies Bett im Gasthaus.** Verwende keine gekauften Kräuter oder gestohlenen Waren.",
+        "gameObjective": "Wenn du in **Kingdom Come: Deliverance (1)** das Rezept für Ringelblumentrank kennst, sammle Brennnesseln und Ringelblumen und brau den Trank selbst. Verkauf deine Tränke und **zahl mit dem Erlös für ein freies Bett im Gasthaus.** Verwende keine gekauften Kräuter oder gestohlenen Waren."
       }
     },
     "experience": {
@@ -166,13 +166,13 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
     "translations": {
       "en": {
         "name": "At the Dice Table",
-        "objective": "In Kingdom Come: Deliverance II, **settle into tavern dice** with a small stake you can spare. Play at the table’s pace and let the next errand wait.",
-        "gameObjective": "In Kingdom Come: Deliverance II, **settle into tavern dice** with a small stake you can spare. Play at the table’s pace and let the next errand wait."
+        "objective": "In **Kingdom Come: Deliverance II**, join a game of dice at a tavern with a small stake you can spare. Stay at the table as long as you like and leave the next errand for later.",
+        "gameObjective": "In **Kingdom Come: Deliverance II**, join a game of dice at a tavern with a small stake you can spare. Stay at the table as long as you like and leave the next errand for later."
       },
       "de": {
         "name": "Am Würfeltisch",
-        "objective": "Setz dich in Kingdom Come: Deliverance II mit einem kleinen übrigen Einsatz **zum Würfeln ins Wirtshaus**. Spiel im Tempo des Tisches und lass den nächsten Auftrag warten.",
-        "gameObjective": "Setz dich in Kingdom Come: Deliverance II mit einem kleinen übrigen Einsatz **zum Würfeln ins Wirtshaus**. Spiel im Tempo des Tisches und lass den nächsten Auftrag warten."
+        "objective": "Setz dich in **Kingdom Come: Deliverance II** zum Würfeln ins Wirtshaus und setz nur so viel, wie du gut entbehren kannst. Bleib sitzen, solange du Lust hast. Der nächste Auftrag kann warten.",
+        "gameObjective": "Setz dich in **Kingdom Come: Deliverance II** zum Würfeln ins Wirtshaus und setz nur so viel, wie du gut entbehren kannst. Bleib sitzen, solange du Lust hast. Der nächste Auftrag kann warten."
       }
     },
     "experience": {
@@ -262,8 +262,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Frisch oder getrocknet",
-        "objective": "Sammle in **Kingdom Come: Deliverance II** Kräuter für zwei Ringelblumentränke. Trockne eine Portion. **Brau beide Tränke mit denselben Schritten und vergleiche ihre Qualität** im Inventar. Du brauchst dafür Alchemietisch und Trockengestell.",
-        "gameObjective": "Sammle in **Kingdom Come: Deliverance II** Kräuter für zwei Ringelblumentränke. Trockne eine Portion. **Brau beide Tränke mit denselben Schritten und vergleiche ihre Qualität** im Inventar. Du brauchst dafür Alchemietisch und Trockengestell."
+        "objective": "Such dir in **Kingdom Come: Deliverance II** einen Alchemietisch und ein Trockengestell, die du benutzen kannst. Sammle Kräuter für zwei Ringelblumentränke und trockne die Hälfte. **Brau beide Tränke nach denselben Schritten und vergleich die Qualität im Inventar.**",
+        "gameObjective": "Such dir in **Kingdom Come: Deliverance II** einen Alchemietisch und ein Trockengestell, die du benutzen kannst. Sammle Kräuter für zwei Ringelblumentränke und trockne die Hälfte. **Brau beide Tränke nach denselben Schritten und vergleich die Qualität im Inventar.**"
       }
     },
     "experience": {
@@ -544,13 +544,13 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Hear the Armour",
-        "objective": "In **Kingdom Come: Deliverance**, check your noise value with your usual armour. Remove the loudest pieces and **walk the same short route in both outfits**, comparing sound and the displayed value.",
-        "gameObjective": "In **Kingdom Come: Deliverance**, check your noise value with your usual armour. Remove the loudest pieces and **walk the same short route in both outfits**, comparing sound and the displayed value."
+        "objective": "In **Kingdom Come: Deliverance**, check your noise value and walk a short route in your usual armour. Remove the loudest pieces and **walk the same route again**, comparing the sound and the displayed value.",
+        "gameObjective": "In **Kingdom Come: Deliverance**, check your noise value and walk a short route in your usual armour. Remove the loudest pieces and **walk the same route again**, comparing the sound and the displayed value."
       },
       "de": {
         "name": "Die Rüstung hören",
-        "objective": "Prüfe in **Kingdom Come: Deliverance** den Geräuschwert deiner normalen Rüstung. Leg die lautesten Teile ab und **geh dieselbe kurze Strecke in beiden Outfits**. Vergleiche Klang und angezeigten Wert.",
-        "gameObjective": "Prüfe in **Kingdom Come: Deliverance** den Geräuschwert deiner normalen Rüstung. Leg die lautesten Teile ab und **geh dieselbe kurze Strecke in beiden Outfits**. Vergleiche Klang und angezeigten Wert."
+        "objective": "Schau in **Kingdom Come: Deliverance** auf den Geräuschwert deiner üblichen Rüstung und geh damit eine kurze Strecke. Leg die lautesten Teile ab und **geh dieselbe Strecke noch mal**. Vergleich, was du hörst und welchen Wert das Spiel anzeigt.",
+        "gameObjective": "Schau in **Kingdom Come: Deliverance** auf den Geräuschwert deiner üblichen Rüstung und geh damit eine kurze Strecke. Leg die lautesten Teile ab und **geh dieselbe Strecke noch mal**. Vergleich, was du hörst und welchen Wert das Spiel anzeigt."
       }
     },
     "experience": {
@@ -647,8 +647,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Buchstaben in Uschitze",
-        "objective": "Bring in **Kingdom Come: Deliverance** das Geld für den Unterricht zum Schreiber in Uschitze, wenn Heinrich noch nicht lesen kann. **Schließ die Lesestunde ab, bis Lesen freigeschaltet ist**.",
-        "gameObjective": "Bring in **Kingdom Come: Deliverance** das Geld für den Unterricht zum Schreiber in Uschitze, wenn Heinrich noch nicht lesen kann. **Schließ die Lesestunde ab, bis Lesen freigeschaltet ist**."
+        "objective": "Wenn Heinrich in **Kingdom Come: Deliverance** noch nicht lesen kann, bring das Geld für den Unterricht zum Schreiber in Uschitze. **Mach die Lesestunde, bis Heinrich lesen kann.**",
+        "gameObjective": "Wenn Heinrich in **Kingdom Come: Deliverance** noch nicht lesen kann, bring das Geld für den Unterricht zum Schreiber in Uschitze. **Mach die Lesestunde, bis Heinrich lesen kann.**"
       }
     },
     "experience": {
@@ -831,13 +831,13 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Above the Market",
-        "objective": "Walk Rattay’s accessible walls and castle approaches in Kingdom Come: Deliverance. **Look down toward the market and find the town’s shape** without following a quest marker.",
-        "gameObjective": "Walk Rattay’s accessible walls and castle approaches in Kingdom Come: Deliverance. **Look down toward the market and find the town’s shape** without following a quest marker."
+        "objective": "In **Kingdom Come: Deliverance**, walk the parts of Rattay's walls and castle paths that are open to you. Look down at the market and see how the streets fit together from up there. Skip the quest markers.",
+        "gameObjective": "In **Kingdom Come: Deliverance**, walk the parts of Rattay's walls and castle paths that are open to you. Look down at the market and see how the streets fit together from up there. Skip the quest markers."
       },
       "de": {
         "name": "Über dem Markt",
-        "objective": "Geh in Kingdom Come: Deliverance über die zugänglichen Mauern und Burgwege von Rattay. Schau zum Markt hinunter und **erkunde die Form der Stadt ohne Questmarker**.",
-        "gameObjective": "Geh in Kingdom Come: Deliverance über die zugänglichen Mauern und Burgwege von Rattay. Schau zum Markt hinunter und **erkunde die Form der Stadt ohne Questmarker**."
+        "objective": "Geh in **Kingdom Come: Deliverance** über die offenen Abschnitte der Stadtmauer und die Wege zur Burg von Rattay. Schau zum Markt hinunter und sieh dir die Straßen von oben an. Lass Questmarker links liegen.",
+        "gameObjective": "Geh in **Kingdom Come: Deliverance** über die offenen Abschnitte der Stadtmauer und die Wege zur Burg von Rattay. Schau zum Markt hinunter und sieh dir die Straßen von oben an. Lass Questmarker links liegen."
       }
     },
     "experience": {
@@ -976,8 +976,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Zurück zur Jagd",
-        "objective": "Besuche in Kingdom Come: Deliverance nach der frühen Jagd mit Hans Capon **noch einmal den Waldweg von damals**. Reite in deinem Tempo und denk an den Beginn eurer Freundschaft.",
-        "gameObjective": "Besuche in Kingdom Come: Deliverance nach der frühen Jagd mit Hans Capon **noch einmal den Waldweg von damals**. Reite in deinem Tempo und denk an den Beginn eurer Freundschaft."
+        "objective": "Wenn du in **Kingdom Come: Deliverance** die erste Jagd mit Hans Capon hinter dir hast, reit noch mal auf dem Waldweg von damals. Lass dir Zeit und schau, an welche Stellen du dich noch erinnerst.",
+        "gameObjective": "Wenn du in **Kingdom Come: Deliverance** die erste Jagd mit Hans Capon hinter dir hast, reit noch mal auf dem Waldweg von damals. Lass dir Zeit und schau, an welche Stellen du dich noch erinnerst."
       }
     },
     "experience": {
@@ -1123,8 +1123,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Arbeit für Kunesch",
-        "objective": "Lade in **Kingdom Come: Deliverance** mit dem DLC From the Ashes, gebautem Holzfällerlager und noch verfügbarem Kunesch in Rattay **Kunesch zur Arbeit in Pribyslawitz ein und hör seine Zusage an**.",
-        "gameObjective": "Lade in **Kingdom Come: Deliverance** mit dem DLC From the Ashes, gebautem Holzfällerlager und noch verfügbarem Kunesch in Rattay **Kunesch zur Arbeit in Pribyslawitz ein und hör seine Zusage an**."
+        "objective": "Wenn du in **Kingdom Come: Deliverance** mit From the Ashes schon das Holzfällerlager gebaut hast und Kunesch noch in Rattay verfügbar ist, **biete ihm Arbeit in Pribyslawitz an und warte auf seine Zusage**.",
+        "gameObjective": "Wenn du in **Kingdom Come: Deliverance** mit From the Ashes schon das Holzfällerlager gebaut hast und Kunesch noch in Rattay verfügbar ist, **biete ihm Arbeit in Pribyslawitz an und warte auf seine Zusage**."
       }
     },
     "experience": {
@@ -1172,8 +1172,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Mutt bringt es zurück",
-        "objective": "Lass in **Kingdom Come: Deliverance** mit dem DLC A Woman’s Lot, Mutt als Begleiter und freigeschalteter Jagd **Mutt einen bereits gesichteten Hasen jagen und zurückbringen**. Beende nach drei Jagdbefehlen, falls keiner klappt.",
-        "gameObjective": "Lass in **Kingdom Come: Deliverance** mit dem DLC A Woman’s Lot, Mutt als Begleiter und freigeschalteter Jagd **Mutt einen bereits gesichteten Hasen jagen und zurückbringen**. Beende nach drei Jagdbefehlen, falls keiner klappt."
+        "objective": "Wenn du in **Kingdom Come: Deliverance** mit A Woman’s Lot schon Mutt als Begleiter hast und er jagen kann, such einen Hasen, den du in der Nähe gesehen hast. **Schick Mutt los und lass ihn den Hasen zurückbringen.** Hör nach drei Jagdbefehlen auf, falls es nicht klappt.",
+        "gameObjective": "Wenn du in **Kingdom Come: Deliverance** mit A Woman’s Lot schon Mutt als Begleiter hast und er jagen kann, such einen Hasen, den du in der Nähe gesehen hast. **Schick Mutt los und lass ihn den Hasen zurückbringen.** Hör nach drei Jagdbefehlen auf, falls es nicht klappt."
       }
     },
     "experience": {
@@ -1270,8 +1270,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Kleidung für Kuttenberg",
-        "objective": "Stell in **Kingdom Come: Deliverance II** mit verfügbaren Outfitplätzen einen Stadtlook aus eigenen Sachen zusammen. **Speichere ihn getrennt von der Rüstung und wechsle zwischen beiden Sets**.",
-        "gameObjective": "Stell in **Kingdom Come: Deliverance II** mit verfügbaren Outfitplätzen einen Stadtlook aus eigenen Sachen zusammen. **Speichere ihn getrennt von der Rüstung und wechsle zwischen beiden Sets**."
+        "objective": "Wenn du in **Kingdom Come: Deliverance II** Outfit-Slots hast, stell aus deiner Kleidung ein Outfit für die Stadt zusammen. **Speichere es in einem anderen Slot als deine Rüstung und wechsle zwischen den beiden.**",
+        "gameObjective": "Wenn du in **Kingdom Come: Deliverance II** Outfit-Slots hast, stell aus deiner Kleidung ein Outfit für die Stadt zusammen. **Speichere es in einem anderen Slot als deine Rüstung und wechsle zwischen den beiden.**"
       }
     },
     "experience": {
@@ -1368,8 +1368,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Spannen, zielen, schießen",
-        "objective": "Spiel in **Kingdom Come: Deliverance II** mit Armbrust, Bolzen und einem Wettbewerb mit Armbrust-Erlaubnis **ein Scheibenturnier zu Ende**. Achte auf das Nachladen zwischen den Schüssen. Der Platz ist egal.",
-        "gameObjective": "Spiel in **Kingdom Come: Deliverance II** mit Armbrust, Bolzen und einem Wettbewerb mit Armbrust-Erlaubnis **ein Scheibenturnier zu Ende**. Achte auf das Nachladen zwischen den Schüssen. Der Platz ist egal."
+        "objective": "Nimm in **Kingdom Come: Deliverance II** Armbrust und Bolzen zu einem Scheibenturnier mit, bei dem Armbrüste erlaubt sind. **Spiel das Turnier zu Ende** und achte darauf, wie du zwischen den Schüssen nachlädst. Dein Platz ist egal.",
+        "gameObjective": "Nimm in **Kingdom Come: Deliverance II** Armbrust und Bolzen zu einem Scheibenturnier mit, bei dem Armbrüste erlaubt sind. **Spiel das Turnier zu Ende** und achte darauf, wie du zwischen den Schüssen nachlädst. Dein Platz ist egal."
       }
     },
     "experience": {
@@ -1413,13 +1413,13 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Bird on the Pole",
-        "objective": "Enter an available popinjay contest in **Kingdom Come: Deliverance II**. **Hit the bird on the pole within your first three shots, then finish the contest.** Give yourself one scorecard, not endless retries.",
-        "gameObjective": "Enter an available popinjay contest in **Kingdom Come: Deliverance II**. **Hit the bird on the pole within your first three shots, then finish the contest.** Give yourself one scorecard, not endless retries."
+        "objective": "Enter a popinjay contest in **Kingdom Come: Deliverance II**. **Try to hit the bird on the pole with one of your first three shots.** Play to the end of the contest and stop after that one entry.",
+        "gameObjective": "Enter a popinjay contest in **Kingdom Come: Deliverance II**. **Try to hit the bird on the pole with one of your first three shots.** Play to the end of the contest and stop after that one entry."
       },
       "de": {
         "name": "Vogel auf dem Pfahl",
-        "objective": "Tritt in **Kingdom Come: Deliverance II** bei einem verfügbaren Vogelschießen an. **Triff den Vogel auf dem Pfahl mit einem deiner ersten drei Schüsse und beende den Wettbewerb.** Gib dir dafür nur eine Runde.",
-        "gameObjective": "Tritt in **Kingdom Come: Deliverance II** bei einem verfügbaren Vogelschießen an. **Triff den Vogel auf dem Pfahl mit einem deiner ersten drei Schüsse und beende den Wettbewerb.** Gib dir dafür nur eine Runde."
+        "objective": "Tritt in **Kingdom Come: Deliverance II** beim Vogelschießen an. **Versuch, den Vogel auf dem Pfahl mit einem deiner ersten drei Schüsse zu treffen.** Spiel den Wettbewerb zu Ende und hör nach dieser einen Teilnahme auf.",
+        "gameObjective": "Tritt in **Kingdom Come: Deliverance II** beim Vogelschießen an. **Versuch, den Vogel auf dem Pfahl mit einem deiner ersten drei Schüsse zu treffen.** Spiel den Wettbewerb zu Ende und hör nach dieser einen Teilnahme auf."
       }
     },
     "experience": {
@@ -1656,8 +1656,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Eisen fürs Pferd",
-        "objective": "Schmiede in **Kingdom Come: Deliverance II** mit erlernter Schmiedekunst, Hufeisenskizze, Material und eigenem Pferd **Hufeisen und rüste dein Pferd damit aus**.",
-        "gameObjective": "Schmiede in **Kingdom Come: Deliverance II** mit erlernter Schmiedekunst, Hufeisenskizze, Material und eigenem Pferd **Hufeisen und rüste dein Pferd damit aus**."
+        "objective": "Wenn du in **Kingdom Come: Deliverance II** schon schmieden kannst, nimm die Hufeisenskizze und das Material dafür. **Schmiede die Hufeisen und bring sie an deinem Pferd an.**",
+        "gameObjective": "Wenn du in **Kingdom Come: Deliverance II** schon schmieden kannst, nimm die Hufeisenskizze und das Material dafür. **Schmiede die Hufeisen und bring sie an deinem Pferd an.**"
       }
     },
     "experience": {
@@ -1705,8 +1705,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Wäsche am Bach",
-        "objective": "**Wasch in Kingdom Come: Deliverance II deine schmutzige Kleidung mit Seife an einer nahen Waschstelle am Wasser**.",
-        "gameObjective": "**Wasch in Kingdom Come: Deliverance II deine schmutzige Kleidung mit Seife an einer nahen Waschstelle am Wasser**."
+        "objective": "Nimm in **Kingdom Come: Deliverance II** deine dreckige Kleidung und etwas Seife mit zu einer Waschstelle in der Nähe. **Wasch die Sachen dort am Wasser.**",
+        "gameObjective": "Nimm in **Kingdom Come: Deliverance II** deine dreckige Kleidung und etwas Seife mit zu einer Waschstelle in der Nähe. **Wasch die Sachen dort am Wasser.**"
       }
     },
     "experience": {
@@ -1754,8 +1754,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Die Antwort des Streitkolbens",
-        "objective": "Tritt in **Kingdom Come: Deliverance II** mit nutzbarem Streitkolben zu einem verfügbaren erlaubten Übungskampf gegen einen gerüsteten Gegner an. **Triff mit dem Streitkolben und beende den Kampf**. Vergleiche es mit deiner üblichen Schwerttechnik.",
-        "gameObjective": "Tritt in **Kingdom Come: Deliverance II** mit nutzbarem Streitkolben zu einem verfügbaren erlaubten Übungskampf gegen einen gerüsteten Gegner an. **Triff mit dem Streitkolben und beende den Kampf**. Vergleiche es mit deiner üblichen Schwerttechnik."
+        "objective": "Nimm in **Kingdom Come: Deliverance II** einen Streitkolben, den du führen kannst, und such einen erlaubten Übungskampf gegen jemanden in Rüstung. **Triff mit dem Streitkolben und spiel den Kampf zu Ende.** Vergleich, wie du mit deinem Schwert vorgehen würdest.",
+        "gameObjective": "Nimm in **Kingdom Come: Deliverance II** einen Streitkolben, den du führen kannst, und such einen erlaubten Übungskampf gegen jemanden in Rüstung. **Triff mit dem Streitkolben und spiel den Kampf zu Ende.** Vergleich, wie du mit deinem Schwert vorgehen würdest."
       }
     },
     "experience": {
@@ -1896,13 +1896,13 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Pebbles Again",
-        "objective": "If you have recovered Pebbles in Kingdom Come: Deliverance II, leave Semine together for **an unhurried ride through the Trosky countryside**. Revisit your old horse without shopping for a faster replacement.",
-        "gameObjective": "If you have recovered Pebbles in Kingdom Come: Deliverance II, leave Semine together for **an unhurried ride through the Trosky countryside**. Revisit your old horse without shopping for a faster replacement."
+        "objective": "If you've got Pebbles back in **Kingdom Come: Deliverance II**, ride out from Semine and take your time around Trosky. Leave shopping for a faster horse for another day.",
+        "gameObjective": "If you've got Pebbles back in **Kingdom Come: Deliverance II**, ride out from Semine and take your time around Trosky. Leave shopping for a faster horse for another day."
       },
       "de": {
         "name": "Wieder mit Pebbles",
-        "objective": "Reite in Kingdom Come: Deliverance II mit zurückgeholtem Pebbles von Semine aus **gemütlich durchs Trosky-Umland**. Verbring wieder Zeit mit deinem alten Pferd, ohne nach einem schnelleren Ersatz zu suchen.",
-        "gameObjective": "Reite in Kingdom Come: Deliverance II mit zurückgeholtem Pebbles von Semine aus **gemütlich durchs Trosky-Umland**. Verbring wieder Zeit mit deinem alten Pferd, ohne nach einem schnelleren Ersatz zu suchen."
+        "objective": "Wenn du Pebbles in **Kingdom Come: Deliverance II** zurückhast, reit von Semine aus gemütlich durch die Gegend um Trosky. Ein schnelleres Pferd kannst du dir ein anderes Mal anschauen.",
+        "gameObjective": "Wenn du Pebbles in **Kingdom Come: Deliverance II** zurückhast, reit von Semine aus gemütlich durch die Gegend um Trosky. Ein schnelleres Pferd kannst du dir ein anderes Mal anschauen."
       }
     },
     "experience": {
@@ -1950,8 +1950,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Kuttenberg bei Nacht",
-        "objective": "Trag in Kingdom Come: Deliverance II bei freigeschaltetem Kuttenberg nachts eine brennende Fackel durch die Straßen. **Folge den Lichtinseln** zwischen Markt, Häusern und Mauern.",
-        "gameObjective": "Trag in Kingdom Come: Deliverance II bei freigeschaltetem Kuttenberg nachts eine brennende Fackel durch die Straßen. **Folge den Lichtinseln** zwischen Markt, Häusern und Mauern."
+        "objective": "Sobald du in **Kingdom Come: Deliverance II** nach Kuttenberg kommst, geh dort nachts mit brennender Fackel los. Bummel zwischen Markt, Häusern und Mauern von einem beleuchteten Fleck zum nächsten.",
+        "gameObjective": "Sobald du in **Kingdom Come: Deliverance II** nach Kuttenberg kommst, geh dort nachts mit brennender Fackel los. Bummel zwischen Markt, Häusern und Mauern von einem beleuchteten Fleck zum nächsten."
       }
     },
     "experience": {
@@ -2048,8 +2048,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Etwas drauflegen",
-        "objective": "Kauf in **Kingdom Come: Deliverance II** bei einem Händler einen günstigen Gegenstand über Feilschen. **Biete mehr als den Listenpreis und schließ den Handel ab**. Schau auf die Rückmeldung zum Ruf.",
-        "gameObjective": "Kauf in **Kingdom Come: Deliverance II** bei einem Händler einen günstigen Gegenstand über Feilschen. **Biete mehr als den Listenpreis und schließ den Handel ab**. Schau auf die Rückmeldung zum Ruf."
+        "objective": "Such in **Kingdom Come: Deliverance II** bei einem Händler einen günstigen Gegenstand aus und fang an zu feilschen. **Biete mehr als den geforderten Preis und schließ den Kauf ab.** Schau, was mit deinem Ruf passiert.",
+        "gameObjective": "Such in **Kingdom Come: Deliverance II** bei einem Händler einen günstigen Gegenstand aus und fang an zu feilschen. **Biete mehr als den geforderten Preis und schließ den Kauf ab.** Schau, was mit deinem Ruf passiert."
       }
     },
     "experience": {
@@ -2134,13 +2134,13 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your Corner of Town",
-        "objective": "With Legacy of the Forge DLC and property customization unlocked in **Kingdom Come: Deliverance II**, choose a room option you can already afford. **Apply one new furnishing or wall finish and view it in the room**.",
-        "gameObjective": "With Legacy of the Forge DLC and property customization unlocked in **Kingdom Come: Deliverance II**, choose a room option you can already afford. **Apply one new furnishing or wall finish and view it in the room**."
+        "objective": "With Legacy of the Forge and property customization unlocked in **Kingdom Come: Deliverance II**, pick one furnishing or wall finish you can afford. **Apply it and look at it in the room.**",
+        "gameObjective": "With Legacy of the Forge and property customization unlocked in **Kingdom Come: Deliverance II**, pick one furnishing or wall finish you can afford. **Apply it and look at it in the room.**"
       },
       "de": {
         "name": "Deine Ecke in Kuttenberg",
-        "objective": "Wähle in **Kingdom Come: Deliverance II** mit dem DLC Legacy of the Forge und freigeschalteter Hauseinrichtung eine bezahlbare Raumoption. **Wende eine neue Einrichtung oder Wandgestaltung an und schau sie dir im Raum an**.",
-        "gameObjective": "Wähle in **Kingdom Come: Deliverance II** mit dem DLC Legacy of the Forge und freigeschalteter Hauseinrichtung eine bezahlbare Raumoption. **Wende eine neue Einrichtung oder Wandgestaltung an und schau sie dir im Raum an**."
+        "objective": "Wenn du **Legacy of the Forge** hast und die Hauseinrichtung in **Kingdom Come: Deliverance II** frei ist, such dir ein Möbelstück oder eine Wandgestaltung aus, die du dir leisten kannst. **Übernimm die Änderung und schau sie dir im Zimmer an.**",
+        "gameObjective": "Wenn du **Legacy of the Forge** hast und die Hauseinrichtung in **Kingdom Come: Deliverance II** frei ist, such dir ein Möbelstück oder eine Wandgestaltung aus, die du dir leisten kannst. **Übernimm die Änderung und schau sie dir im Zimmer an.**"
       }
     },
     "experience": {
@@ -2384,8 +2384,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       },
       "de": {
         "name": "Ein Abend mit Würfeln",
-        "objective": "Setz dich zu einer Partie Farkle und **spiel einen ganzen Einsatz ohne Neuladen nach schlechtem Wurf**.",
-        "gameObjective": "Setz dich zu einer Partie Farkle und **spiel einen ganzen Einsatz ohne Neuladen nach schlechtem Wurf**."
+        "objective": "Setz dich zum Würfeln und **spiel eine ganze Partie um deinen Einsatz zu Ende**. Lade nach einem schlechten Wurf nicht neu.",
+        "gameObjective": "Setz dich zum Würfeln und **spiel eine ganze Partie um deinen Einsatz zu Ende**. Lade nach einem schlechten Wurf nicht neu."
       }
     },
     "experience": {

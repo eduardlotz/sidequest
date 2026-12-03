@@ -231,8 +231,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Frisch gefangen",
-        "objective": "Nimm in **No Man’s Sky** Angelausrüstung und Nährstoffprozessor mit zur Küste. Fange einen Fisch, den du im Prozessor verarbeiten kannst, und **koche und iss eine Portion aus diesem Fang**.",
-        "gameObjective": "Nimm in **No Man’s Sky** Angelausrüstung und Nährstoffprozessor mit zur Küste. Fange einen Fisch, den du im Prozessor verarbeiten kannst, und **koche und iss eine Portion aus diesem Fang**."
+        "objective": "Nimm in **No Man’s Sky** deine Angelausrüstung und den Nährstoffprozessor mit an die Küste. Fang einen Fisch, den der Prozessor verarbeiten kann. **Koch eine Portion aus deinem Fang und iss sie.**",
+        "gameObjective": "Nimm in **No Man’s Sky** deine Angelausrüstung und den Nährstoffprozessor mit an die Küste. Fang einen Fisch, den der Prozessor verarbeiten kann. **Koch eine Portion aus deinem Fang und iss sie.**"
       }
     },
     "experience": {
@@ -280,8 +280,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Bodenteam",
-        "objective": "Markiere in **No Man’s Sky** ein vergrabenes Technologiemodul in der Nähe deines Schiffs. Fahr mit deinem Exofahrzeug hin, grab die Daten aus und **kehr mit demselben Fahrzeug zum Schiff zurück**. Ruf unterwegs kein anderes Fahrzeug.",
-        "gameObjective": "Markiere in **No Man’s Sky** ein vergrabenes Technologiemodul in der Nähe deines Schiffs. Fahr mit deinem Exofahrzeug hin, grab die Daten aus und **kehr mit demselben Fahrzeug zum Schiff zurück**. Ruf unterwegs kein anderes Fahrzeug."
+        "objective": "Halte in **No Man’s Sky** dein Exofahrzeug bereit und markier mit dem Visier ein vergrabenes Technologiemodul in der Nähe. Fahr hin, grab die Daten aus und **kehr mit demselben Exofahrzeug zum Schiff zurück**. Ruf unterwegs weder das Schiff noch das Exofahrzeug.",
+        "gameObjective": "Halte in **No Man’s Sky** dein Exofahrzeug bereit und markier mit dem Visier ein vergrabenes Technologiemodul in der Nähe. Fahr hin, grab die Daten aus und **kehr mit demselben Exofahrzeug zum Schiff zurück**. Ruf unterwegs weder das Schiff noch das Exofahrzeug."
       }
     },
     "experience": {
@@ -373,13 +373,13 @@ export const GamesNoMansSkyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your First Extractor",
-        "objective": "In **No Man’s Sky**, with a Survey Device, Mineral Extractor and Supply Depot blueprints ready, find a mineral hotspot near your base. **Power an extractor, connect a depot and collect its first stored minerals**. Have the building materials ready.",
-        "gameObjective": "In **No Man’s Sky**, with a Survey Device, Mineral Extractor and Supply Depot blueprints ready, find a mineral hotspot near your base. **Power an extractor, connect a depot and collect its first stored minerals**. Have the building materials ready."
+        "objective": "Have a Survey Device, the Mineral Extractor and Supply Depot blueprints, and the building materials ready in **No Man’s Sky**. Find a mineral hotspot near your base. **Power an extractor, connect the depot, and collect the first minerals it stores.**",
+        "gameObjective": "Have a Survey Device, the Mineral Extractor and Supply Depot blueprints, and the building materials ready in **No Man’s Sky**. Find a mineral hotspot near your base. **Power an extractor, connect the depot, and collect the first minerals it stores.**"
       },
       "de": {
         "name": "Dein erster Extraktor",
-        "objective": "**No Man’s Sky**: Such mit vorhandenem Analysegerät und Bauplänen für Mineralextraktor und Vorratsdepot einen Mineral-Hotspot nahe deiner Basis. **Versorge den Extraktor mit Strom, verbinde das Depot und hol die ersten gespeicherten Mineralien ab**. Halte Baumaterial bereit.",
-        "gameObjective": "**No Man’s Sky**: Such mit vorhandenem Analysegerät und Bauplänen für Mineralextraktor und Vorratsdepot einen Mineral-Hotspot nahe deiner Basis. **Versorge den Extraktor mit Strom, verbinde das Depot und hol die ersten gespeicherten Mineralien ab**. Halte Baumaterial bereit."
+        "objective": "Leg in **No Man’s Sky** das Analysegerät, die Baupläne für Mineralextraktor und Vorratsdepot und das Baumaterial bereit. Such einen Mineral-Hotspot nahe deiner Basis. **Schließ den Extraktor an den Strom an, verbinde das Depot damit und hol die erste Ladung Mineralien ab.**",
+        "gameObjective": "Leg in **No Man’s Sky** das Analysegerät, die Baupläne für Mineralextraktor und Vorratsdepot und das Baumaterial bereit. Such einen Mineral-Hotspot nahe deiner Basis. **Schließ den Extraktor an den Strom an, verbinde das Depot damit und hol die erste Ladung Mineralien ab.**"
       }
     },
     "experience": {
@@ -434,8 +434,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Quer durch die Basis",
-        "objective": "Verbinde in **No Man’s Sky** zwei mit Strom versorgte Nahbereichsteleporter deiner Basis mit einem Teleportkabel. **Reise in beide Richtungen**, um deine neue Abkürzung auszuprobieren. Bauteile und Materialien sollten bereitliegen.",
-        "gameObjective": "Verbinde in **No Man’s Sky** zwei mit Strom versorgte Nahbereichsteleporter deiner Basis mit einem Teleportkabel. **Reise in beide Richtungen**, um deine neue Abkürzung auszuprobieren. Bauteile und Materialien sollten bereitliegen."
+        "objective": "Leg in **No Man’s Sky** die Teile und Materialien bereit. Verbinde zwei Nahbereichsteleporter mit Strom in deiner Basis über ein Teleportkabel. **Nimm deine neue Abkürzung einmal hin und einmal zurück.**",
+        "gameObjective": "Leg in **No Man’s Sky** die Teile und Materialien bereit. Verbinde zwei Nahbereichsteleporter mit Strom in deiner Basis über ein Teleportkabel. **Nimm deine neue Abkürzung einmal hin und einmal zurück.**"
       }
     },
     "experience": {
@@ -652,8 +652,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Unter der Küste",
-        "objective": "Erkunde in **No Man’s Sky** mit deinem aufgetankten Nautilon eine Küste unter Wasser. **Folge dem Meeresboden zwischen Felsen, Pflanzen und Höhlen** und schau, wohin er dich führt.",
-        "gameObjective": "Erkunde in **No Man’s Sky** mit deinem aufgetankten Nautilon eine Küste unter Wasser. **Folge dem Meeresboden zwischen Felsen, Pflanzen und Höhlen** und schau, wohin er dich führt."
+        "objective": "Tauch in **No Man’s Sky** mit deinem aufgetankten Nautilon vor einer Küste ab. Fahr am Meeresboden zwischen Felsen, Pflanzen und Höhlen entlang und schau, wo du rauskommst.",
+        "gameObjective": "Tauch in **No Man’s Sky** mit deinem aufgetankten Nautilon vor einer Küste ab. Fahr am Meeresboden zwischen Felsen, Pflanzen und Höhlen entlang und schau, wo du rauskommst."
       }
     },
     "experience": {
@@ -764,8 +764,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Unter Glas",
-        "objective": "**No Man’s Sky**: **Pflanze in einer betriebenen Biokuppel zwei verschiedene Pflanzen und halte den Sammelschalter erreichbar**. Halte Pflanzenbaupläne und Material bereit. Die Pflanzen dürfen später wachsen.",
-        "gameObjective": "**No Man’s Sky**: **Pflanze in einer betriebenen Biokuppel zwei verschiedene Pflanzen und halte den Sammelschalter erreichbar**. Halte Pflanzenbaupläne und Material bereit. Die Pflanzen dürfen später wachsen."
+        "objective": "Halte in **No Man’s Sky** eine Biokuppel mit Strom, die Pflanzenbaupläne und das Material bereit. **Pflanz zwei verschiedene Nutzpflanzen in der Kuppel** und lass den Weg zum Sammelschalter frei. Lass die Pflanzen danach wachsen.",
+        "gameObjective": "Halte in **No Man’s Sky** eine Biokuppel mit Strom, die Pflanzenbaupläne und das Material bereit. **Pflanz zwei verschiedene Nutzpflanzen in der Kuppel** und lass den Weg zum Sammelschalter frei. Lass die Pflanzen danach wachsen."
       }
     },
     "experience": {
@@ -808,13 +808,13 @@ export const GamesNoMansSkyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Feeding Station",
-        "objective": "In **No Man’s Sky**, with Automated Feeder and Livestock Unit blueprints ready, build and power both near suitable land animals. Add Creature Pellets and **collect one product gathered by the Livestock Unit**.",
-        "gameObjective": "In **No Man’s Sky**, with Automated Feeder and Livestock Unit blueprints ready, build and power both near suitable land animals. Add Creature Pellets and **collect one product gathered by the Livestock Unit**."
+        "objective": "In **No Man’s Sky**, use your Automated Feeder and Livestock Unit blueprints to build both near land animals they work with. Power both machines, add Creature Pellets to the feeder and **pick up one product from the Livestock Unit**.",
+        "gameObjective": "In **No Man’s Sky**, use your Automated Feeder and Livestock Unit blueprints to build both near land animals they work with. Power both machines, add Creature Pellets to the feeder and **pick up one product from the Livestock Unit**."
       },
       "de": {
         "name": "Eine Futterstelle",
-        "objective": "**No Man’s Sky**: Bau mit vorhandenen Bauplänen eine Futtermaschine und eine Nutztierstation bei geeigneten Landtieren und versorge beide mit Strom. Fülle Kreaturenpellets ein und **hol ein gesammeltes Tierprodukt aus der Station**.",
-        "gameObjective": "**No Man’s Sky**: Bau mit vorhandenen Bauplänen eine Futtermaschine und eine Nutztierstation bei geeigneten Landtieren und versorge beide mit Strom. Fülle Kreaturenpellets ein und **hol ein gesammeltes Tierprodukt aus der Station**."
+        "objective": "Bau in **No Man’s Sky** mit deinen Bauplänen eine Futtermaschine und eine Nutztierstation in der Nähe geeigneter Landtiere. Schließ beide an den Strom an, füll Kreaturenpellets in die Futtermaschine und **hol ein Tierprodukt aus der Nutztierstation**.",
+        "gameObjective": "Bau in **No Man’s Sky** mit deinen Bauplänen eine Futtermaschine und eine Nutztierstation in der Nähe geeigneter Landtiere. Schließ beide an den Strom an, füll Kreaturenpellets in die Futtermaschine und **hol ein Tierprodukt aus der Nutztierstation**."
       }
     },
     "experience": {
@@ -862,8 +862,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Ware mit Ziel",
-        "objective": "**No Man’s Sky**: Kauf mit Wirtschaftsscanner, genug Treibstoff und Units eine Handelsware und lies, welche Wirtschaft sie braucht. **Reise in ein nahes System dieser Wirtschaft und verkaufe sie am Handelsterminal**. Gewinn ist optional.",
-        "gameObjective": "**No Man’s Sky**: Kauf mit Wirtschaftsscanner, genug Treibstoff und Units eine Handelsware und lies, welche Wirtschaft sie braucht. **Reise in ein nahes System dieser Wirtschaft und verkaufe sie am Handelsterminal**. Gewinn ist optional."
+        "objective": "Halte in **No Man’s Sky** deinen Wirtschaftsscanner, genug Treibstoff und Units bereit. Kauf eine Handelsware und schau nach, in was für einem Wirtschaftssystem sie gefragt ist. **Flieg in ein passendes System in der Nähe und verkauf die Ware am Handelsterminal.** Du musst keinen Gewinn machen.",
+        "gameObjective": "Halte in **No Man’s Sky** deinen Wirtschaftsscanner, genug Treibstoff und Units bereit. Kauf eine Handelsware und schau nach, in was für einem Wirtschaftssystem sie gefragt ist. **Flieg in ein passendes System in der Nähe und verkauf die Ware am Handelsterminal.** Du musst keinen Gewinn machen."
       }
     },
     "experience": {
@@ -911,8 +911,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Den harmonischen Code lesen",
-        "objective": "**No Man’s Sky**: Such auf einem dissonanten Planeten mit einem vorhandenen Echo-Ortungsgerät ein harmonisches Lager. **Löse die Rechenhinweise am Terminal und hebe die Sperre auf**.",
-        "gameObjective": "**No Man’s Sky**: Such auf einem dissonanten Planeten mit einem vorhandenen Echo-Ortungsgerät ein harmonisches Lager. **Löse die Rechenhinweise am Terminal und hebe die Sperre auf**."
+        "objective": "Such in **No Man’s Sky** mit einem Echo-Ortungsgerät auf einem dissonanten Planeten nach einem harmonischen Lager. **Lös die Rechenaufgaben am Terminal und heb die Sperre auf.**",
+        "gameObjective": "Such in **No Man’s Sky** mit einem Echo-Ortungsgerät auf einem dissonanten Planeten nach einem harmonischen Lager. **Lös die Rechenaufgaben am Terminal und heb die Sperre auf.**"
       }
     },
     "experience": {
@@ -1074,8 +1074,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Draußen am Frachter",
-        "objective": "**No Man’s Sky**: **Bau auf deinem Frachter einen kurzen Außensteg mit sicherer Aussichtsplattform und geh hinaus**. Halte die freigeschalteten Außenbauteile und Materialien bereit.",
-        "gameObjective": "**No Man’s Sky**: **Bau auf deinem Frachter einen kurzen Außensteg mit sicherer Aussichtsplattform und geh hinaus**. Halte die freigeschalteten Außenbauteile und Materialien bereit."
+        "objective": "Leg in **No Man’s Sky** die freigeschalteten Außenbauteile und das Material für deinen Frachter bereit. **Bau einen kurzen Außensteg mit sicherer Aussichtsplattform und geh bis auf die Plattform.**",
+        "gameObjective": "Leg in **No Man’s Sky** die freigeschalteten Außenbauteile und das Material für deinen Frachter bereit. **Bau einen kurzen Außensteg mit sicherer Aussichtsplattform und geh bis auf die Plattform.**"
       }
     },
     "experience": {
@@ -1516,8 +1516,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Ein Weg zurück",
-        "objective": "Baue an einer Basis, zu der du zurückkehren willst, **einen betriebenen Teleporter und reise einmal damit zurück**.",
-        "gameObjective": "Baue an einer Basis, zu der du zurückkehren willst, **einen betriebenen Teleporter und reise einmal damit zurück**."
+        "objective": "Stell an einer Basis, zu der du zurückwillst, einen Teleporter auf und schließ ihn an den Strom an. **Kehr einmal über den Teleporter zur Basis zurück.**",
+        "gameObjective": "Stell an einer Basis, zu der du zurückwillst, einen Teleporter auf und schließ ihn an den Strom an. **Kehr einmal über den Teleporter zur Basis zurück.**"
       }
     },
     "experience": {
@@ -1573,8 +1573,8 @@ export const GamesNoMansSkyQuests = defineQuests([
       },
       "de": {
         "name": "Ein Raum im Geisterfrachter",
-        "objective": "Betritt in **No Man’s Sky** mit einem Notfunksignal-Empfänger einen verlassenen Frachter und **versuche, einen Raum ohne Nachladen des Gefahrenschutzes zu räumen**. Eine Expedition reicht.",
-        "gameObjective": "Betritt in **No Man’s Sky** mit einem Notfunksignal-Empfänger einen verlassenen Frachter und **versuche, einen Raum ohne Nachladen des Gefahrenschutzes zu räumen**. Eine Expedition reicht."
+        "objective": "Betritt in **No Man’s Sky** mit einem Notfunksignal-Empfänger einen verlassenen Frachter. **Versuch, einen Raum zu räumen, ohne deinen Gefahrenschutz aufzuladen.** Hör nach dieser einen Expedition auf.",
+        "gameObjective": "Betritt in **No Man’s Sky** mit einem Notfunksignal-Empfänger einen verlassenen Frachter. **Versuch, einen Raum zu räumen, ohne deinen Gefahrenschutz aufzuladen.** Hör nach dieser einen Expedition auf."
       }
     },
     "experience": {

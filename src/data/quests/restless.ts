@@ -17,7 +17,7 @@ export const RestlessQuests = defineQuests([
       "de": {
         "name": "In Bewegung",
         "objective": "Starte ein Spiel, in dem du **frei rennen, schwingen oder einen Greifhaken nutzen kannst**. **Komm mit diesen Bewegungen von einem Punkt zum nächsten**. Missionsmarkierungen können warten.",
-        "gameObjective": "**Verkette in {{game}} mit freiem Rennen, Schwingen oder Greifhaken die Bewegungen, die dich weiterbringen**. Missionsmarker können warten."
+        "gameObjective": "Häng in **{{game}}** die Bewegungen aneinander, mit denen du gut vorankommst. **Bleib in Bewegung**, ob du frei läufst, schwingst oder den Greifhaken benutzt. Missionsmarker können warten."
       }
     },
     "experience": {
@@ -63,7 +63,7 @@ export const RestlessQuests = defineQuests([
       "de": {
         "name": "Vollgas",
         "objective": "Starte **ein Arcade-Rennspiel mit kurzen schnellen Rennen**. Nimm deinen gewohnten Wagen und **fahr direkt auf die Strecke**. Das Tuningmenü bleibt heute zu.",
-        "gameObjective": "Nimm in **{{game}}** mit kurzen Arcade-Rennen deinen üblichen Wagen und **fahr direkt auf die Strecke**. Verbring die Session mit Rennen statt Tuning."
+        "gameObjective": "Nimm in **{{game}}** deinen üblichen Wagen für ein kurzes Arcade-Rennen und **fahr direkt auf die Strecke**. Das Tuningmenü bleibt heute zu."
       }
     },
     "experience": {
@@ -142,8 +142,8 @@ export const RestlessQuests = defineQuests([
       },
       "de": {
         "name": "Fünfer-Line",
-        "objective": "Starte **ein Skatespiel mit Trickkombos**. **Lande fünf verschiedene Tricks in einer Line ohne Sturz** auf einem vertrauten Abschnitt. Nach Erfolg oder drei Versuchen ist Schluss.",
-        "gameObjective": "**Lande in {{game}} auf einem vertrauten Skateabschnitt fünf verschiedene Tricks in einer Line ohne Sturz** oder beende drei Versuche."
+        "objective": "Such dir ein **Skatespiel mit Trickkombos** und einen Abschnitt, den du kennst. **Lande fünf verschiedene Tricks in einer Line, ohne zu stürzen.** Hör nach der ersten sauberen Line oder nach drei Versuchen auf.",
+        "gameObjective": "Such dir in **{{game}}** einen Abschnitt aus, den du kennst. **Lande fünf verschiedene Tricks in einer Line, ohne zu stürzen.** Hör nach der ersten sauberen Line oder nach drei Versuchen auf."
       }
     },
     "experience": {
@@ -240,8 +240,8 @@ export const RestlessQuests = defineQuests([
       },
       "de": {
         "name": "Direkt rein",
-        "objective": "Starte ein **Spiel mit kurzen Runden**. Nimm einen bekannten Modus und **spiel zwei Runden direkt hintereinander**. Behalte dasselbe Setup.",
-        "gameObjective": "Starte **{{game}}**. Nimm einen bekannten Modus und **spiel zwei Runden direkt hintereinander**. Behalte dasselbe Setup."
+        "objective": "Such dir **ein Spiel mit kurzen, eigenständigen Runden** und nimm einen Modus, den du kennst. **Spiel zwei Runden direkt hintereinander**, beide mit demselben Setup.",
+        "gameObjective": "Nimm in **{{game}}** einen Modus, den du kennst. **Spiel zwei kurze, eigenständige Runden direkt hintereinander**, beide mit demselben Setup."
       }
     },
     "customGameCompatibility": {
@@ -321,13 +321,13 @@ export const RestlessQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Action Stage",
-        "objective": "Open an action game with short selectable stages. Pick a stage that starts quickly and **throw yourself into its movement and combat**. Stay for another only if the momentum is still good.",
-        "gameObjective": "Open {{game}}. Pick a stage that starts quickly and **throw yourself into its movement and combat**. Stay for another only if the momentum is still good."
+        "objective": "Open an action game with short selectable stages. Pick one that starts quickly and **jump into the first stretch of movement and combat**. Play another if you’re still in the mood.",
+        "gameObjective": "Pick a short stage in {{game}} that starts quickly and **jump into the first stretch of movement and combat**. Play another if you’re still in the mood."
       },
       "de": {
-        "name": "Action-Stufe",
-        "objective": "Starte ein Actionspiel mit kurzen wählbaren Stufen. Such dir einen kurzen Abschnitt, in dem es sofort losgeht, und **stürz dich in Bewegung und Kampf**. Spiel einen weiteren, wenn du noch Lust hast.",
-        "gameObjective": "Starte {{game}}. Such dir einen kurzen Abschnitt, in dem es sofort losgeht, und **stürz dich in Bewegung und Kampf**. Spiel einen weiteren, wenn du noch Lust hast."
+        "name": "Direkt in die Action",
+        "objective": "Such dir ein Actionspiel, in dem du einen kurzen Abschnitt direkt auswählen kannst. Nimm einen, in dem es schnell losgeht, und **probier direkt das Movement und die Kämpfe aus**. Spiel einen weiteren, wenn du noch Lust hast.",
+        "gameObjective": "Wähl in {{game}} einen kurzen Abschnitt, in dem es schnell losgeht, und **probier direkt das Movement und die Kämpfe aus**. Spiel einen weiteren, wenn du noch Lust hast."
       }
     },
     "customGameCompatibility": {
@@ -374,8 +374,8 @@ export const RestlessQuests = defineQuests([
       },
       "de": {
         "name": "Immer in Bewegung",
-        "objective": "Starte **ein Solo-Actionspiel mit einem kurzen Raum voller Gegner**. **Räume ihn, während du in Bewegung bleibst**: Kreis die Gegner ein, weiche aus und nutze deine Waffe unterwegs. Längeres Stehenbleiben beendet den Versuch; bis zu drei Versuche.",
-        "gameObjective": "**Räume in {{game}} einen kurzen Gegnerraum, während du in Bewegung bleibst**: Kreis die Gegner ein, weiche aus und nutze deine Waffe unterwegs. Längeres Stehenbleiben beendet den Versuch; bis zu drei Versuche."
+        "objective": "Such dir **ein Solo-Actionspiel mit einem überschaubaren Raum voller Gegner**. **Räum den Raum und bleib dabei in Bewegung.** Lauf um die Gegner herum, weich aus und greif aus der Bewegung an. Längeres Stehenbleiben beendet den Versuch. Du hast bis zu drei Versuche.",
+        "gameObjective": "Such dir in **{{game}}** einen überschaubaren Raum voller Gegner im Solo-Modus. **Räum den Raum und bleib dabei in Bewegung.** Lauf um die Gegner herum, weich aus und greif aus der Bewegung an. Längeres Stehenbleiben beendet den Versuch. Du hast bis zu drei Versuche."
       }
     },
     "customGameCompatibility": {
@@ -469,9 +469,9 @@ export const RestlessQuests = defineQuests([
         "gameObjective": "Open **{{game}}**. Choose three visible landmarks, move through them in a loop, and **return to the starting landmark** without fast travel."
       },
       "de": {
-        "name": "Bewegungsrunde",
-        "objective": "Starte **ein Spiel mit einem zentralen Bereich und schnellen Bewegungsfähigkeiten**. Such dir drei sichtbare Orte aus und **beweg dich über alle drei ohne Schnellreise zurück zum Start**.",
-        "gameObjective": "Starte **{{game}}**. Such dir drei sichtbare Orte aus und **beweg dich über alle drei ohne Schnellreise zurück zum Start**."
+        "name": "Runde durch den Hub",
+        "objective": "Such dir **ein Spiel mit einem Hub und erweiterten Bewegungsmöglichkeiten**. Such drei markante Orte aus, die du sehen kannst. **Mach eine Runde über alle drei Orte und kehr zum Ausgangspunkt zurück, ohne Schnellreise zu benutzen.**",
+        "gameObjective": "Such dir im Hub von **{{game}}** drei markante Orte aus, die du sehen kannst. **Mach eine Runde über alle drei Orte und kehr zum Ausgangspunkt zurück, ohne Schnellreise zu benutzen.**"
       }
     },
     "customGameCompatibility": {
@@ -524,8 +524,8 @@ export const RestlessQuests = defineQuests([
       },
       "de": {
         "name": "Eine Hordenwelle",
-        "objective": "Starte **ein Actionspiel mit Wellen- oder Arenamodus**. Nutze eine vertraute Ausrüstung und **beende eine vollständige Gegnerwelle**. Hör am Vorbereitungsbildschirm der nächsten auf.",
-        "gameObjective": "Starte **{{game}}**. Nutze eine vertraute Ausrüstung und **beende eine vollständige Gegnerwelle**. Hör am Vorbereitungsbildschirm der nächsten auf."
+        "objective": "Nimm **ein Actionspiel mit Wellen- oder Arenamodus** und ein Setup, das du kennst. **Spiel eine Gegnerwelle zu Ende und hör am Vorbereitungsbildschirm der nächsten Welle auf.**",
+        "gameObjective": "Nimm im Wellen- oder Arenamodus von **{{game}}** ein Setup, das du kennst. **Spiel eine Gegnerwelle zu Ende und hör am Vorbereitungsbildschirm der nächsten Welle auf.**"
       }
     },
     "experience": {
@@ -662,8 +662,8 @@ export const RestlessQuests = defineQuests([
       },
       "de": {
         "name": "Ohne Stopp zum Ziel",
-        "objective": "Starte **ein Plattformspiel mit einem vertrauten Kontrollpunkt-Abschnitt**. Lauf los und **erreiche den nächsten Checkpoint, ohne anzuhalten**. Ein Tod beendet den Versuch; hör nach drei Versuchen auf, wenn es nicht klappt.",
-        "gameObjective": "Starte **{{game}}**. Lauf los und **erreiche den nächsten Checkpoint, ohne anzuhalten**. Ein Tod beendet den Versuch; hör nach drei Versuchen auf, wenn es nicht klappt."
+        "objective": "Wähl **einen Plattformer mit einem Checkpoint-Abschnitt, den du kennst**. Lauf los und **komm bis zum nächsten Checkpoint, ohne anzuhalten.** Wenn du stirbst, endet der Versuch. Hör auf, wenn du ankommst oder drei Versuche hinter dir hast.",
+        "gameObjective": "Starte in **{{game}}** in einem Checkpoint-Abschnitt, den du kennst. **Komm bis zum nächsten Checkpoint, ohne anzuhalten.** Wenn du stirbst, endet der Versuch. Hör auf, wenn du ankommst oder drei Versuche hinter dir hast."
       }
     },
     "customGameCompatibility": {
@@ -811,8 +811,8 @@ export const RestlessQuests = defineQuests([
       },
       "de": {
         "name": "Run auf erster Route",
-        "objective": "Starte **ein Roguelike mit verzweigten frühen Wegen**. Nimm an jeder Abzweigung den ersten verfügbaren Weg und **schaff den ersten Abschnitt**. Danach kannst du den Run weiterspielen.",
-        "gameObjective": "Starte **{{game}}**. Nimm an jeder Abzweigung den ersten verfügbaren Weg und **schaff den ersten Abschnitt**. Danach kannst du den Run weiterspielen."
+        "objective": "Such dir **ein Roguelike, das dir gleich am Anfang mehrere Wege anbietet**. Nimm an jeder Abzweigung den ersten verfügbaren Weg. **Spiel den ersten Abschnitt oder die erste Gruppe von Räumen zu Ende.** Danach kannst du weiterspielen.",
+        "gameObjective": "Nimm in **{{game}}** an jeder Abzweigung den ersten Weg, der verfügbar ist. **Spiel den ersten Abschnitt oder die erste Gruppe von Räumen zu Ende.** Danach kannst du weiterspielen."
       }
     },
     "experience": {
@@ -856,8 +856,8 @@ export const RestlessQuests = defineQuests([
       },
       "de": {
         "name": "Nimm, was fällt",
-        "objective": "Starte **eine kurze Solo- oder Bot-Runde mit Waffenfunden**. Starte mit deiner gewohnten Ausrüstung, nimm die erste brauchbare fallen gelassene Waffe und **beende die Runde damit, ohne zurückzuwechseln**.",
-        "gameObjective": "Starte **{{game}}**. Starte mit deiner gewohnten Ausrüstung, nimm die erste brauchbare fallen gelassene Waffe und **beende die Runde damit, ohne zurückzuwechseln**."
+        "objective": "Such dir **ein Spiel mit kurzen Solo- oder Bot-Runden, in denen Waffen fallen gelassen werden**. Fang mit deiner üblichen Ausrüstung an und heb die erste Waffe auf, die du benutzen kannst. **Spiel die Runde mit ihr zu Ende, ohne zurückzuwechseln.**",
+        "gameObjective": "Geh in **{{game}}** mit deiner üblichen Ausrüstung in eine kurze Solo- oder Bot-Runde. Heb die erste fallen gelassene Waffe auf, die du benutzen kannst. **Spiel die Runde mit ihr zu Ende, ohne zurückzuwechseln.**"
       }
     },
     "customGameCompatibility": {

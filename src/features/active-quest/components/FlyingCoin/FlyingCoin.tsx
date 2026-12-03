@@ -127,7 +127,7 @@ export function FlyingCoin({ from, to, variant, rarity, isMobileViewport, onComp
             rotateY: {
               duration: FLIGHT_DURATION,
               times: [0, 0.14, 0.35, 0.47, 0.77, 1],
-              ease: ["easeOut", "easeInOut", "easeIn", "linear", "easeOut"],
+              ease: ["easeOut", "easeInOut", "easeIn", "linear", "linear"],
             },
           }}
         >

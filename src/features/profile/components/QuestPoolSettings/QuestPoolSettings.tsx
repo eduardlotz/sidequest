@@ -136,7 +136,15 @@ export function QuestPoolSettings() {
   return (
     <LibraryDrawerFrame title={t("ui.nav.options")}>
       <LibraryStep>
-        <FlowFrame>
+        <FlowFrame footer={
+          <div className={styles.actions}>
+            <p className={styles.message} role="status">{hasOffers ? null : t("ui.pool.zeroHelp")}</p>
+            <SolidButton size="medium" variant="soft"
+              onClick={() => save(defaultPoolPreferences(), session && !active ? { game, moodIds: [] } : undefined)}>
+              {t("ui.pool.reset")}
+            </SolidButton>
+          </div>
+        }>
           <div className={styles.fields}>
             {session && !active && (
               <section className={styles.section} aria-labelledby="options-session">
@@ -180,11 +188,6 @@ export function QuestPoolSettings() {
               <div className={styles.group}>{PLAY_GROUPS.map(filterGroup)}</div>
             </section>
             {preferences.legacyStyleIds && <p className={styles.message}>{t("ui.pool.legacyContext")}</p>}
-            {!hasOffers && <p className={styles.message} role="status">{t("ui.pool.zeroHelp")}</p>}
-            <SolidButton className={styles.reset} size="medium" variant="soft"
-              onClick={() => save(defaultPoolPreferences(), session && !active ? { game, moodIds: [] } : undefined)}>
-              {t("ui.pool.reset")}
-            </SolidButton>
           </div>
         </FlowFrame>
       </LibraryStep>

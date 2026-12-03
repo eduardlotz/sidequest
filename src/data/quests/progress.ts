@@ -106,12 +106,12 @@ export const ProgressQuests = defineQuests([
       "en": {
         "name": "The Missing Piece",
         "objective": "Choose **a collection missing one item** with a known location. **Find that item and complete the set**. Claim its reward if there is one.",
-        "gameObjective": "With a collection missing just one item and its location known in **{{game}}**, **find it and complete the set**."
+        "gameObjective": "Find a set in **{{game}}** with one piece left and a known spot to look. **Find that piece and complete the set.** Claim the reward if there is one."
       },
       "de": {
         "name": "Das fehlende Stück",
-        "objective": "Wähle **eine Sammlung mit einem fehlenden Item**, dessen Ort bekannt ist. **Finde das Item und vervollständige die Sammlung**. Hole ihre Belohnung, falls es eine gibt.",
-        "gameObjective": "**Finde in {{game}} den letzten Gegenstand einer Sammlung mit bekanntem Fundort und vervollständige sie**."
+        "objective": "Such dir **eine Sammlung aus, der nur noch ein Stück fehlt** und bei der du den Fundort kennst. **Hol das letzte Stück und vervollständige die Sammlung.** Hol die Belohnung ab, falls es eine gibt.",
+        "gameObjective": "Such dir in **{{game}}** eine Sammlung aus, der nur noch ein Stück fehlt und bei der du den Fundort kennst. **Hol das letzte Stück und vervollständige die Sammlung.** Hol die Belohnung ab, falls es eine gibt."
       }
     },
     "experience": {
@@ -158,7 +158,7 @@ export const ProgressQuests = defineQuests([
       "de": {
         "name": "Gleich ausprobieren",
         "objective": "Such **eine Figur oder ein Fahrzeug kurz vor der Freischaltung**. Erledige die letzte kurze Aufgabe und **spiele damit eine ganze Runde oder ein Rennen**.",
-        "gameObjective": "**Erledige in {{game}} die letzte kurze Freischaltaufgabe für eine Figur oder ein Fahrzeug und nutze es in einer ganzen Runde oder einem Rennen**."
+        "gameObjective": "Such dir in **{{game}}** eine Figur oder ein Fahrzeug aus, die du mit einer letzten kurzen Aufgabe freischalten kannst. **Schließ die Aufgabe ab und spiel mit deiner neuen Figur oder deinem neuen Fahrzeug eine ganze Runde oder ein ganzes Rennen.**"
       }
     },
     "experience": {
@@ -204,12 +204,12 @@ export const ProgressQuests = defineQuests([
       "en": {
         "name": "A Small Adventure",
         "objective": "Continue **a short adventure you already started**. **Follow its next story thread** without checking how much remains. Stop at a save point when you like.",
-        "gameObjective": "In a short adventure you already started in **{{game}}**, **follow its next story thread** without checking how much remains."
+        "gameObjective": "**Pick up the next story thread of the short adventure you started in {{game}}**. Leave how much is left a surprise. Stop at a save point when you like."
       },
       "de": {
         "name": "Ein kleines Abenteuer",
-        "objective": "Setze **ein begonnenes kurzes Abenteuer** fort. **Spiel die nächste Szene oder Mission**, ohne nachzuschlagen, wie viel noch kommt. Hör an einem Speicherpunkt auf, wenn es reicht.",
-        "gameObjective": "**Folge in {{game}} im begonnenen kurzen Abenteuer dem nächsten Storyfaden**, ohne nachzuschlagen, wie viel noch kommt."
+        "objective": "Lad **ein kurzes Abenteuer, das du schon angefangen hast**, und **folg der nächsten Spur in der Geschichte**. Lass dich überraschen, wie viel noch kommt. Wenn es dir reicht, hör an einem Speicherpunkt auf.",
+        "gameObjective": "**Spiel die Geschichte deines kurzen Abenteuers in {{game}} weiter.** Lass dich überraschen, wie viel noch kommt. Wenn es dir reicht, hör an einem Speicherpunkt auf."
       }
     },
     "experience": {
@@ -250,13 +250,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Second Session",
-        "objective": "Open **a game you stopped after its first session**. Load that save, review the controls if needed, and **reach the next save point or finish one objective**.",
+        "objective": "Open **a game you stopped after its first session** and load that save. Look up the controls if you need to, then **reach the next save point or finish one small objective**.",
         "gameObjective": "Open **{{game}}**, which you set aside after its first session. Refresh the controls if needed, then **reach the next save point or finish one small objective**."
       },
       "de": {
         "name": "Die zweite Session",
-        "objective": "Starte **ein Spiel, das du nach der ersten Session liegen gelassen hast**. Lade den Spielstand, sieh dir bei Bedarf die Steuerung an und **erreiche den nächsten Speicherpunkt oder schließe ein Ziel ab**.",
-        "gameObjective": "Starte **{{game}}**, das du nach der ersten Session liegen gelassen hast. Frisch bei Bedarf die Steuerung auf und **erreiche den nächsten Speicherpunkt oder schließe ein kleines Ziel ab**."
+        "objective": "Lad den Spielstand eines **Spiels, das du nach der ersten Session liegen gelassen hast**. Schau bei Bedarf in die Steuerung und **spiel bis zum nächsten Speicherpunkt oder schließ ein kleines Ziel ab**.",
+        "gameObjective": "Lad in **{{game}}** den Spielstand von deiner ersten Session. Schau bei Bedarf in die Steuerung und **spiel bis zum nächsten Speicherpunkt oder schließ ein kleines Ziel ab**."
       }
     },
     "experience": {
@@ -400,8 +400,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Aus dem Vorrat",
-        "objective": "Starte ein **Spiel mit Crafting**. Wähle ein Rezept mit vollständig vorhandenen Materialien und **stelle es einmal her**. Sammle und kaufe nichts dazu.",
-        "gameObjective": "Starte **{{game}}**. Wähle ein Rezept mit vollständig vorhandenen Materialien und **stelle es einmal her**. Sammle und kaufe nichts dazu."
+        "objective": "Such dir **ein Spiel mit Crafting** und ein Rezept, für das du schon alle Materialien hast. **Stell den Gegenstand einmal her**, ohne etwas dazuzusammeln oder zu kaufen.",
+        "gameObjective": "Such dir in **{{game}}** ein Rezept aus, für das du schon alle Materialien hast. **Stell den Gegenstand einmal her**, ohne etwas dazuzusammeln oder zu kaufen."
       }
     },
     "customGameCompatibility": {
@@ -493,8 +493,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Für einen Zweck",
-        "objective": "Starte ein **Spiel mit herstellbaren Werkzeugen oder Verbrauchsitems**. Wähle ein Rezept für ein Werkzeug oder Verbrauchsitem, das du gleich in der Nähe brauchen kannst. **Stell es aus deinen Vorräten her und setz es einmal ein**.",
-        "gameObjective": "Starte **{{game}}**. Wähle ein Rezept für ein Werkzeug oder Verbrauchsitem, das du gleich in der Nähe brauchen kannst. **Stell es aus deinen Vorräten her und setz es einmal ein**."
+        "objective": "Such dir **ein Spiel, in dem du Werkzeuge oder Verbrauchsitems herstellen kannst**. Nimm ein freigeschaltetes Rezept für etwas, das du in der Nähe brauchen kannst und für das du alle Materialien hast. **Stell es her und setz es einmal ein.**",
+        "gameObjective": "Nimm in **{{game}}** ein freigeschaltetes Rezept für ein Werkzeug oder Verbrauchsitem, das du in der Nähe brauchen kannst und für das du alle Materialien hast. **Stell es her und setz es einmal ein.**"
       }
     },
     "customGameCompatibility": {
@@ -645,8 +645,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Von der Jagd zum Markt",
-        "objective": "Starte ein **Spiel mit Jagd und Händlern**. Such dir nahe einem Händler ein Tier, das du mit deiner Ausrüstung jagen kannst. **Erleg es, sammle die Materialien und verkauf sie**.",
-        "gameObjective": "Starte **{{game}}**. Such dir nahe einem Händler ein Tier, das du mit deiner Ausrüstung jagen kannst. **Erleg es, sammle die Materialien und verkauf sie**."
+        "objective": "Such dir **ein Spiel mit Jagd und einem Händler, der Tiermaterialien kauft**. Nimm ein Tier in der Nähe, das du schon entdeckt hast und mit deiner Ausrüstung jagen kannst. **Erleg es, sammel die Materialien ein und verkauf sie beim Händler.**",
+        "gameObjective": "Such dir in **{{game}}** ein Tier aus, das du schon entdeckt hast und mit deiner Ausrüstung jagen kannst. Es sollte in der Nähe eines Händlers sein, der Tiermaterialien kauft. **Erleg das Tier, sammel die Materialien ein und verkauf sie dort.**"
       }
     },
     "customGameCompatibility": {
@@ -693,13 +693,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Next Checkpoint",
-        "objective": "Open a **platformer with checkpoints**. On a level with checkpoints, continue from your current position and **activate the next checkpoint**. Use retries and assists if needed. Leave the rest of the level for later.",
-        "gameObjective": "In **{{game}}**: On a level with checkpoints, continue from your current position and **activate the next checkpoint**. Use retries and assists if needed. Leave the rest of the level for later."
+        "objective": "Pick a **platformer with checkpoints** and a level you've already started. Continue from where you left off and **activate the next checkpoint**. Retries and assists are fine.",
+        "gameObjective": "In **{{game}}**, pick up where you left off in a level with checkpoints and **activate the next one**. Retries and assists are fine."
       },
       "de": {
         "name": "Der nächste Checkpoint",
-        "objective": "Starte ein **Plattformer mit Checkpoints**. Mach an deiner aktuellen Stelle weiter und **erreich den nächsten Checkpoint**. Wiederholungen und Hilfen sind erlaubt. Den Rest des Levels kannst du später spielen.",
-        "gameObjective": "In **{{game}}**: Mach an deiner aktuellen Stelle weiter und **erreich den nächsten Checkpoint**. Wiederholungen und Hilfen sind erlaubt. Den Rest des Levels kannst du später spielen."
+        "objective": "Starte einen **Plattformer mit Checkpoints** und spiel in einem Level weiter, das du schon begonnen hast. **Aktiviere den nächsten Checkpoint.** Du kannst Spielhilfen nutzen und es mehrmals versuchen.",
+        "gameObjective": "Spiel in **{{game}}** an der Stelle weiter, an der du aufgehört hast, und **aktiviere den nächsten Checkpoint**. Du kannst Spielhilfen nutzen und es mehrmals versuchen."
       }
     },
     "customGameCompatibility": {
@@ -746,8 +746,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Den Sprung wert",
-        "objective": "Starte ein **Spiel mit Sprungpassagen und erfassten Sammelobjekten**. Wähle ein sichtbares, noch nicht gesammeltes Item an einem kurzen Sprungabstecher. **Sammle es und kehre auf sicheren Boden zurück**. Lass Items aus, die noch gesperrte Fähigkeiten benötigen.",
-        "gameObjective": "In **{{game}}**: Wähle ein sichtbares, noch nicht gesammeltes Item an einem kurzen Sprungabstecher. **Sammle es und kehre auf sicheren Boden zurück**. Lass Items aus, die noch gesperrte Fähigkeiten benötigen."
+        "objective": "Such dir **ein Spiel mit Sprungpassagen und einer Sammlung, die deine Funde erfasst**. Wähl ein sichtbares Item, das dir noch fehlt und das du über einen kurzen Umweg mit ein paar Sprüngen erreichst. **Hol es und kehr auf sicheren Boden zurück.** Lass Items aus, für die dir noch eine Fähigkeit fehlt.",
+        "gameObjective": "Such dir in **{{game}}** ein sichtbares Sammelobjekt aus, das dir noch fehlt und das du über einen kurzen Umweg mit ein paar Sprüngen erreichst. **Hol es und kehr auf sicheren Boden zurück.** Lass Items aus, für die dir noch eine Fähigkeit fehlt."
       }
     },
     "customGameCompatibility": {
@@ -793,8 +793,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Deine Ausgangszeit",
-        "objective": "Starte ein **Spiel mit Zeitstrecken und Ergebnisbildschirm**. Wähle eine kurze freigeschaltete Strecke. **Beende einen Lauf und halte seine Zeit im Spiel fest**. Fehler sind okay; die Zeit ist dein Ausgangspunkt für später.",
-        "gameObjective": "Wähle in **{{game}}** eine kurze freigeschaltete Zeitstrecke mit Ergebnisbildschirm. **Beende einen Lauf und halte seine Zeit im Spiel fest**. Fehler sind okay; die Zeit ist dein Ausgangspunkt für später."
+        "objective": "Such dir ein Spiel mit **wiederholbaren Zeitrennen** aus. Wähl eine kurze, freigeschaltete Strecke mit Ergebnisanzeige. **Spiel einen Lauf bis zum Ende und lass das Spiel deine Zeit aufzeichnen.** Fehler sind okay. Die Zeit ist dein Vergleichswert für später.",
+        "gameObjective": "Wähl in **{{game}}** eine kurze, freigeschaltete Zeitstrecke mit Ergebnisanzeige. **Spiel einen Lauf bis zum Ende und lass das Spiel deine Zeit aufzeichnen.** Fehler sind okay. Die Zeit ist dein Vergleichswert für später."
       }
     },
     "customGameCompatibility": {
@@ -840,8 +840,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Bis zum Ergebnis",
-        "objective": "Starte **ein Spiel mit ganzen Matches**. Such dir einen vertrauten Modus und **spiel ein Match bis zum Ergebnis zu Ende**, einschließlich aller Runden. Du musst nicht gewinnen.",
-        "gameObjective": "Starte **{{game}}** in einem vertrauten Modus und **spiel ein Match bis zum Ergebnis zu Ende**, einschließlich aller Runden. Du musst nicht gewinnen."
+        "objective": "Such dir **ein Spiel mit Matches, die du bis zu einem Ergebnis spielen kannst**. Nimm deinen gewohnten Modus und dein gewohntes Setup. **Spiel alle Runden bis zum Match-Ergebnis.** Plane genug Zeit ein, falls es länger dauert. Du musst nicht gewinnen.",
+        "gameObjective": "Nimm in **{{game}}** deinen gewohnten Modus und dein gewohntes Setup. **Spiel alle Runden bis zum Match-Ergebnis.** Plane genug Zeit ein, falls es länger dauert. Du musst nicht gewinnen."
       }
     },
     "customGameCompatibility": {
@@ -886,8 +886,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Den Faden aufnehmen",
-        "objective": "Starte **einen unfertigen Story-Spielstand mit aktivem Hauptziel**. Lies das aktuelle Ziel, setze den vorhandenen Spielstand fort und **schließe den nächsten markierten Schritt ab**. Starte die Kampagne nicht neu.",
-        "gameObjective": "Starte **{{game}}**. Lies das aktuelle Ziel, setze den vorhandenen Spielstand fort und **schließe den nächsten markierten Schritt ab**. Starte die Kampagne nicht neu."
+        "objective": "Lad **einen Story-Spielstand, in dem schon ein Hauptziel aktiv ist**. Schau kurz nach, was ansteht, und **spiel bis zum Ende des nächsten markierten Schritts**. Fang die Kampagne nicht neu an.",
+        "gameObjective": "Lad in **{{game}}** deinen vorhandenen Story-Spielstand und schau nach dem aktiven Hauptziel. **Spiel den nächsten markierten Schritt zu Ende.** Fang die Kampagne nicht neu an."
       }
     },
     "customGameCompatibility": {
@@ -982,8 +982,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Abholen und nutzen",
-        "objective": "Starte **einen Spielstand mit einer noch nicht abgeholten Missionsbelohnung**. Hol die Belohnung ab, rüste oder aktiviere sie und **nutze sie in einem normalen Kampf, den du zu Ende spielst**.",
-        "gameObjective": "Starte **{{game}}**. Hol die Belohnung ab, rüste oder aktiviere sie und **nutze sie in einem normalen Kampf, den du zu Ende spielst**."
+        "objective": "Lad **einen Spielstand mit einer Missionsbelohnung, die du noch abholen kannst**. Hol sie ab und rüste sie aus oder aktiviere sie. **Nutz die Belohnung in einem normalen Kampf und spiel ihn zu Ende.**",
+        "gameObjective": "Hol in **{{game}}** eine ausstehende Missionsbelohnung ab und rüste sie aus oder aktiviere sie. **Nutz sie in einem normalen Kampf und spiel ihn zu Ende.**"
       }
     },
     "customGameCompatibility": {
@@ -1131,8 +1131,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Eine Gruppe abschließen",
-        "objective": "Starte **ein Spiel mit mehreren auf der Karte sichtbaren Sammelobjekten nahe beieinander**. Such dir eine kleine Gruppe auf der Karte aus und **sammle alle Objekte darin ein**. Die weiter entfernten können warten.",
-        "gameObjective": "Starte **{{game}}**. Such dir eine kleine Gruppe auf der Karte aus und **sammle alle Objekte darin ein**. Die weiter entfernten können warten."
+        "objective": "Such dir **ein Spiel, in dem du mehrere Sammelobjekte dicht beieinander auf der Karte sehen kannst**. **Sammle alle aus einer kleinen Gruppe ein.** Die weiter entfernten können warten.",
+        "gameObjective": "Such dir in **{{game}}** eine kleine Gruppe auf der Karte sichtbarer Sammelobjekte aus. **Sammle alle aus dieser Gruppe ein.** Die weiter entfernten können warten."
       }
     },
     "customGameCompatibility": {
@@ -1332,8 +1332,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Bis zur Bosstür",
-        "objective": "Starte **einen unfertigen Spielstand vor einem bekannten Boss**. Setze deinen Weg fort, komm an den Gegnern unterwegs vorbei und **erreiche den Bosseingang oder den Kontrollpunkt davor**. Heb dir den Kampf für später auf.",
-        "gameObjective": "Starte **{{game}}**. Setze deinen Weg fort, komm an den Gegnern unterwegs vorbei und **erreiche den Bosseingang oder den Kontrollpunkt davor**. Heb dir den Kampf für später auf."
+        "objective": "Lad **einen Spielstand, in dem du schon auf dem Weg zu einem bekannten Boss bist**. Setz den Weg fort und kümmere dich um die Gegner unterwegs. **Hör am Eingang zum Boss oder am Checkpoint davor auf.** Den Kampf hebst du dir für später auf.",
+        "gameObjective": "Mach dich in **{{game}}** von deinem aktuellen Spielstand weiter auf den Weg zum bekannten Boss. Kümmere dich um die Gegner unterwegs und **hör am Eingang zum Boss oder am Checkpoint davor auf**. Den Kampf hebst du dir für später auf."
       }
     },
     "customGameCompatibility": {
@@ -1475,8 +1475,8 @@ export const ProgressQuests = defineQuests([
       },
       "de": {
         "name": "Rückblick und weiter",
-        "objective": "Starte ein unfertiges Spiel mit Rückblick im Spiel. Lies oder schau dir den Rückblick an. Lade dann deinen neuesten Spielstand und **spiel dort weiter, wo die Geschichte aufgehört hat**. Fang nicht noch einmal von vorn an.",
-        "gameObjective": "Starte {{game}}. Lies oder schau dir den Rückblick an. Lade dann deinen neuesten Spielstand und **spiel dort weiter, wo die Geschichte aufgehört hat**. Fang nicht noch einmal von vorn an."
+        "objective": "Such dir ein Spiel, das du noch nicht durch hast und das eine eigene Zusammenfassung hat. Lies oder schau sie dir an. **Lad den Spielstand, in dem du am weitesten bist, und spiel dort weiter.** Fang nicht von vorn an.",
+        "gameObjective": "Lies oder schau dir in {{game}} die Zusammenfassung an. **Lad den Spielstand, in dem du am weitesten bist, und spiel dort weiter.** Fang nicht von vorn an."
       }
     },
     "experience": {

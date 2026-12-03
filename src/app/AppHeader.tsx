@@ -8,7 +8,7 @@ import { normalizeLanguage } from "../localization/i18n";
 import { ProfileDrawer } from "../features/profile/components/ProfileDrawer/ProfileDrawer";
 import { useQuestStore } from "../stores/useQuestStore";
 import { NAV_ENTRY_SPRING } from "../shared/motion/transitions";
-import { CoinIcon } from "../shared/ui/Icons/Icons";
+import { QuestCoin } from "../shared/quest-card/QuestCoin/QuestCoin";
 import coinStyles from "../shared/quest-card/QuestCoin/QuestCoin.module.css";
 import { SolidButton } from "../shared/ui/SolidButton/SolidButton";
 import {
@@ -19,8 +19,11 @@ import styles from "./AppHeader.module.css";
 import { AboutPanel } from "./AboutPanel";
 import type { CoinReward } from "../features/active-quest/components/FlyingCoin/FlyingCoin";
 import type { ThemeChoice } from "../lib/theme";
-import { BookBookmarkIcon, InfoIcon } from "@phosphor-icons/react";
+import { BookBookmarkIcon, InfoIcon, UserIcon } from "@phosphor-icons/react";
 import { FullscreenDialog } from "../shared/ui/FullscreenDialog/FullscreenDialog";
+import { COIN_LANDING_SPIN_SECONDS } from "./hooks/useCoinBalanceAnimation";
+
+const PROFILE_ICON_FADE_SECONDS = 0.18;
 
 type Props = {
   coinReward: CoinReward | null;
@@ -63,6 +66,7 @@ export function AppHeader({
   const totalCoinsCollected = stats.totalCoinsCollected;
   const formattedPoints = formatScore(displayedCoins, language);
   const coinImpact = coinReward?.impact;
+  const animateCoinImpact = Boolean(coinImpact) && !reduceMotion;
 
   useEffect(() => {
     const trigger = profileTriggerRef.current;
@@ -103,7 +107,7 @@ export function AppHeader({
             <SolidButton
               ref={informationTriggerRef}
               className={styles.navIconButton}
-              iconLeft={<InfoIcon weight="bold" />}
+              iconLeft={<InfoIcon weight="fill" />}
               aria-label={t("ui.nav.about")}
               size="medium"
               type="button"
@@ -111,18 +115,6 @@ export function AppHeader({
               onClick={() => setInformationOpen(true)}
             >
               <span className={styles.navButtonLabel}>{t("ui.nav.about")}</span>
-            </SolidButton>
-            <SolidButton
-              className={styles.navIconButton}
-              iconLeft={<BookBookmarkIcon weight="bold" />}
-              aria-label={t("ui.gallery.navigation")}
-              size="medium"
-              variant="secondary"
-              onClick={onOpenGallery}
-            >
-              <span className={styles.navButtonLabel}>
-                {t("ui.gallery.navigation")}
-              </span>
             </SolidButton>
           </div>
         </motion.div>
@@ -136,14 +128,27 @@ export function AppHeader({
           }
         >
           <div className={styles.navActionGroup}>
+            <SolidButton
+              className={styles.navIconButton}
+              iconLeft={<BookBookmarkIcon weight="fill" />}
+              aria-label={t("ui.gallery.navigation")}
+              size="medium"
+              variant="secondary"
+              onClick={onOpenGallery}
+            >
+              <span className={styles.navButtonLabel}>
+                {t("ui.gallery.navigation")}
+              </span>
+            </SolidButton>
             <ResponsiveDrawer
               desktopDirection="right"
               mobileContainer={mobileDrawerContainer}
+              mobileSnapPoints={null}
               variant="profile"
               trigger={
                 <SolidButton
                   ref={profileTriggerRef}
-                  className={styles.profileTriggerImpact}
+                  className={`${styles.profileTrigger} ${styles.navIconButton}`}
                   data-profile-trigger
                   data-sound-click-skip
                   size="medium"
@@ -154,32 +159,47 @@ export function AppHeader({
                     points: formattedPoints,
                   })}
                 >
-                  <span>{t("ui.nav.profile")}</span>
-                  <span className={styles.coinTriggerIcon}>
+                  <span className={styles.navButtonLabel}>{t("ui.nav.profile")}</span>
+                  <span className={styles.profileIconSlot} data-profile-coin-target aria-hidden="true">
                     <motion.span
-                      className={styles.coinTriggerIconImpact}
+                      className={styles.profileIcon}
                       initial={false}
-                      animate={coinImpact && !reduceMotion ? {
-                        rotate: [0, -11, 8, -4, 0],
-                        scale: [1, 1.26, 0.92, 1.08, 1],
-                      } : { rotate: 0, scale: 1 }}
-                      transition={{ duration: coinImpact && !reduceMotion ? 0.48 : 0 }}
+                      animate={{ opacity: coinReward ? 0 : 1 }}
+                      transition={{ duration: coinReward || reduceMotion ? 0 : PROFILE_ICON_FADE_SECONDS }}
                     >
-                      <CoinIcon data-profile-coin />
-                      {coinReward && !reduceMotion && (
-                        <span
-                          className={`${styles.coinTriggerFlash} ${coinStyles.rewardPalette}`}
+                      <UserIcon weight="fill" />
+                    </motion.span>
+                    <AnimatePresence>
+                      {coinReward && (
+                        <motion.span
+                          className={`${styles.profileReward} ${coinStyles.rewardPalette}`}
                           data-coin-variant={coinReward.variant}
                           data-rarity={coinReward.rarity}
-                          aria-hidden="true"
-                        />
+                          initial={false}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: reduceMotion ? 0 : PROFILE_ICON_FADE_SECONDS }}
+                        >
+                          <motion.span
+                            className={styles.profileRewardSpin}
+                            initial={{ rotateY: 0, scale: 1 }}
+                            animate={animateCoinImpact
+                              ? { rotateY: 720, scale: [1, 1.26, 0.92, 1.08, 1] }
+                              : { rotateY: 0, scale: 1 }}
+                            transition={{
+                              rotateY: { duration: COIN_LANDING_SPIN_SECONDS, ease: [0.26, 0.29, 0.6, 1] },
+                              scale: { duration: 0.48 },
+                            }}
+                          >
+                            <QuestCoin variant={coinReward.variant} depth={animateCoinImpact} />
+                          </motion.span>
+                          {!reduceMotion && <span className={styles.coinTriggerFlash} />}
+                        </motion.span>
                       )}
-                    </motion.span>
+                    </AnimatePresence>
                     <AnimatePresence>
                       {showCoinCounter && (
                         <motion.span
                           className={styles.coinTriggerBadge}
-                          aria-hidden="true"
                           initial={reduceMotion ? false : { opacity: 0, scale: 0.35, y: 5 }}
                           animate={{ opacity: 1, scale: 1, y: 0 }}
                           exit={reduceMotion ? { opacity: 0 } : {
@@ -196,11 +216,11 @@ export function AppHeader({
                           <motion.strong
                             className={styles.coinTriggerCount}
                             initial={false}
-                            animate={coinImpact && !reduceMotion ? {
+                            animate={animateCoinImpact ? {
                               scale: [1, 1.3, 0.93, 1],
                               y: [0, -3, 1, 0],
                             } : { scale: 1, y: 0 }}
-                            transition={{ duration: coinImpact && !reduceMotion ? 0.32 : 0 }}
+                            transition={{ duration: animateCoinImpact ? 0.32 : 0 }}
                           >
                             {formattedPoints}
                           </motion.strong>

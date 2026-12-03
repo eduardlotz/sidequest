@@ -21,8 +21,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Maske für den Lauf",
-        "objective": "Wähl für ein freigeschaltetes Kapitel in **Hotline Miami** eine Maske, die du selten benutzt. **Spiel das Kapitel mit ihrer Wirkung im Blick bis zur Punkteübersicht**.",
-        "gameObjective": "Wähl für ein freigeschaltetes Kapitel in **Hotline Miami** eine Maske, die du selten benutzt. **Spiel das Kapitel mit ihrer Wirkung im Blick bis zur Punkteübersicht**."
+        "objective": "Wähl für ein freigeschaltetes Kapitel in **Hotline Miami** eine Maske, die du selten benutzt. **Probier ihre Wirkung aus und spiel das Kapitel bis zur Punkteübersicht.**",
+        "gameObjective": "Wähl für ein freigeschaltetes Kapitel in **Hotline Miami** eine Maske, die du selten benutzt. **Probier ihre Wirkung aus und spiel das Kapitel bis zur Punkteübersicht.**"
       }
     },
     "experience": {
@@ -114,13 +114,13 @@ export const GamesHotlineMiamiQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Keep the Combo",
-        "objective": "In an unlocked **Hotline Miami** chapter, try to defeat three enemies in one combo. **Reach the score screen after a three-enemy combo**, or finish your third attempt.",
-        "gameObjective": "In an unlocked **Hotline Miami** chapter, try to defeat three enemies in one combo. **Reach the score screen after a three-enemy combo**, or finish your third attempt."
+        "objective": "Pick an unlocked chapter in **Hotline Miami**. **Take out three enemies in one combo and reach the score screen on that run.** Stop once you do both or after three tries.",
+        "gameObjective": "Pick an unlocked chapter in **Hotline Miami**. **Take out three enemies in one combo and reach the score screen on that run.** Stop once you do both or after three tries."
       },
       "de": {
         "name": "Die Combo halten",
-        "objective": "Versuch in einem freigeschalteten **Hotline-Miami**-Kapitel, drei Gegner in einer Combo auszuschalten. **Erreiche nach einer Drei-Gegner-Combo die Punkteübersicht** oder beende deinen dritten Versuch.",
-        "gameObjective": "Versuch in einem freigeschalteten **Hotline-Miami**-Kapitel, drei Gegner in einer Combo auszuschalten. **Erreiche nach einer Drei-Gegner-Combo die Punkteübersicht** oder beende deinen dritten Versuch."
+        "objective": "Wähl ein freigeschaltetes Kapitel in **Hotline Miami**. **Schalte drei Gegner in einer Combo aus und komm im selben Durchgang bis zur Punkteübersicht.** Hör auf, wenn du beides geschafft hast, spätestens nach drei Versuchen.",
+        "gameObjective": "Wähl ein freigeschaltetes Kapitel in **Hotline Miami**. **Schalte drei Gegner in einer Combo aus und komm im selben Durchgang bis zur Punkteübersicht.** Hör auf, wenn du beides geschafft hast, spätestens nach drei Versuchen."
       }
     },
     "experience": {
@@ -462,8 +462,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Was Tony ändert",
-        "objective": "Betritt in **Hotline Miami mit freigeschaltetem Tony** denselben freigeschalteten Raum einmal mit Richard und einmal mit Tony. **Schlag in beiden Versuchen einen normalen Gegner** und vergleiche Umwerfen und tödlichen Treffer. Ein Tod beendet den jeweiligen Versuch.",
-        "gameObjective": "Betritt in **Hotline Miami mit freigeschaltetem Tony** denselben freigeschalteten Raum einmal mit Richard und einmal mit Tony. **Schlag in beiden Versuchen einen normalen Gegner** und vergleiche Umwerfen und tödlichen Treffer. Ein Tod beendet den jeweiligen Versuch."
+        "objective": "Wenn Tony in **Hotline Miami** freigeschaltet ist, nimm denselben freigeschalteten Raum einmal mit Richard und einmal mit Tony. **Schlag bei beiden Versuchen einen normalen Gegner** und vergleich, wann der Schlag ihn umwirft und wann er ihn tötet. Wenn du stirbst, endet der jeweilige Versuch.",
+        "gameObjective": "Wenn Tony in **Hotline Miami** freigeschaltet ist, nimm denselben freigeschalteten Raum einmal mit Richard und einmal mit Tony. **Schlag bei beiden Versuchen einen normalen Gegner** und vergleich, wann der Schlag ihn umwirft und wann er ihn tötet. Wenn du stirbst, endet der jeweilige Versuch."
       }
     },
     "experience": {
@@ -610,8 +610,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Ein leiser Schuss",
-        "objective": "Schieß in **Hotline Miami mit freigeschaltetem Peter** einmal in einem freigeschalteten Raum und wiederhole den Einstieg mit Richard. **Probier beide Schüsse und vergleiche die reagierenden Gegner**. Ein Tod beendet den jeweiligen Versuch.",
-        "gameObjective": "Schieß in **Hotline Miami mit freigeschaltetem Peter** einmal in einem freigeschalteten Raum und wiederhole den Einstieg mit Richard. **Probier beide Schüsse und vergleiche die reagierenden Gegner**. Ein Tod beendet den jeweiligen Versuch."
+        "objective": "Wenn Peter in **Hotline Miami** freigeschaltet ist, gib in einem freigeschalteten Raum einen Schuss mit ihm ab. **Wiederhol den Einstieg mit Richard und schieß noch einmal.** Vergleich, welche Gegner jeweils reagieren. Wenn du stirbst, endet der jeweilige Versuch.",
+        "gameObjective": "Wenn Peter in **Hotline Miami** freigeschaltet ist, gib in einem freigeschalteten Raum einen Schuss mit ihm ab. **Wiederhol den Einstieg mit Richard und schieß noch einmal.** Vergleich, welche Gegner jeweils reagieren. Wenn du stirbst, endet der jeweilige Versuch."
       }
     },
     "experience": {
@@ -708,8 +708,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Was ins Magazin passt",
-        "objective": "Heb in **Hotline Miami** mit freigeschaltetem Rami eine Schusswaffe auf und nutze sie im Raum. Wiederhole den Einstieg mit Richard und **vergleiche die Munition beim Aufheben derselben Waffenart**. Ein Tod beendet den jeweiligen Versuch.",
-        "gameObjective": "Heb in **Hotline Miami** mit freigeschaltetem Rami eine Schusswaffe auf und nutze sie im Raum. Wiederhole den Einstieg mit Richard und **vergleiche die Munition beim Aufheben derselben Waffenart**. Ein Tod beendet den jeweiligen Versuch."
+        "objective": "Wenn Rami in **Hotline Miami** freigeschaltet ist, heb eine Schusswaffe auf und setz sie im Raum ein. Mach mit Richard denselben Einstieg. **Vergleich, wie viel Munition beide beim Aufheben derselben Waffenart bekommen.** Wenn du stirbst, endet der jeweilige Versuch.",
+        "gameObjective": "Wenn Rami in **Hotline Miami** freigeschaltet ist, heb eine Schusswaffe auf und setz sie im Raum ein. Mach mit Richard denselben Einstieg. **Vergleich, wie viel Munition beide beim Aufheben derselben Waffenart bekommen.** Wenn du stirbst, endet der jeweilige Versuch."
       }
     },
     "experience": {
@@ -1051,8 +1051,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Unter Full House",
-        "objective": "Spiel in **Hotline Miami mit freigeschaltetem Full House und noch fehlender Kanalisationsmaske** das Kapitel frei. Nimm die Brechstange aus Etage eins mit hinaus und **öffne den Gully, um unten die Maske einzusammeln**.",
-        "gameObjective": "Spiel in **Hotline Miami mit freigeschaltetem Full House und noch fehlender Kanalisationsmaske** das Kapitel frei. Nimm die Brechstange aus Etage eins mit hinaus und **öffne den Gully, um unten die Maske einzusammeln**."
+        "objective": "Wenn Full House in **Hotline Miami** freigeschaltet ist und dir die Maske in der Kanalisation noch fehlt, spiel das Kapitel durch. Nimm die Brechstange aus der ersten Etage mit raus. **Öffne den Gully und hol die Maske von unten.**",
+        "gameObjective": "Wenn Full House in **Hotline Miami** freigeschaltet ist und dir die Maske in der Kanalisation noch fehlt, spiel das Kapitel durch. Nimm die Brechstange aus der ersten Etage mit raus. **Öffne den Gully und hol die Maske von unten.**"
       }
     },
     "experience": {
@@ -1248,8 +1248,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Den Abpraller zurückholen",
-        "objective": "Wirf in einem **freigeschalteten Hotline-Miami-Raum mit werfbarer Waffe** aus der Deckung auf eine Wand. **Probier, sie nach dem Abpraller aufzuheben und im Kampf zu nutzen**. Hör beim Tod auf.",
-        "gameObjective": "Wirf in einem **freigeschalteten Hotline-Miami-Raum mit werfbarer Waffe** aus der Deckung auf eine Wand. **Probier, sie nach dem Abpraller aufzuheben und im Kampf zu nutzen**. Hör beim Tod auf."
+        "objective": "Such in **Hotline Miami** einen freigeschalteten Raum mit einer Waffe, die du werfen kannst. Wirf sie aus der Deckung gegen eine Wand. **Versuch, die Waffe nach dem Abprallen aufzuheben und im Kampf einzusetzen.** Wenn du stirbst, endet der Versuch.",
+        "gameObjective": "Such in **Hotline Miami** einen freigeschalteten Raum mit einer Waffe, die du werfen kannst. Wirf sie aus der Deckung gegen eine Wand. **Versuch, die Waffe nach dem Abprallen aufzuheben und im Kampf einzusetzen.** Wenn du stirbst, endet der Versuch."
       }
     },
     "experience": {
@@ -1480,8 +1480,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Beide Seiten decken",
-        "objective": "Stell dich in einer freigeschalteten **Mark-Szene in Hotline Miami 2** so hin, dass Gegner von zwei Seiten kommen können. **Probier sein Feuer in entgegengesetzte Richtungen gegen sie aus**. Ein Tod beendet den Versuch.",
-        "gameObjective": "Stell dich in einer freigeschalteten **Mark-Szene in Hotline Miami 2** so hin, dass Gegner von zwei Seiten kommen können. **Probier sein Feuer in entgegengesetzte Richtungen gegen sie aus**. Ein Tod beendet den Versuch."
+        "objective": "Stell dich in einer freigeschalteten **Mark-Szene in Hotline Miami 2** so hin, dass Gegner von beiden Seiten kommen können. **Probier an ihnen aus, wie Mark in beide Richtungen gleichzeitig schießt.** Wenn du stirbst, endet der Versuch.",
+        "gameObjective": "Stell dich in einer freigeschalteten **Mark-Szene in Hotline Miami 2** so hin, dass Gegner von beiden Seiten kommen können. **Probier an ihnen aus, wie Mark in beide Richtungen gleichzeitig schießt.** Wenn du stirbst, endet der Versuch."
       }
     },
     "experience": {
@@ -1720,13 +1720,13 @@ export const GamesHotlineMiamiQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Unload the Pickup",
-        "objective": "In an **unlocked Evan scene in Hotline Miami 2**, knock an enemy out without executing them, then pick up their gun to unload it. **Try that sequence without killing**, watching its effect on the combo. Stop if killed.",
-        "gameObjective": "In an **unlocked Evan scene in Hotline Miami 2**, knock an enemy out without executing them, then pick up their gun to unload it. **Try that sequence without killing**, watching its effect on the combo. Stop if killed."
+        "objective": "In an **unlocked Evan scene in Hotline Miami 2**, **knock an enemy out without killing them and pick up their gun to unload it**. Watch what happens to your combo. Stop if you die.",
+        "gameObjective": "In an **unlocked Evan scene in Hotline Miami 2**, **knock an enemy out without killing them and pick up their gun to unload it**. Watch what happens to your combo. Stop if you die."
       },
       "de": {
         "name": "Die aufgehobene Waffe entladen",
-        "objective": "Schlag in einer **freigeschalteten Evan-Szene in Hotline Miami 2** einen Gegner bewusstlos, ohne Finisher, und nimm seine Waffe zum Entladen. **Probier diese Folge ohne Töten** und schau auf die Combo. Hör beim Tod auf.",
-        "gameObjective": "Schlag in einer **freigeschalteten Evan-Szene in Hotline Miami 2** einen Gegner bewusstlos, ohne Finisher, und nimm seine Waffe zum Entladen. **Probier diese Folge ohne Töten** und schau auf die Combo. Hör beim Tod auf."
+        "objective": "**Schlag in einer freigeschalteten Evan-Szene in Hotline Miami 2 einen Gegner bewusstlos, lass ihn am Leben und heb seine Waffe auf, um sie zu entladen.** Schau, was dabei mit deiner Combo passiert. Wenn du stirbst, endet der Versuch.",
+        "gameObjective": "**Schlag in einer freigeschalteten Evan-Szene in Hotline Miami 2 einen Gegner bewusstlos, lass ihn am Leben und heb seine Waffe auf, um sie zu entladen.** Schau, was dabei mit deiner Combo passiert. Wenn du stirbst, endet der Versuch."
       }
     },
     "experience": {
@@ -1823,8 +1823,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Wege durch Hawaii",
-        "objective": "Probier in einer **freigeschalteten Beard-Szene in Hotline Miami 2 mit freigeschalteter Schrotflinte und freigeschaltetem Gewehr** den Auftakt einmal mit Schrotflinte und einmal mit Gewehr. **Vergleiche die passende Entfernung**, mit einem Etagenversuch pro Waffe.",
-        "gameObjective": "Probier in einer **freigeschalteten Beard-Szene in Hotline Miami 2 mit freigeschalteter Schrotflinte und freigeschaltetem Gewehr** den Auftakt einmal mit Schrotflinte und einmal mit Gewehr. **Vergleiche die passende Entfernung**, mit einem Etagenversuch pro Waffe."
+        "objective": "Wenn Schrotflinte und Gewehr für Beard in **Hotline Miami 2** freigeschaltet sind, such dir eine freigeschaltete Szene mit ihm aus. Spiel den Einstieg einmal pro Waffe. **Vergleich, auf welche Entfernung die Waffen jeweils gut funktionieren.**",
+        "gameObjective": "Wenn Schrotflinte und Gewehr für Beard in **Hotline Miami 2** freigeschaltet sind, such dir eine freigeschaltete Szene mit ihm aus. Spiel den Einstieg einmal pro Waffe. **Vergleich, auf welche Entfernung die Waffen jeweils gut funktionieren.**"
       }
     },
     "experience": {
@@ -2168,8 +2168,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Eine Patrouille setzen",
-        "objective": "Ändere im **PC-Leveleditor von Hotline Miami 2** in einem eigenen kleinen spielbaren Level einen stehenden Gegner zur Patrouille. **Speichere und beende einen Testlauf**. Prüfe, ob die Patrouille eine Lücke zum Betreten lässt.",
-        "gameObjective": "Ändere im **PC-Leveleditor von Hotline Miami 2** in einem eigenen kleinen spielbaren Level einen stehenden Gegner zur Patrouille. **Speichere und beende einen Testlauf**. Prüfe, ob die Patrouille eine Lücke zum Betreten lässt."
+        "objective": "Öffne im **PC-Leveleditor von Hotline Miami 2** ein eigenes kleines Level, das du schon spielen kannst. Lass einen Gegner, der bisher auf der Stelle steht, auf Patrouille gehen. **Speicher und spiel einen Testlauf durch.** Schau dabei, ob dir die Patrouille Zeit lässt, hineinzugehen.",
+        "gameObjective": "Öffne im **PC-Leveleditor von Hotline Miami 2** ein eigenes kleines Level, das du schon spielen kannst. Lass einen Gegner, der bisher auf der Stelle steht, auf Patrouille gehen. **Speicher und spiel einen Testlauf durch.** Schau dabei, ob dir die Patrouille Zeit lässt, hineinzugehen."
       }
     },
     "experience": {
@@ -2415,8 +2415,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Tür, Wurf, Ende",
-        "objective": "Wirf in einem Raum **einen Gegner mit der Tür um, triff den nächsten mit einer geworfenen Waffe und räume den Raum**. Drei Versuche.",
-        "gameObjective": "Wirf in einem Raum **einen Gegner mit der Tür um, triff den nächsten mit einer geworfenen Waffe und räume den Raum**. Drei Versuche."
+        "objective": "**Wirf in einem Raum einen Gegner mit der Tür um, triff den nächsten mit einer geworfenen Waffe und räum den Raum.** Hör auf, wenn dir das gelingt, spätestens nach drei Versuchen.",
+        "gameObjective": "**Wirf in einem Raum einen Gegner mit der Tür um, triff den nächsten mit einer geworfenen Waffe und räum den Raum.** Hör auf, wenn dir das gelingt, spätestens nach drei Versuchen."
       }
     },
     "experience": {
@@ -2499,8 +2499,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Bikers Weg",
-        "objective": "Räume in einem freigeschalteten **Biker-Kapitel in Hotline Miami** **eine Etage mit Hackmesser und Wurfmessern im Zusammenspiel**.",
-        "gameObjective": "Räume in einem freigeschalteten **Biker-Kapitel in Hotline Miami** **eine Etage mit Hackmesser und Wurfmessern im Zusammenspiel**."
+        "objective": "**Schaff in einem freigeschalteten Biker-Kapitel in Hotline Miami eine Etage, indem du sowohl das Hackmesser als auch die Wurfmesser einsetzt.**",
+        "gameObjective": "**Schaff in einem freigeschalteten Biker-Kapitel in Hotline Miami eine Etage, indem du sowohl das Hackmesser als auch die Wurfmesser einsetzt.**"
       }
     },
     "experience": {
@@ -2695,8 +2695,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       },
       "de": {
         "name": "Das letzte Magazin",
-        "objective": "Räume in einem Soldaten-Kapitel **eine Etage ohne neue Munition aufzunehmen**. Drei Versuche.",
-        "gameObjective": "Räume in einem Soldaten-Kapitel **eine Etage ohne neue Munition aufzunehmen**. Drei Versuche."
+        "objective": "**Schaff in einem Kapitel mit dem Soldaten eine Etage, ohne neue Munition aufzuheben.** Hör auf, wenn dir das gelingt, spätestens nach drei Versuchen.",
+        "gameObjective": "**Schaff in einem Kapitel mit dem Soldaten eine Etage, ohne neue Munition aufzuheben.** Hör auf, wenn dir das gelingt, spätestens nach drei Versuchen."
       }
     },
     "experience": {

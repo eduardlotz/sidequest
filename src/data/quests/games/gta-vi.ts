@@ -11,8 +11,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       moodIds: ["relax", "overwhelmed", "explore"], tags: ["driving", "exploration"], minutes: 10,
       setup: viceCity, followUps: ["waterfront-view", "beach-side-street"],
       objective: [
-        "Start in Ocean Beach at dusk. **Cruise past the lit hotel fronts and park where you can walk straight onto the boardwalk.** Put on a station you'd keep for the drive home.",
-        "Starte in der Abenddämmerung in Ocean Beach. **Fahr an den beleuchteten Hotels vorbei und park dort, wo du direkt auf die Promenade kommst.** Such dir einen Sender für die Heimfahrt aus.",
+        "Start in Ocean Beach at dusk and pick a radio station you'd keep on for the drive home. Cruise past the lit hotels and **park where you can step straight onto the boardwalk**.",
+        "Starte in der Abenddämmerung in Ocean Beach und stell einen Sender ein, den du auch auf dem Heimweg hören würdest. Fahr an den beleuchteten Hotels vorbei und **park so, dass du direkt auf die Promenade kommst**.",
       ],
     },
     {
@@ -32,7 +32,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       setup: viceCity, followUps: ["beach-voice", "vice-city-echo"],
       objective: [
         "Slip behind the Ocean Beach hotels and **follow the staff entrances, murals and delivery alleys one block inland.** If you see an open door, see where it goes.",
-        "Geh hinter die Hotels von Ocean Beach und **folg den Hintereingängen, Wandbildern und Liefergassen einen Block ins Viertel.** Wenn eine Tür offen steht, schau, wohin sie führt.",
+        "Geh hinter die Hotels von Ocean Beach. **Lauf an Hintereingängen, Wandbildern und Liefergassen vorbei, einen Block tiefer ins Viertel.** Wenn eine Tür offen steht, schau, wohin sie führt.",
       ],
     },
     {
@@ -52,8 +52,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       moodIds: ["curious", "explore"], tags: ["exploration", "replay"], minutes: 10,
      setup: viceCity, followUps: ["waterfront-view"],
       objective: [
-        "Take one detail you remember from the original Vice City, such as a hotel facade or a neon sign. **Look for a present-day echo along the beachfront and compare one detail.**",
-        "Denk an ein Detail aus dem alten Vice City, etwa eine Hotelfassade oder ein Neonschild. **Such am Strand nach einer heutigen Entsprechung und vergleich ein Detail.**",
+        "Think of something you remember from the original Vice City, like a hotel front or a neon sign. **Look for something like it along today’s beachfront and compare one detail.**",
+        "Denk an etwas aus dem alten Vice City, etwa eine Hotelfassade oder ein Neonschild. **Such an der heutigen Strandpromenade nach etwas Ähnlichem und vergleich ein Detail.**",
       ],
       hint: ["An architectural resemblance is enough. Community location matches are theories.", "Eine bauliche Ähnlichkeit reicht. Die Zuordnungen der Community sind Vermutungen."],
     },
@@ -70,13 +70,13 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
     },
     {
       id: "keys-podcast-walk", area: "key-lento", type: "inspiration",
-      title: ["A Walk With a Podcast", "Spaziergang mit Podcast"],
+      title: ["A Jog With a Podcast", "Eine Runde mit Podcast"],
       moodIds: ["relax", "low-energy", "restless"], tags: ["on-foot", "traversal"], minutes: 5,
      setup: questSetup(["Key Lento and phone audio available", "Key Lento und Handy-Audio verfügbar"], ["Phone audio", "Handy-Audio"]),
       followUps: ["keys-shoreline"],
       objective: [
         "Start any available podcast on the in-game phone, then **go for a short jog along the Key Lento waterfront.** Turn around when you feel like it.",
-        "Starte einen verfügbaren Podcast auf dem Handy und **jogg ein Stück am Wasser von Key Lento entlang.** Dreh um, wenn dir danach ist.",
+        "Mach auf dem Handy einen Podcast an und **jogg ein Stück am Wasser von Key Lento entlang**. Dreh um, wann du willst.",
       ],
       hint: ["Pick an episode already available and start walking while it plays.", "Nimm eine verfügbare Folge und lauf los, sobald sie spielt."],
     },
@@ -86,8 +86,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       moodIds: ["relax", "overwhelmed", "explore"], tags: ["driving", "exploration"], minutes: 8,
       setup: keys, followUps: ["keys-podcast-walk", "keys-kayak-bend"],
       objective: [
-        "Follow the waterfront road on Key Lento. **Take a turn toward the water and find a ramp or dock where you'd launch a boat.** Park there and walk down to the waterline.",
-        "Folg der Uferstraße auf Key Lento. **Bieg zum Wasser ab und such eine Rampe oder einen Steg, von dem aus du mit einem Boot losfahren würdest.** Park dort und geh zu Fuß bis ans Wasser.",
+        "Follow Key Lento's waterfront road and turn toward the water to look for a ramp or dock where you'd launch a boat. **Park there and walk all the way down to the water.**",
+        "Folg auf Key Lento der Uferstraße und bieg zum Wasser ab. Such eine Rampe oder einen Steg, von wo aus du mit einem Boot losfahren würdest. **Park dort und geh zu Fuß bis ans Wasser.**",
       ],
     },
     {
@@ -129,8 +129,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       moodIds: ["challenge", "focused"], tags: ["one-round", "replay"], minutes: 10,
      setup: questSetup(["A pool table that offers a game", "Billardtisch mit verfügbarem Spiel"], ["Pool table", "Billardtisch"]),
       objective: [
-        "Sit down for a game of pool and **win without ever sinking the white ball.** Give yourself two racks and play each through.",
-        "Spiel Billard und **gewinn, ohne die weiße Kugel zu versenken.** Gib dir zwei Partien und spiel jede zu Ende.",
+        "Play two racks of pool to the end. **Try to win a rack without sinking the cue ball.**",
+        "Spiel zwei Partien Billard bis zum Ende. **Versuch, eine davon zu gewinnen, ohne die weiße Kugel zu versenken.**",
       ],
       hint: ["Choose a table already available in your current save.", "Nimm einen Tisch, der in deinem aktuellen Spielstand bereits verfügbar ist."],
     },
@@ -153,8 +153,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       setup: questSetup(["Jason; dock behind his house", "Als Jason am Steg hinter seinem Haus"]),
       followUps: ["dock-meditation", "lento-focus-cast"],
       objective: [
-        "Go to the dock behind Jason's Key Lento house. **Catch one fish from the dock and head back up the steps.** Any species counts.",
-        "Geh zum Steg hinter Jasons Haus auf Key Lento. **Fang dort einen Fisch und geh die Stufen wieder hinauf.** Die Art ist egal.",
+        "As Jason, go to the dock behind his house on Key Lento. **Catch one fish of any kind, then head back up the steps.**",
+        "Geh mit Jason zum Steg hinter seinem Haus auf Key Lento. **Fang dort einen Fisch, egal welchen, und geh die Stufen wieder hoch.**",
       ],
     },
     {
@@ -164,8 +164,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       setup: questSetup(["Meditation prompt unlocked", "Meditation verfügbar"]),
       followUps: ["keys-shoreline", "lento-dock-catch"],
       objective: [
-        "At Jason's Key Lento home, **sit down at the meditation prompt and complete one session.** Leave the rest of the day open.",
-        "**Setz dich bei Jasons Haus auf Key Lento zur Meditation hin und schließ eine Runde ab.** Was du danach machst, bleibt offen.",
+        "Once meditation is available at Jason's Key Lento home, sit down at the prompt and **finish one meditation session**. The rest of the day is yours.",
+        "Wenn die Meditation bei Jasons Haus auf Key Lento verfügbar ist, setz dich dort hin und **mach eine ganze Meditation mit**. Was du danach machst, bleibt dir überlassen.",
       ],
     },
     {
@@ -197,8 +197,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       setup: questSetup(["Cal's fishing challenge", "Cals Angelaufgabe"], ["Cal's fishing challenge", "Cals Angelaufgabe"]),
       followUps: ["keys-boat-radio"],
       objective: [
-        "As Jason, open Cal's Catch a Bigger Fish challenge. **Try to land a stoplight parrotfish over 2 lb.** Stop after five casts if the right fish stays out of reach.",
-        "Öffne als Jason Cals Angelaufgabe „Catch a Bigger Fish“. **Versuch, einen Ampel-Papageifisch über zwei Pfund zu fangen.** Hör nach fünf Würfen auf, wenn keiner anbeißt.",
+        "Open Cal’s “Catch a Bigger Fish” challenge as Jason. **Try to land a stoplight parrotfish over 2 lb.** Stop once you catch one or after five casts.",
+        "Öffne als Jason Cals Angelaufgabe „Catch a Bigger Fish“. **Versuch, einen Ampel-Papageifisch über zwei Pfund zu fangen.** Hör auf, sobald du einen passenden Fisch fängst, spätestens nach fünf Würfen.",
       ],
     },
     {
@@ -269,7 +269,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["lento-court", "keys-podcast-walk"],
       objective: [
         "Use the workout gear at Jason's Key Lento home. **Finish a single strength set and check the Fitness app afterward.**",
-        "Nutze das Trainingsgerät bei Jasons Haus auf Key Lento. **Mach einen Kraftsatz fertig und schau danach in die Fitness-App.**",
+        "Nutz das Trainingsgerät bei Jasons Haus auf Key Lento. **Mach einen Satz Krafttraining und schau danach in die Fitness-App.**",
       ],
     },
     {
@@ -296,12 +296,12 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
     },
     {
       id: "pet-a-local", area: "leonida-routine", type: "objective",
-      title: ["A Moment With a Local", "Kurz bei einem tierischen Anwohner"],
+      title: ["A Moment With a Local", "Einmal streicheln"],
       moodIds: ["relax", "low-energy"], tags: ["animals"], minutes: 5,
       setup: questSetup(["Dog or cat in free roam", "Hund oder Katze in der freien Welt"]),
       objective: [
-        "Find a calm dog or cat on foot. **Use Praise until the Pet prompt appears, then pet it once.** One friendly interaction is enough.",
-        "Such zu Fuß einen ruhigen Hund oder eine ruhige Katze. **Lob das Tier, bis „Streicheln“ erscheint, und streichle es einmal.** Eine Begegnung reicht.",
+        "Find a calm dog or cat on foot. **Use Praise until the Pet prompt appears, then pet it once.**",
+        "Such zu Fuß einen ruhigen Hund oder eine ruhige Katze. **Lob das Tier, bis „Streicheln“ erscheint, und streichle es einmal.**",
       ],
     },
     {
@@ -312,7 +312,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["court-three-in-a-row"],
       objective: [
         "Go to an available Vice City gym and choose one station that matches your current Fitness window. **Finish one full set before leaving the station.**",
-        "Geh in ein verfügbares Studio in Vice City und wähl eine Station für dein aktuelles Trainingsfenster. **Mach einen vollen Satz, bevor du die Station verlässt.**",
+        "Geh in ein Fitnessstudio in Vice City, das du schon nutzen kannst. Such dir ein Gerät aus, das zu deinem aktuellen Trainingsfenster passt. **Mach dort einen ganzen Satz, bevor du weitergehst.**",
       ],
     },
     {
@@ -323,7 +323,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["hand-in-hand"],
       objective: [
         "With Jason and Lucia together in free roam, open the in-game camera and check its joint poses. **Take one two-person photo somewhere you like.**",
-        "Öffne gemeinsam mit Jason und Lucia im freien Spiel die Kamera und schau dir die Paarposen an. **Mach an einem Ort, der dir gefällt, ein Foto zu zweit.**",
+        "Wenn Jason und Lucia im freien Spiel zusammen unterwegs sind, öffne die Kamera und schau dir die Posen für beide an. **Mach an einem Ort, der dir gefällt, ein Foto von den beiden.**",
       ],
     },
     {
@@ -333,8 +333,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       setup: questSetup(["Jason and Lucia together", "Jason und Lucia zusammen"], ["Jason and Lucia together", "Jason und Lucia zusammen"]),
       followUps: ["phone-duo-photo"],
       objective: [
-        "Take Jason and Lucia to the Ocean Beach boardwalk. **Try the hand-holding prompt and stroll past the lit hotels.** Let the evening go wherever the two of them would stop next.",
-        "Geh mit Jason und Lucia auf die Promenade von Ocean Beach. **Probier das Händchenhalten aus und schlendere an den beleuchteten Hotels vorbei.** Bleib da, wo die beiden als Nächstes anhalten würden.",
+        "Take Jason and Lucia to the Ocean Beach boardwalk. Try the hand-holding prompt and stroll past the lit hotels, stopping wherever the two of them might want to linger.",
+        "Geh mit Jason und Lucia auf die Promenade von Ocean Beach. Probier das Händchenhalten aus und schlender mit den beiden an den beleuchteten Hotels vorbei. Bleib da stehen, wo es ihnen gefallen könnte.",
       ],
     },
     {
@@ -344,8 +344,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       setup: questSetup(["Open food vendor", "Offener Imbiss"], ["Open food vendor", "Offener Imbiss"]),
       followUps: ["hand-in-hand"],
       objective: [
-        "Read the menus at a Vice City mall food court. **Order the strangest menu item you can actually buy.** Eat it there and see how your character reacts.",
-        "Lies in einem Einkaufszentrum in Vice City die Speisekarten der Imbisse. **Bestell das schrägste Gericht, das du tatsächlich kaufen kannst.** Iss es dort und schau, wie deine Figur reagiert.",
+        "Head to the food court of a Vice City mall with an open vendor. Look over the menus and order the strangest thing you can actually buy. **Eat it there and watch your character's reaction.**",
+        "Schau dir in einem Einkaufszentrum in Vice City die Speisekarten an und bestell an einem offenen Imbiss das schrägste Gericht, das du dort tatsächlich kaufen kannst. **Iss es vor Ort und schau, wie deine Figur reagiert.**",
       ],
     },
     {
@@ -388,7 +388,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["one-rack-of-pool"],
       objective: [
         "Play a round at King Gator Adventure Golf. **Sink the ball in two strokes or fewer on three different holes.** Give yourself one scorecard.",
-        "Spiel eine Runde bei King Gator Adventure Golf. **Loch an drei verschiedenen Bahnen mit höchstens zwei Schlägen ein.** Versuch es mit einer Scorekarte.",
+        "Spiel eine Runde bei King Gator Adventure Golf. **Versuch, an drei verschiedenen Bahnen mit höchstens zwei Schlägen einzulochen.** Hör nach dieser einen Runde auf.",
       ],
     },
     {
@@ -420,8 +420,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       setup: questSetup(["Port Gellhorn barber", "Friseur in Port Gellhorn"], ["Port Gellhorn barber", "Friseur in Port Gellhorn"]),
       followUps: ["gellhorn-raceway-intro"],
       objective: [
-        "Get a cut at a Port Gellhorn barber and put together a look for a Gellhorn Raceway regular. **Take a driver’s portrait at the track with your car in the shot.**",
-        "Hol dir in Port Gellhorn einen Haarschnitt und stell den Look für einen Stammfahrer am Gellhorn Raceway zusammen. **Fotografier dich an der Strecke mit deinem Wagen im Bild.**",
+        "Get a haircut in Port Gellhorn and dress like someone who's always at Gellhorn Raceway. **Take a portrait at the track with you and your car in the shot.**",
+        "Hol dir in Port Gellhorn einen Haarschnitt und zieh dich so an, als wärst du ständig am Gellhorn Raceway. **Mach an der Strecke ein Foto von dir mit deinem Wagen im Bild.**",
       ],
     },
     {
@@ -443,17 +443,17 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["vice-city-car-detail"],
       objective: [
         "Bring an unmodified street car to a Hit ’N Run VC race in Salton. **Go for a top-three finish without visiting a garage between attempts.** Give the same car two starts.",
-        "Bring einen ungetunten Straßenwagen zu einem Rennen von Hit ’N Run VC in Salton. **Versuch, unter die ersten drei zu kommen, ohne zwischen den Versuchen in die Werkstatt zu fahren.** Gib demselben Wagen zwei Starts.",
+        "Bring einen ungetunten Straßenwagen zu einem Rennen von Hit ’N Run VC in Salton. **Versuch, unter die ersten drei zu kommen.** Du hast zwei Starts mit demselben Auto und fährst dazwischen nicht in die Werkstatt.",
       ],
     },
     {
       id: "vice-city-car-detail", area: "vice-city", type: "creation", rarity: "special",
-      title: ["A Fake Dealership Ad", "Eine Anzeige für deinen Wagen"],
+      title: ["A Fake Dealership Ad", "Wie aus der Autoanzeige"],
       moodIds: ["create", "relax"], tags: ["driving", "photography"], minutes: 5,
       followUps: ["beach-side-street"],
       objective: [
         "Find a car you’d put in a dodgy Vice City dealership ad. **Shoot a low, close photo that makes it look expensive.** Use neon reflected off the bodywork and crop out its worst damage.",
-        "Such einen Wagen für die Anzeige eines windigen Autohändlers in Vice City. **Fotografier ihn tief und nah, damit er teuer aussieht.** Fang Neonlicht im Lack ein und lass den schlimmsten Schaden aus dem Bild.",
+        "Such einen Wagen für die Anzeige eines windigen Autohändlers in Vice City. **Mach ein Foto von weit unten und ganz nah**, damit der Wagen teuer aussieht. Lass Neonlicht im Lack spiegeln und den schlimmsten Schaden aus dem Bild.",
       ],
     },
     {
@@ -464,7 +464,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["mud-club-hill-climb"],
       objective: [
         "Run one unlocked Mud Club dirt trial. **Take the next attempt a little slower into its muddiest bend and compare how you come out.**",
-        "Fahr ein freigeschaltetes Dirt-Zeitrennen des Mud Club. **Geh beim zweiten Versuch etwas langsamer in die schlammigste Kurve und vergleich die Ausfahrt.**",
+        "Fahr ein freigeschaltetes Dirt-Zeitrennen des Mud Club. **Fahr beim zweiten Versuch etwas langsamer in die schlammigste Kurve.** Vergleich, wie du jeweils aus der Kurve rauskommst.",
       ],
     },
     {
@@ -475,7 +475,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["mud-club-trial"],
       objective: [
         "Start the Mud Club Hill Climb Trial. **Get to the finish without resetting the vehicle.** Give yourself up to three runs.",
-        "Starte das Hill Climb Trial beim Mud Club. **Komm ins Ziel, ohne das Fahrzeug zurückzusetzen.** Gib dir bis zu drei Läufe.",
+        "Starte das Hill Climb Trial beim Mud Club. **Komm ins Ziel, ohne das Fahrzeug zurückzusetzen.** Hör auf, sobald dir das gelingt, spätestens nach drei Läufen.",
       ],
     },
     {
@@ -486,12 +486,12 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["kalaga-fire-lookout"],
       objective: [
         "Try the Kalaga Cycling Trial. **Finish the route without falling off the bike.** Two runs are enough.",
-        "**Fahr das Kalaga Cycling Trial zu Ende, ohne vom Rad zu fallen.** Zwei Läufe reichen.",
+        "**Fahr das Kalaga Cycling Trial zu Ende, ohne vom Rad zu fallen.** Hör nach der ersten Fahrt ohne Sturz oder nach zwei Läufen auf.",
       ],
     },
     {
       id: "bmx-one-run", area: "leonida-routine", type: "challenge",
-      title: ["Stick the Landing", "Steh die Landung"],
+      title: ["Stick the Landing", "Sauber aufkommen"],
       moodIds: ["restless", "focused"], tags: ["traversal", "racing"], minutes: 10,
       setup: questSetup(["BMX Stunt Run available", "BMX Stunt Run verfügbar"], ["BMX Stunt Run available", "BMX Stunt Run verfügbar"]),
       objective: [
@@ -560,8 +560,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       moodIds: ["explore", "overwhelmed"], tags: ["free-roam", "on-foot"], minutes: 10,
       followUps: ["beach-side-street"],
       objective: [
-        "Start near the Little Cuba waterfront. **Follow the painted storefronts into the neighborhood and go into the first place with an open door and a conversation you can join.** See what happens from there.",
-        "Starte am Wasser in Little Cuba. **Folg den bemalten Ladenfronten ins Viertel und geh in den ersten offenen Laden, in dem du jemanden ansprechen kannst.** Schau, was sich daraus ergibt.",
+        "Start near the Little Cuba waterfront and **follow the painted storefronts into the neighborhood**. If you come across an open place with a conversation you can join, try the first one you find and see where it goes.",
+        "Starte am Wasser in Little Cuba und **folg den bemalten Ladenfronten ins Viertel**. Wenn du einen offenen Laden findest, in dem du jemanden ansprechen kannst, schau beim ersten rein und sieh, was sich ergibt.",
       ],
     },
     // Free-roam scores and getaways
@@ -573,7 +573,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["boat-getaway", "trunk-change"],
       objective: [
         "In Vice City free roam, **take cash from two different shops in the same run and lose your wanted stars with both scores.** Use the same getaway car and skip safehouse stops. Give it one run.",
-        "**Erbeute im freien Spiel in Vice City in einem Zug Bargeld aus zwei verschiedenen Läden und werde mit beiden Beuten deine Fahndungssterne los.** Nutze denselben Fluchtwagen und fahr zwischendurch zu keinem Unterschlupf. Versuch es einmal.",
+        "Hol dir im freien Spiel in Vice City **Bargeld aus zwei verschiedenen Läden und schüttel die Fahndung mit der Beute aus beiden Läden ab.** Nimm für beide Stopps denselben Fluchtwagen und fahr zwischendurch zu keinem Unterschlupf. Du hast einen Versuch.",
       ],
       hint: ["Two small stores count. Pick a pair you already know.", "Zwei kleine Läden zählen. Such dir zwei aus, die du schon kennst."],
     },
@@ -745,7 +745,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       followUps: ["kalaga-fire-lookout"],
       objective: [
         "Follow a water outlet on Mount Kalaga to the little service building. **Check the exterior and see if you can trace where the water goes beyond it.** Start by following the pipes.",
-        "Folg am Mount Kalaga einem Wasserauslass bis zum kleinen Betriebsgebäude. **Schau dich außen um und verfolg, wo das Wasser dahinter hinfließt.** Fang bei den Rohren an.",
+        "Folg am Mount Kalaga den Rohren vom Wasserauslass bis zum kleinen Betriebsgebäude. **Schau dich außen am Gebäude um und versuch herauszufinden, wo das Wasser dahinter hinfließt.**",
       ],
     },
     {
@@ -766,8 +766,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       setup: questSetup(["Mount Kalaga fire lookout nearby", "Feuerwachturm am Mount Kalaga in der Nähe"]),
       followUps: ["kalaga-cycle-trial"],
       objective: [
-        "Walk to a fire lookout on Mount Kalaga. **Frame the tower against the mountain from ground level**, using trees or rocks to show how high it sits.",
-        "Geh zu einem Feuerwachturm am Mount Kalaga. **Fotografier ihn vom Boden aus vor dem Berg.** Nimm Bäume oder Felsen mit ins Bild, damit man die Höhe spürt.",
+        "Walk to a fire lookout on Mount Kalaga. **Take a photo of the tower from the ground with the mountain behind it.** Include a few trees or rocks so you can see how high the tower sits.",
+        "Geh zu einem Feuerwachturm am Mount Kalaga. **Fotografier ihn vom Boden aus mit dem Berg im Hintergrund.** Nimm Bäume oder Felsen mit aufs Bild, damit man sieht, wie hoch der Turm steht.",
       ],
     },
     {
@@ -884,7 +884,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       moodIds: ["relax", "explore"], tags: ["driving", "free-roam"], minutes: 10,
       setup: questSetup(["Capri road to Watson Bay", "Straße von Capri nach Watson Bay"]),
       objective: [
-        "Set off from Capri toward Watson Bay after dark. **Use the lit roadside stores as your stops and follow whatever’s still open or moving when the highway goes quiet.**",
+        "Drive out of Capri toward Watson Bay after dark. Pull over by lit roadside stores and see what's still open or on the move once the highway quiets down.",
         "Fahr nach Einbruch der Dunkelheit von Capri Richtung Watson Bay. **Halt an beleuchteten Läden am Straßenrand und schau, was noch offen oder unterwegs ist, wenn es auf dem Highway ruhig wird.**",
       ],
     },

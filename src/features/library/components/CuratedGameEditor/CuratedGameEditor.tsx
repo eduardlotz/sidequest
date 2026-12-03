@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Drawer } from "vaul";
 import { useStore } from "zustand";
+import { shallow } from "zustand/shallow";
 import { useShallow } from "zustand/react/shallow";
 import {
   AnimatePresence,
@@ -68,13 +69,26 @@ export function CuratedGameEditor({
   );
 
   function saveSelection() {
-    const { selectedCuratedGameIds, curatedGamePreferences } =
-      draftStore.getState();
-    collectionStore.setState((state) => ({
-      selectedCuratedGameIds,
-      curatedGamePreferences,
-      revision: state.revision + 1,
-    }));
+    const draft = draftStore.getState();
+    const saved = collectionStore.getState();
+    const unchanged =
+      shallow(
+        new Set(draft.selectedCuratedGameIds),
+        new Set(saved.selectedCuratedGameIds),
+      ) &&
+      CURATED_GAMES.every(({ id }) =>
+        shallow(
+          new Set(draft.curatedGamePreferences[id]?.installmentIds),
+          new Set(saved.curatedGamePreferences[id]?.installmentIds),
+        ),
+      );
+    if (!unchanged) {
+      collectionStore.setState({
+        selectedCuratedGameIds: draft.selectedCuratedGameIds,
+        curatedGamePreferences: draft.curatedGamePreferences,
+        revision: saved.revision + 1,
+      });
+    }
     onClose();
   }
 

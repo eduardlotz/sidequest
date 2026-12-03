@@ -12,7 +12,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     setup: afloat, followUps: ["one-chest", "one-turn-around-island"],
     objective: [
       "On your Safer Seas sloop, choose a short Gold Hoarders voyage at the Quest Table. **Find its first island on the ship map and sail to it.** Finish this card when you reach the shore.",
-      "Wähl am Questtisch deiner Schaluppe in Safer Seas eine kurze Reise für die Goldsammler. **Such die erste Insel auf der Schiffskarte und segle hin.** Am Ufer ist diese Quest fertig.",
+      "Wähl in Safer Seas am Questtisch deiner Schaluppe eine kurze Reise für die Goldsammler. **Such die erste Insel auf der Schiffskarte und segle hin.** Sobald du das Ufer erreichst, bist du fertig.",
     ],
   },
   {
@@ -28,12 +28,12 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
   },
   {
     id: "one-turn-around-island", area: "safer-seas-voyage", type: "inspiration",
-    title: ["Around the Island", "Einmal um die Insel"],
+    title: ["Around the Island", "Ein Stück um die Insel"],
     moodIds: ["relax", "low-energy"], tags: ["on-foot", "exploration"], minutes: 5,
     followUps: ["short-row", "one-chest"],
     objective: [
       "Step ashore on the small island you’re already visiting. **Follow the beach around the next headland.** Stop at the first inlet or rock formation that catches your eye.",
-      "Geh auf der kleinen Insel an Land, auf der du gerade unterwegs bist. **Folg dem Strand um die nächste Landspitze.** Halt an der ersten Bucht oder Felsformation, die dir auffällt.",
+      "Geh auf der kleinen Insel an Land, bei der du gerade bist. Folg dem Strand um die nächste Landspitze und bleib bei der ersten Bucht oder Felsformation stehen, die dir auffällt.",
     ],
   },
   {
@@ -55,8 +55,8 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     setup: questSetup(["A rowboat and one piece of treasure ashore", "Ruderboot und ein Schatz an Land"], ["Rowboat", "Ruderboot"], ["Treasure", "Schatz"]),
     followUps: ["easy-cash-in"],
     objective: [
-      "Leave your sloop in open water and take the rowboat in for the treasure. **Bring one piece back aboard without moving the sloop.** Use the shore and shallows to choose a different course for the loaded return.",
-      "Lass die Schaluppe im offenen Wasser und hol den Schatz mit dem Ruderboot. **Bring ein Stück zurück an Bord, ohne die Schaluppe zu bewegen.** Such dir mit Blick auf Ufer und Untiefen einen anderen Rückweg mit der Fracht.",
+      "Leave your sloop in open water and row ashore for the treasure. Pick a different way back through the shallows with the cargo. **Get one piece of treasure back aboard without moving the sloop.**",
+      "Lass die Schaluppe im offenen Wasser und ruder zum Schatz ans Ufer. Nimm mit der Fracht einen anderen Rückweg durchs flache Wasser. **Bring ein Stück vom Schatz an Bord, ohne die Schaluppe zu bewegen.**",
     ],
   },
   {
@@ -96,7 +96,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     setup: afloat, followUps: ["splashtail-break", "table-to-island"],
     objective: [
       "Get your solo sloop moving in open water. **Angle the sail as you watch the wind streaks until it fills.** Listen for the change and hold course for a moment.",
-      "Bring deine Schaluppe alleine auf offenem Wasser in Fahrt. **Dreh das Segel anhand der Windstreifen, bis es sich füllt.** Hör auf den Unterschied und halt kurz den Kurs.",
+      "Bring deine Schaluppe allein auf offenem Wasser in Fahrt. **Achte auf die Windstreifen und dreh das Segel, bis es sich füllt.** Hör hin, wie sich das Geräusch ändert, und halt kurz den Kurs.",
     ],
   },
   {

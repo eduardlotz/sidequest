@@ -54,8 +54,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Dieselbe Epoche",
-        "objective": "Wähle **ein historisches Spiel**, das zur Zeit eines Films oder einer Serie spielt, die du kürzlich gesehen hast. **Schau dir Straßen, Kleidung und Alltag im Spiel an**.",
-        "gameObjective": "Wenn **{{game}}** in der Epoche eines kürzlich gesehenen Films oder einer Serie spielt, **schau dir Straßen, Kleidung und Alltag an**."
+        "objective": "Such dir **ein historisches Spiel**, das in derselben Epoche spielt wie ein Film oder eine Serie, die du vor Kurzem gesehen hast. **Schau dir die Straßen, die Kleidung und den Alltag im Spiel an.**",
+        "gameObjective": "Wenn **{{game}}** in derselben Epoche spielt wie ein Film oder eine Serie, die du vor Kurzem gesehen hast, **schau dir die Straßen, die Kleidung und den Alltag im Spiel an**."
       }
     },
     "experience": {
@@ -95,12 +95,12 @@ export const CuriousQuests = defineQuests([
       "en": {
         "name": "Someone New",
         "objective": "Open **a character-based game with short rounds**. Pick an unplayed, unlocked character and read their abilities. **Use an unfamiliar ability and finish the round**.",
-        "gameObjective": "With short standalone rounds and character selection in **{{game}}**, pick an unplayed unlocked character. **Try an unfamiliar ability and finish the round**."
+        "gameObjective": "Pick an unlocked character you’ve never played in **{{game}}** and read what their abilities do. **Use an unfamiliar ability in a short standalone round and play it to the end.**"
       },
       "de": {
         "name": "Jemand Neues",
-        "objective": "Starte **ein Spiel mit Figurenwahl und kurzen Runden**. Wähle eine ungespielte, freigeschaltete Figur und lies ihre Fähigkeiten. **Nutze eine unbekannte Fähigkeit und beende die Runde**.",
-        "gameObjective": "Wähle in **{{game}}** in einem Modus mit eigenständigen kurzen Runden eine ungespielte freigeschaltete Figur. **Probier eine unbekannte Fähigkeit und beende die Runde**."
+        "objective": "Such dir **ein Spiel mit Figurenwahl und kurzen, eigenständigen Runden**. Nimm eine freigeschaltete Figur, die du noch nie gespielt hast, und lies nach, was ihre Fähigkeiten machen. **Setz eine Fähigkeit ein, die du noch nicht kennst, und spiel die Runde zu Ende.**",
+        "gameObjective": "Nimm in **{{game}}** für eine kurze, eigenständige Runde eine freigeschaltete Figur, die du noch nie gespielt hast. Lies nach, was ihre Fähigkeiten machen, **setz eine davon ein, die du noch nicht kennst, und spiel die Runde zu Ende**."
       }
     },
     "experience": {
@@ -142,12 +142,12 @@ export const CuriousQuests = defineQuests([
       "en": {
         "name": "Change One Variable",
         "objective": "Open **a simulation with a short replayable scenario**. Finish it, change one setting, and **replay it to compare the results**. Keep everything else the same.",
-        "gameObjective": "With a short replayable simulation scenario in **{{game}}**, finish it, change one setting and **replay it to compare results**."
+        "gameObjective": "Finish a short replayable simulation scenario in **{{game}}**, then change just one setting. **Play the same scenario again and compare the results.**"
       },
       "de": {
         "name": "Eine Variable ändern",
-        "objective": "Starte **eine Simulation mit kurzem wiederholbarem Szenario**. Beende es, ändere eine Einstellung und **vergleiche die Ergebnisse einer Wiederholung**. Lass alles andere gleich.",
-        "gameObjective": "Beende in **{{game}}** ein kurzes wiederholbares Simulationsszenario, ändere einen Wert und **vergleiche die Ergebnisse einer Wiederholung**."
+        "objective": "Such dir **eine Simulation mit einem kurzen Szenario, das du wiederholen kannst**. Spiel es zu Ende und ändere genau eine Einstellung. **Spiel dasselbe Szenario noch mal und vergleich die Ergebnisse.**",
+        "gameObjective": "Spiel in **{{game}}** ein kurzes, wiederholbares Simulationsszenario zu Ende und ändere genau eine Einstellung. **Spiel dasselbe Szenario noch mal und vergleich die Ergebnisse.**"
       }
     },
     "experience": {
@@ -392,8 +392,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Durch die Lücke",
-        "objective": "Starte ein **Spiel mit beweglichen Patrouillen und Schleichen**. Beobachte eine Patrouille aus der Deckung und **nutze ihren nächsten Durchgang, um in den bewachten Bereich zu gelangen**.",
-        "gameObjective": "Starte **{{game}}**. Beobachte eine Patrouille aus der Deckung und **nutze ihren nächsten Durchgang, um in den bewachten Bereich zu gelangen**."
+        "objective": "Such dir **ein Spiel, in dem du an Patrouillen vorbeischleichen kannst**. Beobachte eine Patrouille aus der Deckung. **Schleich in den bewachten Bereich, wenn die Patrouille das nächste Mal vorbeizieht.**",
+        "gameObjective": "Beobachte in **{{game}}** eine Patrouille aus der Deckung. **Schleich in den bewachten Bereich, wenn die Patrouille das nächste Mal vorbeizieht.**"
       }
     },
     "customGameCompatibility": {
@@ -439,8 +439,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Neues Rezept",
-        "objective": "Starte ein **Spiel mit Crafting**. Wähle ein ungenutztes Rezept, besorge fehlende Materialien in der Nähe und **stelle es einmal her**.",
-        "gameObjective": "Starte **{{game}}**. Wähle ein ungenutztes Rezept, besorge fehlende Materialien in der Nähe und **stelle es einmal her**."
+        "objective": "Such dir **ein Spiel mit Crafting** und nimm ein Rezept, das du noch nie benutzt hast. Besorg die fehlenden Materialien in der Nähe und **stell den Gegenstand einmal her**.",
+        "gameObjective": "Nimm in **{{game}}** ein Rezept, das du noch nie benutzt hast. Besorg die fehlenden Materialien in der Nähe und **stell den Gegenstand einmal her**."
       }
     },
     "customGameCompatibility": {
@@ -492,8 +492,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Ein neues Gericht",
-        "objective": "Starte ein **Spiel mit Kochen**. Wähle ein ungenutztes Rezept, besorge fehlende Zutaten in der Nähe und **koche es einmal**.",
-        "gameObjective": "Starte **{{game}}**. Wähle ein ungenutztes Rezept, besorge fehlende Zutaten in der Nähe und **koche es einmal**."
+        "objective": "Such dir **ein Spiel, in dem du kochen kannst**. Nimm ein Rezept, das du noch nie ausprobiert hast, und hol fehlende Zutaten aus der Nähe. **Koch das Gericht einmal.**",
+        "gameObjective": "Nimm in **{{game}}** ein Rezept, das du noch nie ausprobiert hast, und hol fehlende Zutaten aus der Nähe. **Koch das Gericht einmal.**"
       }
     },
     "customGameCompatibility": {
@@ -545,8 +545,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Die passende Distanz",
-        "objective": "Starte ein **Spiel mit wählbaren Waffen**. Nimm dieselbe Waffe in einen nahen und einen weiter entfernten Kampf gegen Bots oder Solo-Gegner. **Spiel beide zu Ende und achte darauf, auf welche Distanz sie dir besser liegt**.",
-        "gameObjective": "Starte **{{game}}**. Nimm dieselbe Waffe in einen nahen und einen weiter entfernten Kampf gegen Bots oder Solo-Gegner. **Spiel beide zu Ende und achte darauf, auf welche Distanz sie dir besser liegt**."
+        "objective": "Such dir **ein Spiel, in dem du deine Waffen selbst wählen kannst**. Nimm eine Waffe, die du schon hast, und setz sie allein oder gegen Bots in zwei Kämpfen ein. Kämpf einmal aus der Nähe und einmal auf Distanz. **Spiel beide Kämpfe zu Ende und vergleich, wie sich die Waffe auf beiden Distanzen spielt.**",
+        "gameObjective": "Nimm in **{{game}}** eine Waffe, die du schon hast, und setz sie allein oder gegen Bots in zwei Kämpfen ein. Kämpf einmal aus der Nähe und einmal auf Distanz. **Spiel beide Kämpfe zu Ende und vergleich, wie sich die Waffe auf beiden Distanzen spielt.**"
       }
     },
     "customGameCompatibility": {
@@ -592,8 +592,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Zauber zum Start",
-        "objective": "Starte ein **Spiel mit Schadenszaubern**. Beginne zwei Solo-Kämpfe gegen denselben Gegnertyp mit je einem anderen freigeschalteten Zauber. **Spiel beide zu Ende und vergleiche Reichweite und Zauberzeit**.",
-        "gameObjective": "Starte **{{game}}**. Beginne zwei Solo-Kämpfe gegen denselben Gegnertyp mit je einem anderen freigeschalteten Zauber. **Spiel beide zu Ende und vergleiche Reichweite und Zauberzeit**."
+        "objective": "Such dir **ein Spiel mit Zaubern, die Schaden machen**. Kämpf zweimal solo gegen denselben Gegnertyp und eröffne jeden Kampf mit einem anderen freigeschalteten Zauber. **Spiel beide Kämpfe zu Ende und vergleich die Reichweite oder die Zauberzeit.**",
+        "gameObjective": "Kämpf in **{{game}}** zweimal solo gegen denselben Gegnertyp und eröffne jeden Kampf mit einem anderen freigeschalteten Zauber. **Spiel beide Kämpfe zu Ende und vergleich die Reichweite oder die Zauberzeit.**"
       }
     },
     "customGameCompatibility": {
@@ -831,8 +831,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Wege hinauf",
-        "objective": "Starte ein **Spiel mit Klettern oder Bewegungsfähigkeiten**. Wähle einen sicher wiederholt erreichbaren Vorsprung. **Finde zwei verschiedene Wege oder Bewegungen, mit denen du ihn erreichst** und vergleiche beide.",
-        "gameObjective": "Starte **{{game}}**. Wähle einen sicher wiederholt erreichbaren Vorsprung. **Finde zwei verschiedene Wege oder Bewegungen, mit denen du ihn erreichst** und vergleiche beide."
+        "objective": "Such dir **ein Spiel, in dem du klettern oder dich mit Fähigkeiten fortbewegen kannst**. Wähl einen Vorsprung, zu dem du sicher mehrmals hochkommst. **Erreich ihn zweimal auf unterschiedlichen Wegen oder mit unterschiedlichen Moves** und vergleich beide Anläufe.",
+        "gameObjective": "Wähl in **{{game}}** einen Vorsprung, zu dem du sicher mehrmals hochkommst. **Erreich ihn zweimal auf unterschiedlichen Wegen oder mit unterschiedlichen Moves** und vergleich beide Anläufe."
       }
     },
     "customGameCompatibility": {
@@ -871,8 +871,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Beim Thema bleiben",
-        "objective": "Starte ein **Spiel mit optionalen Dialogen**. Such ein ungelesenes optionales Gesprächsthema. **Verfolge es bis zum Ende**, einschließlich verfügbarer Nachfragen.",
-        "gameObjective": "Starte **{{game}}**. Such ein ungelesenes optionales Gesprächsthema. **Verfolge es bis zum Ende**, einschließlich verfügbarer Nachfragen."
+        "objective": "Such dir **ein Spiel mit optionalen Gesprächen** und nimm ein Thema, das du noch nicht angesprochen hast. **Führ das Gespräch darüber bis zum Ende** und stell die Nachfragen, die das Spiel anbietet.",
+        "gameObjective": "Such in **{{game}}** in einem optionalen Gespräch ein Thema, das du noch nicht angesprochen hast. **Führ das Gespräch darüber bis zum Ende** und stell die Nachfragen, die das Spiel anbietet."
       }
     },
     "customGameCompatibility": {
@@ -1157,8 +1157,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Was die Wave bewegt",
-        "objective": "Starte ein **MOBA mit Solo-Übungsmodus**. Beobachte im Solo-Übungsmodus eine Minion-Wave beim Zusammentreffen, ohne anzugreifen. Hilf deinen Minions bei der nächsten Wave. **Vergleiche, wo beide Waves auf die nächste Gegnergruppe treffen**.",
-        "gameObjective": "In **{{game}}**: Beobachte im Solo-Übungsmodus eine Minion-Wave beim Zusammentreffen, ohne anzugreifen. Hilf deinen Minions bei der nächsten Wave. **Vergleiche, wo beide Waves auf die nächste Gegnergruppe treffen**."
+        "objective": "Such dir **ein MOBA mit Solo-Übungsmodus**. Lass im Übungsmodus eine Wave auf die gegnerischen Minions treffen, ohne anzugreifen. Hilf deinen Minions bei der nächsten Wave. **Vergleich, wo die beiden Waves jeweils auf die nächste Gegnergruppe treffen.**",
+        "gameObjective": "Lass im Solo-Übungsmodus von **{{game}}** eine Wave auf die gegnerischen Minions treffen, ohne anzugreifen. Hilf deinen Minions bei der nächsten Wave. **Vergleich, wo die beiden Waves jeweils auf die nächste Gegnergruppe treffen.**"
       }
     },
     "experience": {
@@ -1210,8 +1210,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Wo die Zeit bleibt",
-        "objective": "Starte ein **Spiel mit Zeitstrecken und alternativen Wegen**. Nimm auf einer freigeschalteten kurzen Zeitstrecke mit Abzweigung einmal den einen und einmal den anderen Weg mit demselben Setup. **Beende beide Läufe und vergleiche die Zeiten**. Keiner muss ein Rekord sein.",
-        "gameObjective": "In **{{game}}**: Nimm auf einer freigeschalteten kurzen Zeitstrecke mit Abzweigung einmal den einen und einmal den anderen Weg mit demselben Setup. **Beende beide Läufe und vergleiche die Zeiten**. Keiner muss ein Rekord sein."
+        "objective": "Such dir **ein Spiel mit Zeitstrecken, auf denen du zwischen Wegen wählen kannst**. Nimm eine kurze, freigeschaltete Strecke mit einer Abzweigung. Fahr mit demselben Setup einmal den einen und einmal den anderen Weg. **Komm beide Male ins Ziel und vergleich die Zeiten.** Einen Rekord brauchst du nicht.",
+        "gameObjective": "Nimm in **{{game}}** eine kurze, freigeschaltete Zeitstrecke mit einer Abzweigung. Fahr mit demselben Setup einmal den einen und einmal den anderen Weg. **Komm beide Male ins Ziel und vergleich die Zeiten.** Einen Rekord brauchst du nicht."
       }
     },
     "customGameCompatibility": {
@@ -1257,8 +1257,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Ein übersehener Song",
-        "objective": "Starte ein **Rhythmusspiel mit freigeschalteten Songs**. Wähle einen freigeschalteten, noch ungespielten Song und einen angenehmen Schwierigkeitsgrad. **Spiele bis zur Ergebnisanzeige**, ohne wegen Fehlern neu zu starten.",
-        "gameObjective": "In **{{game}}**: Wähle einen freigeschalteten, noch ungespielten Song und einen angenehmen Schwierigkeitsgrad. **Spiele bis zur Ergebnisanzeige**, ohne wegen Fehlern neu zu starten."
+        "objective": "Such dir **ein Rhythmusspiel mit einem freigeschalteten Song, den du noch nie gespielt hast**. Wähl eine Schwierigkeit, die dir liegt, und **spiel bis zur Ergebnisanzeige**. Starte wegen Fehlern nicht neu.",
+        "gameObjective": "Wähl in **{{game}}** einen freigeschalteten Song, den du noch nie gespielt hast, und eine Schwierigkeit, die dir liegt. **Spiel bis zur Ergebnisanzeige**, ohne wegen Fehlern neu zu starten."
       }
     },
     "customGameCompatibility": {
@@ -1438,8 +1438,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Anders herangehen",
-        "objective": "Starte ein **Spiel mit wiederholbaren Missionen und wählbarer Ausrüstung**. Wiederhole eine kurze Mission mit einer Waffe oder einem Werkzeug, das du beim ersten Mal nicht benutzt hast. **Spiel sie zu Ende und achte darauf, bei welchem Kampf dir die andere Ausrüstung am meisten geholfen hat**.",
-        "gameObjective": "In **{{game}}**: Wiederhole eine kurze Mission mit einer Waffe oder einem Werkzeug, das du beim ersten Mal nicht benutzt hast. **Spiel sie zu Ende und achte darauf, bei welchem Kampf dir die andere Ausrüstung am meisten geholfen hat**."
+        "objective": "Such dir **ein Spiel mit wiederholbaren Missionen und wählbarer Ausrüstung**. Spiel eine kurze Mission mit einer Waffe oder einem Werkzeug, das du schon hast, beim ersten Mal aber nicht benutzt hast. **Spiel die Mission zu Ende und schau, welche Begegnung sich am meisten verändert hat.**",
+        "gameObjective": "Spiel in **{{game}}** eine kurze Mission noch mal. Nimm eine Waffe oder ein Werkzeug, das du schon hast, beim ersten Mal aber nicht benutzt hast. **Spiel die Mission zu Ende und schau, welche Begegnung sich am meisten verändert hat.**"
       }
     },
     "customGameCompatibility": {
@@ -1557,9 +1557,9 @@ export const CuriousQuests = defineQuests([
         "gameObjective": "In a repeatable boss fight in **{{game}}**, watch an attack that often catches you, then **try a different response and play out the attempt**. You do not need to win."
       },
       "de": {
-        "name": "Erst lesen, dann schlagen",
-        "objective": "Starte **ein Spiel mit einem wiederholbaren Bosskampf**. Beobachte zunächst einen Angriff, der dich oft erwischt. **Probier eine andere Reaktion darauf aus und spiel den Versuch weiter**. Du musst den Boss nicht besiegen.",
-        "gameObjective": "Beobachte in einem wiederholbaren Bosskampf in **{{game}}** zunächst einen Angriff, der dich oft erwischt. **Probier eine andere Reaktion darauf aus und spiel den Versuch weiter**. Du musst den Boss nicht besiegen."
+        "name": "Erst beobachten",
+        "objective": "Such dir **ein Spiel mit einem wiederholbaren Bosskampf**. Beobachte einen Angriff, der dich oft erwischt. **Probier eine andere Reaktion aus und spiel den Versuch zu Ende.** Du musst den Boss nicht besiegen.",
+        "gameObjective": "Beobachte in einem wiederholbaren Bosskampf in **{{game}}** einen Angriff, der dich oft erwischt. **Probier eine andere Reaktion aus und spiel den Versuch zu Ende.** Du musst den Boss nicht besiegen."
       }
     },
     "customGameCompatibility": {
@@ -2061,12 +2061,12 @@ export const CuriousQuests = defineQuests([
       "en": {
         "name": "Unplayed Mode",
         "objective": "Open a familiar game with an unlocked mode you never tried. Read its short rules, keep the defaults, and **see how the familiar mechanics feel inside that structure**.",
-        "gameObjective": "Try an unlocked mode you have never played in **{{game}}**. Read its short rules and **discover how the familiar mechanics feel there**."
+        "gameObjective": "Pick an unlocked mode you’ve never played in **{{game}}**. Read its short rules, keep the defaults, and **see how the familiar mechanics feel in that mode**."
       },
       "de": {
         "name": "Ungespielter Modus",
         "objective": "Starte ein vertrautes Spiel mit einem freigeschalteten ungespielten Modus. Lies die kurzen Regeln, lass die Standardeinstellungen an und **probier den Modus aus**. Schau, was sich gegenüber deinem gewohnten Spiel verändert.",
-        "gameObjective": "Probier in **{{game}}** einen freigeschalteten Modus aus, den du noch nie gespielt hast. Lies seine kurzen Regeln und **entdecke, wie sich die vertrauten Mechaniken darin anfühlen**."
+        "gameObjective": "Wähl in **{{game}}** einen freigeschalteten Modus, den du noch nie gespielt hast. Lies die kurzen Regeln, lass die Standardeinstellungen an und **schau beim Spielen, was sich anders anfühlt**."
       }
     },
     "customGameCompatibility": {
@@ -2202,12 +2202,12 @@ export const CuriousQuests = defineQuests([
       "en": {
         "name": "Mulligan Comparison",
         "objective": "Open **a card game with a familiar deck and solo or bot matches**. Keep the first playable hand in one match, mulligan in the next, and **finish both matches to compare the openings**.",
-        "gameObjective": "Open **{{game}}**. Keep the first playable hand in one match, mulligan in the next, and **finish both matches to compare the openings**."
+        "gameObjective": "Take a familiar deck into two solo or bot matches in **{{game}}**. Keep the first playable hand in one match and mulligan in the next. **Finish both matches and compare your starts.**"
       },
       "de": {
         "name": "Mulligan-Vergleich",
         "objective": "Starte **ein Kartenspiel mit vertrautem Deck und Solo- oder Bot-Matches**. Behalte im ersten Match die erste spielbare Hand und nutze im zweiten den Mulligan. **Spiel beide Matches zu Ende und vergleiche, wie du gestartet bist**.",
-        "gameObjective": "Starte **{{game}}**. Behalte im ersten Match die erste spielbare Hand und nutze im zweiten den Mulligan. **Spiel beide Matches zu Ende und vergleiche, wie du gestartet bist**."
+        "gameObjective": "Nimm in **{{game}}** ein Deck, das du kennst, in zwei Solo- oder Bot-Matches mit. Behalt im ersten Match die erste spielbare Hand und nutz im zweiten den Mulligan. **Spiel beide Matches zu Ende und vergleich, wie du gestartet bist.**"
       }
     },
     "customGameCompatibility": {
@@ -2253,8 +2253,8 @@ export const CuriousQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Schwierigkeiten",
-        "objective": "Starte **ein Spiel mit einem kurzen Abschnitt, den du auf verschiedenen Schwierigkeitsgraden erneut spielen kannst**. Beende den Abschnitt auf deiner üblichen Stufe, geh eine Stufe höher oder tiefer und **beende ihn erneut und vergleiche die Unterschiede**.",
-        "gameObjective": "Starte **{{game}}**. Beende den Abschnitt auf deiner üblichen Stufe, geh eine Stufe höher oder tiefer und **beende ihn erneut und vergleiche die Unterschiede**."
+        "objective": "Such dir **ein Spiel mit einem kurzen Abschnitt, den du auf verschiedenen Schwierigkeitsgraden wiederholen kannst**. Spiel ihn auf deiner üblichen Stufe zu Ende und stell dann eine Stufe höher oder tiefer. **Spiel ihn noch mal bis zum Ende und vergleich, was sich geändert hat.**",
+        "gameObjective": "Spiel in **{{game}}** einen kurzen Abschnitt auf deiner üblichen Stufe zu Ende und stell dann eine Stufe höher oder tiefer. **Spiel denselben Abschnitt noch mal bis zum Ende und vergleich, was sich geändert hat.**"
       }
     },
     "customGameCompatibility": {

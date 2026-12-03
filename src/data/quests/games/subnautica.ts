@@ -42,7 +42,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     followUps: ["kelp-seeds", "shallows-beacon"],
     objective: [
       "From the Safe Shallows, **follow the edge of the Kelp Forest at the surface.** Dip down where the water looks clear and turn back whenever you like.",
-      "Folg vom sicheren Flachwasser aus **am Rand des Tangwalds entlang.** Tauch dort kurz ab, wo das Wasser klar aussieht, und kehr um, wenn dir danach ist.",
+      "Schwimm vom sicheren Flachwasser aus **an der Oberfläche am Tangwald entlang**. Tauch kurz ab, wo das Wasser klar aussieht, und kehr um, wann du willst.",
     ],
   },
   {
@@ -82,7 +82,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     setup: questSetup(["A charged Seaglide", "Geladener Seegleiter"], ["Seaglide", "Seegleiter"]),
     objective: [
       "In shallow water, turn on the Seaglide’s terrain display. Pick a ridge and **predict which way it bends from the display before looking down to check.** Follow it to that bend and stop there.",
-      "Schalte im Flachwasser die Geländeanzeige des Seegleiters ein. Such dir einen Rücken aus und **sag anhand der Anzeige voraus, in welche Richtung er abknickt. Schau erst dann nach unten.** Folg ihm bis zur Biegung.",
+      "Schalt im Flachwasser die Geländeanzeige am Seegleiter ein. Such dir einen Hügelkamm und **schätz anhand der Anzeige ab, in welche Richtung er abbiegt. Schau erst dann nach unten.** Schwimm bis zur Biegung.",
     ],
   },
   {
@@ -93,7 +93,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     followUps: ["pod-roof", "shallows-scan"],
     objective: [
       "In Lifepod 5, find the sparking panel. **Use your Repair Tool on the damaged secondary systems until the repair completes.**",
-      "Such in Rettungskapsel 5 nach der funken sprühenden Konsole. **Reparier die beschädigten Nebensysteme mit dem Reparaturwerkzeug.**",
+      "Such in Rettungskapsel 5 die Konsole, an der es funkt. **Setz das Reparaturwerkzeug ein, bis die beschädigten Nebensysteme wieder laufen.**",
     ],
   },
   {
@@ -102,8 +102,8 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     moodIds: ["curious", "focused"], tags: ["fishing", "crafting"], minutes: 5,
     followUps: ["shallows-cook"],
     objective: [
-      "In Survival mode, catch one Bladderfish near Lifepod 5. **Use the Fabricator to turn it into filtered water and check how much of your thirst it restores.**",
-      "Fang im Überlebensmodus einen Blasenfisch bei Rettungskapsel 5. **Stell daraus im Fabrikator gefiltertes Wasser her und schau, wie viel Durst es stillt.**",
+      "In Survival mode, catch one Bladderfish near Lifepod 5. **Make filtered water at the Fabricator, drink it, and check how much of your thirst it restores.**",
+      "Fang im Überlebensmodus einen Blasenfisch bei Rettungskapsel 5. **Mach daraus im Fabrikator gefiltertes Wasser, trink es und schau, wie viel Durst es stillt.**",
     ],
   },
 ]);

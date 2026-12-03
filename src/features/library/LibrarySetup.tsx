@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslation } from "react-i18next";
+import { CircleHalfIcon } from "@phosphor-icons/react/dist/csr/CircleHalf";
 import { GlobeIcon } from "@phosphor-icons/react/dist/csr/Globe";
 import { InfoIcon } from "@phosphor-icons/react/dist/csr/Info";
 import { ShuffleIcon } from "@phosphor-icons/react/dist/csr/Shuffle";
@@ -17,7 +18,6 @@ import flowStyles from "./components/LibraryFlowElements.module.css";
 import { WordmarkSkewedLogo } from "../../assets/wordmark-skewed";
 import { TiltedElement } from "../../shared/ui/TiltedElement/TiltedElement";
 import type { ThemeChoice } from "../../lib/theme";
-import { ContrastIcon } from "../../shared/ui/Icons/Icons";
 
 import {
   WelcomeQuestPreviews,
@@ -134,7 +134,7 @@ export function LibrarySetup({
                 <SolidButton
                   ref={informationTriggerRef}
                   aria-label={t("ui.library.moreInformation")}
-                  iconLeft={<InfoIcon weight="bold" />}
+                  iconLeft={<InfoIcon weight="fill" />}
                   size="medium"
                   variant="secondary"
                   onClick={() => setInformationOpen(true)}
@@ -146,7 +146,7 @@ export function LibrarySetup({
                 <div className={styles.preferences}>
                   <SolidButton
                     aria-label={t("ui.library.changeLanguage")}
-                    iconLeft={<GlobeIcon weight="bold" />}
+                    iconLeft={<GlobeIcon weight="fill" />}
                     size="medium"
                     variant="secondary"
                     onClick={() =>
@@ -161,7 +161,7 @@ export function LibrarySetup({
                     aria-label={t("ui.library.changeThemeTo", {
                       theme: t(`ui.profile.theme${capitalize(nextTheme)}`),
                     })}
-                    iconLeft={<ContrastIcon />}
+                    iconLeft={<CircleHalfIcon weight="fill" />}
                     size="medium"
                     variant="secondary"
                     onClick={() => onThemeChange(nextTheme)}
