@@ -40,7 +40,8 @@
 }
 
 .deckWrap,
-.activeWrap {
+.activeWrap,
+.questHand {
   --quest-card-width: min(
     var(--quest-card-inline-size),
     calc(
@@ -49,6 +50,10 @@
     )
   );
   --quest-card-height: calc(var(--quest-card-width) / var(--quest-card-aspect-ratio));
+}
+
+.deckWrap,
+.activeWrap {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -58,12 +63,13 @@
   z-index: 0;
 }
 
-.deckWrap[data-short-hand] {
+.questHand[data-short-hand] {
   --quest-notice-space: 52px;
 }
 
-.deckWrap[data-direction-labels] {
+.questHand[data-direction-labels] {
   --quest-label-space: max(0px, 58px - var(--quest-group-padding-top));
+  translate: 0 var(--quest-label-space);
 }
 
 .activeWrap {
@@ -177,7 +183,7 @@
   min-height: var(--app-height);
   grid-template-rows: minmax(0, 1fr);
   align-items: start;
-  padding: var(--quest-screen-top) 0 calc(var(--quest-screen-bottom) + var(--quest-notice-space, 0px));
+  padding: var(--quest-screen-top) 0 var(--quest-screen-bottom);
   overflow-x: clip;
   overflow-y: hidden;
 }
@@ -187,7 +193,7 @@
   min-height: 0;
   align-self: flex-start;
   grid-template-rows: var(--quest-deck-height);
-  padding-top: calc(var(--quest-group-padding-top) + var(--quest-label-space, 0px));
+  padding-top: var(--quest-group-padding-top);
 }
 
 .questControls,

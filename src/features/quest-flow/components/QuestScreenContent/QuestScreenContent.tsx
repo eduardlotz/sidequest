@@ -26,6 +26,7 @@ import { FullscreenDialogSurface } from "../../../../shared/ui/FullscreenDialog/
 import { ResponsiveDrawer } from "../../../../shared/ui/ResponsiveDrawer/ResponsiveDrawer";
 import {
   QuestOfferDeck,
+  questHandLayoutSessionId,
   QUEST_CARD_PRESENCE_DURATION,
   QUEST_SHUFFLE_DURATION_MS,
   type QuestOfferItem,
@@ -166,7 +167,6 @@ export function QuestScreenContent({
   const shuffleTimer = useRef<number | null>(null);
   const dealing = shuffle.outgoingOffers !== undefined;
   const shortHand = offeredQuests.length > 0 && offeredQuests.length < QUEST_OFFER_COUNT;
-  const hasDirectionLabels = offeredQuests.some((offer) => offer.sessionAlternative);
   const [pointedOffer, setPointedOffer] = useState<string>();
   const [selectedGame] = questGamesForSelection(
     playSession ? playSession.game : gameSelection,
@@ -304,10 +304,15 @@ export function QuestScreenContent({
       generation: generation + 1,
       outgoingOffers: offeredQuests,
     }));
-    shuffleTimer.current = window.setTimeout(() => {
-      setShuffle(({ generation }) => ({ generation }));
-      shuffleTimer.current = null;
-    }, QUEST_SHUFFLE_DURATION_MS);
+    // The last reel normally finishes the shuffle. A timeout also covers an interrupted deck.
+    shuffleTimer.current = window.setTimeout(finishShuffle, QUEST_SHUFFLE_DURATION_MS + 150);
+  }
+
+  function finishShuffle() {
+    if (shuffleTimer.current === null) return;
+    window.clearTimeout(shuffleTimer.current);
+    shuffleTimer.current = null;
+    setShuffle(({ generation }) => ({ generation }));
   }
 
   function skipQuest(preference?: QuestSkipPreference) {
@@ -527,7 +532,7 @@ export function QuestScreenContent({
                 layoutSessionId={
                   activeSource === "gallery"
                     ? galleryLayoutSessionId
-                    : questLayoutSessionId
+                    : questHandLayoutSessionId(questLayoutSessionId, shuffle.generation)
                 }
                 entryRotation={activeEntryRotation}
                 returnLabel={t(
@@ -586,8 +591,6 @@ export function QuestScreenContent({
           ) : !showActive ? (
             <motion.div
               className={styles.deckWrap}
-              data-direction-labels={hasDirectionLabels || undefined}
-              data-short-hand={shortHand || undefined}
               key={`deck-session-${layoutSessionIdRef.current}-${lastActiveSessionIdRef.current}`}
               inert={isReturning}
               aria-busy={isReturning || undefined}
@@ -675,6 +678,7 @@ export function QuestScreenContent({
                           onSelect={(questId) =>
                             revealSelection(questId, "selection")
                           }
+                          onShuffleComplete={finishShuffle}
                         /> : (
                           <div className={styles.emptyQuestDeck}>
                             <img
@@ -737,7 +741,7 @@ export function QuestScreenContent({
                                   ref={optionsTriggerRef}
                                   className={styles.questFiltersButton}
                                   size="medium"
-                                  variant="soft"
+                                  variant="secondary"
                                   aria-label={activeFilterCount ? t("ui.pool.activeFilters", { count: activeFilterCount }) : undefined}
                                   iconLeft={<SlidersHorizontalIcon aria-hidden="true" weight="bold" />}
                                   data-sound-click-skip

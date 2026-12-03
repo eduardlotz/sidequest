@@ -16,6 +16,7 @@ import {
 import { playSound } from "../../../../lib/sound";
 import { VisuallyHidden } from "../../../../shared/ui/VisuallyHidden/VisuallyHidden";
 import styles from "./QuestOfferDeck.module.css";
+import layoutStyles from "../../QuestFlowLayout.module.css";
 import { QuestCard } from "../../../../shared/quest-card/QuestCard/QuestCard";
 import cardStyles from "../../../../shared/quest-card/QuestCard/QuestCard.module.css";
 import { plainObjectiveText } from "../../../../shared/quest-card/QuestObjectiveText/QuestObjectiveText";
@@ -43,6 +44,7 @@ type Props = {
   onPointedOffer: (id: string | undefined) => void;
   onSelectionStart: (previewRotation: number) => void;
   onSelect: (questId: string) => boolean;
+  onShuffleComplete: () => void;
 };
 
 type CardProps = {
@@ -64,15 +66,21 @@ type CardProps = {
   onSwipeComplete: (questId: string) => void;
   onSwipeReturnStart: (questId: string) => void;
   onSwipeStart: (questId: string) => void;
+  onShuffleComplete?: () => void;
 };
 
 const CARD_ROTATIONS = [-9, 0, 9];
 const CARD_FADE_EASE = SELECTION_HANDOFF_EASE;
-const REEL_DURATION_MS = 660;
+const REEL_DURATION_MS = 600;
 const REEL_STAGGER_MS = 56;
 export const QUEST_SHUFFLE_DURATION_MS =
   REEL_DURATION_MS + (QUEST_OFFER_COUNT - 1) * REEL_STAGGER_MS;
 export const QUEST_CARD_PRESENCE_DURATION = 0.42;
+
+export function questHandLayoutSessionId(sessionId: string, generation: number) {
+  return `${sessionId}-hand-${generation}`;
+}
+
 const CARD_REST_POSE = {
   filter: "blur(0px)",
   opacity: 1,
@@ -133,6 +141,7 @@ export function QuestOfferDeck({
   onPointedOffer,
   onSelectionStart,
   onSelect,
+  onShuffleComplete,
 }: Props) {
   const { t } = useTranslation();
   const itemKey = items.map((item) => item.offerId).join("-");
@@ -183,6 +192,10 @@ export function QuestOfferDeck({
     setSelectedId(null);
     setSwipingIds(new Set());
     setReturningSwipeIds(new Set());
+    if (dealing) {
+      setActiveCardIndex(0);
+      return;
+    }
     const returningIndex = items.findIndex(
       (item) => item.offerId === returningQuestId,
     );
@@ -247,21 +260,24 @@ export function QuestOfferDeck({
     dealPhase: QuestDealPhase,
     frontIndex: number,
   ) {
+    const handSize = handItems.length;
+    const handLayoutSessionId = questHandLayoutSessionId(layoutSessionId, generation);
     return (
       <div
-        className={styles.hand}
+        className={`${styles.hand} ${layoutStyles.questHand}`}
         data-deal-phase={dealPhase}
+        data-short-hand={handSize < QUEST_OFFER_COUNT || undefined}
+        data-direction-labels={handItems.some((item) => item.sessionAlternative) || undefined}
         inert={dealing}
         key={generation}
       >
         {handItems.map((item, index) => {
-          const handSize = handItems.length;
           const displayIndex =
             handSize === 1 ? 1 : handSize === 2 ? index * 2 : index;
           const stackOffset = (index - frontIndex + handSize) % handSize;
           const stackPosition =
             stackOffset === 0 ? "front" : stackOffset === 1 ? "middle" : "back";
-          const reelDelay = isCompact ? 0 : index * REEL_STAGGER_MS;
+          const reelIndex = isCompact ? stackOffset : index;
           return (
             <motion.div
               className={`${cardStyles.questCardFrame} ${styles.previewCardSlot}`}
@@ -278,7 +294,7 @@ export function QuestOfferDeck({
                 (!dealing && returningSwipeIds.has(item.offerId)) || undefined
               }
               style={dealing
-                ? { "--reel-delay": `${reelDelay}ms` } as CSSProperties
+                ? { "--reel-delay": `${reelIndex * REEL_STAGGER_MS}ms` } as CSSProperties
                 : undefined}
               key={item.offerId}
             >
@@ -288,8 +304,8 @@ export function QuestOfferDeck({
                 dealPhase={dealPhase}
                 index={displayIndex}
                 isTopCard={stackOffset === 0}
-                key={layoutSessionId}
-                layoutSessionId={layoutSessionId}
+                key={handLayoutSessionId}
+                layoutSessionId={handLayoutSessionId}
                 stackPosition={stackPosition}
                 reduceMotion={reduceMotion}
                 returnPose={
@@ -301,6 +317,9 @@ export function QuestOfferDeck({
                 selectionStarted={selectedId !== null}
                 onCycle={cycleCard}
                 onSelect={selectCard}
+                onShuffleComplete={dealPhase === "incoming" && reelIndex === handSize - 1
+                  ? onShuffleComplete
+                  : undefined}
                 onSwipeComplete={(questId) =>
                   setReturningSwipeIds((ids) => {
                     const next = new Set(ids);
@@ -388,6 +407,7 @@ function QuestOfferCard({
   onSwipeComplete,
   onSwipeReturnStart,
   onSwipeStart,
+  onShuffleComplete,
 }: CardProps) {
   const { t } = useTranslation();
   const personalBest = useQuestStore(
@@ -430,7 +450,6 @@ function QuestOfferCard({
   );
   const exitingSibling =
     (selectionStarted && !selected) || returningToMoods;
-  const displayRotation = isCompact ? 0 : (CARD_ROTATIONS[index] ?? 0);
 
   return (
     <motion.div
@@ -439,8 +458,8 @@ function QuestOfferCard({
       data-position={index === 0 ? "left" : index === 2 ? "right" : "center"}
       data-selected={selected || undefined}
       data-stack-position={stackPosition}
-      layout={dealPhase === "idle"}
-      layoutId={dealPhase === "idle" ? questCardLayoutId(layoutSessionId, item.offerId) : undefined}
+      layout
+      layoutId={questCardLayoutId(layoutSessionId, item.offerId)}
       layoutCrossfade={false}
       transition={
         reduceMotion
@@ -455,6 +474,9 @@ function QuestOfferCard({
       <motion.div
         className={styles.previewCardPresence}
         data-exiting={exitingSibling || undefined}
+        onAnimationEnd={onShuffleComplete ? (event) => {
+          if (event.target === event.currentTarget) onShuffleComplete();
+        } : undefined}
         initial={
           reduceMotion || returnPose || dealPhase === "incoming"
             ? false
@@ -535,11 +557,8 @@ function QuestOfferCard({
             }
             animate={{
               scale: 1,
-              rotate: displayRotation,
+              rotate: isCompact ? 0 : (CARD_ROTATIONS[index] ?? 0),
             }}
-            style={dealPhase !== "idle" && !isCompact
-              ? { "--reel-fan-angle": `${displayRotation}deg` } as CSSProperties
-              : undefined}
             transition={
               reduceMotion
                 ? { duration: 0 }
