@@ -28,6 +28,12 @@ import { GamesCrimsonDesertQuests } from "./games/crimson-desert";
 import { GamesEaSportsFcQuests } from "./games/ea-sports-fc";
 import { GamesHotlineMiamiQuests } from "./games/hotline-miami";
 import { GamesFalloutQuests } from "./games/fallout";
+import { GamesGtaVFreeRoamQuests } from "./games/gta-v-free-roam";
+import { GamesGtaViQuests } from "./games/gta-vi";
+import { GamesSkyrimQuests } from "./games/skyrim";
+import { GamesHitmanQuests } from "./games/hitman";
+import { GamesSubnauticaQuests } from "./games/subnautica";
+import { GamesSeaOfThievesQuests } from "./games/sea-of-thieves";
 import { TimedQuests } from "./timed";
 
 // Direct assembly of the authored records. No revision overrides or fallback copies.
@@ -62,5 +68,11 @@ export const AUTHORED_QUESTS = [
   ...GamesEaSportsFcQuests,
   ...GamesHotlineMiamiQuests,
   ...GamesFalloutQuests,
+  ...GamesGtaVFreeRoamQuests,
+  ...GamesGtaViQuests,
+  ...GamesSkyrimQuests,
+  ...GamesHitmanQuests,
+  ...GamesSubnauticaQuests,
+  ...GamesSeaOfThievesQuests,
   ...TimedQuests,
 ];

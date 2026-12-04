@@ -125,9 +125,9 @@ export const GamesRocketLeagueQuests = defineQuests([
       de: {
         name: "Zum hinteren Pfosten",
         objective:
-          "Kehre in **Rocket League Casual 2v2** nach deinen Angriffen zum ballfernen Torpfosten zurück und sammle kleine Pads. **Übe diesen Rückweg während eines ganzen Matches**.",
+          "Fahr in **Rocket League Casual 2v2** nach deinen Angriffen zu dem Pfosten zurück, der weiter vom Ball weg ist. Sammle auf dem Rückweg kleine Boost-Pads. **Üb das ein ganzes Match lang.**",
         gameObjective:
-          "Kehre in **Rocket League Casual 2v2** nach deinen Angriffen zum ballfernen Torpfosten zurück und sammle kleine Pads. **Übe diesen Rückweg während eines ganzen Matches**.",
+          "Fahr in **Rocket League Casual 2v2** nach deinen Angriffen zu dem Pfosten zurück, der weiter vom Ball weg ist. Sammle auf dem Rückweg kleine Boost-Pads. **Üb das ein ganzes Match lang.**",
       },
     },
     experience: {
@@ -172,9 +172,9 @@ export const GamesRocketLeagueQuests = defineQuests([
       de: {
         name: "Weg vom Backboard",
         objective:
-          "Öffne in **Rocket League** ein Backboard-Defensivtraining mit mindestens drei Schüssen. Versuch, **jeden der ersten drei Schüsse einmal zu halten**. Du hast pro Schuss höchstens drei Versuche; danach ist Schluss.",
+          "Öffne in **Rocket League** ein Backboard-Training zum Verteidigen mit mindestens drei Schüssen. **Versuch, die ersten drei Schüsse je einmal zu halten.** Du hast für jeden Schuss höchstens drei Versuche. Hör auf, wenn du mit dem dritten Schuss fertig bist.",
         gameObjective:
-          "Öffne in **Rocket League** ein Backboard-Defensivtraining mit mindestens drei Schüssen. Versuch, **jeden der ersten drei Schüsse einmal zu halten**. Du hast pro Schuss höchstens drei Versuche; danach ist Schluss.",
+          "Öffne in **Rocket League** ein Backboard-Training zum Verteidigen mit mindestens drei Schüssen. **Versuch, die ersten drei Schüsse je einmal zu halten.** Du hast für jeden Schuss höchstens drei Versuche. Hör auf, wenn du mit dem dritten Schuss fertig bist.",
       },
     },
     experience: {
@@ -273,16 +273,16 @@ export const GamesRocketLeagueQuests = defineQuests([
       en: {
         name: "Kickoff Follow-Up",
         objective:
-          "In a **Rocket League Soccar exhibition against bots**, take the first kickoff and score before the next kickoff. **Finish the match after scoring**, or stop after three matches without a goal.",
+          "Take the opening kickoff in a **Rocket League Soccar exhibition against bots** and try to score before the next kickoff. Play the match to the end. **Stop after the first match where that goal works, or after three matches.**",
         gameObjective:
-          "In a **Rocket League Soccar exhibition against bots**, take the first kickoff and score before the next kickoff. **Finish the match after scoring**, or stop after three matches without a goal.",
+          "Take the opening kickoff in a **Rocket League Soccar exhibition against bots** and try to score before the next kickoff. Play the match to the end. **Stop after the first match where that goal works, or after three matches.**",
       },
       de: {
         name: "Nach dem Anstoß",
         objective:
-          "Spiel in **Rocket League** ein Soccar-Schaukampf-Match gegen Bots, nimm den ersten Anstoß und triff vor dem nächsten Anstoß. **Beende das Match nach dem Tor** oder hör nach drei Matches ohne Treffer auf.",
+          "Nimm in einem **Soccar-Schaukampf gegen Bots in Rocket League** den ersten Anstoß und versuch, vor dem nächsten Anstoß ein Tor zu schießen. Spiel das Match zu Ende. **Hör nach dem ersten Match mit so einem Tor auf, spätestens nach drei Matches.**",
         gameObjective:
-          "Spiel in **Rocket League** ein Soccar-Schaukampf-Match gegen Bots, nimm den ersten Anstoß und triff vor dem nächsten Anstoß. **Beende das Match nach dem Tor** oder hör nach drei Matches ohne Treffer auf.",
+          "Nimm in einem **Soccar-Schaukampf gegen Bots in Rocket League** den ersten Anstoß und versuch, vor dem nächsten Anstoß ein Tor zu schießen. Spiel das Match zu Ende. **Hör nach dem ersten Match mit so einem Tor auf, spätestens nach drei Matches.**",
       },
     },
     experience: {
@@ -435,9 +435,9 @@ export const GamesRocketLeagueQuests = defineQuests([
       de: {
         name: "Zur Seite klären",
         objective:
-          "Spiel in **Rocket League Casual 2v2** den Ball einmal zur Seitenwand, wenn er in deine Hälfte kommt, statt ihn in die Mitte zu spielen. **Beende das Match nach der Klärung.**",
+          "Wenn der Ball in **Rocket League Casual 2v2** in deine Hälfte kommt, spiel ihn mit einer Berührung zur Seitenwand. **Spiel das Match danach zu Ende.**",
         gameObjective:
-          "Spiel in **Rocket League Casual 2v2** den Ball einmal zur Seitenwand, wenn er in deine Hälfte kommt, statt ihn in die Mitte zu spielen. **Beende das Match nach der Klärung.**",
+          "Wenn der Ball in **Rocket League Casual 2v2** in deine Hälfte kommt, spiel ihn mit einer Berührung zur Seitenwand. **Spiel das Match danach zu Ende.**",
       },
     },
     experience: {
@@ -464,7 +464,7 @@ export const GamesRocketLeagueQuests = defineQuests([
     rarity: "special",
     moodIds: ["challenge", "focused"],
     type: "challenge",
-    tags: ["full-match", "three-attempts"],
+    tags: ["vs-bots"],
     minimumDurationMinutes: 3,
     suggestedDurationMinutes: 15,
     universal: false,
@@ -474,18 +474,14 @@ export const GamesRocketLeagueQuests = defineQuests([
     },
     translations: {
       en: {
-        name: "Reckless reverse driving",
-        objective:
-          "Stay in reverse during a Rocket League **casual match.** Get used to the reversed controls and **win one out of three matches.**",
-        gameObjective:
-          "Stay in reverse during a Rocket League **casual match.** Get used to the reversed controls and **win one out of three matches.**",
+        name: "The R Stands for Reverse",
+        objective: "Play a 1v1 exhibition against a bot. Drive only in reverse and try to score without using boost. **Stop when you score or the match ends, whichever comes first.**",
+        gameObjective: "Play a 1v1 exhibition against a bot. Drive only in reverse and try to score without using boost. **Stop when you score or the match ends, whichever comes first.**",
       },
       de: {
-        name: "Respektlos im Rückwärtsgang",
-        objective:
-          "Bleib in einem Rocket-League **Ranked-Match im Rückwärtsgang.** Mach dich mit der umgekehrten Steuerung vertraut und **gewinne eins von drei Matches.**",
-        gameObjective:
-          "Bleib in einem Rocket-League **Ranked-Match im Rückwärtsgang.** Mach dich mit der umgekehrten Steuerung vertraut und **gewinne eins von drei Matches.**",
+        name: "Das R steht für rückwärts",
+        objective: "Spiel ein 1-gegen-1 gegen einen Bot. Fahr nur rückwärts und versuch, ohne Boost ein Tor zu schießen. **Sobald du triffst oder das Match vorbei ist, bist du fertig.**",
+        gameObjective: "Spiel ein 1-gegen-1 gegen einen Bot. Fahr nur rückwärts und versuch, ohne Boost ein Tor zu schießen. **Sobald du triffst oder das Match vorbei ist, bist du fertig.**",
       },
     },
     experience: {
@@ -493,7 +489,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
       activities: [],
-      rules: ["full-match", "three-attempts"],
+      rules: [],
       prerequisites: [
         {
           en: "Solo / bot mode available",
@@ -506,9 +502,9 @@ export const GamesRocketLeagueQuests = defineQuests([
         {
           connection: "offline",
           people: "alone",
-          participation: "co-op",
-          formation: "team",
-          mode: "bot exhibition",
+          participation: "solo",
+          formation: "none",
+          mode: "1v1 bot exhibition",
         },
       ],
     },
@@ -874,9 +870,9 @@ export const GamesRocketLeagueQuests = defineQuests([
       de: {
         name: "Doppelpass im Auto",
         objective:
-          "Spiel mit einer anderen Person im **Rocket-League-Splitscreen** im selben Team einen Soccar-Schaukampf gegen Bots. Versuch, den Ball zur passgebenden Person zurückzuspielen, und **beendet das Match zusammen**, auch wenn der Doppelpass nicht klappt.",
+          "Spielt im **Rocket-League-Splitscreen** zu zweit im selben Team einen Soccar-Schaukampf gegen Bots. Wenn einer von euch den Ball passt, versucht ihn zurückzuspielen. **Spielt das Match zu Ende, auch wenn der Doppelpass nicht klappt.**",
         gameObjective:
-          "Spiel mit einer anderen Person im **Rocket-League-Splitscreen** im selben Team einen Soccar-Schaukampf gegen Bots. Versuch, den Ball zur passgebenden Person zurückzuspielen, und **beendet das Match zusammen**, auch wenn der Doppelpass nicht klappt.",
+          "Spielt im **Rocket-League-Splitscreen** zu zweit im selben Team einen Soccar-Schaukampf gegen Bots. Wenn einer von euch den Ball passt, versucht ihn zurückzuspielen. **Spielt das Match zu Ende, auch wenn der Doppelpass nicht klappt.**",
       },
     },
     experience: {
@@ -978,9 +974,9 @@ export const GamesRocketLeagueQuests = defineQuests([
       de: {
         name: "Unter dem Korb",
         objective:
-          "Starte Rocket League Hoops in einem Testspiel gegen die leichtesten Bots. **Spiel in deinem Tempo rund um die erhöhten Körbe und Rundungen**. Die seltsamen Abpraller gehören heute dazu.",
+          "Starte in **Rocket League** ein Hoops-Testspiel gegen die leichtesten Bots. Spiel in deinem Tempo um die erhöhten Körbe herum und schau, wie der Ball aus den Rundungen zurückspringt.",
         gameObjective:
-          "Starte Rocket League Hoops in einem Testspiel gegen die leichtesten Bots. **Spiel in deinem Tempo rund um die erhöhten Körbe und Rundungen**. Die seltsamen Abpraller gehören heute dazu.",
+          "Starte in **Rocket League** ein Hoops-Testspiel gegen die leichtesten Bots. Spiel in deinem Tempo um die erhöhten Körbe herum und schau, wie der Ball aus den Rundungen zurückspringt.",
       },
     },
     experience: {
@@ -1119,9 +1115,9 @@ export const GamesRocketLeagueQuests = defineQuests([
       de: {
         name: "Zwei Kamerablicke",
         objective:
-          "Nutze in einem **Rocket-League-Soccar-Schaukampf gegen Bots** Ballkamera beim Verteidigen und Autokamera beim Dribbeln. **Beende das Match mit beiden Ansichten ausprobiert** und vergleiche, was du sehen konntest.",
+          "Nutz in einem **Soccar-Schaukampf gegen Bots in Rocket League** beim Verteidigen die Ballkamera und wechsel beim Dribbeln zur Autokamera. **Probier beide Ansichten aus und spiel das Match zu Ende.** Vergleich, was du jeweils sehen konntest.",
         gameObjective:
-          "Nutze in einem **Rocket-League-Soccar-Schaukampf gegen Bots** Ballkamera beim Verteidigen und Autokamera beim Dribbeln. **Beende das Match mit beiden Ansichten ausprobiert** und vergleiche, was du sehen konntest.",
+          "Nutz in einem **Soccar-Schaukampf gegen Bots in Rocket League** beim Verteidigen die Ballkamera und wechsel beim Dribbeln zur Autokamera. **Probier beide Ansichten aus und spiel das Match zu Ende.** Vergleich, was du jeweils sehen konntest.",
       },
     },
     experience: {
@@ -1227,9 +1223,9 @@ export const GamesRocketLeagueQuests = defineQuests([
       de: {
         name: "In der Luft treffen",
         objective:
-          "Nutze Launch Ball in **Rocket League Free Play**. **Berühre den Ball in der Luft vor seinem ersten Aufsprung** oder hör nach drei Starts auf.",
+          "Nutz im **Free Play von Rocket League** die Funktion Launch Ball. **Triff den Ball in der Luft, bevor er aufsetzt.** Hör nach dem ersten Treffer oder nach drei Starts auf.",
         gameObjective:
-          "Nutze Launch Ball in **Rocket League Free Play**. **Berühre den Ball in der Luft vor seinem ersten Aufsprung** oder hör nach drei Starts auf.",
+          "Nutz im **Free Play von Rocket League** die Funktion Launch Ball. **Triff den Ball in der Luft, bevor er aufsetzt.** Hör nach dem ersten Treffer oder nach drei Starts auf.",
       },
     },
     experience: {
@@ -1486,9 +1482,9 @@ export const GamesRocketLeagueQuests = defineQuests([
       de: {
         name: "Vereinsfarben",
         objective:
-          "Bau in der **Rocket-League-Garage** mit vorhandenen Lackierungen und Aufklebern ein Preset in den Farben eines Vereins, dem du folgst. **Speichere es und fahr damit in Free Play auf den Platz**.",
+          "Stell in der **Rocket-League-Garage** mit deinen Lackierungen und Aufklebern ein Preset in den Farben eines Vereins zusammen, den du verfolgst. **Speichere es und fahr damit im freien Spiel aufs Feld.**",
         gameObjective:
-          "Bau in der **Rocket-League-Garage** mit vorhandenen Lackierungen und Aufklebern ein Preset in den Farben eines Vereins, dem du folgst. **Speichere es und fahr damit in Free Play auf den Platz**.",
+          "Stell in der **Rocket-League-Garage** mit deinen Lackierungen und Aufklebern ein Preset in den Farben eines Vereins zusammen, den du verfolgst. **Speichere es und fahr damit im freien Spiel aufs Feld.**",
       },
     },
     experience: {

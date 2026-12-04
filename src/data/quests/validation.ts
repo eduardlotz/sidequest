@@ -32,6 +32,8 @@ export function validateQuest(quest: AuthoredQuestDefinition) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(quest.id) || !Object.hasOwn(QUEST_TYPES, quest.type)) fail("invalid identity/type");
   if (!quest.moodIds.length || new Set(quest.moodIds).size !== quest.moodIds.length
     || quest.moodIds.some(id => !MOOD_IDS.includes(id) || !isQuestTypeAllowed(quest.type, id))) fail("invalid mood pairing");
+  if (quest.repeatability && !["one-time", "repeatable"].includes(quest.repeatability)) fail("unknown repeatability");
+  if (quest.sourceUrl && !quest.sourceUrl.startsWith("https://")) fail("community sources require an HTTPS URL");
   const experience = quest.experience;
   if (!experience) throw new Error(`Quest ${quest.id}: missing authored experience/context`);
   if (!experience.cardMetadata) fail("missing card scan metadata");
@@ -46,6 +48,7 @@ export function validateQuest(quest: AuthoredQuestDefinition) {
     if (playStyleIds.includes("co-op") && !experience.contexts.some(context => context.participation === "co-op" && context.people === "others")) fail("co-op chip needs a human co-op context");
     if (playStyleIds.includes("local-play") && !experience.contexts.some(context => context.connection === "offline" && context.people === "others")) fail("local-play chip needs a local human context");
   }
+  if (experience.sessionArea !== undefined && !experience.sessionArea.trim()) fail("empty session area");
   if (!experience.family.trim() || !experience.contexts.length) fail("missing authored experience/context");
   if (!["open", "outcome", "attempt"].includes(experience.finish)
     || (quest.type === "inspiration") !== (experience.finish === "open")) fail("finish kind contradicts the type");

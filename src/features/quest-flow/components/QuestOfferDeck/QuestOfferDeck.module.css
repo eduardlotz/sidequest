@@ -1,15 +1,37 @@
+.deck[data-quick-scan] {
+  --quest-card-details-display: none;
+}
+
 .deck {
   position: relative;
   z-index: 4;
-  display: flex;
   width: 100%;
   height: var(--quest-deck-height);
   min-height: 0;
   padding-top: 0;
   align-self: center;
+}
+
+.hand {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
   align-items: flex-start;
   justify-content: center;
-  perspective: 1400px;
+}
+
+.hand[data-deal-phase="outgoing"] {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  --reel-start-angle: 0deg;
+  --reel-end-angle: -100deg;
+}
+
+.hand[data-deal-phase="incoming"] {
+  --reel-start-angle: 100deg;
+  --reel-end-angle: 0deg;
 }
 
 .previewCardSlot {
@@ -116,54 +138,39 @@
   --quest-card-brand-opacity: 0.42;
 }
 
-.newCardsCard,
-.newCardsCardFront {
+.previewCardSurface,
+.questSelectionCard {
   position: absolute;
   display: block;
   inset: 0;
 }
 
-.newCardsCard[data-new-cards-phase="outgoing"] {
-  animation: questCardNewCardsDropOut 0.34s cubic-bezier(0.32, 0, 0.67, 0)
-    var(--new-cards-delay, 0s) both;
-  will-change: filter, opacity, rotate, scale, translate;
-}
-
-.newCardsCard[data-new-cards-phase="incoming"] {
-  animation: questCardNewCardsDropIn 0.44s cubic-bezier(0.22, 0.8, 0.24, 1)
-    var(--new-cards-delay, 0s) both;
-  will-change: filter, opacity, rotate, scale, translate;
-}
-
-.newCardsCardFront {
-  z-index: 2;
-}
-
-.newCardsShine {
+.directionLabel {
   position: absolute;
-  top: -8%;
-  bottom: -8%;
-  left: 0;
-  z-index: 6;
-  display: block;
-  width: 38%;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgb(255 255 255 / 0.03) 25%,
-    rgb(255 255 255 / 0.44) 47%,
-    rgb(255 255 255 / 0.1) 61%,
-    transparent 100%
-  );
-  mix-blend-mode: screen;
-  opacity: 0;
+  z-index: 1;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 8px);
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
   pointer-events: none;
-  transform: translateX(-135%);
+  translate: -50% 0;
 }
 
-.newCardsCard[data-new-cards-phase="incoming"] .newCardsShine {
-  animation: questCardNewCardsShine 0.24s cubic-bezier(0.18, 0.78, 0.25, 1)
-    calc(var(--new-cards-delay, 0s) + 0.44s) both;
+.directionLabel svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
 }
 
 @media (--hover) {
@@ -250,58 +257,6 @@
   transition: none;
 }
 
-@keyframes questCardNewCardsShine {
-  0% {
-    opacity: 0;
-    transform: translateX(-135%);
-  }
-
-  38% {
-    opacity: 0.9;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateX(235%);
-  }
-}
-
-@keyframes questCardNewCardsDropOut {
-  from {
-    filter: blur(0);
-    opacity: 1;
-    rotate: 0deg;
-    scale: 1;
-    translate: 0 0;
-  }
-
-  to {
-    filter: blur(7px);
-    opacity: 0;
-    rotate: var(--new-cards-drop-rotate, 0deg);
-    scale: 0.96;
-    translate: 0 96px;
-  }
-}
-
-@keyframes questCardNewCardsDropIn {
-  from {
-    filter: blur(7px);
-    opacity: 0;
-    rotate: var(--new-cards-enter-rotate, 0deg);
-    scale: 0.95;
-    translate: 0 -88px;
-  }
-
-  to {
-    filter: blur(0);
-    opacity: 1;
-    rotate: 0deg;
-    scale: 1;
-    translate: 0 0;
-  }
-}
-
 @media (--reduced-motion) {
   .questSelectionCard,
   .previewCardSlot,
@@ -312,4 +267,82 @@
   .previewCardHitArea:hover .questSelectionCard {
     scale: 1;
   }
+}
+
+.hand:not([data-deal-phase="idle"]) .previewCardPresence {
+  --reel-radius: calc(var(--quest-card-height) * 0.54);
+  backface-visibility: hidden;
+  animation-duration: var(--reel-duration);
+  animation-timing-function: cubic-bezier(0.52, 0, 0.22, 1), linear;
+  animation-delay: var(--reel-delay);
+  animation-fill-mode: both;
+}
+
+.hand[data-deal-phase="outgoing"] .previewCardPresence {
+  animation-name: rollReel, fadeReelOut;
+}
+
+.hand[data-deal-phase="incoming"] .previewCardPresence {
+  animation-name: rollReel, fadeReelIn, settleReelIn;
+}
+
+.dealShimmer {
+  position: absolute;
+  z-index: 8;
+  inset: -10% auto -10% 0;
+  width: 76%;
+  pointer-events: none;
+  background: linear-gradient(98deg,
+    transparent 12%, rgb(183 238 255 / 0.13) 32%, rgb(255 255 255 / 0.47) 48%,
+    rgb(255 255 255 / 0.75) 51%, rgb(249 214 255 / 0.16) 58%, transparent 76%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: sweepDealShimmer 375ms cubic-bezier(0.27, 0.65, 0.36, 1) calc(var(--reel-delay) + 210ms) both;
+}
+
+@keyframes rollReel {
+  /* Move the pivot back, so the rotation also carries the card along the reel. */
+  from {
+    transform: perspective(1400px) translateZ(calc(-1 * var(--reel-radius)))
+      rotateX(var(--reel-start-angle)) translateZ(var(--reel-radius));
+  }
+  to {
+    transform: perspective(1400px) translateZ(calc(-1 * var(--reel-radius)))
+      rotateX(var(--reel-end-angle)) translateZ(var(--reel-radius));
+  }
+}
+
+@keyframes fadeReelOut {
+  0%, 9% { opacity: 1; }
+  45%, 100% { opacity: 0; }
+}
+
+@keyframes fadeReelIn {
+  0%, 23% { opacity: 0; }
+  65%, 100% { opacity: 1; }
+}
+
+@keyframes settleReelIn {
+  0%, 60% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.34, 0, 0.4, 1);
+  }
+  78% {
+    translate: 0 clamp(5px, calc(var(--quest-card-height) * 0.018), 8px);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.25, 1);
+  }
+  100% { translate: 0 0; }
+}
+
+@keyframes sweepDealShimmer {
+  0% { opacity: 0; transform: translateX(-119%) skewX(-17deg); }
+  27% { opacity: 0.58; }
+  55% { opacity: 0.92; }
+  100% { opacity: 0; transform: translateX(190%) skewX(-17deg); }
+}
+
+@media (--reduced-motion) {
+  .hand[data-deal-phase="outgoing"] { visibility: hidden; }
+  .hand:not([data-deal-phase="idle"]) .previewCardPresence,
+  .dealShimmer { animation: none; }
 }

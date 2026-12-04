@@ -17,7 +17,7 @@ export const ConnectQuests = defineQuests([
       "de": {
         "name": "Wieder zusammen",
         "objective": "Starte **ein Koop-Spiel, das du früher mit jemandem zusammen gespielt hast**. Ladet euren gemeinsamen Spielstand und **spielt heute das, worauf die andere Person Lust hat**.",
-        "gameObjective": "Triff dich in **{{game}}** mit jemandem aus eurem gemeinsamen Koop-Spielstand und **folge dem, was die Person heute spielen möchte**."
+        "gameObjective": "Lad in **{{game}}** den Koop-Spielstand mit der Person, mit der du ihn teilst. **Spielt heute das, worauf die andere Person Lust hat.**"
       }
     },
     "experience": {
@@ -68,7 +68,7 @@ export const ConnectQuests = defineQuests([
       "de": {
         "name": "Controller weitergeben",
         "objective": "Starte mit jemandem vor Ort **ein Spiel mit kurzen Zügen**. **Gebt den Controller nach jedem Zug weiter** und kommentiert, was klappt oder völlig schiefgeht.",
-        "gameObjective": "**Gebt in {{game}} in einem Modus mit kurzen Zügen den Controller nach jedem Zug weiter** und kommentiert, was klappt oder völlig schiefgeht."
+        "gameObjective": "Setz dich mit jemandem zu **{{game}}** und wählt einen Modus mit kurzen Zügen. **Gebt den Controller nach jedem Zug weiter** und erzählt euch, was klappt oder schiefgeht."
       }
     },
     "experience": {
@@ -115,12 +115,12 @@ export const ConnectQuests = defineQuests([
       "en": {
         "name": "Join the Event",
         "objective": "Join **an active public event in an online game**. Help with its shared objective and **stay through the result or reward**. Winning is not required.",
-        "gameObjective": "With a public cooperative event already active in **{{game}}**, **join its objectives and stay through the event result**."
+        "gameObjective": "Join an active public co-op event in **{{game}}**. **Help with its shared objective and stay until the result or reward.** You don’t have to win."
       },
       "de": {
         "name": "Beim Event dabei",
-        "objective": "Besuche **ein laufendes öffentliches Event in einem Onlinespiel**. Hilf beim gemeinsamen Ziel und **bleib bis zum Ergebnis oder zur Belohnung**. Ein Sieg ist nicht nötig.",
-        "gameObjective": "**Hilf in {{game}} bei einem bereits laufenden öffentlichen Koop-Event und bleib bis zum Event-Ergebnis dabei**."
+        "objective": "Such dir **ein laufendes öffentliches Koop-Event in einem Onlinespiel**. **Hilf beim gemeinsamen Ziel und bleib bis zum Ergebnis oder zur Belohnung.** Ihr müsst nicht gewinnen.",
+        "gameObjective": "Steig in **{{game}}** in ein laufendes öffentliches Koop-Event ein. **Hilf beim gemeinsamen Ziel und bleib bis zum Ergebnis oder zur Belohnung.** Ihr müsst nicht gewinnen."
       }
     },
     "experience": {
@@ -257,8 +257,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Zusammenbleiben",
-        "objective": "Starte ein **Online-Teamspiel**. Schließe dich einem Teammitglied am Ziel an. **Unterstütze dein Teammitglied, bis das Ziel geschafft oder die Runde vorbei ist**.",
-        "gameObjective": "Starte **{{game}}**. Schließe dich einem Teammitglied am Ziel an. **Unterstütze dein Teammitglied, bis das Ziel geschafft oder die Runde vorbei ist**."
+        "objective": "Starte ein **Online-Teamspiel** und schließ dich jemandem an, der gerade an einem Ziel arbeitet. **Hilf mit und bleib bei der Person, bis das Ziel geschafft oder die Runde vorbei ist.**",
+        "gameObjective": "Schließ dich in **{{game}}** einem Teammitglied an, das gerade an einem Ziel arbeitet. **Hilf mit und bleib bei der Person, bis das Ziel geschafft oder die Runde vorbei ist.**"
       }
     },
     "customGameCompatibility": {
@@ -297,8 +297,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Je drei Runden",
-        "objective": "Starte **ein Spiel mit kurzen Runden**, das ihr vor Ort abwechselnd spielen könnt. **Spielt je drei Runden** und gebt danach den Controller weiter.",
-        "gameObjective": "Spielt **{{game}}** vor Ort in einem kurzen Modus. **Spielt je drei Runden** und gebt danach den Controller weiter."
+        "objective": "Nehmt **ein Spiel mit kurzen Runden, das ihr vor Ort abwechselnd spielen könnt**. **Spielt je drei Runden und gebt den Controller nach jeder Runde weiter.**",
+        "gameObjective": "Setzt euch für **{{game}}** zusammen und wählt einen Modus mit kurzen Runden. **Spielt je drei Runden und gebt den Controller nach jeder Runde weiter.**"
       }
     },
     "experience": {
@@ -383,8 +383,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Du wählst",
-        "objective": "Starte ein **lokales Spiel mit kurzen Zügen**. Wählt mit jemandem vor Ort gegenseitig eine verfügbare Figur, Strecke oder ein Szenario. **Spielt damit je einen vollständigen Zug**.",
-        "gameObjective": "Starte **{{game}}**. Wählt mit jemandem vor Ort gegenseitig eine verfügbare Figur, Strecke oder ein Szenario. **Spielt damit je einen vollständigen Zug**."
+        "objective": "Sucht euch **ein lokales Spiel mit kurzen Zügen**. Sucht jeweils für die andere Person eine verfügbare Figur, Strecke oder ein Szenario aus. **Spielt mit der Wahl der anderen Person je einen ganzen Zug.**",
+        "gameObjective": "Setzt euch zu zweit an **{{game}}** und wählt einen Modus mit kurzen Zügen. Sucht jeweils für die andere Person eine verfügbare Figur, Strecke oder ein Szenario aus. **Spielt mit der Wahl der anderen Person je einen ganzen Zug.**"
       }
     },
     "customGameCompatibility": {
@@ -479,8 +479,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Eine hilfreiche Fähigkeit",
-        "objective": "Starte ein **Online-Teamspiel mit Figurenfähigkeiten**. Wähle eine Figur, die Teammitglieder schützen, heilen oder mit Informationen versorgen kann. **Setz diese Hilfe in einem ganzen Match ein** und bleib beim Teamziel.",
-        "gameObjective": "In **{{game}}**: Wähle eine Figur, die Teammitglieder schützen, heilen oder mit Informationen versorgen kann. **Setz diese Hilfe in einem ganzen Match ein** und bleib beim Teamziel."
+        "objective": "Such dir **ein Online-Teamspiel mit Figuren, die andere schützen, heilen oder für sie aufklären können**. Wähl eine passende Figur, die du freigeschaltet hast. **Hilf mit ihrer Fähigkeit deinem Team in einem ganzen Match** und spiel weiter auf euer gemeinsames Ziel hin.",
+        "gameObjective": "Wähl in **{{game}}** eine freigeschaltete Figur, die Teammitglieder schützen, heilen oder für sie aufklären kann. **Hilf mit ihrer Fähigkeit deinem Team in einem ganzen Match** und spiel weiter auf euer gemeinsames Ziel hin."
       }
     },
     "customGameCompatibility": {
@@ -620,8 +620,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Deine gewohnte Runde",
-        "objective": "Starte **ein Teamspiel mit Leuten, mit denen du früher oft gespielt hast**. Wählt euren vertrauten Modus und **genießt die gemeinsame Runde und das Gespräch nebenbei**.",
-        "gameObjective": "Triff dich für **{{game}}** mit Leuten, mit denen du früher oft gespielt hast. Wählt euren vertrauten Modus und **genießt die gemeinsame Runde und das Gespräch nebenbei**."
+        "objective": "Verabrede dich mit Leuten, mit denen du **öfter ein Teamspiel spielst**, und nehmt euren gewohnten Modus. **Spielt wie sonst zusammen und quatscht nebenbei.** Ihr braucht kein Extra-Punkteziel. Spielt angefangene Matches zu Ende, bevor ihr aufhört.",
+        "gameObjective": "Verabrede dich für **{{game}}** mit deiner gewohnten Runde und wählt einen Modus, den ihr zusammen kennt. **Spielt wie sonst zusammen und quatscht nebenbei.** Ihr braucht kein Extra-Punkteziel. Spielt angefangene Matches zu Ende, bevor ihr aufhört."
       }
     },
     "customGameCompatibility": {
@@ -667,8 +667,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Ein Squad-Auftrag",
-        "objective": "Starte ein **Online-Extraction-Spiel mit Squads**. Legt vor dem Einsatz fest, welchen Auftrag, Gegenstand oder Ort euer Squad zuerst angeht. **Arbeitet zusammen daran und versucht danach zu extrahieren**. Wenn der Squad ausscheidet, endet der Run dort.",
-        "gameObjective": "In **{{game}}**: Legt vor dem Einsatz fest, welchen Auftrag, Gegenstand oder Ort euer Squad zuerst angeht. **Arbeitet zusammen daran und versucht danach zu extrahieren**. Wenn der Squad ausscheidet, endet der Run dort."
+        "objective": "Wählt in einem **Online-Extraction-Spiel mit Squads** vor dem Start einen verfügbaren Auftrag, Gegenstand oder Ort als gemeinsames Ziel. **Arbeitet daran und versucht zu extrahieren.** Der Run endet bei der Extraktion oder wenn euer Squad ausscheidet.",
+        "gameObjective": "Wählt vor dem Start in **{{game}}** einen verfügbaren Auftrag, Gegenstand oder Ort als gemeinsames Ziel. **Arbeitet daran und versucht zu extrahieren.** Der Run endet bei der Extraktion oder wenn euer Squad ausscheidet."
       }
     },
     "customGameCompatibility": {
@@ -752,8 +752,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Nachschub bringen",
-        "objective": "Starte **ein Online-Teamspiel mit Munitions- oder Heilunterstützung**. Rüste ein passendes Tool oder eine Fähigkeit aus, such ein Teammitglied, das Nachschub braucht, und **versorge es damit**.",
-        "gameObjective": "Rüste in **{{game}}** ein Tool oder eine Fähigkeit für Munition oder Heilung aus. Such ein Teammitglied, das Nachschub braucht, und **versorge es damit**."
+        "objective": "Such dir **ein Online-Teamspiel, in dem du anderen Munition geben oder sie heilen kannst**. Rüste das passende Tool oder die Fähigkeit aus. **Versorg jemanden aus deinem Team, der gerade Nachschub oder Heilung braucht.**",
+        "gameObjective": "Rüste in **{{game}}** ein Tool oder eine Fähigkeit für Munition oder Heilung aus. **Versorg jemanden aus deinem Team, der gerade Nachschub oder Heilung braucht.**"
       }
     },
     "experience": {
@@ -838,13 +838,13 @@ export const ConnectQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Couch Navigator",
-        "objective": "Sit down with someone for **a game with a freely explorable world**. One person controls while the other chooses a visible destination and calls the route. **Find your way there together**.",
-        "gameObjective": "Sit down together for **{{game}}**. One person controls while the other chooses a visible destination and calls the route. **Find your way there together**."
+        "objective": "Pick a game you can roam around in and sit down with someone. One of you plays. The other picks a spot you can see and calls the way. **Get there together.**",
+        "gameObjective": "Sit down together for {{game}}. One of you plays. The other picks a spot you can see and calls the way. **Get there together.**"
       },
       "de": {
         "name": "Navigation vom Sofa",
-        "objective": "Setz dich für **ein Spiel mit einer frei erkundbaren Welt** mit jemandem zusammen. Eine Person steuert, die andere wählt ein sichtbares Ziel und sagt den Weg an. **Findet gemeinsam dorthin**.",
-        "gameObjective": "Setzt euch für **{{game}}** zusammen. Eine Person steuert, die andere wählt ein sichtbares Ziel und sagt den Weg an. **Findet gemeinsam dorthin**."
+        "objective": "Setzt euch zu zweit an ein Spiel, in dem ihr euch frei bewegen könnt. Eine Person spielt, die andere sucht ein Ziel in Sichtweite aus und sagt den Weg an. **Kommt zusammen dort an.**",
+        "gameObjective": "Teilt euch in {{game}} die Rollen auf: Eine Person spielt, die andere sucht ein Ziel in Sichtweite und sagt den Weg an. **Kommt zusammen dort an.**"
       }
     },
     "customGameCompatibility": {
@@ -1171,13 +1171,13 @@ export const ConnectQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Local Rematch",
-        "objective": "Open **a local multiplayer game everyone already knows**. Use the familiar default rules and **finish two rounds with swapped sides or characters**.",
-        "gameObjective": "Open **{{game}}**. Use the familiar default rules and **finish two rounds with swapped sides or characters**."
+        "objective": "Pick **a local multiplayer game everyone knows** and use the usual default rules. Play one round, then **swap sides or characters and finish a second round**.",
+        "gameObjective": "Use the usual default rules in local multiplayer in **{{game}}**. Play one round, then **swap sides or characters and finish a second round**."
       },
       "de": {
         "name": "Lokale Revanche",
-        "objective": "Starte **ein lokales Mehrspielerspiel, das alle kennen**. Nutzt die vertrauten Standardregeln und **beendet zwei Runden mit getauschten Seiten oder Figuren**.",
-        "gameObjective": "Starte **{{game}}**. Nutzt die vertrauten Standardregeln und **beendet zwei Runden mit getauschten Seiten oder Figuren**."
+        "objective": "Nehmt **ein lokales Mehrspielerspiel, das ihr alle kennt**, und nutzt die gewohnten Standardregeln. Spielt eine Runde, **tauscht dann die Seiten oder Figuren und spielt eine zweite Runde zu Ende**.",
+        "gameObjective": "Nutzt in **{{game}}** im lokalen Mehrspielermodus die gewohnten Standardregeln. Spielt eine Runde, **tauscht dann die Seiten oder Figuren und spielt eine zweite Runde zu Ende**."
       }
     },
     "customGameCompatibility": {
@@ -1225,8 +1225,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Ganzes Squad-Match",
-        "objective": "Starte **ein Online-Teamspiel mit vollständigen Matches**. Schließ dich einem Squad an oder gründe eines. Bleib bis zum Schluss dabei und **spielt gemeinsam alle Runden bis zum Matchergebnis**.",
-        "gameObjective": "Starte **{{game}}**. Schließ dich einem Squad an oder gründe eines. Bleib bis zum Schluss dabei und **spielt gemeinsam alle Runden bis zum Matchergebnis**."
+        "objective": "Such dir **ein Online-Teamspiel mit ganzen Matches**. Tritt einem Squad bei oder stell einen zusammen. **Spielt alle Runden bis zum gemeinsamen Matchergebnis.**",
+        "gameObjective": "Tritt in **{{game}}** einem Squad bei oder stell einen zusammen. **Spielt alle Runden bis zum gemeinsamen Matchergebnis.**"
       }
     },
     "customGameCompatibility": {
@@ -1256,8 +1256,7 @@ export const ConnectQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "moba", "sports"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "moba", "sports"]
   },
   {
     "id": "connect-team-photo",
@@ -1369,8 +1368,8 @@ export const ConnectQuests = defineQuests([
       },
       "de": {
         "name": "Wechsel ansagen",
-        "objective": "Starte **ein Teamspiel mit kurzen Runden und wechselbaren Rollen oder Linien**. Einigt euch vor einer Runde auf ein klares Signal zum Tauschen von Rollen oder Linien. **Gebt das Signal einmal, setzt den Wechsel gemeinsam um und beendet die Runde**.",
-        "gameObjective": "Starte **{{game}}**. Einigt euch vor einer Runde auf ein klares Signal zum Tauschen von Rollen oder Linien. **Gebt das Signal einmal, setzt den Wechsel gemeinsam um und beendet die Runde**."
+        "objective": "Such dir **ein Teamspiel mit kurzen Runden, in denen ihr Rollen oder Lanes tauschen könnt**. Sprecht vor einer Runde ab, welches Signal den Wechsel auslöst. **Gebt das Signal einmal, tauscht wie abgesprochen und spielt die Runde zu Ende.**",
+        "gameObjective": "Sprecht in **{{game}}** vor einer Runde ab, welches Signal ihr für einen Wechsel von Rollen oder Lanes benutzt. **Gebt das Signal einmal, tauscht wie abgesprochen und spielt die Runde zu Ende.**"
       }
     },
     "customGameCompatibility": {

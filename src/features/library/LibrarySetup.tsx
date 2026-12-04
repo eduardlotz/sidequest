@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslation } from "react-i18next";
+import { CircleHalfIcon } from "@phosphor-icons/react/dist/csr/CircleHalf";
 import { GlobeIcon } from "@phosphor-icons/react/dist/csr/Globe";
 import { InfoIcon } from "@phosphor-icons/react/dist/csr/Info";
-import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight";
+import { ShuffleIcon } from "@phosphor-icons/react/dist/csr/Shuffle";
+import { useQuestStore } from "../../stores/useQuestStore";
 
 import { SolidButton } from "../../shared/ui/SolidButton/SolidButton";
 import { useLibraryStore } from "../../stores/useLibraryStore";
@@ -16,7 +18,6 @@ import flowStyles from "./components/LibraryFlowElements.module.css";
 import { WordmarkSkewedLogo } from "../../assets/wordmark-skewed";
 import { TiltedElement } from "../../shared/ui/TiltedElement/TiltedElement";
 import type { ThemeChoice } from "../../lib/theme";
-import { ContrastIcon } from "../../shared/ui/Icons/Icons";
 
 import {
   WelcomeQuestPreviews,
@@ -42,6 +43,7 @@ export function LibrarySetup({
   const setupRef = useRef<HTMLElement>(null);
 
   const completeSetup = useLibraryStore((s) => s.completeSetup);
+  const startRandomSession = useQuestStore((s) => s.startRandomSession);
   const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
   const [previewOffers] = useState(createWelcomePreviewOffers);
   const welcomeItem = {
@@ -124,6 +126,52 @@ export function LibrarySetup({
               aria-hidden={informationOpen || undefined}
               inert={informationOpen || undefined}
             >
+              <motion.nav
+                className={styles.navigation}
+                aria-label={t("ui.nav.mainNavigation")}
+                variants={welcomeItem}
+              >
+                <SolidButton
+                  ref={informationTriggerRef}
+                  aria-label={t("ui.library.moreInformation")}
+                  iconLeft={<InfoIcon weight="fill" />}
+                  size="medium"
+                  variant="secondary"
+                  onClick={() => setInformationOpen(true)}
+                >
+                  <span className={styles.navLabel}>
+                    {t("ui.library.moreInformation")}
+                  </span>
+                </SolidButton>
+                <div className={styles.preferences}>
+                  <SolidButton
+                    aria-label={t("ui.library.changeLanguage")}
+                    iconLeft={<GlobeIcon weight="fill" />}
+                    size="medium"
+                    variant="secondary"
+                    onClick={() =>
+                      void i18n.changeLanguage(language === "en" ? "de" : "en")
+                    }
+                  >
+                    <span className={styles.navLabel}>
+                      {t("ui.library.changeLanguage")}
+                    </span>
+                  </SolidButton>
+                  <SolidButton
+                    aria-label={t("ui.library.changeThemeTo", {
+                      theme: t(`ui.profile.theme${capitalize(nextTheme)}`),
+                    })}
+                    iconLeft={<CircleHalfIcon weight="fill" />}
+                    size="medium"
+                    variant="secondary"
+                    onClick={() => onThemeChange(nextTheme)}
+                  >
+                    <span className={styles.navLabel}>
+                      {t("ui.library.changeTheme")}
+                    </span>
+                  </SolidButton>
+                </div>
+              </motion.nav>
               <motion.h1 variants={welcomeItem}>
                 {t("ui.library.welcome")}
               </motion.h1>
@@ -139,39 +187,6 @@ export function LibrarySetup({
               <motion.p variants={welcomeItem}>
                 {t("ui.library.welcomeDescription")}
               </motion.p>
-              <motion.div className={styles.links} variants={welcomeItem}>
-                <SolidButton
-                  aria-label={t("ui.library.changeThemeTo", {
-                    theme: t(`ui.profile.theme${capitalize(nextTheme)}`),
-                  })}
-                  iconLeft={<ContrastIcon />}
-                  size="medium"
-                  variant="secondary"
-                  onClick={() => onThemeChange(nextTheme)}
-                >
-                  {t("ui.library.changeTheme")}
-                </SolidButton>
-
-                <SolidButton
-                  iconLeft={<GlobeIcon weight="bold" />}
-                  size="medium"
-                  variant="secondary"
-                  onClick={() =>
-                    void i18n.changeLanguage(language === "en" ? "de" : "en")
-                  }
-                >
-                  {t("ui.library.changeLanguage")}
-                </SolidButton>
-                <SolidButton
-                  ref={informationTriggerRef}
-                  iconLeft={<InfoIcon weight="bold" />}
-                  size="medium"
-                  variant="secondary"
-                  onClick={() => setInformationOpen(true)}
-                >
-                  {t("ui.library.moreInformation")}
-                </SolidButton>
-              </motion.div>
               <motion.div className={styles.start} variants={welcomeItem}>
                 <SolidButton
                   size="large"
@@ -181,12 +196,22 @@ export function LibrarySetup({
                   {t("ui.library.createLibrary")}
                 </SolidButton>
                 <SolidButton
-                  iconRight={<CaretRightIcon weight="bold" />}
                   size="large"
                   variant="ghost"
                   onClick={completeSetup}
                 >
-                  {t("ui.library.startWithoutSetup")}
+                  {t("ui.library.browseMoodsAndGames")}
+                </SolidButton>
+                <SolidButton
+                  iconLeft={<ShuffleIcon weight="bold" />}
+                  size="small"
+                  variant="secondary"
+                  onClick={() => {
+                    completeSetup();
+                    startRandomSession();
+                  }}
+                >
+                  {t("ui.session.random")}
                 </SolidButton>
               </motion.div>
               <WelcomeQuestPreviews

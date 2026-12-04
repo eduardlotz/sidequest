@@ -150,8 +150,8 @@ export const GamesFortniteQuests = defineQuests([
       },
       "de": {
         "name": "Am Ufer angeln",
-        "objective": "Lande in **Fortnite Solo Null Bauen, wenn Angelruten im aktuellen Loot-Pool liegen**, am Wasser und probier die nahen Angelstellen aus. Behalt den Sturm im Blick und lass das Angeln deine Session starten, statt einem Sieg hinterherzujagen.",
-        "gameObjective": "Lande in **Fortnite Solo Null Bauen, wenn Angelruten im aktuellen Loot-Pool liegen**, am Wasser und probier die nahen Angelstellen aus. Behalt den Sturm im Blick und lass das Angeln deine Session starten, statt einem Sieg hinterherzujagen."
+        "objective": "Wenn gerade Angelruten im Loot-Pool von **Fortnite Solo Null Bauen** sind, lande am Wasser und probier die Angelstellen in der Nähe aus. Fang mit Angeln an und behalt dabei den Sturm im Blick. Ob du gewinnst, ist egal.",
+        "gameObjective": "Wenn gerade Angelruten im Loot-Pool von **Fortnite Solo Null Bauen** sind, lande am Wasser und probier die Angelstellen in der Nähe aus. Fang mit Angeln an und behalt dabei den Sturm im Blick. Ob du gewinnst, ist egal."
       }
     },
     "experience": {
@@ -200,8 +200,8 @@ export const GamesFortniteQuests = defineQuests([
       },
       "de": {
         "name": "Loot von oben",
-        "objective": "Nähere dich in **Fortnite Solo Zero Build** einem Gebäude über ein niedriges Dach statt durch den Erdgeschoss-Eingang. **Kletter hinauf und such von oben einen Weg zum Loot im Gebäude**. Eine Eliminierung beendet den Versuch.",
-        "gameObjective": "Nähere dich in **Fortnite Solo Zero Build** einem Gebäude über ein niedriges Dach statt durch den Erdgeschoss-Eingang. **Kletter hinauf und such von oben einen Weg zum Loot im Gebäude**. Eine Eliminierung beendet den Versuch."
+        "objective": "Such dir in **Fortnite Solo Zero Build** ein Gebäude mit niedrigem Dach. **Kletter aufs Dach und such von dort einen Weg zur Beute im Gebäude**, ohne den Eingang im Erdgeschoss zu nehmen. Wirst du eliminiert, ist der Versuch vorbei.",
+        "gameObjective": "Such dir in **Fortnite Solo Zero Build** ein Gebäude mit niedrigem Dach. **Kletter aufs Dach und such von dort einen Weg zur Beute im Gebäude**, ohne den Eingang im Erdgeschoss zu nehmen. Wirst du eliminiert, ist der Versuch vorbei."
       }
     },
     "experience": {
@@ -464,9 +464,9 @@ export const GamesFortniteQuests = defineQuests([
         "gameObjective": "On your **own private Fortnite Creative island**, build a wall and edit a door into it. Fire through the opening, reset the wall, and **try shooting through a window edit instead**, comparing the angles from the same position."
       },
       "de": {
-        "name": "Die Wand bekommt Türen",
-        "objective": "Bau auf **deiner privaten Fortnite-Creative-Insel** eine Wand und bearbeite sie zu einer Tür. Schieß durch die Öffnung, setz die Wand zurück und **probier stattdessen einen Schuss durch einen Fenster-Edit**. Vergleiche die Winkel von derselben Position.",
-        "gameObjective": "Bau auf **deiner privaten Fortnite-Creative-Insel** eine Wand und bearbeite sie zu einer Tür. Schieß durch die Öffnung, setz die Wand zurück und **probier stattdessen einen Schuss durch einen Fenster-Edit**. Vergleiche die Winkel von derselben Position."
+        "name": "Eine Tür in der Wand",
+        "objective": "Bau auf **deiner privaten Fortnite-Creative-Insel** eine Wand und setz per Edit eine Tür ein. Schieß durch die Öffnung und setz die Wand zurück. **Probier von derselben Stelle einen Schuss durch einen Fenster-Edit** und vergleich die Winkel.",
+        "gameObjective": "Bau auf **deiner privaten Fortnite-Creative-Insel** eine Wand und setz per Edit eine Tür ein. Schieß durch die Öffnung und setz die Wand zurück. **Probier von derselben Stelle einen Schuss durch einen Fenster-Edit** und vergleich die Winkel."
       }
     },
     "experience": {
@@ -515,8 +515,8 @@ export const GamesFortniteQuests = defineQuests([
       },
       "de": {
         "name": "Ein Weg über Dächer",
-        "objective": "Stell auf **deiner privaten Fortnite-Creative-Insel** drei niedrige Gebäudedächer mit spring- oder kletterbaren Lücken auf. **Speichere die Insel und komm vom ersten bis zum letzten Dach**.",
-        "gameObjective": "Stell auf **deiner privaten Fortnite-Creative-Insel** drei niedrige Gebäudedächer mit spring- oder kletterbaren Lücken auf. **Speichere die Insel und komm vom ersten bis zum letzten Dach**."
+        "objective": "Bau auf **deiner privaten Fortnite-Creative-Insel** drei niedrige Dächer mit Lücken, die du springend oder kletternd schaffst. **Speicher die Insel und komm vom ersten bis zum letzten Dach.**",
+        "gameObjective": "Bau auf **deiner privaten Fortnite-Creative-Insel** drei niedrige Dächer mit Lücken, die du springend oder kletternd schaffst. **Speicher die Insel und komm vom ersten bis zum letzten Dach.**"
       }
     },
     "experience": {
@@ -698,6 +698,7 @@ export const GamesFortniteQuests = defineQuests([
   },
   {
     "id": "fortnite-festival-bass-switch",
+    "rarity": "special",
     "moodIds": ["curious"],
     "type": "experiment",
     "tags": ["rhythm"],
@@ -716,8 +717,8 @@ export const GamesFortniteQuests = defineQuests([
       },
       "de": {
         "name": "Den Bass hören",
-        "objective": "Wähl in **Fortnite Festival Main Stage** einen verfügbaren Song und spiel ihn erst auf Gesang, dann auf Bass in deiner üblichen Schwierigkeit. **Beende beide Durchgänge** und vergleiche den Rhythmus der Stimmen.",
-        "gameObjective": "Wähl in **Fortnite Festival Main Stage** einen verfügbaren Song und spiel ihn erst auf Gesang, dann auf Bass in deiner üblichen Schwierigkeit. **Beende beide Durchgänge** und vergleiche den Rhythmus der Stimmen."
+        "objective": "Wähl in **Fortnite Festival Main Stage** einen verfügbaren Song und spiel ihn in deiner üblichen Schwierigkeit erst mit Gesang, dann am Bass. **Spiel beide Durchgänge zu Ende** und vergleich den Rhythmus der beiden Parts.",
+        "gameObjective": "Wähl in **Fortnite Festival Main Stage** einen verfügbaren Song und spiel ihn in deiner üblichen Schwierigkeit erst mit Gesang, dann am Bass. **Spiel beide Durchgänge zu Ende** und vergleich den Rhythmus der beiden Parts."
       }
     },
     "experience": {
@@ -761,13 +762,13 @@ export const GamesFortniteQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Song You Know",
-        "objective": "Open Fortnite Festival Main Stage and choose an available song you already know on an easy difficulty. **Follow the part you enjoy hearing** and let the music carry the session.",
-        "gameObjective": "Open Fortnite Festival Main Stage and choose an available song you already know on an easy difficulty. **Follow the part you enjoy hearing** and let the music carry the session."
+        "objective": "Open **Fortnite Festival Main Stage** with No Fill. Pick an available song you know, set the difficulty to easy and play the part you like listening to.",
+        "gameObjective": "Open **Fortnite Festival Main Stage** with No Fill. Pick an available song you know, set the difficulty to easy and play the part you like listening to."
       },
       "de": {
         "name": "Dein vertrauter Song",
-        "objective": "Starte Fortnite Festival Main Stage und wähl auf leichter Schwierigkeit einen verfügbaren Song, den du schon kennst. **Spiel die Stimme, die du gern hörst**, und lass die Musik die Session tragen.",
-        "gameObjective": "Starte Fortnite Festival Main Stage und wähl auf leichter Schwierigkeit einen verfügbaren Song, den du schon kennst. **Spiel die Stimme, die du gern hörst**, und lass die Musik die Session tragen."
+        "objective": "Starte **Fortnite Festival Main Stage** ohne Auffüllen. Such dir aus den verfügbaren Songs einen aus, den du schon kennst. Stell die Schwierigkeit auf leicht und spiel die Spur, die du am liebsten hörst.",
+        "gameObjective": "Starte **Fortnite Festival Main Stage** ohne Auffüllen. Such dir aus den verfügbaren Songs einen aus, den du schon kennst. Stell die Schwierigkeit auf leicht und spiel die Spur, die du am liebsten hörst."
       }
     },
     "experience": {
@@ -816,8 +817,8 @@ export const GamesFortniteQuests = defineQuests([
       },
       "de": {
         "name": "Outfit für die Saison",
-        "objective": "Bau in deinem **Fortnite-Spind** mit vorhandenen Cosmetics ein Preset zu einer Saison, an die du dich erinnerst. **Speichere es und betritt damit deine eigene Creative-Insel**.",
-        "gameObjective": "Bau in deinem **Fortnite-Spind** mit vorhandenen Cosmetics ein Preset zu einer Saison, an die du dich erinnerst. **Speichere es und betritt damit deine eigene Creative-Insel**."
+        "objective": "Stell dir im **Fortnite-Spind** aus deinen vorhandenen Cosmetics ein Preset zu einer Saison zusammen, die dir im Kopf geblieben ist. **Speichere das Preset, leg es an und lade deine eigene private Creative-Insel.**",
+        "gameObjective": "Stell dir im **Fortnite-Spind** aus deinen vorhandenen Cosmetics ein Preset zu einer Saison zusammen, die dir im Kopf geblieben ist. **Speichere das Preset, leg es an und lade deine eigene private Creative-Insel.**"
       }
     },
     "experience": {
@@ -1037,8 +1038,7 @@ export const GamesFortniteQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "sandbox"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "sandbox"]
   },
   {
     "id": "fortnite-duo-rescue-revive",
@@ -1059,9 +1059,9 @@ export const GamesFortniteQuests = defineQuests([
         "gameObjective": "Play **Fortnite Zero Build Duos with a friend**. If they are knocked, try using nearby cover to revive them. Otherwise keep supplies ready to share. **Play through the match result together**, whether a revive was needed or not."
       },
       "de": {
-        "name": "Die Erholung decken",
-        "objective": "Spiel **Fortnite Null Bauen Duos mit einem Freund**. Wird er niedergeschlagen, versuch ihn in naher Deckung wiederzubeleben. Halte sonst Vorräte zum Teilen bereit. **Spielt zusammen bis zum Match-Ergebnis**, auch wenn keine Wiederbelebung nötig war.",
-        "gameObjective": "Spiel **Fortnite Null Bauen Duos mit einem Freund**. Wird er niedergeschlagen, versuch ihn in naher Deckung wiederzubeleben. Halte sonst Vorräte zum Teilen bereit. **Spielt zusammen bis zum Match-Ergebnis**, auch wenn keine Wiederbelebung nötig war."
+        "name": "Deckung fürs Wiederbeleben",
+        "objective": "Spiel **Fortnite Null Bauen Duos mit einem Freund**. Geht er zu Boden, versuch ihn in Deckung in der Nähe wiederzubeleben. Halt sonst Vorräte zum Teilen bereit. **Spielt das Match zusammen zu Ende**, auch wenn keine Wiederbelebung nötig war.",
+        "gameObjective": "Spiel **Fortnite Null Bauen Duos mit einem Freund**. Geht er zu Boden, versuch ihn in Deckung in der Nähe wiederzubeleben. Halt sonst Vorräte zum Teilen bereit. **Spielt das Match zusammen zu Ende**, auch wenn keine Wiederbelebung nötig war."
       }
     },
     "experience": {
@@ -1098,13 +1098,13 @@ export const GamesFortniteQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Walk the Edge",
-        "objective": "In Battle Royale, **reach the third safe zone without using a vehicle or launch item**. One match.",
-        "gameObjective": "In Battle Royale, **reach the third safe zone without using a vehicle or launch item**. One match."
+        "objective": "In one Battle Royale match, **reach the third safe zone without using a vehicle or launch item**.",
+        "gameObjective": "In one Battle Royale match, **reach the third safe zone without using a vehicle or launch item**."
       },
       "de": {
         "name": "Am Sturmrand entlang",
-        "objective": "Erreiche in Battle Royale **die dritte sichere Zone ohne Fahrzeug oder Sprung-Item**. Ein Match.",
-        "gameObjective": "Erreiche in Battle Royale **die dritte sichere Zone ohne Fahrzeug oder Sprung-Item**. Ein Match."
+        "objective": "**Erreich in einem Battle-Royale-Match die dritte sichere Zone, ohne ein Fahrzeug oder Sprung-Item zu benutzen.**",
+        "gameObjective": "**Erreich in einem Battle-Royale-Match die dritte sichere Zone, ohne ein Fahrzeug oder Sprung-Item zu benutzen.**"
       }
     },
     "experience": {
@@ -1375,8 +1375,8 @@ export const GamesFortniteQuests = defineQuests([
       },
       "de": {
         "name": "Den Weg ansagen",
-        "objective": "**Markiere in einem Squad-Match einen Landeplatz und führe deinen Squad in Richtung der nächsten sicheren Rotation**. Spiel das Match zu Ende.",
-        "gameObjective": "**Markiere in einem Squad-Match einen Landeplatz und führe deinen Squad in Richtung der nächsten sicheren Rotation**. Spiel das Match zu Ende."
+        "objective": "**Markier im Squad-Match einen Landeplatz und führ dein Team danach in Richtung der nächsten sicheren Zone.** Spiel das Match zu Ende.",
+        "gameObjective": "**Markier im Squad-Match einen Landeplatz und führ dein Team danach in Richtung der nächsten sicheren Zone.** Spiel das Match zu Ende."
       }
     },
     "experience": {

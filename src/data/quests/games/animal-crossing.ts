@@ -163,13 +163,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Quick Change",
-        "objective": "In **Animal Crossing: New Horizons**, with a wand and wardrobe ready, **save two outfits for different parts of island life and switch between them outside**. Use clothes you already own.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, with a wand and wardrobe ready, **save two outfits for different parts of island life and switch between them outside**. Use clothes you already own."
+        "objective": "Get your wand and wardrobe ready in **Animal Crossing: New Horizons**. Save two outfits from clothes you own for different things you do on the island, then **go outside and switch between them**.",
+        "gameObjective": "Get your wand and wardrobe ready in **Animal Crossing: New Horizons**. Save two outfits from clothes you own for different things you do on the island, then **go outside and switch between them**."
       },
       "de": {
         "name": "Schneller Wechsel",
-        "objective": "**Animal Crossing: New Horizons**: **Speichere mit vorhandenem Zauberstab und Kleiderschrank zwei Outfits für unterschiedliche Inselaktivitäten und wechsle draußen zwischen ihnen**. Nutze Kleidung, die du schon besitzt.",
-        "gameObjective": "**Animal Crossing: New Horizons**: **Speichere mit vorhandenem Zauberstab und Kleiderschrank zwei Outfits für unterschiedliche Inselaktivitäten und wechsle draußen zwischen ihnen**. Nutze Kleidung, die du schon besitzt."
+        "objective": "Hol in **Animal Crossing: New Horizons** deinen Zauberstab und geh zum Kleiderschrank. Speichere aus deiner eigenen Kleidung zwei Outfits für verschiedene Gelegenheiten auf der Insel. **Geh raus und wechsle zwischen den beiden.**",
+        "gameObjective": "Hol in **Animal Crossing: New Horizons** deinen Zauberstab und geh zum Kleiderschrank. Speichere aus deiner eigenen Kleidung zwei Outfits für verschiedene Gelegenheiten auf der Insel. **Geh raus und wechsle zwischen den beiden.**"
       }
     },
     "experience": {
@@ -217,8 +217,8 @@ export const GamesAnimalCrossingQuests = defineQuests([
       },
       "de": {
         "name": "Deine Inselflagge",
-        "objective": "**Animal Crossing: New Horizons**: Zeichne ein einfaches Symbol in einen freien Design-Slot. Wenn Melinda im Servicecenter ist, **stelle es als Inselflagge ein und schau es dir am Flughafen an**.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Zeichne ein einfaches Symbol in einen freien Design-Slot. Wenn Melinda im Servicecenter ist, **stelle es als Inselflagge ein und schau es dir am Flughafen an**."
+        "objective": "Wenn Melinda in **Animal Crossing: New Horizons** im Servicecenter ist, zeichne ein einfaches Symbol in einen freien Design-Slot. **Stell das Design als Inselflagge ein und schau sie dir draußen am Flughafen an.**",
+        "gameObjective": "Wenn Melinda in **Animal Crossing: New Horizons** im Servicecenter ist, zeichne ein einfaches Symbol in einen freien Design-Slot. **Stell das Design als Inselflagge ein und schau sie dir draußen am Flughafen an.**"
       }
     },
     "experience": {
@@ -315,8 +315,8 @@ export const GamesAnimalCrossingQuests = defineQuests([
       },
       "de": {
         "name": "Acht aus einem Stein",
-        "objective": "**Animal Crossing: New Horizons**: Stell dich ohne Fruchtenergie an einen heute noch nicht abgeernteten Stein und grabe Löcher gegen den Rückstoß hinter dir. **Hol acht Funde aus einem Stein**, oder hör nach drei unberührten Steinen auf.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Stell dich ohne Fruchtenergie an einen heute noch nicht abgeernteten Stein und grabe Löcher gegen den Rückstoß hinter dir. **Hol acht Funde aus einem Stein**, oder hör nach drei unberührten Steinen auf."
+        "objective": "Such dir in **Animal Crossing: New Horizons** einen Stein, den du heute noch nicht bearbeitet hast. Geh ohne Fruchtenergie hin und grab hinter dir Löcher, damit du beim Schlagen nicht zurückrutschst. **Hol acht Funde aus einem Stein** oder hör auf, wenn du es an drei unberührten Steinen versucht hast.",
+        "gameObjective": "Such dir in **Animal Crossing: New Horizons** einen Stein, den du heute noch nicht bearbeitet hast. Geh ohne Fruchtenergie hin und grab hinter dir Löcher, damit du beim Schlagen nicht zurückrutschst. **Hol acht Funde aus einem Stein** oder hör auf, wenn du es an drei unberührten Steinen versucht hast."
       }
     },
     "experience": {
@@ -414,8 +414,8 @@ export const GamesAnimalCrossingQuests = defineQuests([
       },
       "de": {
         "name": "Eine Erntereihe",
-        "objective": "**Animal Crossing: New Horizons**: **Versetze drei ausgewachsene Obstbäume in einen kleinen Obstgarten mit begehbaren Zwischenräumen**. Halte Schaufel und Obst zum Essen bereit. Lass zu Bäumen, Plateaus und Gebäuden jeweils mindestens ein Feld Platz.",
-        "gameObjective": "**Animal Crossing: New Horizons**: **Versetze drei ausgewachsene Obstbäume in einen kleinen Obstgarten mit begehbaren Zwischenräumen**. Halte Schaufel und Obst zum Essen bereit. Lass zu Bäumen, Plateaus und Gebäuden jeweils mindestens ein Feld Platz."
+        "objective": "Leg in **Animal Crossing: New Horizons** eine Schaufel und Obst zum Essen bereit. **Versetz drei ausgewachsene Obstbäume in einen kleinen Obstgarten, in dem du zwischen den Bäumen durchgehen kannst.** Lass zu anderen Bäumen, Plateaus und Gebäuden mindestens ein Feld frei.",
+        "gameObjective": "Leg in **Animal Crossing: New Horizons** eine Schaufel und Obst zum Essen bereit. **Versetz drei ausgewachsene Obstbäume in einen kleinen Obstgarten, in dem du zwischen den Bäumen durchgehen kannst.** Lass zu anderen Bäumen, Plateaus und Gebäuden mindestens ein Feld frei."
       }
     },
     "experience": {
@@ -506,14 +506,14 @@ export const GamesAnimalCrossingQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "A Fossil for Outside",
-        "objective": "In **Animal Crossing: New Horizons**, with an unassessed fossil ready, ask Blathers to assess it. Donate it if it is missing. Otherwise **display that assessed spare outside the museum**. Finish after donating or placing it.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, with an unassessed fossil ready, ask Blathers to assess it. Donate it if it is missing. Otherwise **display that assessed spare outside the museum**. Finish after donating or placing it."
+        "name": "One More Fossil",
+        "objective": "Take an unassessed fossil to Blathers while the museum is open in **Animal Crossing: New Horizons**. Once he's assessed it, **donate it if the museum needs it, or put it on display outside the museum if it's a duplicate**.",
+        "gameObjective": "Take an unassessed fossil to Blathers while the museum is open in **Animal Crossing: New Horizons**. Once he's assessed it, **donate it if the museum needs it, or put it on display outside the museum if it's a duplicate**."
       },
       "de": {
-        "name": "Ein Fossil für draußen",
-        "objective": "**Animal Crossing: New Horizons**: Lass ein vorhandenes ungeprüftes Fossil von Eugen bestimmen. Spende es, falls es fehlt. Sonst **stelle dieses überzählige Fossil vor dem Museum auf**. Nach der Spende oder dem Aufstellen ist Schluss.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Lass ein vorhandenes ungeprüftes Fossil von Eugen bestimmen. Spende es, falls es fehlt. Sonst **stelle dieses überzählige Fossil vor dem Museum auf**. Nach der Spende oder dem Aufstellen ist Schluss."
+        "name": "Ein Fossil fürs Museum",
+        "objective": "Bring Eugen in **Animal Crossing: New Horizons** ein unbestimmtes Fossil, solange das Museum offen ist. Lass ihn bestimmen, was es ist. **Spende es, wenn es dem Museum fehlt. Stell es sonst draußen vor dem Museum auf.**",
+        "gameObjective": "Bring Eugen in **Animal Crossing: New Horizons** ein unbestimmtes Fossil, solange das Museum offen ist. Lass ihn bestimmen, was es ist. **Spende es, wenn es dem Museum fehlt. Stell es sonst draußen vor dem Museum auf.**"
       }
     },
     "experience": {
@@ -560,9 +560,9 @@ export const GamesAnimalCrossingQuests = defineQuests([
         "gameObjective": "In **Animal Crossing: New Horizons**, while Able Sisters is open and you have Bells to spend, use the fitting room to put together an outfit around one color. **Buy and wear the finished outfit outside**."
       },
       "de": {
-        "name": "Eine Farbe zum Anziehen",
-        "objective": "**Animal Crossing: New Horizons**: Stell in der Umkleide der geöffneten Schneiderei ein Outfit rund um eine Farbe zusammen. **Kauf es und trag es draußen**. Halte dafür genug Sternis bereit.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Stell in der Umkleide der geöffneten Schneiderei ein Outfit rund um eine Farbe zusammen. **Kauf es und trag es draußen**. Halte dafür genug Sternis bereit."
+        "name": "Eine Farbe fürs Outfit",
+        "objective": "Geh mit genug Sternis in die Umkleide, solange die Schneiderei in **Animal Crossing: New Horizons** offen ist. Such dir eine Farbe aus und stell dazu ein Outfit zusammen. **Kauf es und trag es draußen.**",
+        "gameObjective": "Geh mit genug Sternis in die Umkleide, solange die Schneiderei in **Animal Crossing: New Horizons** offen ist. Such dir eine Farbe aus und stell dazu ein Outfit zusammen. **Kauf es und trag es draußen.**"
       }
     },
     "experience": {
@@ -647,13 +647,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Post for a Neighbor",
-        "objective": "At the airport card stand in **Animal Crossing: New Horizons**, write a short message to an island resident. Choose something from your supplies that suits them and **send the card with the gift**.",
-        "gameObjective": "At the airport card stand in **Animal Crossing: New Horizons**, write a short message to an island resident. Choose something from your supplies that suits them and **send the card with the gift**."
+        "objective": "Bring postage and a gift from your supplies to the airport card stand in **Animal Crossing: New Horizons**. Write a short note to an island resident and **send the card with the gift attached**.",
+        "gameObjective": "Bring postage and a gift from your supplies to the airport card stand in **Animal Crossing: New Horizons**. Write a short note to an island resident and **send the card with the gift attached**."
       },
       "de": {
         "name": "Post für den Nachbarn",
-        "objective": "Schreib in **Animal Crossing: New Horizons** am Kartenstand im Flughafen einem Inselbewohner eine kurze Nachricht. Such etwas aus deinen Vorräten aus, das zu ihm passt, und **schick die Karte mit dem Geschenk ab**.",
-        "gameObjective": "Schreib in **Animal Crossing: New Horizons** am Kartenstand im Flughafen einem Inselbewohner eine kurze Nachricht. Such etwas aus deinen Vorräten aus, das zu ihm passt, und **schick die Karte mit dem Geschenk ab**."
+        "objective": "Such in deinem Vorrat ein Geschenk für jemanden auf der Insel aus und nimm Sternis fürs Porto mit. Schreib der Person in **Animal Crossing: New Horizons** am Kartenstand im Flughafen eine kurze Nachricht und **schick die Karte mit dem Geschenk ab**.",
+        "gameObjective": "Such in deinem Vorrat ein Geschenk für jemanden auf der Insel aus und nimm Sternis fürs Porto mit. Schreib der Person in **Animal Crossing: New Horizons** am Kartenstand im Flughafen eine kurze Nachricht und **schick die Karte mit dem Geschenk ab**."
       }
     },
     "experience": {
@@ -696,13 +696,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Compare Your Catch",
-        "objective": "In **Animal Crossing: New Horizons**, with a friend already visiting locally or online and both of you holding rods, fish from the same beach. **Each show the other one fish you caught**. Use online play only with Nintendo Switch Online.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, with a friend already visiting locally or online and both of you holding rods, fish from the same beach. **Each show the other one fish you caught**. Use online play only with Nintendo Switch Online."
+        "objective": "In **Animal Crossing: New Horizons**, start with a friend already visiting locally or online. You'll need Nintendo Switch Online if you're playing online. Grab a rod each, fish from the same beach and **show each other one fish you caught**.",
+        "gameObjective": "In **Animal Crossing: New Horizons**, start with a friend already visiting locally or online. You'll need Nintendo Switch Online if you're playing online. Grab a rod each, fish from the same beach and **show each other one fish you caught**."
       },
       "de": {
         "name": "Fänge vergleichen",
-        "objective": "**Animal Crossing: New Horizons**: Angle mit einem Freund, der bereits lokal oder online zu Besuch ist, am selben Strand. Haltet beide eine Angel bereit und **zeigt euch jeweils einen selbst gefangenen Fisch**. Online braucht ihr Nintendo Switch Online.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Angle mit einem Freund, der bereits lokal oder online zu Besuch ist, am selben Strand. Haltet beide eine Angel bereit und **zeigt euch jeweils einen selbst gefangenen Fisch**. Online braucht ihr Nintendo Switch Online."
+        "objective": "Wenn dich in **Animal Crossing: New Horizons** schon jemand lokal oder online besucht, nehmt beide eine Angel mit an denselben Strand. Online braucht ihr Nintendo Switch Online. Angelt dort und **zeigt euch gegenseitig je einen selbst gefangenen Fisch**.",
+        "gameObjective": "Wenn dich in **Animal Crossing: New Horizons** schon jemand lokal oder online besucht, nehmt beide eine Angel mit an denselben Strand. Online braucht ihr Nintendo Switch Online. Angelt dort und **zeigt euch gegenseitig je einen selbst gefangenen Fisch**."
       }
     },
     "experience": {
@@ -751,13 +751,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Buried for a Friend",
-        "objective": "In **Animal Crossing: New Horizons**, with a Best Friend already visiting locally or online and a shovel ready for each of you, bury one spare item on a reachable part of your island and give a landmark clue. **Have your friend find it**, adding another clue whenever needed. Online play requires Nintendo Switch Online.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, with a Best Friend already visiting locally or online and a shovel ready for each of you, bury one spare item on a reachable part of your island and give a landmark clue. **Have your friend find it**, adding another clue whenever needed. Online play requires Nintendo Switch Online."
+        "objective": "In **Animal Crossing: New Horizons**, start with a Best Friend already visiting locally or online. Have a shovel each, and Nintendo Switch Online for an online visit. Bury one spare item somewhere they can reach and give them a landmark clue. **Let your friend find it**, giving more clues if they need them.",
+        "gameObjective": "In **Animal Crossing: New Horizons**, start with a Best Friend already visiting locally or online. Have a shovel each, and Nintendo Switch Online for an online visit. Bury one spare item somewhere they can reach and give them a landmark clue. **Let your friend find it**, giving more clues if they need them."
       },
       "de": {
         "name": "Für einen Freund vergraben",
-        "objective": "**Animal Crossing: New Horizons**: Vergrabe mit einem bereits lokal oder online anwesenden besten Freund und je einer Schaufel einen übrigen Gegenstand an einer erreichbaren Stelle. Gib einen Hinweis mit einer Landmarke und **lass deinen Freund den Gegenstand finden**. Gib bei Bedarf weitere Hinweise. Online braucht ihr Nintendo Switch Online.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Vergrabe mit einem bereits lokal oder online anwesenden besten Freund und je einer Schaufel einen übrigen Gegenstand an einer erreichbaren Stelle. Gib einen Hinweis mit einer Landmarke und **lass deinen Freund den Gegenstand finden**. Gib bei Bedarf weitere Hinweise. Online braucht ihr Nintendo Switch Online."
+        "objective": "In **Animal Crossing: New Horizons** muss schon jemand aus deiner Beste-Freunde-Liste lokal oder online zu Besuch sein. Ihr braucht je eine Schaufel und beim Online-Besuch Nintendo Switch Online. Vergrab etwas, das du übrig hast, an einer erreichbaren Stelle. Gib einen Hinweis auf einen markanten Ort und **lass deinen Freund den Gegenstand finden**. Gib weitere Hinweise, falls nötig.",
+        "gameObjective": "In **Animal Crossing: New Horizons** muss schon jemand aus deiner Beste-Freunde-Liste lokal oder online zu Besuch sein. Ihr braucht je eine Schaufel und beim Online-Besuch Nintendo Switch Online. Vergrab etwas, das du übrig hast, an einer erreichbaren Stelle. Gib einen Hinweis auf einen markanten Ort und **lass deinen Freund den Gegenstand finden**. Gib weitere Hinweise, falls nötig."
       }
     },
     "experience": {
@@ -855,13 +855,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Garden Lunch",
-        "objective": "In **Animal Crossing: New Horizons**, with cooking unlocked, a kitchen and a known vegetable recipe ready, **harvest its needed vegetables, cook the dish and place it on a table**. Start with ripe crops and the other ingredients already owned.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, with cooking unlocked, a kitchen and a known vegetable recipe ready, **harvest its needed vegetables, cook the dish and place it on a table**. Start with ripe crops and the other ingredients already owned."
+        "objective": "Start in **Animal Crossing: New Horizons** with cooking unlocked, a kitchen and a vegetable recipe you know. Pick one you have ripe vegetables and all the other ingredients for. **Harvest the vegetables, cook the dish and put it on a table.**",
+        "gameObjective": "Start in **Animal Crossing: New Horizons** with cooking unlocked, a kitchen and a vegetable recipe you know. Pick one you have ripe vegetables and all the other ingredients for. **Harvest the vegetables, cook the dish and put it on a table.**"
       },
       "de": {
         "name": "Mittagessen aus dem Garten",
-        "objective": "**Animal Crossing: New Horizons**: **Ernte für ein bekanntes Gemüserezept, koch das Gericht und stell es auf einen Tisch**. Starte mit freigeschaltetem Kochen, einer Küche, reifen Pflanzen und den übrigen Zutaten im Vorrat.",
-        "gameObjective": "**Animal Crossing: New Horizons**: **Ernte für ein bekanntes Gemüserezept, koch das Gericht und stell es auf einen Tisch**. Starte mit freigeschaltetem Kochen, einer Küche, reifen Pflanzen und den übrigen Zutaten im Vorrat."
+        "objective": "Du brauchst in **Animal Crossing: New Horizons** eine Küche und musst Kochen freigeschaltet haben. Such dir ein bekanntes Gemüserezept aus, für das im Beet schon alles reif ist und die restlichen Zutaten im Vorrat liegen. **Ernte das Gemüse, koch das Gericht und stell es auf den Tisch.**",
+        "gameObjective": "Du brauchst in **Animal Crossing: New Horizons** eine Küche und musst Kochen freigeschaltet haben. Such dir ein bekanntes Gemüserezept aus, für das im Beet schon alles reif ist und die restlichen Zutaten im Vorrat liegen. **Ernte das Gemüse, koch das Gericht und stell es auf den Tisch.**"
       }
     },
     "experience": {
@@ -909,8 +909,8 @@ export const GamesAnimalCrossingQuests = defineQuests([
       },
       "de": {
         "name": "Für den Kunden gebaut",
-        "objective": "**Animal Crossing: New Horizons**: Such mit **Happy Home Paradise DLC** und freigeschalteter Ferienhausarbeit einen Kunden am Strand. Nutze seine Pflichtmöbel und **stelle ein kleines Ferienhaus passend zu seinem Wunsch fertig**.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Such mit **Happy Home Paradise DLC** und freigeschalteter Ferienhausarbeit einen Kunden am Strand. Nutze seine Pflichtmöbel und **stelle ein kleines Ferienhaus passend zu seinem Wunsch fertig**."
+        "objective": "Wenn du in **Animal Crossing: New Horizons** mit **Happy Home Paradise** schon Ferienhäuser einrichten kannst, such dir am Strand einen Kunden aus. Nutz die Möbel, die er vorgibt, und **stell ein kleines Ferienhaus nach seinem Wunsch fertig**.",
+        "gameObjective": "Wenn du in **Animal Crossing: New Horizons** mit **Happy Home Paradise** schon Ferienhäuser einrichten kannst, such dir am Strand einen Kunden aus. Nutz die Möbel, die er vorgibt, und **stell ein kleines Ferienhaus nach seinem Wunsch fertig**."
       }
     },
     "experience": {
@@ -936,8 +936,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["cozy", "simulation"],
-    "rarity": "special"
+    "gameGenreIds": ["cozy", "simulation"]
   },
   {
     "id": "animal-crossing-nh-sell-owned-turnips",
@@ -1003,13 +1002,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The House You Kept",
-        "objective": "In Animal Crossing: New Horizons, return to a save you have not visited for a while and walk through your home. **Look at the furniture you kept**, try the chairs and music players, and spend time with the choices you made back then.",
-        "gameObjective": "In Animal Crossing: New Horizons, return to a save you have not visited for a while and walk through your home. **Look at the furniture you kept**, try the chairs and music players, and spend time with the choices you made back then."
+        "objective": "Load an old **Animal Crossing: New Horizons** save you haven't visited in a while and walk through your home. Try out the chairs and music players and see which bits of the old setup you still like.",
+        "gameObjective": "Load an old **Animal Crossing: New Horizons** save you haven't visited in a while and walk through your home. Try out the chairs and music players and see which bits of the old setup you still like."
       },
       "de": {
         "name": "Das Haus von damals",
-        "objective": "Animal Crossing: New Horizons: Kehre zu einem länger nicht besuchten Spielstand zurück und geh durch dein Haus. **Schau deine alten Möbel an**, probiere Sitzplätze und Musikspieler aus und verbringe Zeit mit deinen Entscheidungen von damals.",
-        "gameObjective": "Animal Crossing: New Horizons: Kehre zu einem länger nicht besuchten Spielstand zurück und geh durch dein Haus. **Schau deine alten Möbel an**, probiere Sitzplätze und Musikspieler aus und verbringe Zeit mit deinen Entscheidungen von damals."
+        "objective": "Lad in **Animal Crossing: New Horizons** einen Spielstand, in dem du lange nicht warst, und geh zu dir nach Hause. Schau, welche Möbel du damals aufgestellt hast, setz dich hin und leg ein bisschen Musik auf.",
+        "gameObjective": "Lad in **Animal Crossing: New Horizons** einen Spielstand, in dem du lange nicht warst, und geh zu dir nach Hause. Schau, welche Möbel du damals aufgestellt hast, setz dich hin und leg ein bisschen Musik auf."
       }
     },
     "experience": {
@@ -1106,8 +1105,8 @@ export const GamesAnimalCrossingQuests = defineQuests([
       },
       "de": {
         "name": "Passend zum Thema",
-        "objective": "**Animal Crossing: New Horizons**: Hör dir das Kleiderthema von Minna an, wenn sie bereits am Festplatz steht. Nutze ihr Musterstück und eigene Kleidung, um **ein Outfit zusammenzustellen und bewerten zu lassen**. Jede Bewertung zählt.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Hör dir das Kleiderthema von Minna an, wenn sie bereits am Festplatz steht. Nutze ihr Musterstück und eigene Kleidung, um **ein Outfit zusammenzustellen und bewerten zu lassen**. Jede Bewertung zählt."
+        "objective": "Wenn Minna in **Animal Crossing: New Horizons** schon auf dem Festplatz steht, frag sie nach ihrem Motto. **Stell mit ihrem Beispiel und deiner eigenen Kleidung ein Outfit zusammen und lass es sie bewerten.** Jede Bewertung zählt.",
+        "gameObjective": "Wenn Minna in **Animal Crossing: New Horizons** schon auf dem Festplatz steht, frag sie nach ihrem Motto. **Stell mit ihrem Beispiel und deiner eigenen Kleidung ein Outfit zusammen und lass es sie bewerten.** Jede Bewertung zählt."
       }
     },
     "experience": {
@@ -1137,6 +1136,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
   },
   {
     "id": "animal-crossing-nh-gyroid-garden",
+    "rarity": "special",
     "moodIds": ["create"],
     "type": "creation",
     "tags": ["decorating"],
@@ -1150,13 +1150,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Little Gyroid Band",
-        "objective": "Once gyroids are available, **place two different gyroids together and change the music near them** to hear their rhythm join in.",
-        "gameObjective": "Once gyroids are available, **place two different gyroids together and change the music near them** to hear their rhythm join in."
+        "objective": "Put two different gyroids next to a music player. Try two songs and hear how they play along. **Leave the better duet playing.**",
+        "gameObjective": "Put two different gyroids next to a music player. Try two songs and hear how they play along. **Leave the better duet playing.**"
       },
       "de": {
         "name": "Eine kleine Gyroid-Band",
-        "objective": "Sobald du Gyroide hast, **stelle zwei verschiedene zusammen und wechsle die Musik in ihrer Nähe**. Hör zu, wie sie mitspielen.",
-        "gameObjective": "Sobald du Gyroide hast, **stelle zwei verschiedene zusammen und wechsle die Musik in ihrer Nähe**. Hör zu, wie sie mitspielen."
+        "objective": "Stell zwei verschiedene Gyroide neben einen Musikspieler. Probier zwei Lieder aus und hör, wie sie mitspielen. **Lass das bessere Duett laufen.**",
+        "gameObjective": "Stell zwei verschiedene Gyroide neben einen Musikspieler. Probier zwei Lieder aus und hör, wie sie mitspielen. **Lass das bessere Duett laufen.**"
       }
     },
     "experience": {
@@ -1204,8 +1204,8 @@ export const GamesAnimalCrossingQuests = defineQuests([
       },
       "de": {
         "name": "Mit Käpten hinaus",
-        "objective": "Mach in Animal Crossing: New Horizons mit verfügbarem Käpten eine Bootstour und **erkunde die Insel, zu der er dich bringt**. Folge ihrem Ufer und schau, was anders ist als zu Hause.",
-        "gameObjective": "Mach in Animal Crossing: New Horizons mit verfügbarem Käpten eine Bootstour und **erkunde die Insel, zu der er dich bringt**. Folge ihrem Ufer und schau, was anders ist als zu Hause."
+        "objective": "Wenn Käpten in Animal Crossing: New Horizons schon da ist, mach eine Bootstour mit ihm. **Erkunde die Insel, zu der er dich bringt.** Folge dem Ufer und schau, was anders ist als zu Hause.",
+        "gameObjective": "Wenn Käpten in Animal Crossing: New Horizons schon da ist, mach eine Bootstour mit ihm. **Erkunde die Insel, zu der er dich bringt.** Folge dem Ufer und schau, was anders ist als zu Hause."
       }
     },
     "experience": {
@@ -1297,13 +1297,13 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Coffee and Company",
-        "objective": "With Brewster’s café open in Animal Crossing: New Horizons, **take a seat for coffee**. Enjoy the café and talk to anyone who happens to be visiting.",
-        "gameObjective": "With Brewster’s café open in Animal Crossing: New Horizons, **take a seat for coffee**. Enjoy the café and talk to anyone who happens to be visiting."
+        "objective": "If Brewster's café is open in **Animal Crossing: New Horizons**, bring enough Bells for a coffee and pull up a seat. Hang out and chat with whoever happens to drop by.",
+        "gameObjective": "If Brewster's café is open in **Animal Crossing: New Horizons**, bring enough Bells for a coffee and pull up a seat. Hang out and chat with whoever happens to drop by."
       },
       "de": {
         "name": "Kaffee mit Gesellschaft",
-        "objective": "Nimm in Animal Crossing: New Horizons bei geöffnetem Café von Kofi Platz für einen Kaffee. **Genieß das Café und sprich mit Gästen**, die gerade da sind.",
-        "gameObjective": "Nimm in Animal Crossing: New Horizons bei geöffnetem Café von Kofi Platz für einen Kaffee. **Genieß das Café und sprich mit Gästen**, die gerade da sind."
+        "objective": "Wenn Kofis Café in **Animal Crossing: New Horizons** offen ist, nimm ein paar Sternis für einen Kaffee mit und setz dich an die Theke. Bleib ein bisschen und quatsch mit denen, die gerade da sind.",
+        "gameObjective": "Wenn Kofis Café in **Animal Crossing: New Horizons** offen ist, nimm ein paar Sternis für einen Kaffee mit und setz dich an die Theke. Bleib ein bisschen und quatsch mit denen, die gerade da sind."
       }
     },
     "experience": {

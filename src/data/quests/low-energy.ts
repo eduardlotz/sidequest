@@ -12,12 +12,12 @@ export const LowEnergyQuests = defineQuests([
       "en": {
         "name": "Let the Story Run",
         "objective": "Continue a **visual novel with auto-read**. **Let the dialogue play** and make choices as they come.",
-        "gameObjective": "With auto-read available in **{{game}}**, **let the dialogue play** and make choices as they come."
+        "gameObjective": "Turn on auto-read in **{{game}}**, **let the dialogue play**, and make choices as they come."
       },
       "de": {
         "name": "Die Geschichte läuft",
-        "objective": "Setze eine **Visual Novel mit Auto-Modus** fort. **Lass die Dialoge weiterlaufen** und entscheide, wenn das Spiel dich fragt.",
-        "gameObjective": "**Lass in {{game}} mit verfügbarem Auto-Modus den Dialog laufen** und entscheide, wenn das Spiel dich fragt."
+        "objective": "Spiel eine **Visual Novel mit Auto-Modus** weiter. **Lass die Dialoge automatisch laufen** und entscheide, wenn das Spiel dich fragt.",
+        "gameObjective": "Schalt in **{{game}}** den Auto-Modus ein. **Lass die Dialoge laufen** und entscheide, wenn das Spiel dich fragt."
       }
     },
     "experience": {
@@ -102,12 +102,12 @@ export const LowEnergyQuests = defineQuests([
       "en": {
         "name": "One Hand",
         "objective": "Open **digital solitaire without a timer**. Play the first deal until **you clear the cards or run out of moves**. Undo and hints are allowed.",
-        "gameObjective": "In **{{game}}**, play an untimed solitaire deal until **you clear the cards or run out of moves**. Undo and hints are allowed."
+        "gameObjective": "Play the first untimed solitaire deal in **{{game}}** until **you clear the cards or run out of moves**. Undo and hints are allowed."
       },
       "de": {
         "name": "Eine Partie",
-        "objective": "Öffne **eine Partie Solitaire ohne Zeitlimit**. Spiel die Auslage, bis **alle Karten abgelegt sind oder du nicht mehr ziehen kannst**. Hinweise und Rückgängig sind erlaubt.",
-        "gameObjective": "Spiel in **{{game}}** eine Solitaire-Auslage ohne Zeitlimit, bis **alle Karten abgelegt sind oder du nicht mehr ziehen kannst**. Hinweise und Rückgängig sind erlaubt."
+        "objective": "Starte **Solitaire ohne Zeitlimit**. Spiel die erste Auslage, bis **alle Karten abgelegt sind oder kein Zug mehr möglich ist**. Du kannst Hinweise nutzen und Züge rückgängig machen.",
+        "gameObjective": "Spiel in **{{game}}** die erste Solitaire-Auslage ohne Zeitlimit, bis **alle Karten abgelegt sind oder kein Zug mehr möglich ist**. Du kannst Hinweise nutzen und Züge rückgängig machen."
       }
     },
     "experience": {
@@ -284,8 +284,8 @@ export const LowEnergyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Rules You Know",
-        "objective": "Open a **puzzle game with familiar rules**. **Settle into solving** and use whatever help you enjoy.",
-        "gameObjective": "In **{{game}}**, **solve puzzles with familiar rules at your own pace** and use whatever help you enjoy."
+        "objective": "Pick a **puzzle game with rules you know**. Work through the puzzles at your own pace and use any help you like.",
+        "gameObjective": "Work through puzzles with rules you already know in **{{game}}**. Take your time and use any help you like."
       },
       "de": {
         "name": "Bekannte Regeln",
@@ -324,8 +324,8 @@ export const LowEnergyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Conversation",
-        "objective": "Open **a story game with a conversation nearby**. Speak to the character and **follow their story through the conversation**.",
-        "gameObjective": "In **{{game}}**, speak to a nearby character and **follow their story through the conversation**."
+        "objective": "Pick a **story game with a character nearby you can talk to**. Start a conversation and **hear their story through to the end of the conversation**.",
+        "gameObjective": "Talk to a nearby character in **{{game}}** and **hear their story through to the end of the conversation**."
       },
       "de": {
         "name": "Ein Gespräch",
@@ -423,8 +423,8 @@ export const LowEnergyQuests = defineQuests([
       },
       "de": {
         "name": "Erntebereit",
-        "objective": "Starte **ein Farmspiel mit einem kleinen Beet voller reifer Pflanzen**. **Ernte dieses Beet**; der Rest des Hofs kommt später.",
-        "gameObjective": "**Ernte in {{game}} ein kleines Beet mit reifen Pflanzen**; der Rest des Hofs kommt später."
+        "objective": "Starte **ein Farmspiel mit einem kleinen Beet voller reifer Pflanzen**. **Ernte das Beet.** Lass den Rest des Hofs für später.",
+        "gameObjective": "**Ernte in {{game}} ein kleines Beet mit reifen Pflanzen.** Lass den Rest des Hofs für später."
       }
     },
     "customGameCompatibility": {
@@ -585,8 +585,8 @@ export const LowEnergyQuests = defineQuests([
       },
       "de": {
         "name": "Zurück ins Training",
-        "objective": "Starte **ein Spiel mit wiederholbarem Tutorial**. Wiederhole einen kurzen Teil des Tutorials und **spiel ihn bis zum Ende**. Frisch dabei einfach die Steuerung auf.",
-        "gameObjective": "Starte **{{game}}**. Wiederhole einen kurzen Teil des Tutorials und **spiel ihn bis zum Ende**. Frisch dabei einfach die Steuerung auf."
+        "objective": "Such dir **ein Spiel, in dem du das Tutorial wiederholen kannst**. Spiel einen kurzen Abschnitt zum Auffrischen der Steuerung **bis zum Abschlussbildschirm**.",
+        "gameObjective": "Spiel in **{{game}}** einen kurzen Tutorial-Abschnitt noch mal, um die Steuerung aufzufrischen. **Hör am Abschlussbildschirm auf.**"
       }
     },
     "customGameCompatibility": {
@@ -632,8 +632,8 @@ export const LowEnergyQuests = defineQuests([
       },
       "de": {
         "name": "Eine Lore-Seite",
-        "objective": "Starte ein **Spiel mit freigeschaltetem Journal oder Kodex**. **Lies einen ungelesenen Eintrag** und folge seiner Geschichte.",
-        "gameObjective": "Starte **{{game}}**. **Lies einen ungelesenen Eintrag** und folge seiner Geschichte."
+        "objective": "Such dir ein Spiel, in dem **Journal oder Kodex schon freigeschaltet sind**. Such dir **einen Eintrag aus, den du noch nicht kennst, und lies ihn ganz**.",
+        "gameObjective": "Schau in **{{game}}** ins freigeschaltete Journal oder in den Kodex und **lies einen Eintrag, den du noch nicht kennst, bis zum Ende**."
       }
     },
     "customGameCompatibility": {
@@ -675,12 +675,12 @@ export const LowEnergyQuests = defineQuests([
       "en": {
         "name": "Nearby Photo",
         "objective": "Open **a game with photo mode already unlocked**. Photograph the first nearby subject that catches your eye and **save one shot**. Do not travel for a better scene.",
-        "gameObjective": "Open **{{game}}**. Photograph the first nearby subject that catches your eye and **save one shot**. Do not travel for a better scene."
+        "gameObjective": "Open **{{game}}** with photo mode already unlocked. **Save a photo of the first thing nearby that catches your eye.** Skip the trip to look for a better spot."
       },
       "de": {
         "name": "Foto in der Nähe",
-        "objective": "Starte **ein Spiel mit bereits freigeschaltetem Fotomodus**. Fotografiere das erste Motiv in deiner Nähe, das dir auffällt, und **speichere ein Bild**. Reise nicht für eine bessere Szene.",
-        "gameObjective": "Starte **{{game}}**. Fotografiere das erste Motiv in deiner Nähe, das dir auffällt, und **speichere ein Bild**. Reise nicht für eine bessere Szene."
+        "objective": "Starte ein **Spiel, in dem der Fotomodus schon frei ist**. **Speichere ein Foto vom ersten Motiv, das dir in der Nähe auffällt.** Zieh dafür nicht extra los.",
+        "gameObjective": "Starte **{{game}}** mit freigeschaltetem Fotomodus. **Speichere ein Foto vom ersten Motiv, das dir in der Nähe auffällt.** Zieh dafür nicht extra los."
       }
     },
     "customGameCompatibility": {
@@ -733,8 +733,8 @@ export const LowEnergyQuests = defineQuests([
       },
       "de": {
         "name": "Ein vertrauter Song",
-        "objective": "Starte **ein Rhythmusspiel mit einem bekannten Song**. Nutze einen angenehmen Schwierigkeitsgrad und **beende den Song einmal**. Rang und Kombo sind egal.",
-        "gameObjective": "Starte **{{game}}**. Nutze einen angenehmen Schwierigkeitsgrad und **beende den Song einmal**. Rang und Kombo sind egal."
+        "objective": "Nimm **ein Rhythmusspiel mit einem Song, den du kennst**. Wähl eine Schwierigkeit, die dir liegt, und **spiel den Song einmal bis zum Ende**. Rang und Kombo sind egal.",
+        "gameObjective": "Wähl in **{{game}}** einen Song, den du kennst, und eine Schwierigkeit, die dir liegt. **Spiel den Song einmal bis zum Ende.** Rang und Kombo sind egal."
       }
     },
     "customGameCompatibility": {

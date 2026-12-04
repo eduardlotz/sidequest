@@ -10,7 +10,7 @@ import { normalizeLanguage } from "../../../../localization/i18n";
 import { GameVisual } from "../../../../shared/ui/GameVisual/GameVisual";
 import { ProfilePanel } from "../ProfileDrawer/ProfilePanel";
 import styles from "./QuestHistoryDrawer.module.css";
-import { CoinIcon } from "../../../../shared/ui/Icons/Icons";
+import { QuestCoin } from "../../../../shared/quest-card/QuestCoin/QuestCoin";
 
 export function QuestHistoryDrawer({
   completedSessions,
@@ -74,13 +74,10 @@ export function QuestHistoryDrawer({
                     <dt>{t("ui.history.duration")}</dt>
                     <dd>{formatRunningDuration(completion.durationMs)} min</dd>
                   </div>
-                  <div>
-                    <dt>{t("ui.history.reward")}</dt>
-                    <dd>
-                      {completion.pointsAwarded}
-                      <CoinIcon />
-                    </dd>
-                  </div>
+                  {completion.coin && <div>
+                    <dt>{t(`ui.session.coins.${completion.coin}`)}</dt>
+                    <dd><QuestCoin variant={completion.coin} /></dd>
+                  </div>}
                 </dl>
               </li>
             );

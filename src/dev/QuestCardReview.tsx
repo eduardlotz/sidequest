@@ -54,7 +54,6 @@ function Review() {
           </article>;
         })}
       </div>
-      <p className="quest-review-note">{language === "de" ? "Spielkontext & Genre · Aktivitäten, Regeln & Voraussetzungen" : "Play context & genre · Activities, rules & prerequisites"}</p>
     </main>
   </I18nextProvider>;
 }

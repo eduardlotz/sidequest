@@ -41,6 +41,12 @@ for (const quest of QUEST_CATALOG) {
   }
 }
 
+for (const quest of QUEST_CATALOG) {
+  for (const id of quest.experience.followUpQuestIds ?? []) {
+    if (id === quest.id || !seenQuestIds.has(id)) throw new Error(`Quest ${quest.id} has an invalid follow-up: ${id}`);
+  }
+}
+
 export const QUEST_TRANSLATIONS_BY_ID = Object.fromEntries(
   QUEST_CATALOG.map(({ id, translations }) => [id, translations]),
 ) as Record<string, Readonly<Record<"en" | "de", QuestTranslation>>>;
@@ -50,6 +56,7 @@ export const QUESTS: readonly MoodQuestDefinition[] = QUEST_CATALOG.map(
     ...quest,
     experience: quest.experience,
     rarity: quest.rarity ?? "standard",
+    repeatability: quest.repeatability ?? "repeatable",
     gameGenreIds: quest.gameGenreIds ?? QUEST_POOL_TRAITS[quest.id].genreIds,
     connectionModeIds: QUEST_POOL_TRAITS[quest.id].styleIds.filter(isQuestConnectionModeId),
     playStyleIds: QUEST_POOL_TRAITS[quest.id].styleIds.filter(isQuestPlayStyleId),
@@ -76,6 +83,8 @@ export const QUEST_CORES: readonly QuestCoreDefinition[] = QUESTS.map(
     id,
     experience,
     rarity,
+    repeatability,
+    sourceUrl,
     moodIds,
     type,
     tags,
@@ -94,6 +103,8 @@ export const QUEST_CORES: readonly QuestCoreDefinition[] = QUESTS.map(
     id,
     experience,
     rarity,
+    repeatability,
+    sourceUrl,
     moodIds,
     type,
     tags,

@@ -21,7 +21,7 @@ export function Tooltip({ children, content, openOnClick = false }: {
   openOnClick?: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const { refs, floatingStyles, context } = useFloating({
+  const { refs, elements, floatingStyles, context } = useFloating({
     open,
     onOpenChange: setOpen,
     placement: "bottom",
@@ -29,9 +29,9 @@ export function Tooltip({ children, content, openOnClick = false }: {
     middleware: [offset(8), flip(), shift({ padding: 16 })],
     whileElementsMounted: autoUpdate,
   });
-  const hover = useHover(context, { move: false, mouseOnly: true });
-  const focus = useFocus(context);
-  const click = useClick(context, { enabled: openOnClick, ignoreMouse: true });
+  const hover = useHover(context, { enabled: !openOnClick, move: false, mouseOnly: true });
+  const focus = useFocus(context, { enabled: !openOnClick });
+  const click = useClick(context, { enabled: openOnClick });
   const dismiss = useDismiss(context, { escapeKey: false });
   const role = useRole(context, { role: "tooltip" });
   const { getReferenceProps, getFloatingProps } = useInteractions([hover, focus, click, dismiss, role]);
@@ -51,9 +51,12 @@ export function Tooltip({ children, content, openOnClick = false }: {
 
   return (
     <>
-      {cloneElement(children, getReferenceProps({ ...children.props, ref: refs.setReference }))}
+      {cloneElement(children, getReferenceProps({
+        ...children.props, ref: refs.setReference,
+        ...(openOnClick ? { "aria-expanded": open } : {}),
+      }))}
       {open ? (
-        <FloatingPortal>
+        <FloatingPortal root={elements.domReference?.closest<HTMLElement>('[role="dialog"]') ?? undefined}>
           <div ref={refs.setFloating} style={floatingStyles} className={styles.positioner} {...getFloatingProps()}>
             <div className={styles.bubble}>{content}</div>
           </div>

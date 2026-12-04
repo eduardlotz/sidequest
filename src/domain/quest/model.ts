@@ -8,16 +8,9 @@ import type { QuestConnectionModeId, QuestPlayStyleId } from "../../data/questPo
 import type { QuestOriginId, QuestPeopleId, QuestParticipationId, QuestFormationId } from "../../data/questContexts";
 
 export const STORE_KEY = "sidequest.quests";
-export const STORE_VERSION = 30;
-export const MOOD_RESET_MS = 4 * 60 * 60 * 1_000;
+export const STORE_VERSION = 32;
 export const QUEST_OFFER_COUNT = 3;
 export const STORED_COMPLETION_LIMIT = 500;
-export const QUEST_SHUFFLE_COST = 10;
-export const INITIAL_FREE_SHUFFLES = 3;
-export const POINTS_PER_MINUTE = 10;
-export const POINTS_DURATION_CAP_MS = 60 * 60 * 1_000;
-export const MAX_COMPLETION_POINTS = 1000;
-
 export const AVATAR_THEMES = [
   "default",
   "wizard",
@@ -35,7 +28,6 @@ export const AVATAR_THEMES = [
 export type AvatarTheme = (typeof AVATAR_THEMES)[number];
 
 export type UserProfile = {
-  points: number;
   avatarTheme: AvatarTheme;
   debugMode: boolean;
 };
@@ -57,6 +49,8 @@ export type QuestSession = {
   startedAt: number | null;
   pausedAt: number | null;
   pausedTotalMs: number;
+  nextOffer?: QuestOffer;
+  sessionAlternative?: true;
 };
 
 export type CompletedSession = {
@@ -66,7 +60,7 @@ export type CompletedSession = {
   questId: string;
   game: GameReference | null;
   durationMs: number;
-  pointsAwarded: number;
+  coin?: QuestCoinVariant;
   completedAt: number;
 };
 
@@ -75,7 +69,7 @@ export type QuestProgress = {
   seenAt: number;
   favorite: boolean;
   totalPlayedMs: number;
-  coinsEarned: number;
+  coin?: QuestCoinVariant;
   longestSessionMs: number;
   bestTimeMs: number | null;
   lastCompletion: CompletedSession | null;
@@ -89,6 +83,7 @@ export const QUEST_OFFER_ROLES = [
 export type QuestOfferRole = (typeof QUEST_OFFER_ROLES)[number];
 
 export type QuestOffer = {
+  sessionAlternative?: true;
   role: QuestOfferRole;
   id: string;
   moodId: MoodId;
@@ -100,6 +95,22 @@ export type GameSelection = {
   gameId: string;
   installmentId: string | null;
 };
+
+export const QUEST_COIN_VARIANTS = ["quest", "discovery", "timed"] as const;
+export type QuestCoinVariant = (typeof QUEST_COIN_VARIANTS)[number];
+
+export type PlaySession = {
+  source: "game" | "mood" | "random";
+  game: GameSelection | null;
+  visitedGames: GameSelection[];
+  moodIds: MoodId[];
+  lastQuest: QuestOffer | null;
+  completedQuestIds: string[];
+  skippedQuestIds: string[];
+  consecutiveSkips: number;
+};
+
+export type QuestSkipPreference = "easier" | "different";
 
 export type QuestStats = {
   completedQuestCount: number;
@@ -115,15 +126,15 @@ export type QuestStats = {
 };
 
 export type QuestState = {
-  freeShufflesRemaining: number;
+  playSession: PlaySession | null;
   blacklistedQuestIds: string[];
   gameSelection: GameSelection | null;
   poolPreferences: QuestPoolPreferences;
   profile: UserProfile;
   selectedMoodId: MoodId | null;
-  moodSelectedAt: number | null;
   offeredQuests: QuestOffer[];
   offerSetsByMoodId: Partial<Record<MoodId, QuestOffer[]>>;
+  skippedOffersByMoodId: Partial<Record<MoodId, string[]>>;
   offerLibraryRevision: number;
   currentSession: QuestSession | null;
   completedSessions: CompletedSession[];
@@ -154,12 +165,18 @@ export type QuestActions = {
   repeatQuest: (questId: string) => boolean;
   restartCurrentQuest: () => boolean;
   recoverCurrentSession: () => boolean;
-  savePoolPreferences: (preferences: QuestPoolPreferences) => void;
+  savePoolPreferences: (
+    preferences: QuestPoolPreferences,
+    sessionOptions?: Pick<PlaySession, "game" | "moodIds">,
+  ) => boolean;
   selectMood: (moodId: MoodId) => boolean;
   editMood: () => boolean;
-  refreshMoodWindow: () => void;
   refreshLibraryOffers: () => void;
-  dealNewCards: () => boolean;
+  shuffleOffers: () => boolean;
+  dealNewCards: (offerId?: string, preference?: QuestSkipPreference) => boolean;
+  startRandomSession: () => boolean;
+  setSessionGame: (gameId: string, installmentId?: string) => boolean;
+  endPlaySession: () => boolean;
   revealQuest: (offerId: string) => boolean;
   startQuest: (startedAt: number) => void;
   pauseQuest: (pausedAt: number) => void;
@@ -174,14 +191,14 @@ export type QuestStore = QuestState & QuestActions;
 
 export type PersistedQuestState = Pick<
   QuestState,
-  | "freeShufflesRemaining"
+  | "playSession"
   | "gameSelection"
   | "blacklistedQuestIds"
   | "profile"
   | "selectedMoodId"
-  | "moodSelectedAt"
   | "offeredQuests"
   | "offerSetsByMoodId"
+  | "skippedOffersByMoodId"
   | "offerLibraryRevision"
   | "currentSession"
   | "completedSessions"
@@ -196,7 +213,6 @@ export type Quest = QuestDefinition & {
 };
 
 export const DEFAULT_PROFILE: UserProfile = {
-  points: 0,
   avatarTheme: "default",
   debugMode: false,
 };

@@ -58,13 +58,6 @@ body {
   gap: 32px;
 }
 
-.quest-review-note {
-  margin: 28px 0 0;
-  color: #85858c;
-  font-size: 12px;
-  text-align: center;
-}
-
 @media (max-width: 800px) {
   .quest-review { padding: 24px; }
   .quest-review-cards { grid-template-columns: 1fr; gap: 28px; max-width: 380px; margin: auto; }

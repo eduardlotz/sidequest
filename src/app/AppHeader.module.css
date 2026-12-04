@@ -16,24 +16,13 @@
 }
 
 .navActionSlot,
-.navActionGroup,
-.profileTriggerImpact,
-.coinTriggerIconImpact {
+.navActionGroup {
   display: flex;
-
-  /* svg {
-    filter: none;
-  } */
 }
 
 .navActionGroup {
   align-items: center;
   gap: 4px;
-}
-
-.profileTriggerImpact,
-.coinTriggerIconImpact {
-  transform-origin: center;
 }
 
 .brandMark {
@@ -75,26 +64,80 @@
   cursor: default;
 }
 
-.coinTriggerBalance {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.profileTrigger {
+  gap: 8px;
+  padding-inline-end: 14px;
 }
 
-.coinTriggerBalance strong {
-  display: inline-block;
-  font-weight: 700;
-  transform-origin: center;
+.profileIconSlot {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+  place-items: center;
 }
 
-.coinTriggerBalance [data-coin-icon] {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 auto;
+.profileIcon,
+.profileReward,
+.profileRewardSpin {
+  display: grid;
+  place-items: center;
 }
 
-.coinTriggerIconImpact {
-  flex: 0 0 auto;
+.profileReward {
+  position: absolute;
+  inset: 0;
+  perspective: 205px;
+  pointer-events: none;
+}
+
+.profileRewardSpin {
+  transform-style: preserve-3d;
+}
+
+.profileRewardSpin > span[data-depth] svg {
+  width: 48%;
+  height: 48%;
+  color: inherit;
+}
+
+.coinTriggerFlash {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--reward-light), var(--reward-main) 48%, var(--reward-accent));
+  box-shadow: -2px -1px 9px var(--reward-main), 2px 1px 9px var(--reward-accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: coinTriggerFlash 420ms ease-out;
+}
+
+@keyframes coinTriggerFlash {
+  0% { opacity: 0.86; scale: 0.85; }
+  100% { opacity: 0; scale: 1.45; }
+}
+
+.coinTriggerBadge {
+  position: absolute;
+  inset: -4px -7px auto auto;
+  pointer-events: none;
+}
+
+.coinTriggerCount {
+  display: grid;
+  min-width: 15px;
+  min-height: 15px;
+  padding: 1px 3px;
+  place-items: center;
+  border: 1px solid var(--color-surface);
+  border-radius: 999px;
+  background: var(--color-inverse-surface);
+  color: var(--color-inverse-copy);
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 @media (--hover) {

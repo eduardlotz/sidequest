@@ -11,31 +11,38 @@ import { normalizeLanguage } from "../../localization/i18n";
 import { useQuestStore } from "../../stores/useQuestStore";
 import styles from "./QuestFlowLayout.module.css";
 import { useIntroReady } from "../../app/hooks/useIntroReady";
-import { useMoodWindowRefresh } from "../../app/hooks/useMoodWindowRefresh";
-import type { CoinImpact } from "../active-quest/components/FlyingCoin/FlyingCoin";
-import { questOfferId } from "../../domain/quest/rules";
+import type { CoinReward } from "../active-quest/components/FlyingCoin/FlyingCoin";
+
 import { useLibraryStore } from "../../stores/useLibraryStore";
 import { libraryStore } from "../../stores/useLibraryStore";
 import { libraryGamesFromState } from "../../domain/library/rules";
+import { activePoolFilterCount, matchesPoolContext } from "../../domain/quest/pool";
+import type { Quest, QuestPoolPreferences } from "../../domain/quest/model";
+
+function filterPlayContexts(quest: Quest, preferences: QuestPoolPreferences): Quest {
+  const contexts = quest.experience.contexts.filter((context) => matchesPoolContext(context, preferences));
+  if (!contexts.length || contexts.length === quest.experience.contexts.length) return quest;
+  return { ...quest, experience: { ...quest.experience, contexts } };
+}
 
 type Props = {
   galleryOpen: boolean;
   onGalleryOpenChange: (open: boolean) => void;
   onOpenLibrary: () => void;
-  onOpenQuestPool: (trigger: HTMLButtonElement) => void;
+  optionsDrawerContainer: HTMLDivElement | null;
   reduceMotion: boolean;
-  onCoinFlightStart: (pointsAwarded: number) => void;
-  onCoinHit: (pointsReceived: number, impact?: CoinImpact) => void;
+  onCoinCelebrationStart: () => void;
+  onCoinCelebrationSettle: (reward: CoinReward) => void;
 };
 
 export function QuestScreen({
   galleryOpen,
   onGalleryOpenChange,
   onOpenLibrary,
-  onOpenQuestPool,
+  optionsDrawerContainer,
   reduceMotion,
-  onCoinFlightStart,
-  onCoinHit,
+  onCoinCelebrationStart,
+  onCoinCelebrationSettle,
 }: Props) {
   const { i18n, t } = useTranslation();
   const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
@@ -46,16 +53,14 @@ export function QuestScreen({
     chooseGame,
     currentSession,
     discardCurrentSession,
-    freeShufflesRemaining,
+    playSession, startRandomSession, endPlaySession,
     excludeCurrentQuest,
     editMood,
     editGame,
     gameSelection,
-    moodSelectedAt,
     offeredQuests,
+    poolPreferences,
     pauseQuest,
-    profile,
-    refreshMoodWindow,
     refreshLibraryOffers,
     revealQuest,
     repeatQuest,
@@ -64,6 +69,7 @@ export function QuestScreen({
     selectMood,
     selectedMoodId,
     dealNewCards,
+    shuffleOffers,
     startQuest,
   } = useQuestStore(
     useShallow((state) => ({
@@ -72,16 +78,16 @@ export function QuestScreen({
       chooseGame: state.chooseGame,
       currentSession: state.currentSession,
       discardCurrentSession: state.discardCurrentSession,
-      freeShufflesRemaining: state.freeShufflesRemaining,
+      playSession: state.playSession,
+      startRandomSession: state.startRandomSession,
+      endPlaySession: state.endPlaySession,
       excludeCurrentQuest: state.excludeCurrentQuest,
       editMood: state.editMood,
       editGame: state.editGame,
       gameSelection: state.gameSelection,
-      moodSelectedAt: state.moodSelectedAt,
       offeredQuests: state.offeredQuests,
+      poolPreferences: state.poolPreferences,
       pauseQuest: state.pauseQuest,
-      profile: state.profile,
-      refreshMoodWindow: state.refreshMoodWindow,
       refreshLibraryOffers: state.refreshLibraryOffers,
       revealQuest: state.revealQuest,
       repeatQuest: state.repeatQuest,
@@ -90,6 +96,7 @@ export function QuestScreen({
       selectMood: state.selectMood,
       selectedMoodId: state.selectedMoodId,
       dealNewCards: state.dealNewCards,
+      shuffleOffers: state.shuffleOffers,
       startQuest: state.startQuest,
     })),
   );
@@ -101,13 +108,11 @@ export function QuestScreen({
   const libraryRevision = useLibraryStore((state) => state.revision);
   const libraryGames = useMemo(() => libraryGamesFromState(libraryStore.getState()), [libraryRevision]);
   const hasCurrentSession = Boolean(currentSession);
-  useMoodWindowRefresh(currentSession, moodSelectedAt, refreshMoodWindow);
-
   useEffect(() => {
     refreshLibraryOffers();
   }, [hasCurrentSession, libraryRevision, refreshLibraryOffers]);
 
-  const currentQuest = currentSession
+  const hydratedQuest = currentSession
     ? hydrateQuest(
         currentSession.questId,
         currentSession.moodId,
@@ -116,6 +121,7 @@ export function QuestScreen({
         currentSession.snapshot,
       )
     : null;
+  const currentQuest = hydratedQuest && filterPlayContexts(hydratedQuest, poolPreferences);
   const selectedMood = selectedMoodId
     ? localizeMood(selectedMoodId, language)
     : null;
@@ -131,17 +137,14 @@ export function QuestScreen({
         return quest
           ? [
               {
-                ...quest,
-                offerId: questOfferId(
-                  offer.moodId,
-                  offer.questId,
-                  offer.game?.id ?? null,
-                ),
+                ...filterPlayContexts(quest, poolPreferences),
+                offerId: offer.id,
+                sessionAlternative: offer.sessionAlternative,
               },
             ]
           : [];
       }),
-    [language, offeredQuests],
+    [language, offeredQuests, poolPreferences],
   );
   return (
     <motion.div
@@ -164,15 +167,17 @@ export function QuestScreen({
         galleryOpen={galleryOpen}
         onGalleryOpenChange={onGalleryOpenChange}
         onOpenLibrary={onOpenLibrary}
-        onOpenQuestPool={onOpenQuestPool}
+        optionsDrawerContainer={optionsDrawerContainer}
         libraryGames={libraryGames}
         gameSelection={gameSelection}
         currentQuest={currentQuest}
         currentSession={currentSession}
         selectedMood={selectedMood}
         offeredQuests={offeredQuestItems}
-        points={profile.points}
-        freeShufflesRemaining={freeShufflesRemaining}
+        activeFilterCount={activePoolFilterCount(poolPreferences) + Number(Boolean(playSession?.moodIds.length))}
+        playSession={playSession}
+        onRandom={startRandomSession}
+        onEndSession={endPlaySession}
         animateEntrance={!introReady}
         reduceMotion={reduceMotion}
         onSelectMood={selectMood}
@@ -183,6 +188,7 @@ export function QuestScreen({
         onRepeatQuest={repeatQuest}
         onReturnToSelection={returnCurrentSessionToSelection}
         onNewCards={dealNewCards}
+        onShuffle={shuffleOffers}
         onDiscard={discardCurrentSession}
         onRequestBan={() => {
           if (!currentQuest || !currentSession) return;
@@ -193,8 +199,8 @@ export function QuestScreen({
         onPause={pauseQuest}
         onResume={resumeQuest}
         onComplete={completeQuest}
-        onCoinFlightStart={onCoinFlightStart}
-        onCoinHit={onCoinHit}
+        onCoinCelebrationStart={onCoinCelebrationStart}
+        onCoinCelebrationSettle={onCoinCelebrationSettle}
       />
       }
       <QuestExclusionDialog

@@ -200,9 +200,11 @@ export function ResponsiveNestedDrawerRoot({
 export function ResponsiveNestedDrawerContent({
   children,
   variant = "profile",
+  onCloseAutoFocus,
 }: {
   children: ReactNode;
   variant?: "about" | "profile";
+  onCloseAutoFocus?: (event: Event) => void;
 }) {
   const environment = useContext(DrawerEnvironmentContext);
 
@@ -220,6 +222,7 @@ export function ResponsiveNestedDrawerContent({
       <Drawer.Overlay className={styles.drawerOverlay} style={layerStyle} />
       <Drawer.Content
         onEscapeKeyDown={dismissPopoverFirst}
+        onCloseAutoFocus={onCloseAutoFocus}
         className={styles.drawerContent}
         style={layerStyle}
         data-direction={desktop ? desktopDirection : "bottom"}

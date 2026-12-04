@@ -21,8 +21,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Siedlungen verbinden",
-        "objective": "Wenn Lokaler Anführer freigeschaltet ist, **weise einen Versorger zwischen zwei Fallout-4-Siedlungen zu und prüfe, ob sie Werkstattmaterial teilen**.",
-        "gameObjective": "Wenn Lokaler Anführer freigeschaltet ist, **weise einen Versorger zwischen zwei Fallout-4-Siedlungen zu und prüfe, ob sie Werkstattmaterial teilen**."
+        "objective": "Wenn du in Fallout 4 den Perk Lokaler Anführer freigeschaltet hast, **teil einen Versorger für eine Route zwischen zwei Siedlungen ein**. Schau in der Werkstatt nach, ob beide auf dieselben Materialien zugreifen können.",
+        "gameObjective": "Wenn du in Fallout 4 den Perk Lokaler Anführer freigeschaltet hast, **teil einen Versorger für eine Route zwischen zwei Siedlungen ein**. Schau in der Werkstatt nach, ob beide auf dieselben Materialien zugreifen können."
       }
     },
     "experience": {
@@ -119,8 +119,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Was denkt dein Begleiter?",
-        "objective": "**Triff in Fallout 4 mit einem Begleiter in einem verfügbaren Questgespräch eine Entscheidung passend zu deinem Charakter und beobachte seine Reaktion**. Beende das Gespräch; eine Zustimmungsmeldung ist nicht nötig.",
-        "gameObjective": "**Triff in Fallout 4 mit einem Begleiter in einem verfügbaren Questgespräch eine Entscheidung passend zu deinem Charakter und beobachte seine Reaktion**. Beende das Gespräch; eine Zustimmungsmeldung ist nicht nötig."
+        "objective": "Nimm in Fallout 4 einen Begleiter zu einem Questgespräch mit, das du schon führen kannst. **Entscheide so, wie es zu deinem Charakter passt, und schau, wie dein Begleiter reagiert.** Führ das Gespräch zu Ende. Eine Meldung über Zustimmung brauchst du nicht.",
+        "gameObjective": "Nimm in Fallout 4 einen Begleiter zu einem Questgespräch mit, das du schon führen kannst. **Entscheide so, wie es zu deinem Charakter passt, und schau, wie dein Begleiter reagiert.** Führ das Gespräch zu Ende. Eine Meldung über Zustimmung brauchst du nicht."
       }
     },
     "experience": {
@@ -311,13 +311,13 @@ export const GamesFalloutQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Beds under a Roof",
-        "objective": "In **Fallout 4**, at an owned settlement with materials ready, **build a small roofed bunk room with one bed per settler currently missing a bed**. Keep every bed reachable and check the workshop’s bed count.",
-        "gameObjective": "In **Fallout 4**, at an owned settlement with materials ready, **build a small roofed bunk room with one bed per settler currently missing a bed**. Keep every bed reachable and check the workshop’s bed count."
+        "objective": "In **Fallout 4**, bring your building materials to one of your settlements where people still need beds. **Build a small bunk room with a roof and a reachable bed for each settler who needs one.** Check the bed count in the workshop afterward.",
+        "gameObjective": "In **Fallout 4**, bring your building materials to one of your settlements where people still need beds. **Build a small bunk room with a roof and a reachable bed for each settler who needs one.** Check the bed count in the workshop afterward."
       },
       "de": {
         "name": "Betten unter einem Dach",
-        "objective": "**Fallout 4**: **Bau in einer eigenen Siedlung mit vorhandenem Material einen kleinen Schlafraum mit Dach und einem Bett für jeden Bewohner, dem gerade eines fehlt**. Halte alle Betten erreichbar und prüfe die Bettenzahl der Werkstatt.",
-        "gameObjective": "**Fallout 4**: **Bau in einer eigenen Siedlung mit vorhandenem Material einen kleinen Schlafraum mit Dach und einem Bett für jeden Bewohner, dem gerade eines fehlt**. Halte alle Betten erreichbar und prüfe die Bettenzahl der Werkstatt."
+        "objective": "Geh in **Fallout 4** mit deinem Baumaterial in eine eigene Siedlung, in der noch Betten fehlen. **Bau einen kleinen Schlafraum mit Dach und einem erreichbaren Bett für alle, die noch keins haben.** Prüf danach die Bettenzahl in der Werkstatt.",
+        "gameObjective": "Geh in **Fallout 4** mit deinem Baumaterial in eine eigene Siedlung, in der noch Betten fehlen. **Bau einen kleinen Schlafraum mit Dach und einem erreichbaren Bett für alle, die noch keins haben.** Prüf danach die Bettenzahl in der Werkstatt."
       }
     },
     "experience": {
@@ -365,8 +365,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Wasser für die Werkstatt",
-        "objective": "**Fallout 4**: **Baue in einer eigenen Siedlung am Wasser eine betriebene Wasseraufbereitung, deren Wasserleistung die Bewohnerzahl übersteigt**. Halte Bauteile und Material bereit und prüfe Wasser- und Stromwerte. Überschüssiges Wasser sammeln kann warten.",
-        "gameObjective": "**Fallout 4**: **Baue in einer eigenen Siedlung am Wasser eine betriebene Wasseraufbereitung, deren Wasserleistung die Bewohnerzahl übersteigt**. Halte Bauteile und Material bereit und prüfe Wasser- und Stromwerte. Überschüssiges Wasser sammeln kann warten."
+        "objective": "Halte in **Fallout 4** in deiner Siedlung am Wasser die Wasseraufbereitung, Strom und Baumaterial bereit. **Bau und betreibe eine Anlage, mit der der Wasserwert über die Bewohnerzahl steigt.** Schau dir die neuen Wasser- und Stromwerte an. Wasser abholen kannst du später.",
+        "gameObjective": "Halte in **Fallout 4** in deiner Siedlung am Wasser die Wasseraufbereitung, Strom und Baumaterial bereit. **Bau und betreibe eine Anlage, mit der der Wasserwert über die Bewohnerzahl steigt.** Schau dir die neuen Wasser- und Stromwerte an. Wasser abholen kannst du später."
       }
     },
     "experience": {
@@ -392,8 +392,7 @@ export const GamesFalloutQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["rpg", "shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["rpg", "shooter", "adventure"]
   },
   {
     "id": "fallout-fo4-vegetable-adhesive",
@@ -464,8 +463,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Der Lupe folgen",
-        "objective": "**Fallout 4**: Markiere an einer Werkbank die einzige fehlende Komponente für einen sonst bezahlbaren Mod zum Suchen. **Finde und zerlege markierten Schrott und baue den Mod**. Such in einem schon geräumten Ort in der Nähe.",
-        "gameObjective": "**Fallout 4**: Markiere an einer Werkbank die einzige fehlende Komponente für einen sonst bezahlbaren Mod zum Suchen. **Finde und zerlege markierten Schrott und baue den Mod**. Such in einem schon geräumten Ort in der Nähe."
+        "objective": "Such dir in **Fallout 4** an der Werkbank einen Mod aus, für den dir nur ein Material fehlt. Markier es für die Suche und geh zu einem Ort in der Nähe, den du schon geräumt hast. **Zerleg ein Stück markierten Schrotts und bau damit den Mod.**",
+        "gameObjective": "Such dir in **Fallout 4** an der Werkbank einen Mod aus, für den dir nur ein Material fehlt. Markier es für die Suche und geh zu einem Ort in der Nähe, den du schon geräumt hast. **Zerleg ein Stück markierten Schrotts und bau damit den Mod.**"
       }
     },
     "experience": {
@@ -642,6 +641,7 @@ export const GamesFalloutQuests = defineQuests([
   },
   {
     "id": "fallout-fo4-core-pickpocket",
+    "rarity": "special",
     "moodIds": ["challenge", "focused"],
     "type": "challenge",
     "tags": ["stealth", "three-attempts"],
@@ -709,8 +709,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Zwischen den Klammern",
-        "objective": "**Fallout 4**: **Nutze an einem zugänglichen gesperrten Terminal ein vollständiges Klammerpaar zum Entfernen eines falschen Worts oder Zurücksetzen der Versuche und probiere danach ein Passwort**. Falls kein Paar da ist, nutze ein anderes nahes Terminal.",
-        "gameObjective": "**Fallout 4**: **Nutze an einem zugänglichen gesperrten Terminal ein vollständiges Klammerpaar zum Entfernen eines falschen Worts oder Zurücksetzen der Versuche und probiere danach ein Passwort**. Falls kein Paar da ist, nutze ein anderes nahes Terminal."
+        "objective": "Such an einem gesperrten Terminal in **Fallout 4** ein vollständiges Klammerpaar. **Wähl es aus, um ein falsches Wort zu entfernen oder deine Versuche zurückzusetzen. Probier dann ein Passwort.** Wenn du kein Paar findest, nimm ein anderes Terminal in der Nähe.",
+        "gameObjective": "Such an einem gesperrten Terminal in **Fallout 4** ein vollständiges Klammerpaar. **Wähl es aus, um ein falsches Wort zu entfernen oder deine Versuche zurückzusetzen. Probier dann ein Passwort.** Wenn du kein Paar findest, nimm ein anderes Terminal in der Nähe."
       }
     },
     "experience": {
@@ -883,8 +883,7 @@ export const GamesFalloutQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["rpg", "shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["rpg", "shooter", "adventure"]
   },
   {
     "id": "fallout-fo4-vault-soda-counter",
@@ -1053,8 +1052,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Ein Spaziergang mit Radio",
-        "objective": "Fallout 4: Schalte das verfügbare Diamond-City-Radio ein und geh durch einen geräumten Teil von Boston, den du von früher kennst. Folge einer vertrauten Straße und **lass die alten Lieder das Tempo bestimmen**.",
-        "gameObjective": "Fallout 4: Schalte das verfügbare Diamond-City-Radio ein und geh durch einen geräumten Teil von Boston, den du von früher kennst. Folge einer vertrauten Straße und **lass die alten Lieder das Tempo bestimmen**."
+        "objective": "Schalte in **Fallout 4** Diamond City Radio ein und geh durch eine Straße in Boston, die du von früher kennst und schon gesichert hast. Lass dir mit den alten Songs im Ohr Zeit beim Spazieren.",
+        "gameObjective": "Schalte in **Fallout 4** Diamond City Radio ein und geh durch eine Straße in Boston, die du von früher kennst und schon gesichert hast. Lass dir mit den alten Songs im Ohr Zeit beim Spazieren."
       }
     },
     "experience": {
@@ -1151,8 +1150,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Dein Laden zu Hause",
-        "objective": "**Fallout 4**: **Bau mit Lokaler Anführer Rang 2, Ladenmaterial, Kronkorken und einem unbeschäftigten Siedler einen Handelsladen, weise ihn zu und kauf dort einen Gegenstand**.",
-        "gameObjective": "**Fallout 4**: **Bau mit Lokaler Anführer Rang 2, Ladenmaterial, Kronkorken und einem unbeschäftigten Siedler einen Handelsladen, weise ihn zu und kauf dort einen Gegenstand**."
+        "objective": "Wenn du in **Fallout 4** Lokaler Anführer auf Rang 2 hast, halt Baumaterial, Kronkorken und einen freien Siedler bereit. **Bau einen Laden, teil den Siedler dafür ein und kauf dort einen Gegenstand.**",
+        "gameObjective": "Wenn du in **Fallout 4** Lokaler Anführer auf Rang 2 hast, halt Baumaterial, Kronkorken und einen freien Siedler bereit. **Bau einen Laden, teil den Siedler dafür ein und kauf dort einen Gegenstand.**"
       }
     },
     "experience": {
@@ -1200,8 +1199,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Ausrüstung für den Begleiter",
-        "objective": "**Fallout 4**: **Rüste einen menschlichen Begleiter mit vorhandener passender Waffe, Munition und übriger Rüstung aus und bestreitet eine gewöhnliche Begegnung zusammen**. Wähle einen Begleiter, der diese Ausrüstung nutzen kann.",
-        "gameObjective": "**Fallout 4**: **Rüste einen menschlichen Begleiter mit vorhandener passender Waffe, Munition und übriger Rüstung aus und bestreitet eine gewöhnliche Begegnung zusammen**. Wähle einen Begleiter, der diese Ausrüstung nutzen kann."
+        "objective": "Wähl in **Fallout 4** einen menschlichen Begleiter, der mit deiner übrigen Rüstung und der passenden Waffe umgehen kann. Leg auch die Munition bereit. **Rüste ihn damit aus und bestreitet zusammen einen normalen Kampf.**",
+        "gameObjective": "Wähl in **Fallout 4** einen menschlichen Begleiter, der mit deiner übrigen Rüstung und der passenden Waffe umgehen kann. Leg auch die Munition bereit. **Rüste ihn damit aus und bestreitet zusammen einen normalen Kampf.**"
       }
     },
     "experience": {
@@ -1244,13 +1243,13 @@ export const GamesFalloutQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Bobblehead Shelf",
-        "objective": "In **Fallout 4**, with a bobblehead already owned and display-stand materials ready, **build a bobblehead stand at home and place that bobblehead on it**.",
-        "gameObjective": "In **Fallout 4**, with a bobblehead already owned and display-stand materials ready, **build a bobblehead stand at home and place that bobblehead on it**."
+        "objective": "In **Fallout 4**, start with a bobblehead and the materials for its display stand. **Build the stand at home and put the bobblehead on it.**",
+        "gameObjective": "In **Fallout 4**, start with a bobblehead and the materials for its display stand. **Build the stand at home and put the bobblehead on it.**"
       },
       "de": {
         "name": "Ein Platz für Wackelpuppen",
-        "objective": "**Fallout 4**: **Bau mit vorhandenen Materialien zu Hause einen Wackelpuppenständer und stell eine schon gefundene Wackelpuppe darauf**.",
-        "gameObjective": "**Fallout 4**: **Bau mit vorhandenen Materialien zu Hause einen Wackelpuppenständer und stell eine schon gefundene Wackelpuppe darauf**."
+        "objective": "Hol in **Fallout 4** eine Wackelpuppe raus, die du schon gefunden hast, und leg das Material für den Ständer bereit. **Bau den Ständer bei dir zu Hause und stell die Wackelpuppe darauf.**",
+        "gameObjective": "Hol in **Fallout 4** eine Wackelpuppe raus, die du schon gefunden hast, und leg das Material für den Ständer bereit. **Bau den Ständer bei dir zu Hause und stell die Wackelpuppe darauf.**"
       }
     },
     "experience": {
@@ -1397,8 +1396,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Musik im CAMP",
-        "objective": "**Spiel in Fallout 76 in einem sicheren CAMP oder Ort an einem Instrument, bis der Musik-Bonus erscheint**.",
-        "gameObjective": "**Spiel in Fallout 76 in einem sicheren CAMP oder Ort an einem Instrument, bis der Musik-Bonus erscheint**."
+        "objective": "Such in **Fallout 76** ein Instrument, auf dem du ungestört spielen kannst, etwa in einem sicheren CAMP. **Spiel darauf, bis der Musikbonus erscheint.**",
+        "gameObjective": "Such in **Fallout 76** ein Instrument, auf dem du ungestört spielen kannst, etwa in einem sicheren CAMP. **Spiel darauf, bis der Musikbonus erscheint.**"
       }
     },
     "experience": {
@@ -1446,8 +1445,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Dein eigenes Bier",
-        "objective": "**Fallout 76**: **Braue mit freigeschalteten Brau- und Gärbehälterplänen sowie den Zutaten eines bekannten Bierrezepts das Bier und leg es in deinen Gärbehälter**. Prüfe den Gärbalken. Das fertige Getränk kannst du später abholen.",
-        "gameObjective": "**Fallout 76**: **Braue mit freigeschalteten Brau- und Gärbehälterplänen sowie den Zutaten eines bekannten Bierrezepts das Bier und leg es in deinen Gärbehälter**. Prüfe den Gärbalken. Das fertige Getränk kannst du später abholen."
+        "objective": "Wenn du in **Fallout 76** die Pläne fürs Brauen und den Gärbehälter hast, leg die Zutaten für ein Bierrezept bereit, das du schon kennst. **Brau das Bier, leg es in deinen Gärbehälter und schau auf den Fortschritt der Gärung.** Abholen kannst du es später.",
+        "gameObjective": "Wenn du in **Fallout 76** die Pläne fürs Brauen und den Gärbehälter hast, leg die Zutaten für ein Bierrezept bereit, das du schon kennst. **Brau das Bier, leg es in deinen Gärbehälter und schau auf den Fortschritt der Gärung.** Abholen kannst du es später."
       }
     },
     "experience": {
@@ -1593,8 +1592,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Die Kamera erkennt es",
-        "objective": "**Fallout 76**: **Rahme mit vorhandener ProSnap-Deluxe-Kamera und Film ein nahes lebendes oder totes Wesen ein, bis sein Name im Sucher erscheint, und mach ein Kamerafoto**. Wähle ein sicher erreichbares Wesen.",
-        "gameObjective": "**Fallout 76**: **Rahme mit vorhandener ProSnap-Deluxe-Kamera und Film ein nahes lebendes oder totes Wesen ein, bis sein Name im Sucher erscheint, und mach ein Kamerafoto**. Wähle ein sicher erreichbares Wesen."
+        "objective": "Nimm in **Fallout 76** eine ProSnap-Deluxe-Kamera und Film mit. Such eine Kreatur in der Nähe, an die du sicher rankommst. Sie kann lebendig oder tot sein. **Richte die Kamera auf sie, bis ihr Name im Sucher steht, und mach ein Foto.**",
+        "gameObjective": "Nimm in **Fallout 76** eine ProSnap-Deluxe-Kamera und Film mit. Such eine Kreatur in der Nähe, an die du sicher rankommst. Sie kann lebendig oder tot sein. **Richte die Kamera auf sie, bis ihr Name im Sucher steht, und mach ein Foto.**"
       }
     },
     "experience": {
@@ -1624,6 +1623,7 @@ export const GamesFalloutQuests = defineQuests([
   },
   {
     "id": "fallout-fo76-treasure-map-ground",
+    "rarity": "special",
     "moodIds": ["explore", "focused"],
     "type": "objective",
     "tags": ["collectibles"],
@@ -1673,6 +1673,7 @@ export const GamesFalloutQuests = defineQuests([
   },
   {
     "id": "fallout-fo76-free-range-shepherd",
+    "rarity": "special",
     "moodIds": ["restless", "focused"],
     "type": "objective",
     "tags": ["animals", "support"],
@@ -1691,8 +1692,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Den Hirtenstab nehmen",
-        "objective": "**Fallout 76**: Nimm beim bereits laufenden Event **Freilandhaltung** einen Hirtenstab und nutze an den markierten Halten Treiben bei den Brahmin. **Bleib bei der Herde bis zum Event-Ergebnis**. Erfolg ist kein Muss.",
-        "gameObjective": "**Fallout 76**: Nimm beim bereits laufenden Event **Freilandhaltung** einen Hirtenstab und nutze an den markierten Halten Treiben bei den Brahmin. **Bleib bei der Herde bis zum Event-Ergebnis**. Erfolg ist kein Muss."
+        "objective": "Wenn das Event **Freilandhaltung** in **Fallout 76** schon läuft, nimm einen Hirtenstab. Treib die Brahmin an den markierten Haltepunkten weiter. **Bleib bei der Herde, bis das Ergebnis erscheint**, egal wie das Event ausgeht.",
+        "gameObjective": "Wenn das Event **Freilandhaltung** in **Fallout 76** schon läuft, nimm einen Hirtenstab. Treib die Brahmin an den markierten Haltepunkten weiter. **Bleib bei der Herde, bis das Ergebnis erscheint**, egal wie das Event ausgeht."
       }
     },
     "experience": {
@@ -1769,8 +1770,7 @@ export const GamesFalloutQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["rpg", "shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["rpg", "shooter", "adventure"]
   },
   {
     "id": "fallout-fo76-shelter-workshop-corner",
@@ -1787,13 +1787,13 @@ export const GamesFalloutQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Workshop Below",
-        "objective": "In **Fallout 76**, with a CAMP Shelter entrance unlocked, enter the Shelter and **build a small work area with two different crafting benches and a usable route between them**. Test both benches before leaving.",
-        "gameObjective": "In **Fallout 76**, with a CAMP Shelter entrance unlocked, enter the Shelter and **build a small work area with two different crafting benches and a usable route between them**. Test both benches before leaving."
+        "objective": "Take your unlocked workbench plans and materials into your unlocked CAMP Shelter in **Fallout 76**. **Build two different crafting benches with a clear path between them.** Try both benches before you leave.",
+        "gameObjective": "Take your unlocked workbench plans and materials into your unlocked CAMP Shelter in **Fallout 76**. **Build two different crafting benches with a clear path between them.** Try both benches before you leave."
       },
       "de": {
         "name": "Eine Werkstatt unten",
-        "objective": "**Fallout 76**: Betritt mit freigeschaltetem CAMP-Schutzraum-Eingang den Schutzraum und **baue einen kleinen Arbeitsbereich mit zwei verschiedenen Werkbänken und einem begehbaren Weg dazwischen**. Probiere beide Werkbänke vor dem Gehen aus.",
-        "gameObjective": "**Fallout 76**: Betritt mit freigeschaltetem CAMP-Schutzraum-Eingang den Schutzraum und **baue einen kleinen Arbeitsbereich mit zwei verschiedenen Werkbänken und einem begehbaren Weg dazwischen**. Probiere beide Werkbänke vor dem Gehen aus."
+        "objective": "Geh in **Fallout 76** in deinen freigeschalteten CAMP-Schutzraum, wenn du die Werkbankpläne und das Material hast. **Bau zwei unterschiedliche Werkbänke und lass zwischen ihnen Platz zum Durchgehen.** Probier beide aus, bevor du gehst.",
+        "gameObjective": "Geh in **Fallout 76** in deinen freigeschalteten CAMP-Schutzraum, wenn du die Werkbankpläne und das Material hast. **Bau zwei unterschiedliche Werkbänke und lass zwischen ihnen Platz zum Durchgehen.** Probier beide aus, bevor du gehst."
       }
     },
     "experience": {
@@ -1841,8 +1841,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Aus dem Boden",
-        "objective": "**Fallout 76**: **Bau und betreibe den passenden Extraktor an einem Rohstoffvorkommen in deinem schon platzierten CAMP und hol seine erste Ausgabe ab**. Halte das Material bereit und bleib im CAMP statt einer öffentlichen Werkstatt.",
-        "gameObjective": "**Fallout 76**: **Bau und betreibe den passenden Extraktor an einem Rohstoffvorkommen in deinem schon platzierten CAMP und hol seine erste Ausgabe ab**. Halte das Material bereit und bleib im CAMP statt einer öffentlichen Werkstatt."
+        "objective": "Wenn dein CAMP in **Fallout 76** schon an einem Rohstoffvorkommen steht, leg das Material für den passenden Extraktor bereit. **Bau den Extraktor, schließ ihn an den Strom an und hol die erste Ladung ab.** Mach das in deinem CAMP und lass öffentliche Werkstätten aus.",
+        "gameObjective": "Wenn dein CAMP in **Fallout 76** schon an einem Rohstoffvorkommen steht, leg das Material für den passenden Extraktor bereit. **Bau den Extraktor, schließ ihn an den Strom an und hol die erste Ladung ab.** Mach das in deinem CAMP und lass öffentliche Werkstätten aus."
       }
     },
     "experience": {
@@ -1868,8 +1868,7 @@ export const GamesFalloutQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["rpg", "shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["rpg", "shooter", "adventure"]
   },
   {
     "id": "fallout-fo76-treasury-notes-bullion",
@@ -1989,8 +1988,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Ein legendärer Effekt",
-        "objective": "**Fallout 76**: **Wende an der passenden Werkbank eine vorhandene passende legendäre Mod-Box auf einen eigenen Gegenstand an und nutze ihn in einer gewöhnlichen Begegnung**, wenn die nötigen Ressourcen bereitliegen. Lies vorher den Hinweis zur Bindung.",
-        "gameObjective": "**Fallout 76**: **Wende an der passenden Werkbank eine vorhandene passende legendäre Mod-Box auf einen eigenen Gegenstand an und nutze ihn in einer gewöhnlichen Begegnung**, wenn die nötigen Ressourcen bereitliegen. Lies vorher den Hinweis zur Bindung."
+        "objective": "Leg in **Fallout 76** eine legendäre Mod-Box, den passenden Gegenstand und die nötigen Ressourcen bereit. Lies an der passenden Werkbank den Hinweis zur Bindung. **Bring den Effekt an und nutz den Gegenstand in einer normalen Begegnung.**",
+        "gameObjective": "Leg in **Fallout 76** eine legendäre Mod-Box, den passenden Gegenstand und die nötigen Ressourcen bereit. Lies an der passenden Werkbank den Hinweis zur Bindung. **Bring den Effekt an und nutz den Gegenstand in einer normalen Begegnung.**"
       }
     },
     "experience": {
@@ -2131,13 +2130,13 @@ export const GamesFalloutQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Dress the Mannequin",
-        "objective": "In **Fallout 76**, with a CAMP mannequin plan unlocked and a matching set of spare apparel ready, **place a mannequin and dress it in that set**. Keep it below the CAMP’s mannequin limit.",
-        "gameObjective": "In **Fallout 76**, with a CAMP mannequin plan unlocked and a matching set of spare apparel ready, **place a mannequin and dress it in that set**. Keep it below the CAMP’s mannequin limit."
+        "objective": "In **Fallout 76**, start with the mannequin plan unlocked, a matching spare outfit and space under your CAMP's mannequin limit. **Put up a mannequin and dress it in that outfit.**",
+        "gameObjective": "In **Fallout 76**, start with the mannequin plan unlocked, a matching spare outfit and space under your CAMP's mannequin limit. **Put up a mannequin and dress it in that outfit.**"
       },
       "de": {
         "name": "Die Schaufensterpuppe anziehen",
-        "objective": "**Fallout 76**: **Stell mit freigeschaltetem CAMP-Schaufensterpuppenplan eine Puppe auf und zieh ihr ein vorhandenes zusammenpassendes Outfit an**. Bleib unter dem Schaufensterpuppenlimit des CAMPs.",
-        "gameObjective": "**Fallout 76**: **Stell mit freigeschaltetem CAMP-Schaufensterpuppenplan eine Puppe auf und zieh ihr ein vorhandenes zusammenpassendes Outfit an**. Bleib unter dem Schaufensterpuppenlimit des CAMPs."
+        "objective": "Für diese Runde in **Fallout 76** brauchst du den Plan für eine Schaufensterpuppe, ein passendes Outfit, das du übrig hast, und Platz unter dem Puppenlimit deines CAMPs. **Stell eine Puppe auf und zieh ihr das Outfit an.**",
+        "gameObjective": "Für diese Runde in **Fallout 76** brauchst du den Plan für eine Schaufensterpuppe, ein passendes Outfit, das du übrig hast, und Platz unter dem Puppenlimit deines CAMPs. **Stell eine Puppe auf und zieh ihr das Outfit an.**"
       }
     },
     "experience": {
@@ -2234,8 +2233,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Von Vault 76",
-        "objective": "Fallout 76: Geh mit einem eingespielten Charakter von Vault 76 in Richtung CAMP der Aufseherin auf dem Weg, den du von deinen ersten Schritten kennst. **Besuch Schilder, Häuser und Straßenfunde in deinem Tempo wieder**.",
-        "gameObjective": "Fallout 76: Geh mit einem eingespielten Charakter von Vault 76 in Richtung CAMP der Aufseherin auf dem Weg, den du von deinen ersten Schritten kennst. **Besuch Schilder, Häuser und Straßenfunde in deinem Tempo wieder**."
+        "objective": "Lad in **Fallout 76** einen Charakter, mit dem du schon länger spielst. Geh von Vault 76 Richtung CAMP der Aufseherin und nimm den Weg, den du noch vom Anfang kennst. Schau dir unterwegs in Ruhe die alten Schilder, Häuser und Fundstellen an.",
+        "gameObjective": "Lad in **Fallout 76** einen Charakter, mit dem du schon länger spielst. Geh von Vault 76 Richtung CAMP der Aufseherin und nimm den Weg, den du noch vom Anfang kennst. Schau dir unterwegs in Ruhe die alten Schilder, Häuser und Fundstellen an."
       }
     },
     "experience": {
@@ -2314,6 +2313,7 @@ export const GamesFalloutQuests = defineQuests([
   },
   {
     "id": "fallout-fo4-freedom-trail",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "tags": ["story"],
@@ -2557,14 +2557,14 @@ export const GamesFalloutQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "Dogmeat Finds It",
-        "objective": "With Dogmeat as your companion in **Fallout 4**, **ask him to search a nearby room and follow his response**. Pick up anything he finds; an empty search also finishes the attempt.",
-        "gameObjective": "With Dogmeat as your companion in **Fallout 4**, **ask him to search a nearby room and follow his response**. Pick up anything he finds; an empty search also finishes the attempt."
+        "name": "Dogmeat on the Case",
+        "objective": "With Dogmeat as your companion in **Fallout 4**, ask him to search a nearby room and see what he does. **Pick up anything he finds. If he comes up empty, stop after the search.**",
+        "gameObjective": "With Dogmeat as your companion in **Fallout 4**, ask him to search a nearby room and see what he does. **Pick up anything he finds. If he comes up empty, stop after the search.**"
       },
       "de": {
-        "name": "Dogmeat findet etwas",
-        "objective": "**Lass in Fallout 4 deinen Begleiter Dogmeat einen nahen Raum absuchen und folge seiner Reaktion**. Heb seine Funde auf; auch eine leere Suche beendet den Versuch.",
-        "gameObjective": "**Lass in Fallout 4 deinen Begleiter Dogmeat einen nahen Raum absuchen und folge seiner Reaktion**. Heb seine Funde auf; auch eine leere Suche beendet den Versuch."
+        "name": "Dogmeat auf der Spur",
+        "objective": "Lass deinen Begleiter Dogmeat in **Fallout 4** einen Raum in der Nähe absuchen und schau, was er macht. **Heb auf, was er findet. Findet er nichts, bist du nach der Suche fertig.**",
+        "gameObjective": "Lass deinen Begleiter Dogmeat in **Fallout 4** einen Raum in der Nähe absuchen und schau, was er macht. **Heb auf, was er findet. Findet er nichts, bist du nach der Suche fertig.**"
       }
     },
     "experience": {
@@ -2852,8 +2852,8 @@ export const GamesFalloutQuests = defineQuests([
       },
       "de": {
         "name": "Platz im Lager",
-        "objective": "Besuche in **Fallout 76** mit einer übrigen Waffe aus deinem Lager einen Bahnhofshändler. **Verkauf die Waffe, um ihren Lagerplatz freizumachen**, und behalte deine übliche Ausrüstung.",
-        "gameObjective": "Besuche in **Fallout 76** mit einer übrigen Waffe aus deinem Lager einen Bahnhofshändler. **Verkauf die Waffe, um ihren Lagerplatz freizumachen**, und behalte deine übliche Ausrüstung."
+        "objective": "Nimm in **Fallout 76** eine Waffe, die du nicht mehr brauchst, aus deinem Lager mit zum Händler am Bahnhof. **Verkauf die Waffe und schaff damit Platz im Lager.** Deine übliche Ausrüstung behältst du.",
+        "gameObjective": "Nimm in **Fallout 76** eine Waffe, die du nicht mehr brauchst, aus deinem Lager mit zum Händler am Bahnhof. **Verkauf die Waffe und schaff damit Platz im Lager.** Deine übliche Ausrüstung behältst du."
       }
     },
     "experience": {

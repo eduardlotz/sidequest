@@ -70,8 +70,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Vom Turm aus",
-        "objective": "Klettere in **Far Cry 3** auf einen unfertigen Funkturm und schalte den Störsender ab. Wähle von oben ein sichtbares Gebäude und **erreiche es, ohne die Karte zu öffnen oder einen Wegpunkt zu setzen**.",
-        "gameObjective": "Klettere in **Far Cry 3** auf einen unfertigen Funkturm und schalte den Störsender ab. Wähle von oben ein sichtbares Gebäude und **erreiche es, ohne die Karte zu öffnen oder einen Wegpunkt zu setzen**."
+        "objective": "Kletter in **Far Cry 3** auf einen Funkturm, an dem der Störsender noch läuft, und schalt ihn ab. Such dir von oben ein Gebäude aus, das du sehen kannst. **Komm dorthin, ohne die Karte zu öffnen oder einen Wegpunkt zu setzen.**",
+        "gameObjective": "Kletter in **Far Cry 3** auf einen Funkturm, an dem der Störsender noch läuft, und schalt ihn ab. Such dir von oben ein Gebäude aus, das du sehen kannst. **Komm dorthin, ohne die Karte zu öffnen oder einen Wegpunkt zu setzen.**"
       }
     },
     "experience": {
@@ -119,8 +119,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Eine lautlose Route",
-        "objective": "Wiederhole in **Far Cry 4 Outpost Master** einen Außenposten, den du kennst, und markiere alle Wachen. Plan einen Weg vorbei an Alarmanlagen und einzelnen Wachen und **erobere den Posten, ohne Alarm auszulösen**. Hör nach dem Erfolg oder drei Versuchen auf.",
-        "gameObjective": "Wiederhole in **Far Cry 4 Outpost Master** einen Außenposten, den du kennst, und markiere alle Wachen. Plan einen Weg vorbei an Alarmanlagen und einzelnen Wachen und **erobere den Posten, ohne Alarm auszulösen**. Hör nach dem Erfolg oder drei Versuchen auf."
+        "objective": "Spiel in **Far Cry 4 Outpost Master** einen Posten erneut, den du kennst. Markier vor dem Betreten alle Wachen und plan deinen Weg an den Alarmanlagen und einzelnen Wachen vorbei. **Erobere den Posten, ohne dass der Alarm losgeht.** Hör nach der ersten lautlosen Eroberung oder nach drei Versuchen auf.",
+        "gameObjective": "Spiel in **Far Cry 4 Outpost Master** einen Posten erneut, den du kennst. Markier vor dem Betreten alle Wachen und plan deinen Weg an den Alarmanlagen und einzelnen Wachen vorbei. **Erobere den Posten, ohne dass der Alarm losgeht.** Hör nach der ersten lautlosen Eroberung oder nach drei Versuchen auf."
       }
     },
     "experience": {
@@ -315,8 +315,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Boomer geht vor",
-        "objective": "Schick in **Far Cry 5** Boomer voraus, damit er die Wachen eines besetzten Außenpostens markiert. **Schleiche dich mit seinen Markierungen an eine einzelne Wache heran und schalte sie aus**, ohne das Fernglas zu benutzen.",
-        "gameObjective": "Schick in **Far Cry 5** Boomer voraus, damit er die Wachen eines besetzten Außenpostens markiert. **Schleiche dich mit seinen Markierungen an eine einzelne Wache heran und schalte sie aus**, ohne das Fernglas zu benutzen."
+        "objective": "Wenn du Boomer in **Far Cry 5** schon angeworben hast, schick ihn voraus, damit er die Wachen eines besetzten Außenpostens markiert. **Nutz seine Markierungen, um dich an eine allein stehende Wache heranzuschleichen und sie auszuschalten.** Lass das Fernglas stecken.",
+        "gameObjective": "Wenn du Boomer in **Far Cry 5** schon angeworben hast, schick ihn voraus, damit er die Wachen eines besetzten Außenpostens markiert. **Nutz seine Markierungen, um dich an eine allein stehende Wache heranzuschleichen und sie auszuschalten.** Lass das Fernglas stecken."
       }
     },
     "experience": {
@@ -395,6 +395,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-primal-cold-fire-route",
+    "rarity": "special",
     "moodIds": ["focused", "challenge"],
     "type": "challenge",
     "tags": ["traversal", "three-attempts"],
@@ -413,8 +414,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Zwischen zwei Feuern",
-        "objective": "Wähle in **Far Cry Primal** mit freigeschalteter Winterkleidung zwei nahe, bereits gefundene Feuer im Norden. **Erreiche das zweite, bevor der Kältebalken leer ist**, oder hör nach drei Strecken auf.",
-        "gameObjective": "Wähle in **Far Cry Primal** mit freigeschalteter Winterkleidung zwei nahe, bereits gefundene Feuer im Norden. **Erreiche das zweite, bevor der Kältebalken leer ist**, oder hör nach drei Strecken auf."
+        "objective": "Wenn du in **Far Cry Primal** Winterkleidung freigeschaltet hast, such dir im Norden zwei Feuer aus, die du schon gefunden hast und die nah beieinanderliegen. **Komm vom ersten zum zweiten, bevor dein Kältebalken leer ist.** Hör auf, sobald dir das gelingt, spätestens nach drei Anläufen.",
+        "gameObjective": "Wenn du in **Far Cry Primal** Winterkleidung freigeschaltet hast, such dir im Norden zwei Feuer aus, die du schon gefunden hast und die nah beieinanderliegen. **Komm vom ersten zum zweiten, bevor dein Kältebalken leer ist.** Hör auf, sobald dir das gelingt, spätestens nach drei Anläufen."
       }
     },
     "experience": {
@@ -559,9 +560,9 @@ export const GamesFarCryQuests = defineQuests([
         "gameObjective": "With a tamed sabretooth and Beast Rider unlocked in Far Cry Primal, **take the forest paths on its back**. Follow the bends and slopes you normally cross on foot."
       },
       "de": {
-        "name": "Pfad auf Säbelzähnen",
-        "objective": "Nimm in Far Cry Primal mit gezähmtem Säbelzahntiger und freigeschaltetem Tier-Reiten die Waldwege auf seinem Rücken. **Folge Kurven und Hängen**, die du sonst zu Fuß überquerst.",
-        "gameObjective": "Nimm in Far Cry Primal mit gezähmtem Säbelzahntiger und freigeschaltetem Tier-Reiten die Waldwege auf seinem Rücken. **Folge Kurven und Hängen**, die du sonst zu Fuß überquerst."
+        "name": "Auf dem Säbelzahntiger",
+        "objective": "Wenn du in Far Cry Primal einen gezähmten Säbelzahntiger hast und schon auf Tieren reiten kannst, **reit mit ihm über die Waldwege, die du sonst zu Fuß gehst**. Schau, wohin dich die Kurven und Hänge führen.",
+        "gameObjective": "Wenn du in Far Cry Primal einen gezähmten Säbelzahntiger hast und schon auf Tieren reiten kannst, **reit mit ihm über die Waldwege, die du sonst zu Fuß gehst**. Schau, wohin dich die Kurven und Hänge führen."
       }
     },
     "experience": {
@@ -609,8 +610,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Die Funde des Bären",
-        "objective": "Geh in **Far Cry Primal** mit einem gezähmten Braunbären an gewöhnlichen Sammelstellen vorbei und lass ihn daneben warten. **Prüfe eine von ihm gesammelte Ressource** oder hör nach drei Stellen auf.",
-        "gameObjective": "Geh in **Far Cry Primal** mit einem gezähmten Braunbären an gewöhnlichen Sammelstellen vorbei und lass ihn daneben warten. **Prüfe eine von ihm gesammelte Ressource** oder hör nach drei Stellen auf."
+        "objective": "Geh in **Far Cry Primal** mit einem gezähmten Braunbären an gewöhnlichen Sammelstellen vorbei und lass ihn dort warten. **Schau dir an, was er einsammelt.** Ein Fund reicht. Hör spätestens nach drei Sammelstellen auf.",
+        "gameObjective": "Geh in **Far Cry Primal** mit einem gezähmten Braunbären an gewöhnlichen Sammelstellen vorbei und lass ihn dort warten. **Schau dir an, was er einsammelt.** Ein Fund reicht. Hör spätestens nach drei Sammelstellen auf."
       }
     },
     "experience": {
@@ -756,8 +757,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "In die Falle",
-        "objective": "Leg in **Far Cry Primal** mit freigeschalteten Fallen und bereits nahem Raubtier eine Falle auf seinen Weg. **Teste die Falle und beobachte das Ergebnis**. Hör nach Auslösung oder drei Platzierungen auf.",
-        "gameObjective": "Leg in **Far Cry Primal** mit freigeschalteten Fallen und bereits nahem Raubtier eine Falle auf seinen Weg. **Teste die Falle und beobachte das Ergebnis**. Hör nach Auslösung oder drei Platzierungen auf."
+        "objective": "Wenn du in **Far Cry Primal** Fallen freigeschaltet hast und ein Raubtier in der Nähe ist, leg eine Falle auf seinen Weg. **Schau, ob du es damit fängst.** Hör auf, sobald eine Falle auslöst oder du drei gelegt hast.",
+        "gameObjective": "Wenn du in **Far Cry Primal** Fallen freigeschaltet hast und ein Raubtier in der Nähe ist, leg eine Falle auf seinen Weg. **Schau, ob du es damit fängst.** Hör auf, sobald eine Falle auslöst oder du drei gelegt hast."
       }
     },
     "experience": {
@@ -1165,6 +1166,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-primal-vision-return",
+    "rarity": "special",
     "moodIds": ["curious", "explore"],
     "type": "inspiration",
     "tags": ["story"],
@@ -1232,8 +1234,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Das gewachsene Dorf",
-        "objective": "Kehre in Far Cry Primal nach der Anwerbung mehrerer Spezialisten ins Wenja-Dorf zurück. Geh zwischen ihren Hütten umher und **schau dem Stamm bei der Arbeit zu**.",
-        "gameObjective": "Kehre in Far Cry Primal nach der Anwerbung mehrerer Spezialisten ins Wenja-Dorf zurück. Geh zwischen ihren Hütten umher und **schau dem Stamm bei der Arbeit zu**."
+        "objective": "Wenn du in **Far Cry Primal** schon mehrere Spezialisten angeworben hast, geh zurück ins Dorf der Wenja. Lauf zwischen ihren Hütten herum und schau den Leuten bei der Arbeit zu.",
+        "gameObjective": "Wenn du in **Far Cry Primal** schon mehrere Spezialisten angeworben hast, geh zurück ins Dorf der Wenja. Lauf zwischen ihren Hütten herum und schau den Leuten bei der Arbeit zu."
       }
     },
     "experience": {
@@ -1379,8 +1381,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Ziel für die Rakyat",
-        "objective": "Nimm in **Far Cry 3** einen verfügbaren Kopfgeldauftrag mit Messerpflicht an. Späh den markierten Anführer aus und **schließ den Auftrag mit dem verlangten Messertod ab**.",
-        "gameObjective": "Nimm in **Far Cry 3** einen verfügbaren Kopfgeldauftrag mit Messerpflicht an. Späh den markierten Anführer aus und **schließ den Auftrag mit dem verlangten Messertod ab**."
+        "objective": "Nimm in **Far Cry 3** einen verfügbaren Kopfgeldauftrag mit Messerpflicht an. Späh den markierten Anführer aus und **schließ den Auftrag ab, indem du ihn wie vorgegeben mit dem Messer ausschaltest**.",
+        "gameObjective": "Nimm in **Far Cry 3** einen verfügbaren Kopfgeldauftrag mit Messerpflicht an. Späh den markierten Anführer aus und **schließ den Auftrag ab, indem du ihn wie vorgegeben mit dem Messer ausschaltest**."
       }
     },
     "experience": {
@@ -1410,6 +1412,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-fc3-lost-letter",
+    "rarity": "special",
     "moodIds": ["explore", "curious"],
     "type": "objective",
     "tags": ["collectibles", "story"],
@@ -1428,8 +1431,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Brief eines Soldaten",
-        "objective": "Such in **Far Cry 3** bei einem erreichbaren Marker für Briefe der Verlorenen im Bunker oder Wrack darum herum. **Sammle den Brief ein und lies ihn**, bevor du weitergehst.",
-        "gameObjective": "Such in **Far Cry 3** bei einem erreichbaren Marker für Briefe der Verlorenen im Bunker oder Wrack darum herum. **Sammle den Brief ein und lies ihn**, bevor du weitergehst."
+        "objective": "Folg in **Far Cry 3** einem erreichbaren Marker für einen Brief der Verlorenen. Such im Bunker oder Wrack beim Marker nach dem Brief. **Sammle ihn ein und lies den Eintrag**, bevor du weitergehst.",
+        "gameObjective": "Folg in **Far Cry 3** einem erreichbaren Marker für einen Brief der Verlorenen. Such im Bunker oder Wrack beim Marker nach dem Brief. **Sammle ihn ein und lies den Eintrag**, bevor du weitergehst."
       }
     },
     "experience": {
@@ -1672,9 +1675,9 @@ export const GamesFarCryQuests = defineQuests([
         "gameObjective": "With Heavy Beatdown unlocked in **Far Cry 3**, choose an already located heavy guard. **Defeat them with a rear takedown before detection**, or stop after three approaches."
       },
       "de": {
-        "name": "Hinter dem Schweren",
-        "objective": "Versuch in **Far Cry 3** mit freigeschaltetem schweren Takedown gegen eine bereits gefundene schwere Wache, **sie vor der Entdeckung von hinten per Takedown auszuschalten**. Hör nach dem Erfolg oder drei Anläufen auf.",
-        "gameObjective": "Versuch in **Far Cry 3** mit freigeschaltetem schweren Takedown gegen eine bereits gefundene schwere Wache, **sie vor der Entdeckung von hinten per Takedown auszuschalten**. Hör nach dem Erfolg oder drei Anläufen auf."
+        "name": "Hinter der schweren Wache",
+        "objective": "Wenn du in **Far Cry 3** den schweren Takedown freigeschaltet hast, such dir eine schwere Wache aus, die du schon gefunden hast. **Schalte sie von hinten per Takedown aus, bevor sie dich entdeckt.** Hör nach dem ersten Erfolg oder nach drei Anläufen auf.",
+        "gameObjective": "Wenn du in **Far Cry 3** den schweren Takedown freigeschaltet hast, such dir eine schwere Wache aus, die du schon gefunden hast. **Schalte sie von hinten per Takedown aus, bevor sie dich entdeckt.** Hör nach dem ersten Erfolg oder nach drei Anläufen auf."
       }
     },
     "experience": {
@@ -1722,8 +1725,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Mit Steinen zusammenlocken",
-        "objective": "Wirf in **Far Cry 3** mit freigeschalteten verketteten Takedowns Steine neben zwei Wachen. **Probier nach dem Umlenken einen verketteten Takedown**. Hör nach dem Erfolg oder drei Aufbauten auf.",
-        "gameObjective": "Wirf in **Far Cry 3** mit freigeschalteten verketteten Takedowns Steine neben zwei Wachen. **Probier nach dem Umlenken einen verketteten Takedown**. Hör nach dem Erfolg oder drei Aufbauten auf."
+        "objective": "Wenn du in **Far Cry 3** Ketten-Takedowns freigeschaltet hast, wirf Steine in die Nähe von zwei Wachen, damit sie ihre Position ändern. **Probier danach einen Ketten-Takedown.** Hör auf, sobald er klappt, spätestens nach dem dritten Versuch, die Wachen mit Steinen zu locken.",
+        "gameObjective": "Wenn du in **Far Cry 3** Ketten-Takedowns freigeschaltet hast, wirf Steine in die Nähe von zwei Wachen, damit sie ihre Position ändern. **Probier danach einen Ketten-Takedown.** Hör auf, sobald er klappt, spätestens nach dem dritten Versuch, die Wachen mit Steinen zu locken."
       }
     },
     "experience": {
@@ -2114,8 +2117,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Per Boot um Rook",
-        "objective": "Nimm in Far Cry 3 an einem bereits gesicherten Ufer ein Boot. **Folge der Küste in eine Bucht**, an der du zu Land meist vorbeikommst, ohne Jagd- oder Außenpostenziel.",
-        "gameObjective": "Nimm in Far Cry 3 an einem bereits gesicherten Ufer ein Boot. **Folge der Küste in eine Bucht**, an der du zu Land meist vorbeikommst, ohne Jagd- oder Außenpostenziel."
+        "objective": "Hol dir in **Far Cry 3** ein Boot an einem Ufer, das du schon gesichert hast. **Fahr an der Küste entlang in eine Bucht, an der du zu Fuß sonst vorbeiläufst.** Jagd und Außenposten können warten.",
+        "gameObjective": "Hol dir in **Far Cry 3** ein Boot an einem Ufer, das du schon gesichert hast. **Fahr an der Küste entlang in eine Bucht, an der du zu Fuß sonst vorbeiläufst.** Jagd und Außenposten können warten."
       }
     },
     "experience": {
@@ -2247,8 +2250,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Pistole am Posten",
-        "objective": "Rüste in **Far Cry 3** bei verfügbarem kleinem feindlichem Außenposten eine Pistole aus. **Erobere ihn mit Schaden nur aus dieser Pistole**. Ablenksteine sind erlaubt. Ein Versuch, bis zur Eroberung oder zum Tod.",
-        "gameObjective": "Rüste in **Far Cry 3** bei verfügbarem kleinem feindlichem Außenposten eine Pistole aus. **Erobere ihn mit Schaden nur aus dieser Pistole**. Ablenksteine sind erlaubt. Ein Versuch, bis zur Eroberung oder zum Tod."
+        "objective": "Such dir in **Far Cry 3** einen kleinen feindlichen Außenposten aus und rüste eine Pistole aus. **Versuch, den Posten zu erobern und nur mit dieser Pistole Schaden zu machen.** Du kannst Steine zur Ablenkung werfen. Du hast einen Versuch, der bei der Eroberung oder deinem Tod endet.",
+        "gameObjective": "Such dir in **Far Cry 3** einen kleinen feindlichen Außenposten aus und rüste eine Pistole aus. **Versuch, den Posten zu erobern und nur mit dieser Pistole Schaden zu machen.** Du kannst Steine zur Ablenkung werfen. Du hast einen Versuch, der bei der Eroberung oder deinem Tod endet."
       }
     },
     "experience": {
@@ -2640,8 +2643,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Die Straße lenkt",
-        "objective": "Setz in **Far Cry 4** ein Ziel an einer erreichbaren Straße und aktiviere automatisches Fahren. **Benutze in einer schon gefundenen Straßenbegegnung eine Seitenwaffe, während der Wagen lenkt**. Beende die Fahrt sicher.",
-        "gameObjective": "Setz in **Far Cry 4** ein Ziel an einer erreichbaren Straße und aktiviere automatisches Fahren. **Benutze in einer schon gefundenen Straßenbegegnung eine Seitenwaffe, während der Wagen lenkt**. Beende die Fahrt sicher."
+        "objective": "Setz in **Far Cry 4** ein Ziel an einer Straße, die du erreichen kannst, und schalt automatisches Fahren ein. **Setz bei einem Kampf am Straßenrand, den du schon entdeckt hast, deine Seitenwaffe ein, während der Wagen von selbst fährt.** Halt danach sicher an.",
+        "gameObjective": "Setz in **Far Cry 4** ein Ziel an einer Straße, die du erreichen kannst, und schalt automatisches Fahren ein. **Setz bei einem Kampf am Straßenrand, den du schon entdeckt hast, deine Seitenwaffe ein, während der Wagen von selbst fährt.** Halt danach sicher an."
       }
     },
     "experience": {
@@ -2738,8 +2741,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Quer über den Fels",
-        "objective": "Such in **Far Cry 4** mit freigeschaltetem Greifhaken einen markierten Schwung über eine Schlucht. **Erreiche den gegenüberliegenden Vorsprung und folge dem Weg dahinter**, statt zur Straße zurückzukehren.",
-        "gameObjective": "Such in **Far Cry 4** mit freigeschaltetem Greifhaken einen markierten Schwung über eine Schlucht. **Erreiche den gegenüberliegenden Vorsprung und folge dem Weg dahinter**, statt zur Straße zurückzukehren."
+        "objective": "Such in **Far Cry 4** mit freigeschaltetem Greifhaken einen markierten Punkt zum Schwingen über eine Schlucht. **Schwing zum gegenüberliegenden Vorsprung und folg dem Weg dahinter**, statt zur Straße zurückzugehen.",
+        "gameObjective": "Such in **Far Cry 4** mit freigeschaltetem Greifhaken einen markierten Punkt zum Schwingen über eine Schlucht. **Schwing zum gegenüberliegenden Vorsprung und folg dem Weg dahinter**, statt zur Straße zurückzugehen."
       }
     },
     "experience": {
@@ -2836,8 +2839,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Pagans Straßenpatrouille",
-        "objective": "Wähle in **Far Cry 4** bei einem bereits markierten Pagan-Zorn-Konvoi einen Punkt vor seiner Route. **Zerstöre alle Konvoifahrzeuge und beende das Ereignis**.",
-        "gameObjective": "Wähle in **Far Cry 4** bei einem bereits markierten Pagan-Zorn-Konvoi einen Punkt vor seiner Route. **Zerstöre alle Konvoifahrzeuge und beende das Ereignis**."
+        "objective": "Wenn in **Far Cry 4** schon ein Konvoi von Pagans Zorn auf der Karte markiert ist, such dir voraus einen Punkt, an dem du ihn abfangen kannst. **Zerstör alle Fahrzeuge des Konvois und beende damit das Ereignis.**",
+        "gameObjective": "Wenn in **Far Cry 4** schon ein Konvoi von Pagans Zorn auf der Karte markiert ist, such dir voraus einen Punkt, an dem du ihn abfangen kannst. **Zerstör alle Fahrzeuge des Konvois und beende damit das Ereignis.**"
       }
     },
     "experience": {
@@ -2885,8 +2888,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Durch die Festung",
-        "objective": "Nimm in **Far Cry 4** eine bereits durch die Story geschwächte Festung über einen Seitenweg in Angriff. **Erobere sie ohne Hubschrauber, der ihre Verteidigung überspringt**. Ein Versuch, bis zur Eroberung oder zum Tod.",
-        "gameObjective": "Nimm in **Far Cry 4** eine bereits durch die Story geschwächte Festung über einen Seitenweg in Angriff. **Erobere sie ohne Hubschrauber, der ihre Verteidigung überspringt**. Ein Versuch, bis zur Eroberung oder zum Tod."
+        "objective": "Such dir in **Far Cry 4** eine Festung aus, die durch die Story schon geschwächt ist, und geh über einen Seitenweg rein. **Versuch, sie einzunehmen, ohne ihre Verteidigung per Hubschrauber zu umgehen.** Du hast einen Versuch. Hör auf, wenn du sie eingenommen hast oder stirbst.",
+        "gameObjective": "Such dir in **Far Cry 4** eine Festung aus, die durch die Story schon geschwächt ist, und geh über einen Seitenweg rein. **Versuch, sie einzunehmen, ohne ihre Verteidigung per Hubschrauber zu umgehen.** Du hast einen Versuch. Hör auf, wenn du sie eingenommen hast oder stirbst."
       }
     },
     "experience": {
@@ -2912,8 +2915,7 @@ export const GamesFarCryQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "adventure"]
   },
   {
     "id": "far-cry-fc4-yogi-colors",
@@ -3028,13 +3030,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Wayside Wheel",
-        "objective": "Follow an accessible uncollected Mani Wheel marker in **Far Cry 4**. Look for the shrine around it and **turn the wheel before leaving**.",
-        "gameObjective": "Follow an accessible uncollected Mani Wheel marker in **Far Cry 4**. Look for the shrine around it and **turn the wheel before leaving**."
+        "objective": "In **Far Cry 4**, pick a reachable Mani Wheel marker you haven't cleared. Find the shrine there and **turn the wheel before you leave**.",
+        "gameObjective": "In **Far Cry 4**, pick a reachable Mani Wheel marker you haven't cleared. Find the shrine there and **turn the wheel before you leave**."
       },
       "de": {
         "name": "Gebetsmühle am Weg",
-        "objective": "Folge in **Far Cry 4** einem erreichbaren offenen Gebetsmühlen-Marker. Such den Schrein darum herum und **dreh die Mühle, bevor du weitergehst**.",
-        "gameObjective": "Folge in **Far Cry 4** einem erreichbaren offenen Gebetsmühlen-Marker. Such den Schrein darum herum und **dreh die Mühle, bevor du weitergehst**."
+        "objective": "Such dir in **Far Cry 4** eine erreichbare Gebetsmühle aus, die du noch nicht aktiviert hast. Geh zum Marker, such dort den Schrein und **dreh die Mühle, bevor du weiterziehst**.",
+        "gameObjective": "Such dir in **Far Cry 4** eine erreichbare Gebetsmühle aus, die du noch nicht aktiviert hast. Geh zum Marker, such dort den Schrein und **dreh die Mühle, bevor du weiterziehst**."
       }
     },
     "experience": {
@@ -3077,13 +3079,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Back to Banapur",
-        "objective": "Return to Banapur in Far Cry 4 after its early battles. **Walk between the houses and Golden Path meeting places** that first gave Ajay a foothold in Kyrat.",
-        "gameObjective": "Return to Banapur in Far Cry 4 after its early battles. **Walk between the houses and Golden Path meeting places** that first gave Ajay a foothold in Kyrat."
+        "objective": "After the early fights in **Far Cry 4**, go back to Banapur. Walk past the houses and meeting places where Ajay first got to know the Golden Path.",
+        "gameObjective": "After the early fights in **Far Cry 4**, go back to Banapur. Walk past the houses and meeting places where Ajay first got to know the Golden Path."
       },
       "de": {
         "name": "Zurück nach Banapur",
-        "objective": "Kehre in Far Cry 4 nach den frühen Kämpfen nach Banapur zurück. **Geh zwischen den Häusern und Treffpunkten des Goldenen Pfads umher**, an denen Ajay zuerst angekommen ist.",
-        "gameObjective": "Kehre in Far Cry 4 nach den frühen Kämpfen nach Banapur zurück. **Geh zwischen den Häusern und Treffpunkten des Goldenen Pfads umher**, an denen Ajay zuerst angekommen ist."
+        "objective": "Geh in **Far Cry 4** nach den ersten Kämpfen zurück nach Banapur. Lauf an den Häusern und Treffpunkten des Goldenen Pfads vorbei, die Ajay bei seiner Ankunft kennengelernt hat.",
+        "gameObjective": "Geh in **Far Cry 4** nach den ersten Kämpfen zurück nach Banapur. Lauf an den Häusern und Treffpunkten des Goldenen Pfads vorbei, die Ajay bei seiner Ankunft kennengelernt hat."
       }
     },
     "experience": {
@@ -3180,8 +3182,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Seiten von Kyrat",
-        "objective": "Wähle in **Far Cry 4** mit freigeschaltetem Koop und bereits mitspielendem Freund eine geschwächte Festung. Sprecht zwei Zugänge ab und **erobert sie gemeinsam**. Helft euch, wenn ein Weg nicht klappt.",
-        "gameObjective": "Wähle in **Far Cry 4** mit freigeschaltetem Koop und bereits mitspielendem Freund eine geschwächte Festung. Sprecht zwei Zugänge ab und **erobert sie gemeinsam**. Helft euch, wenn ein Weg nicht klappt."
+        "objective": "Wenn Koop in **Far Cry 4** freigeschaltet ist und ein Freund schon mitspielt, sucht euch eine geschwächte Festung. Sprecht ab, wer welchen Eingang nimmt, und **erobert die Festung zusammen**. Helft euch, wenn einer der Wege nicht klappt.",
+        "gameObjective": "Wenn Koop in **Far Cry 4** freigeschaltet ist und ein Freund schon mitspielt, sucht euch eine geschwächte Festung. Sprecht ab, wer welchen Eingang nimmt, und **erobert die Festung zusammen**. Helft euch, wenn einer der Wege nicht klappt."
       }
     },
     "experience": {
@@ -3226,13 +3228,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Company in Kyrat",
-        "objective": "With co-op unlocked and a friend already joining Far Cry 4, ride separate vehicles or elephants along Kyrat’s valley roads. **Take the detours your friend spots** and leave story missions for later.",
-        "gameObjective": "With co-op unlocked and a friend already joining Far Cry 4, ride separate vehicles or elephants along Kyrat’s valley roads. **Take the detours your friend spots** and leave story missions for later."
+        "objective": "Once co-op is unlocked and a friend has joined you in **Far Cry 4**, each take a vehicle or elephant and ride through Kyrat's valleys. Take the detours your friend spots and leave story missions for later.",
+        "gameObjective": "Once co-op is unlocked and a friend has joined you in **Far Cry 4**, each take a vehicle or elephant and ride through Kyrat's valleys. Take the detours your friend spots and leave story missions for later."
       },
       "de": {
         "name": "Zusammen in Kyrat",
-        "objective": "Fahrt in Far Cry 4 mit freigeschaltetem Koop und bereits mitspielendem Freund auf eigenen Fahrzeugen oder Elefanten durch die Täler. **Nehmt die Umwege, die der andere entdeckt**, und lasst Storymissionen warten.",
-        "gameObjective": "Fahrt in Far Cry 4 mit freigeschaltetem Koop und bereits mitspielendem Freund auf eigenen Fahrzeugen oder Elefanten durch die Täler. **Nehmt die Umwege, die der andere entdeckt**, und lasst Storymissionen warten."
+        "objective": "Wenn Koop in **Far Cry 4** frei ist und ihr schon zu zweit im Spiel seid, nehmt jeweils ein Fahrzeug oder einen Elefanten und zieht durch Kyrats Täler. Nehmt die Abzweigungen, die dein Mitspieler entdeckt. Die Story kann warten.",
+        "gameObjective": "Wenn Koop in **Far Cry 4** frei ist und ihr schon zu zweit im Spiel seid, nehmt jeweils ein Fahrzeug oder einen Elefanten und zieht durch Kyrats Täler. Nehmt die Abzweigungen, die dein Mitspieler entdeckt. Die Story kann warten."
       }
     },
     "experience": {
@@ -3717,13 +3719,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Bow’s Yield",
-        "objective": "With a bow and a common animal already found in **Far Cry 5**, **hunt and skin it with a bow kill**, then inspect the number of skins added.",
-        "gameObjective": "With a bow and a common animal already found in **Far Cry 5**, **hunt and skin it with a bow kill**, then inspect the number of skins added."
+        "objective": "Find a common animal you’ve already spotted in **Far Cry 5**. **Take it down with your bow and skin it**, then check how many skins you picked up.",
+        "gameObjective": "Find a common animal you’ve already spotted in **Far Cry 5**. **Take it down with your bow and skin it**, then check how many skins you picked up."
       },
       "de": {
         "name": "Die Beute des Bogens",
-        "objective": "Jage in **Far Cry 5** mit Bogen ein bereits gefundenes häufiges Tier. **Erlege und häute es nach dem Bogenschuss** und prüfe, wie viele Felle dazukommen.",
-        "gameObjective": "Jage in **Far Cry 5** mit Bogen ein bereits gefundenes häufiges Tier. **Erlege und häute es nach dem Bogenschuss** und prüfe, wie viele Felle dazukommen."
+        "objective": "Nimm deinen Bogen zu einem gewöhnlichen Tier mit, das du in **Far Cry 5** schon entdeckt hast. **Erleg es mit dem Bogen und häute es.** Schau nach, wie viele Felle du bekommen hast.",
+        "gameObjective": "Nimm deinen Bogen zu einem gewöhnlichen Tier mit, das du in **Far Cry 5** schon entdeckt hast. **Erleg es mit dem Bogen und häute es.** Schau nach, wie viele Felle du bekommen hast."
       }
     },
     "experience": {
@@ -3771,8 +3773,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Das Tal lesen",
-        "objective": "Markiere in **Far Cry 5** von einem sicheren Hügel aus einen entfernten interessanten Ort mit dem Fernglas. **Setz die Markierung darüber und erreiche den Ort zu Fuß**.",
-        "gameObjective": "Markiere in **Far Cry 5** von einem sicheren Hügel aus einen entfernten interessanten Ort mit dem Fernglas. **Setz die Markierung darüber und erreiche den Ort zu Fuß**."
+        "objective": "Such dir in **Far Cry 5** einen sicheren Hügel. **Späh von dort mit dem Fernglas einen interessanten Ort in der Ferne aus, markier ihn und geh zu Fuß hin.**",
+        "gameObjective": "Such dir in **Far Cry 5** einen sicheren Hügel. **Späh von dort mit dem Fernglas einen interessanten Ort in der Ferne aus, markier ihn und geh zu Fuß hin.**"
       }
     },
     "experience": {
@@ -4009,9 +4011,9 @@ export const GamesFarCryQuests = defineQuests([
         "gameObjective": "In the Arcade editor of **Far Cry 5**, build a small lakeside scene with a spawn point, a pier, and a path. **Save it and walk from spawn to the pier in a playtest**."
       },
       "de": {
-        "name": "Ein See zum Anschauen",
-        "objective": "Bau im Arcade-Editor von **Far Cry 5** eine kleine Seeszene mit Spawnpunkt, Steg und Weg. **Speichere sie und geh im Spieltest vom Spawn zum Steg**.",
-        "gameObjective": "Bau im Arcade-Editor von **Far Cry 5** eine kleine Seeszene mit Spawnpunkt, Steg und Weg. **Speichere sie und geh im Spieltest vom Spawn zum Steg**."
+        "name": "Ein See im Editor",
+        "objective": "Bau im Arcade-Editor von **Far Cry 5** einen kleinen Ort am See mit Spawnpunkt, Steg und einem Weg dazwischen. **Speichere die Karte und lauf beim Test vom Spawnpunkt bis zum Steg.**",
+        "gameObjective": "Bau im Arcade-Editor von **Far Cry 5** einen kleinen Ort am See mit Spawnpunkt, Steg und einem Weg dazwischen. **Speichere die Karte und lauf beim Test vom Spawnpunkt bis zum Steg.**"
       }
     },
     "experience": {
@@ -4037,8 +4039,7 @@ export const GamesFarCryQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["shooter", "adventure"],
-    "rarity": "special"
+    "gameGenreIds": ["shooter", "adventure"]
   },
   {
     "id": "far-cry-fc5-arcade-cover-check",
@@ -4104,13 +4105,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Two River Rods",
-        "objective": "With campaign co-op unlocked and a friend already joining Far Cry 5, find a riverbank where you can both fish. **Chat and cast together without a catch target**.",
-        "gameObjective": "With campaign co-op unlocked and a friend already joining Far Cry 5, find a riverbank where you can both fish. **Chat and cast together without a catch target**."
+        "objective": "Once campaign co-op is unlocked and a friend has joined you in **Far Cry 5**, head to a riverbank where you can both fish. Cast a line and catch up with each other. There's no catch target.",
+        "gameObjective": "Once campaign co-op is unlocked and a friend has joined you in **Far Cry 5**, head to a riverbank where you can both fish. Cast a line and catch up with each other. There's no catch target."
       },
       "de": {
         "name": "Zwei Angeln am Fluss",
-        "objective": "Such in Far Cry 5 mit freigeschaltetem Kampagnen-Koop und bereits mitspielendem Freund ein Ufer, an dem ihr beide angeln könnt. **Redet und werft die Angeln aus, ohne Fangziel**.",
-        "gameObjective": "Such in Far Cry 5 mit freigeschaltetem Kampagnen-Koop und bereits mitspielendem Freund ein Ufer, an dem ihr beide angeln könnt. **Redet und werft die Angeln aus, ohne Fangziel**."
+        "objective": "Wenn der Kampagnen-Koop in **Far Cry 5** freigeschaltet ist und ihr schon zusammen spielt, sucht ein Flussufer, an dem ihr beide angeln könnt. Werft die Angeln aus und quatscht ein bisschen. Wie viel ihr fangt, ist egal.",
+        "gameObjective": "Wenn der Kampagnen-Koop in **Far Cry 5** freigeschaltet ist und ihr schon zusammen spielt, sucht ein Flussufer, an dem ihr beide angeln könnt. Werft die Angeln aus und quatscht ein bisschen. Wie viel ihr fangt, ist egal."
       }
     },
     "experience": {
@@ -4159,8 +4160,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Pilot und Passagier",
-        "objective": "Wählt in **Far Cry 5** mit freigeschaltetem Kampagnen-Koop, mitspielendem Freund und zweisitzigem Hubschrauber einen befreiten Außenposten. **Fliegt gemeinsam hin und landet, während ihr beide noch an Bord seid**.",
-        "gameObjective": "Wählt in **Far Cry 5** mit freigeschaltetem Kampagnen-Koop, mitspielendem Freund und zweisitzigem Hubschrauber einen befreiten Außenposten. **Fliegt gemeinsam hin und landet, während ihr beide noch an Bord seid**."
+        "objective": "Wenn Kampagnen-Koop in **Far Cry 5** freigeschaltet ist, schnapp dir mit einem mitspielenden Freund einen Hubschrauber mit zwei Sitzen. Sucht euch einen befreiten Außenposten aus. **Fliegt hin und landet, ohne dass einer von euch vorher aussteigt.**",
+        "gameObjective": "Wenn Kampagnen-Koop in **Far Cry 5** freigeschaltet ist, schnapp dir mit einem mitspielenden Freund einen Hubschrauber mit zwei Sitzen. Sucht euch einen befreiten Außenposten aus. **Fliegt hin und landet, ohne dass einer von euch vorher aussteigt.**"
       }
     },
     "experience": {
@@ -4692,8 +4693,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Kein Alarm",
-        "objective": "Befreie einen Außenposten, **ohne dass jemand einen Alarm erreicht**. Höre nach drei Versuchen auf.",
-        "gameObjective": "Befreie einen Außenposten, **ohne dass jemand einen Alarm erreicht**. Höre nach drei Versuchen auf."
+        "objective": "**Befrei einen Außenposten, ohne dass eine Wache an eine Alarmanlage kommt.** Hör nach dem ersten Erfolg oder nach drei Versuchen auf.",
+        "gameObjective": "**Befrei einen Außenposten, ohne dass eine Wache an eine Alarmanlage kommt.** Hör nach dem ersten Erfolg oder nach drei Versuchen auf."
       }
     },
     "experience": {
@@ -4870,6 +4871,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-fc3-hang-glider-coast",
+    "rarity": "special",
     "moodIds": ["restless"],
     "type": "objective",
     "tags": ["traversal"],
@@ -4883,13 +4885,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Coast by Air",
-        "objective": "Launch a hang glider from high ground and **land on a beach or road you picked before takeoff**.",
-        "gameObjective": "Launch a hang glider from high ground and **land on a beach or road you picked before takeoff**."
+        "objective": "In **Far Cry 3**, start at an available coastal hang glider. **Pick a landing spot and one landmark to glide around before you reach it.** Land at your chosen spot without bailing out early.",
+        "gameObjective": "In **Far Cry 3**, start at an available coastal hang glider. **Pick a landing spot and one landmark to glide around before you reach it.** Land at your chosen spot without bailing out early."
       },
       "de": {
         "name": "Über die Küste gleiten",
-        "objective": "Starte mit einem Hängegleiter von einer Anhöhe und **lande an einem Strand oder Weg, den du vorher ausgesucht hast**.",
-        "gameObjective": "Starte mit einem Hängegleiter von einer Anhöhe und **lande an einem Strand oder Weg, den du vorher ausgesucht hast**."
+        "objective": "Starte in **Far Cry 3** an einem verfügbaren Hängegleiter an der Küste. **Such dir einen Landeplatz und einen Orientierungspunkt aus, den du vorher umfliegst.** Lande am gewählten Ort, ohne vorher abzuspringen.",
+        "gameObjective": "Starte in **Far Cry 3** an einem verfügbaren Hängegleiter an der Küste. **Such dir einen Landeplatz und einen Orientierungspunkt aus, den du vorher umfliegst.** Lande am gewählten Ort, ohne vorher abzuspringen."
       }
     },
     "experience": {
@@ -5248,6 +5250,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-fc4-shangri-la",
+    "rarity": "special",
     "moodIds": ["curious"],
     "type": "objective",
     "tags": ["story"],
@@ -5395,6 +5398,7 @@ export const GamesFarCryQuests = defineQuests([
   },
   {
     "id": "far-cry-fc5-prepper-stash",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "tags": ["puzzles"],
@@ -5408,13 +5412,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Follow the Prepper's Clue",
-        "objective": "Read a Prepper Stash note and **solve its local route or mechanism without a walkthrough**.",
-        "gameObjective": "Read a Prepper Stash note and **solve its local route or mechanism without a walkthrough**."
+        "objective": "In **Far Cry 5**, pick a Prepper Stash you haven’t solved. Read the note, **work out how the owner expected someone to get in, and follow that route to the stash.** Let the room and the clues do the explaining; skip the walkthrough.",
+        "gameObjective": "In **Far Cry 5**, pick a Prepper Stash you haven’t solved. Read the note, **work out how the owner expected someone to get in, and follow that route to the stash.** Let the room and the clues do the explaining; skip the walkthrough."
       },
       "de": {
         "name": "Dem Prepper-Hinweis folgen",
-        "objective": "Lies einen Hinweis zu einem Prepper-Versteck und **löse den Weg oder Mechanismus vor Ort ohne Lösungshilfe**.",
-        "gameObjective": "Lies einen Hinweis zu einem Prepper-Versteck und **löse den Weg oder Mechanismus vor Ort ohne Lösungshilfe**."
+        "objective": "Such in **Far Cry 5** ein Prepper-Versteck, das du noch nicht gelöst hast. Lies die Notiz, **finde heraus, welchen Zugang der Besitzer vorgesehen hat, und folge ihm bis zum Versteck.** Verlass dich auf den Ort und seine Hinweise statt auf eine Lösungshilfe.",
+        "gameObjective": "Such in **Far Cry 5** ein Prepper-Versteck, das du noch nicht gelöst hast. Lies die Notiz, **finde heraus, welchen Zugang der Besitzer vorgesehen hat, und folge ihm bis zum Versteck.** Verlass dich auf den Ort und seine Hinweise statt auf eine Lösungshilfe."
       }
     },
     "experience": {
@@ -5457,13 +5461,13 @@ export const GamesFarCryQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A County Catch",
-        "objective": "At a Hope County fishing spot, **catch one fish named on that location's sign or map marker**.",
-        "gameObjective": "At a Hope County fishing spot, **catch one fish named on that location's sign or map marker**."
+        "objective": "Bring a rod to a marked fishing spot in Hope County. Check the sign or map marker and **catch one fish of a kind listed there**.",
+        "gameObjective": "Bring a rod to a marked fishing spot in Hope County. Check the sign or map marker and **catch one fish of a kind listed there**."
       },
       "de": {
         "name": "Ein Fang in Hope County",
-        "objective": "Angle an einem Platz in Hope County und **fang einen Fisch, der auf dem Schild oder Kartenmarker dort genannt wird**.",
-        "gameObjective": "Angle an einem Platz in Hope County und **fang einen Fisch, der auf dem Schild oder Kartenmarker dort genannt wird**."
+        "objective": "Geh mit einer Angel zu einer markierten Angelstelle in Hope County. Schau aufs Schild oder auf den Kartenmarker und **fang einen Fisch von einer der Arten, die dort stehen**.",
+        "gameObjective": "Geh mit einer Angel zu einer markierten Angelstelle in Hope County. Schau aufs Schild oder auf den Kartenmarker und **fang einen Fisch von einer der Arten, die dort stehen**."
       }
     },
     "experience": {
@@ -5511,8 +5515,8 @@ export const GamesFarCryQuests = defineQuests([
       },
       "de": {
         "name": "Nick oben, du unten",
-        "objective": "Wenn Nick Rye verfügbar ist, **ruf ihn bei einer Straßensperre aus der Luft und nähere dich selbst von einer anderen Seite**.",
-        "gameObjective": "Wenn Nick Rye verfügbar ist, **ruf ihn bei einer Straßensperre aus der Luft und nähere dich selbst von einer anderen Seite**."
+        "objective": "Wenn du Nick Rye schon angeworben hast, **ruf ihn zur Luftunterstützung an einer Straßensperre und näher dich selbst von einer anderen Seite**.",
+        "gameObjective": "Wenn du Nick Rye schon angeworben hast, **ruf ihn zur Luftunterstützung an einer Straßensperre und näher dich selbst von einer anderen Seite**."
       }
     },
     "experience": {

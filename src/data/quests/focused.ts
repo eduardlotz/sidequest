@@ -16,8 +16,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Genau hinhören",
-        "objective": "Starte **ein Rätsel- oder Detektivspiel mit akustischen Hinweisen**. Setze Kopfhörer auf, falls du welche hast, und **folge den Geräuschen**.",
-        "gameObjective": "Setz in **{{game}}** bei einem Rätsel oder einer Ermittlung mit akustischen Hinweisen Kopfhörer auf, falls du welche hast, und **folge den Geräuschen**."
+        "objective": "Such dir **ein Rätsel- oder Detektivspiel, in dem Geräusche Hinweise geben**. Setz Kopfhörer auf, falls du welche hast, und **geh dem nach, was du hörst**.",
+        "gameObjective": "Nimm in **{{game}}** ein Rätsel oder eine Ermittlung, bei der du auf Geräusche achten kannst. Setz Kopfhörer auf, falls du welche hast, und **geh dem nach, was du hörst**."
       }
     },
     "experience": {
@@ -160,12 +160,12 @@ export const FocusedQuests = defineQuests([
       "en": {
         "name": "Follow One Lead",
         "objective": "Continue **a detective game with an open lead and evidence board**. Follow its clues and conversations until **one new piece of evidence is recorded**.",
-        "gameObjective": "With an open investigation in **{{game}}**, **follow one lead until a new piece of evidence is recorded**."
+        "gameObjective": "Pick an open lead in **{{game}}**. Follow the clues and conversations until **one new piece of evidence goes on your evidence board**."
       },
       "de": {
         "name": "Eine Spur verfolgen",
         "objective": "Setze **ein Detektivspiel mit einer offenen Spur** fort. Geh den Hinweisen nach und sprich mit den Beteiligten, bis **ein neuer Beweis auf deiner Beweistafel landet**.",
-        "gameObjective": "**Folge in {{game}} in einer offenen Ermittlung einer Spur, bis ein neuer Beweis verzeichnet ist**."
+        "gameObjective": "Such dir in **{{game}}** eine offene Spur aus. Geh den Hinweisen nach und sprich mit den Beteiligten, bis **ein neuer Beweis auf deiner Beweistafel landet**."
       }
     },
     "experience": {
@@ -483,8 +483,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Begleiter zuerst",
-        "objective": "Starte ein **Spiel mit einem Tierbegleiter im Kampf**. Lass deinen Tierbegleiter den nächsten Kampf eröffnen und greif danach ein. **Spielt den Kampf zusammen zu Ende**.",
-        "gameObjective": "Starte **{{game}}**. Lass deinen Tierbegleiter den nächsten Kampf eröffnen und greif danach ein. **Spielt den Kampf zusammen zu Ende**."
+        "objective": "Such dir **ein Spiel, in dem dein Tierbegleiter mitkämpft**. Lass das Tier im nächsten Kampf zuerst angreifen, dann greif selbst ein. **Spiel den Kampf mit ihm zu Ende.**",
+        "gameObjective": "Lass deinen Tierbegleiter in **{{game}}** im nächsten Kampf zuerst angreifen. Greif danach selbst ein und **spiel den Kampf mit ihm zu Ende**."
       }
     },
     "customGameCompatibility": {
@@ -530,8 +530,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Drei Behälter",
-        "objective": "Starte ein **Extraktionsspiel mit Solo-Modus**. Nimm deine übliche Ausrüstung, plündere nur die **ersten drei Behälter** und **extrahiere mit dieser Beute** oder hör nach drei Runs auf.",
-        "gameObjective": "In **{{game}}**: Nimm deine übliche Ausrüstung, plündere nur die **ersten drei Behälter** und **extrahiere mit dieser Beute** oder hör nach drei Runs auf."
+        "objective": "Such dir **ein Extraction-Spiel mit Solo-Modus**. Nimm dein übliches Setup und plündere nur die **ersten drei Behälter**. **Versuch, mit genau dieser Beute zu extrahieren.** Hör nach der ersten erfolgreichen Extraktion oder nach drei Runs auf.",
+        "gameObjective": "Starte in **{{game}}** solo mit deinem üblichen Setup und plündere nur die **ersten drei Behälter**. **Versuch, mit genau dieser Beute zu extrahieren.** Hör nach der ersten erfolgreichen Extraktion oder nach drei Runs auf."
       }
     },
     "customGameCompatibility": {
@@ -668,8 +668,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Den Durchgang sichern",
-        "objective": "Starte ein **Shooter mit rundenbasierten Matches**. Such dir in einem Match einen Durchgang, der für euer Ziel wichtig ist. **Sichere ihn und rück mit deinem Team weiter, wenn sich der Kampf verlagert**. Spiel das Match zu Ende; du brauchst keinen Abschuss.",
-        "gameObjective": "In **{{game}}**: Such dir in einem Match einen Durchgang, der für euer Ziel wichtig ist. **Sichere ihn und rück mit deinem Team weiter, wenn sich der Kampf verlagert**. Spiel das Match zu Ende; du brauchst keinen Abschuss."
+        "objective": "Such dir **einen Shooter mit rundenbasierten Matches**. Wähl im Match einen Durchgang, der für euer Ziel wichtig ist. **Sichere ihn von einer passenden Position aus und rück mit deinem Team weiter, wenn es sich bewegt.** Spiel das Match zu Ende. Du brauchst keinen Abschuss.",
+        "gameObjective": "Wähl in **{{game}}** im Match einen Durchgang, der für euer Ziel wichtig ist. **Sichere ihn von einer passenden Position aus und rück mit deinem Team weiter, wenn es sich bewegt.** Spiel das Match zu Ende. Du brauchst keinen Abschuss."
       }
     },
     "customGameCompatibility": {
@@ -709,8 +709,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Den Weg schützen",
-        "objective": "Starte ein **Spiel mit schützenden oder wegsperrenden Gadgets**. Platziere ein schützendes oder wegsperrendes Gadget an einem wichtigen Zugang. **Spiel den Kampf oder die Runde damit zu Ende**. Wenn sich die Lage ändert, darfst du es versetzen.",
-        "gameObjective": "In **{{game}}**: Platziere ein schützendes oder wegsperrendes Gadget an einem wichtigen Zugang. **Spiel den Kampf oder die Runde damit zu Ende**. Wenn sich die Lage ändert, darfst du es versetzen."
+        "objective": "Such dir **ein Spiel mit Gadgets, die einen Weg schützen oder sperren können**. Nimm so ein Gadget aus deinem Loadout und platzier es an einem Weg, der fürs Ziel wichtig ist. **Spiel den Kampf oder die Runde damit zu Ende.** Versetz oder ersetz das Gadget nur, wenn es die Lage erfordert.",
+        "gameObjective": "Nimm in **{{game}}** aus deinem Loadout ein Gadget, mit dem du einen Weg schützen oder sperren kannst. Platzier es an einem Weg, der fürs Ziel wichtig ist. **Spiel den Kampf oder die Runde damit zu Ende.** Versetz oder ersetz das Gadget nur, wenn es die Lage erfordert."
       }
     },
     "customGameCompatibility": {
@@ -790,8 +790,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Ein Plan für die Beute",
-        "objective": "Starte ein **Spiel mit steuerbarer Aufklärungskamera oder Drohne und Beute**. Späh einen bewachten Bereich aus und such einen Weg hinein und zurück. **Hol dir dort einen Gegenstand und nutze für den Rückweg deine Aufklärung**.",
-        "gameObjective": "Späh in **{{game}}** mit einer steuerbaren Kamera oder Drohne einen bewachten Bereich aus und such einen Weg hinein und zurück. **Hol dir dort einen Gegenstand und nutze für den Rückweg deine Aufklärung**."
+        "objective": "Such dir **ein Spiel mit Beute und einer steuerbaren Aufklärungskamera oder Drohne**. Späh damit einen bewachten Bereich aus und such einen Hin- und Rückweg. **Hol dort einen Gegenstand und nutz das, was du ausgespäht hast, um wieder rauszukommen.**",
+        "gameObjective": "Späh in **{{game}}** mit einer steuerbaren Aufklärungskamera oder Drohne einen bewachten Bereich aus. Such einen Hin- und Rückweg. **Hol dort einen Gegenstand und nutz das, was du ausgespäht hast, um wieder rauszukommen.**"
       }
     },
     "customGameCompatibility": {
@@ -838,8 +838,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Mit der Wave",
-        "objective": "Starte ein **MOBA mit Bot-Modus**. Folge deinen Minions zu einem gegnerischen Turm. **Hilf, den Turm zu zerstören, oder beende das Match, wenn es vorher endet**. Zieh dich zurück, wenn deine Minions weg sind.",
-        "gameObjective": "In **{{game}}** im Bot-Match: Folge deinen Minions zu einem gegnerischen Turm. **Hilf, den Turm zu zerstören, oder beende das Match, wenn es vorher endet**. Zieh dich zurück, wenn deine Minions weg sind."
+        "objective": "Such dir **ein MOBA mit Bot-Modus**. Geh im Bot-Match mit deinen Minions auf einen gegnerischen Turm zu. Zieh dich zurück, wenn sie dir keine Deckung mehr geben. **Hör auf, wenn du beim Zerstören des Turms geholfen hast oder das Match vorher endet.**",
+        "gameObjective": "Geh im Bot-Match in **{{game}}** mit deinen Minions auf einen gegnerischen Turm zu. Zieh dich zurück, wenn sie dir keine Deckung mehr geben. **Hör auf, wenn du beim Zerstören des Turms geholfen hast oder das Match vorher endet.**"
       }
     },
     "customGameCompatibility": {
@@ -1027,8 +1027,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Durch den Unterwassergang",
-        "objective": "Starte ein **Spiel mit freiem Tauchen**. **Folge einem Unterwasser-Durchgang bis zur nächsten Öffnung** und tauch nach Bedarf zum Luftholen auf. Wähle einen sicher erreichbaren Durchgang.",
-        "gameObjective": "Starte **{{game}}**. **Folge einem Unterwasser-Durchgang bis zur nächsten Öffnung** und tauch nach Bedarf zum Luftholen auf. Wähle einen sicher erreichbaren Durchgang."
+        "objective": "Such dir **ein Spiel, in dem du frei tauchen kannst**, und einen Unterwassergang, an den du sicher rankommst. **Tauch bis zur nächsten Öffnung.** Hol unterwegs Luft, wenn du sie brauchst.",
+        "gameObjective": "Such dir in **{{game}}** einen Unterwassergang, an den du sicher rankommst. **Tauch bis zur nächsten Öffnung.** Hol unterwegs Luft, wenn du sie brauchst."
       }
     },
     "customGameCompatibility": {
@@ -1182,8 +1182,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Den Umweg entfernen",
-        "objective": "Starte **ein Spiel mit einer bestehenden Produktionslinie**. Such einen unnötigen Umweg für ein Material und verlege die Route direkter. **Prüf, ob das Material ankommt und die Produktion weiterläuft**.",
-        "gameObjective": "Such in **{{game}}** bei einer bestehenden Produktionslinie einen unnötigen Umweg für ein Material und verlege die Route direkter. **Prüf, ob das Material ankommt und die Produktion weiterläuft**."
+        "objective": "Such dir **ein Spiel mit einer Produktionslinie, die schon läuft**. Schau, wo ein Material einen unnötigen Umweg nimmt, und kürz die Strecke ab. **Schau nach, ob das Material ankommt und die Produktion weiterläuft.**",
+        "gameObjective": "Schau in einer laufenden Produktionslinie in **{{game}}**, wo ein Material einen unnötigen Umweg nimmt, und kürz die Strecke ab. **Schau nach, ob das Material ankommt und die Produktion weiterläuft.**"
       }
     },
     "customGameCompatibility": {
@@ -1235,8 +1235,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Nach dem Journal",
-        "objective": "Starte ein Spiel mit Wegbeschreibungen im Questjournal. Entferne die Markierung und **folge einer Quest anhand ihrer geschriebenen Hinweise und der Spielwelt**. Aktiviere die Führung wieder, sobald die Spur keinen Spaß mehr macht.",
-        "gameObjective": "Starte {{game}}. Entferne die Markierung und **folge einer Quest anhand ihrer geschriebenen Hinweise und der Spielwelt**. Aktiviere die Führung wieder, sobald die Spur keinen Spaß mehr macht."
+        "objective": "Such dir ein Spiel, dessen Questjournal Wege beschreibt. Schalt den Marker aus und **folg einer Quest mit den Hinweisen aus dem Journal und der Umgebung**. Wenn dir die Suche keinen Spaß mehr macht, schalt den Marker wieder ein.",
+        "gameObjective": "Schalt in {{game}} den Questmarker aus und **folg einer Quest mit den Hinweisen aus dem Journal und der Umgebung**. Wenn dir die Suche keinen Spaß mehr macht, schalt den Marker wieder ein."
       }
     },
     "experience": {
@@ -1280,8 +1280,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Raum für Raum",
-        "objective": "Starte **eine Mission aus verbundenen Kampf- oder Schleichräumen**. Prüfe in jedem Raum die Ausgänge, bevor du weitergehst, und **erreiche den nächsten Kontrollpunkt der Mission**.",
-        "gameObjective": "Starte **{{game}}**. Prüfe in jedem Raum die Ausgänge, bevor du weitergehst, und **erreiche den nächsten Kontrollpunkt der Mission**."
+        "objective": "Such dir **eine Mission mit verbundenen Kampf- oder Schleichräumen**. Sichere in jedem Raum die Ausgänge und schau dir die nächste Tür an, bevor du weitergehst. **Geh so bis zum nächsten Checkpoint der Mission.**",
+        "gameObjective": "Such dir in **{{game}}** eine Mission mit verbundenen Kampf- oder Schleichräumen. Sichere in jedem Raum die Ausgänge und schau dir die nächste Tür an, bevor du weitergehst. **Geh so bis zum nächsten Checkpoint der Mission.**"
       }
     },
     "customGameCompatibility": {
@@ -1424,12 +1424,12 @@ export const FocusedQuests = defineQuests([
       "en": {
         "name": "Opening Line",
         "objective": "Open a **card game with a familiar deck and solo or bot play**. Choose an opening sequence you rarely prioritize and **try it during a full match**.",
-        "gameObjective": "Open **{{game}}**. Choose an opening sequence you rarely prioritize and **try it during a full match**."
+        "gameObjective": "Take a familiar deck into a solo or bot match in **{{game}}**. **Try an opening you rarely use, and play the match to the end.**"
       },
       "de": {
         "name": "Eröffnungsfolge",
-        "objective": "Starte ein **Kartenspiel mit vertrautem Deck und Solo- oder Bot-Modus**. Wähle eine Eröffnung, die du selten spielst, und **probiere sie in einem ganzen Match aus**.",
-        "gameObjective": "Starte **{{game}}**. Wähle eine Eröffnung, die du selten spielst, und **probiere sie in einem ganzen Match aus**."
+        "objective": "Such dir **ein Kartenspiel mit einem vertrauten Deck und einem Solo- oder Bot-Modus**. Wähl eine Eröffnung, die du selten spielst. **Probier sie in einem Solo- oder Bot-Match aus und spiel bis zum Ende.**",
+        "gameObjective": "Nimm in **{{game}}** ein vertrautes Deck und wähl eine Eröffnung, die du selten spielst. **Probier sie in einem Solo- oder Bot-Match aus und spiel bis zum Ende.**"
       }
     },
     "customGameCompatibility": {
@@ -1476,8 +1476,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Erst aufklären",
-        "objective": "Starte **eine Solo-Mission mit Aufklärungswerkzeug**. Beobachte vor dem Losgehen den gesamten Eingangsbereich, wähle eine Route und **erreiche darüber das erste innere Missionsziel**.",
-        "gameObjective": "Starte **{{game}}**. Beobachte vor dem Losgehen den gesamten Eingangsbereich, wähle eine Route und **erreiche darüber das erste innere Missionsziel**."
+        "objective": "Wähl **eine Solo-Mission, in der du ein Aufklärungswerkzeug nutzen kannst**. Schau dir damit zuerst den ganzen Eingangsbereich an und such dir einen Weg aus. **Nimm den Weg bis zum ersten Ziel im Inneren.**",
+        "gameObjective": "Wähl in **{{game}}** eine Solo-Mission und schau dir mit einem Aufklärungswerkzeug zuerst den ganzen Eingangsbereich an. Such dir einen Weg aus und **nimm ihn bis zum ersten Ziel im Inneren**."
       }
     },
     "customGameCompatibility": {
@@ -1600,8 +1600,7 @@ export const FocusedQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["puzzle"],
-    "rarity": "special"
+    "gameGenreIds": ["puzzle"]
   },
   {
     "id": "focused-working-bridge",
@@ -1618,8 +1617,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Funktionierende Brücke",
-        "objective": "Starte **ein Bauspiel mit einer wichtigen Lücke**. Bau eine Brücke über die Lücke und **lauf im normalen Spiel von einem Ende zum anderen**. Schmücken kannst du sie später.",
-        "gameObjective": "Starte **{{game}}**. Bau eine Brücke über die Lücke und **lauf im normalen Spiel von einem Ende zum anderen**. Schmücken kannst du sie später."
+        "objective": "Such dir **ein Spiel, in dem du eine Brücke über eine Lücke bauen kannst, die dir im Weg ist**. Bau die Brücke und **geh im normalen Spiel einmal ganz hinüber**. Schmücken kannst du sie später.",
+        "gameObjective": "Bau in **{{game}}** eine Brücke über eine Lücke, die dir im Weg ist. **Geh im normalen Spiel einmal ganz hinüber.** Schmücken kannst du sie später."
       }
     },
     "customGameCompatibility": {
@@ -1823,8 +1822,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Konter im Match",
-        "objective": "Starte **ein Kampfspiel mit Konter- oder Umkehrbewegung**. Spiel normale Matches und **lande einmal einen Konter**. Wenn es nicht klappt, hör nach drei Runden auf. Der Trainingsmodus zählt nicht.",
-        "gameObjective": "Starte **{{game}}**. Spiel normale Matches und **lande einmal einen Konter**. Wenn es nicht klappt, hör nach drei Runden auf. Der Trainingsmodus zählt nicht."
+        "objective": "Such dir **ein Kampfspiel mit einer Kontertechnik**. **Lande den Konter einmal in einem normalen Match** oder hör nach drei Runden auf. Der Trainingsmodus zählt nicht.",
+        "gameObjective": "**Lande in {{game}} einmal einen Konter in einem normalen Match** oder hör nach drei Runden auf. Der Trainingsmodus zählt nicht."
       }
     },
     "experience": {
@@ -2058,8 +2057,8 @@ export const FocusedQuests = defineQuests([
       },
       "de": {
         "name": "Nachschub vom Markt",
-        "objective": "Starte ein **MMO mit Spielermarkt und einem freigeschalteten Rezept**. **Kauf die eine fehlende Zutat und stelle das Rezept her**. Nutze für den Rest eigene Vorräte und lege vorher deine Preisgrenze fest.",
-        "gameObjective": "**Kauf in {{game}} die eine fehlende Zutat für ein freigeschaltetes Rezept und stelle es her**. Nutze für den Rest eigene Vorräte und lege vorher deine Preisgrenze fest."
+        "objective": "Such dir **ein MMO mit Spielermarkt** und ein freigeschaltetes Rezept, für das dir nur eine Zutat fehlt. Leg dein Budget fest, **kauf die Zutat und stell den Gegenstand mit den Materialien her, die du schon hast**.",
+        "gameObjective": "Nimm in **{{game}}** ein freigeschaltetes Rezept, für das dir nur eine Zutat fehlt. Leg dein Budget fest, **kauf die Zutat auf dem Spielermarkt und stell den Gegenstand mit deinen vorhandenen Materialien her**."
       }
     },
     "experience": {

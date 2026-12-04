@@ -21,8 +21,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Eine Street-Line",
-        "objective": "Setze in **Skate 3** eine Session-Markierung an einer bekannten niedrigen Kante. **Lande einen Kickflip, grinde die Kante und lande einen Pop Shove-it in einer rollenden Line**. Nutze deine übliche Schwierigkeit und beginne nach einem Sturz wieder an der Markierung.",
-        "gameObjective": "Setze in **Skate 3** eine Session-Markierung an einer bekannten niedrigen Kante. **Lande einen Kickflip, grinde die Kante und lande einen Pop Shove-it in einer rollenden Line**. Nutze deine übliche Schwierigkeit und beginne nach einem Sturz wieder an der Markierung."
+        "objective": "Setz in **Skate 3** einen Session-Marker an einer niedrigen Kante, die du kennst. **Lande einen Kickflip, grinde über die Kante und lande einen Pop Shove-it, alles in einer Line.** Bleib bei deiner üblichen Schwierigkeit und fang nach einem Sturz wieder am Marker an.",
+        "gameObjective": "Setz in **Skate 3** einen Session-Marker an einer niedrigen Kante, die du kennst. **Lande einen Kickflip, grinde über die Kante und lande einen Pop Shove-it, alles in einer Line.** Bleib bei deiner üblichen Schwierigkeit und fang nach einem Sturz wieder am Marker an."
       }
     },
     "experience": {
@@ -103,6 +103,7 @@ export const GamesSkateQuests = defineQuests([
   },
   {
     "id": "skate-quick-drop-link",
+    "rarity": "special",
     "moodIds": ["create", "focused"],
     "type": "creation",
     "tags": ["skating", "building"],
@@ -214,8 +215,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Tempo aus der Bowl",
-        "objective": "Fahr in einer **Skate-3-Bowl** eine Runde mit Anschieben und eine Runde mit Pumpen in den Übergängen. **Probier beide Runden** und vergleiche, wo du Tempo gewinnst.",
-        "gameObjective": "Fahr in einer **Skate-3-Bowl** eine Runde mit Anschieben und eine Runde mit Pumpen in den Übergängen. **Probier beide Runden** und vergleiche, wo du Tempo gewinnst."
+        "objective": "Fahr in einer **Bowl in Skate 3** eine Runde mit Anschieben. **Fahr noch eine Runde und hol dabei dein Tempo durchs Pumpen in den Übergängen.** Vergleich, wo du in den beiden Runden schneller wirst.",
+        "gameObjective": "Fahr in einer **Bowl in Skate 3** eine Runde mit Anschieben. **Fahr noch eine Runde und hol dabei dein Tempo durchs Pumpen in den Übergängen.** Vergleich, wo du in den beiden Runden schneller wirst."
       }
     },
     "experience": {
@@ -424,13 +425,13 @@ export const GamesSkateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Pop from the Nose",
-        "objective": "At a small stair set in **Skate 3**, try an ollie and then a nollie with the same run-up. **Try both take-offs** and compare when you have to pop.",
-        "gameObjective": "At a small stair set in **Skate 3**, try an ollie and then a nollie with the same run-up. **Try both take-offs** and compare when you have to pop."
+        "objective": "At a small stair set in **Skate 3**, **try an ollie and then a nollie from the same run-up**. Compare when you need to pop.",
+        "gameObjective": "At a small stair set in **Skate 3**, **try an ollie and then a nollie from the same run-up**. Compare when you need to pop."
       },
       "de": {
         "name": "Absprung über die Nose",
-        "objective": "Probier in **Skate 3** an einer kleinen Treppe erst einen Ollie und dann einen Nollie mit derselben Anfahrt. **Probier beide Absprünge** und vergleiche den Zeitpunkt fürs Poppen.",
-        "gameObjective": "Probier in **Skate 3** an einer kleinen Treppe erst einen Ollie und dann einen Nollie mit derselben Anfahrt. **Probier beide Absprünge** und vergleiche den Zeitpunkt fürs Poppen."
+        "objective": "**Probier in Skate 3 an einer kleinen Treppe erst einen Ollie und dann einen Nollie.** Nimm beide Male dieselbe Anfahrt und vergleich, wann du abspringen musst.",
+        "gameObjective": "**Probier in Skate 3 an einer kleinen Treppe erst einen Ollie und dann einen Nollie.** Nimm beide Male dieselbe Anfahrt und vergleich, wann du abspringen musst."
       }
     },
     "experience": {
@@ -515,8 +516,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Zurück auf den Campus",
-        "objective": "Kehre zu einem University-Spot in Skate 3 zurück, den du noch kennst. Fahr zwischen den Gebäuden entlang, **schau bei einer früheren Lieblingskante vorbei** und folge deiner alten Route.",
-        "gameObjective": "Kehre zu einem University-Spot in Skate 3 zurück, den du noch kennst. Fahr zwischen den Gebäuden entlang, **schau bei einer früheren Lieblingskante vorbei** und folge deiner alten Route."
+        "objective": "Fahr in **Skate 3** zurück zu einem Spot an der Uni, den du noch kennst. Roll zwischen den Gebäuden durch, schau an einer alten Lieblingskante vorbei und nimm den Weg, den du früher gefahren bist.",
+        "gameObjective": "Fahr in **Skate 3** zurück zu einem Spot an der Uni, den du noch kennst. Roll zwischen den Gebäuden durch, schau an einer alten Lieblingskante vorbei und nimm den Weg, den du früher gefahren bist."
       }
     },
     "experience": {
@@ -610,8 +611,8 @@ export const GamesSkateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Follow the Race Line",
-        "objective": "Start an **unlocked Skate 3 Deathrace**. Follow its checkpoints and **finish one race**, letting the placing stand.",
-        "gameObjective": "Start an **unlocked Skate 3 Deathrace**. Follow its checkpoints and **finish one race**, letting the placing stand."
+        "objective": "Start an **unlocked Skate 3 Deathrace**. Follow the checkpoints and **finish one race without restarting for a better place**.",
+        "gameObjective": "Start an **unlocked Skate 3 Deathrace**. Follow the checkpoints and **finish one race without restarting for a better place**."
       },
       "de": {
         "name": "Der Rennlinie folgen",
@@ -665,8 +666,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "In der Transition",
-        "objective": "Starte einen **freigeschalteten Transition-Contest in Skate 3**. Verbinde auf den Rampen Airs mit Grinds und **beende den Contest** mit deinem erzielten Ergebnis.",
-        "gameObjective": "Starte einen **freigeschalteten Transition-Contest in Skate 3**. Verbinde auf den Rampen Airs mit Grinds und **beende den Contest** mit deinem erzielten Ergebnis."
+        "objective": "Starte einen **freigeschalteten Transition-Contest in Skate 3**. Verbinde auf den Rampen Airs und Grinds und **fahr den Contest bis zum Ergebnis**. Deine Platzierung bleibt stehen.",
+        "gameObjective": "Starte einen **freigeschalteten Transition-Contest in Skate 3**. Verbinde auf den Rampen Airs und Grinds und **fahr den Contest bis zum Ergebnis**. Deine Platzierung bleibt stehen."
       }
     },
     "experience": {
@@ -909,8 +910,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Den Hang entlang",
-        "objective": "Starte in Skate 3 an einer abschüssigen Straße mit freiem Auslauf. **Fahr Kurven über den Hang** und folge der Straße in die nächste Gegend. Tricks und Punkte können warten.",
-        "gameObjective": "Starte in Skate 3 an einer abschüssigen Straße mit freiem Auslauf. **Fahr Kurven über den Hang** und folge der Straße in die nächste Gegend. Tricks und Punkte können warten."
+        "objective": "Such dir in **Skate 3** eine abschüssige Straße, auf der du unten genug Platz zum Ausrollen hast. Fahr in weiten Kurven den Hang runter und folg der Straße ins nächste Viertel. Tricks und Punkte können warten.",
+        "gameObjective": "Such dir in **Skate 3** eine abschüssige Straße, auf der du unten genug Platz zum Ausrollen hast. Fahr in weiten Kurven den Hang runter und folg der Straße ins nächste Viertel. Tricks und Punkte können warten."
       }
     },
     "experience": {
@@ -952,8 +953,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Die Anfahrt ablaufen",
-        "objective": "Such in **Skate 3 eine Rail mit kniffliger Anfahrt**. Schau dir den Weg zu Fuß an, setz eine Markierung und **probier einen Grind von deinem gefundenen Startpunkt**.",
-        "gameObjective": "Such in **Skate 3 eine Rail mit kniffliger Anfahrt**. Schau dir den Weg zu Fuß an, setz eine Markierung und **probier einen Grind von deinem gefundenen Startpunkt**."
+        "objective": "Such in **Skate 3 eine Rail mit kniffliger Anfahrt**. Steig ab, schau dir den Weg zu Fuß an und setz einen Marker. **Versuch einen Grind mit der Anfahrt, die du dir ausgesucht hast.**",
+        "gameObjective": "Such in **Skate 3 eine Rail mit kniffliger Anfahrt**. Steig ab, schau dir den Weg zu Fuß an und setz einen Marker. **Versuch einen Grind mit der Anfahrt, die du dir ausgesucht hast.**"
       }
     },
     "experience": {
@@ -995,8 +996,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Hardcore spüren",
-        "objective": "Probier an einem **Flatground-Spot in Skate 3** einen Kickflip auf deiner üblichen Schwierigkeit und dann auf Hardcore. **Probier beide und vergleiche das Timing der Landung**. Stell danach wieder deine gewohnte Schwierigkeit ein.",
-        "gameObjective": "Probier an einem **Flatground-Spot in Skate 3** einen Kickflip auf deiner üblichen Schwierigkeit und dann auf Hardcore. **Probier beide und vergleiche das Timing der Landung**. Stell danach wieder deine gewohnte Schwierigkeit ein."
+        "objective": "**Probier an einem Flatground-Spot in Skate 3 zwei Kickflips:** einen auf deiner üblichen Schwierigkeit und einen auf Hardcore. Vergleich das Timing der Landung und stell danach wieder deine gewohnte Schwierigkeit ein.",
+        "gameObjective": "**Probier an einem Flatground-Spot in Skate 3 zwei Kickflips:** einen auf deiner üblichen Schwierigkeit und einen auf Hardcore. Vergleich das Timing der Landung und stell danach wieder deine gewohnte Schwierigkeit ein."
       }
     },
     "experience": {
@@ -1188,8 +1189,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Der Speedline folgen",
-        "objective": "Wähl in **skate. (2025) eine freigeschaltete Speedline-Challenge**. **Erreiche das Ziel innerhalb ihrer Zeit** oder hör nach drei Anläufen auf.",
-        "gameObjective": "Wähl in **skate. (2025) eine freigeschaltete Speedline-Challenge**. **Erreiche das Ziel innerhalb ihrer Zeit** oder hör nach drei Anläufen auf."
+        "objective": "Wähl in **skate. (2025) eine freigeschaltete Speedline-Challenge**. **Komm vor Ablauf der Zeit ins Ziel** oder hör nach drei Anläufen auf.",
+        "gameObjective": "Wähl in **skate. (2025) eine freigeschaltete Speedline-Challenge**. **Komm vor Ablauf der Zeit ins Ziel** oder hör nach drei Anläufen auf."
       }
     },
     "gameGenreIds": ["sports", "mmo"],
@@ -1288,8 +1289,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Ein anderes Viertel vertreten",
-        "objective": "Wechsle in **skate. (2025)** zu einem anderen freigeschalteten Viertel, das du vertreten kannst. **Erledige eine kurze verfügbare Bounty außerhalb der Crew-Bounties** und schau, wo ihr Viertelfortschritt landet.",
-        "gameObjective": "Wechsle in **skate. (2025)** zu einem anderen freigeschalteten Viertel, das du vertreten kannst. **Erledige eine kurze verfügbare Bounty außerhalb der Crew-Bounties** und schau, wo ihr Viertelfortschritt landet."
+        "objective": "Wechsle in **skate. (2025)** zu einem anderen freigeschalteten Viertel, das du vertreten kannst. **Erledig eine kurze Bounty, die gerade verfügbar ist und nicht zu einer Crew gehört.** Schau, welchem Viertel der Fortschritt angerechnet wird.",
+        "gameObjective": "Wechsle in **skate. (2025)** zu einem anderen freigeschalteten Viertel, das du vertreten kannst. **Erledig eine kurze Bounty, die gerade verfügbar ist und nicht zu einer Crew gehört.** Schau, welchem Viertel der Fortschritt angerechnet wird."
       }
     },
     "gameGenreIds": ["sports", "mmo"],
@@ -1383,13 +1384,13 @@ export const GamesSkateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Stay at This Plaza",
-        "objective": "Find a skate. (2025) plaza with low ledges and room to roll. Stay with that small area, **try the approaches that catch your eye**, and leave the next waypoint for another session.",
-        "gameObjective": "Find a skate. (2025) plaza with low ledges and room to roll. Stay with that small area, **try the approaches that catch your eye**, and leave the next waypoint for another session."
+        "objective": "Find a plaza in **skate. (2025)** with low ledges and room to roll. Stick around and try a few different lines up to the ledges. Leave the next waypoint for another session.",
+        "gameObjective": "Find a plaza in **skate. (2025)** with low ledges and room to roll. Stick around and try a few different lines up to the ledges. Leave the next waypoint for another session."
       },
       "de": {
         "name": "Auf diesem Platz bleiben",
-        "objective": "Such in skate. (2025) einen Platz mit niedrigen Kanten und genug Raum zum Rollen. Bleib in dieser kleinen Gegend und **probier** Anfahrten aus, die dir auffallen. Der nächste Wegpunkt kann warten.",
-        "gameObjective": "Such in skate. (2025) einen Platz mit niedrigen Kanten und genug Raum zum Rollen. Bleib in dieser kleinen Gegend und **probier** Anfahrten aus, die dir auffallen. Der nächste Wegpunkt kann warten."
+        "objective": "Such dir in **skate. (2025)** einen Platz mit niedrigen Kanten und genug Platz zum Rollen. Bleib dort und probier aus, aus welchen Richtungen du die Kanten gut anfahren kannst. Der nächste Wegpunkt kann warten.",
+        "gameObjective": "Such dir in **skate. (2025)** einen Platz mit niedrigen Kanten und genug Platz zum Rollen. Bleib dort und probier aus, aus welchen Richtungen du die Kanten gut anfahren kannst. Der nächste Wegpunkt kann warten."
       }
     },
     "gameGenreIds": ["sports", "mmo"],
@@ -1581,8 +1582,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Die Ziele aufteilen",
-        "objective": "Starte mit einem Freund in **skate. (2025)** eine als Koop markierte Challenge. Teilt die Ziele unter euch auf und **spielt bis zum abholbaren Grundergebnis oder bis beide drei Anläufe gemacht haben**.",
-        "gameObjective": "Starte mit einem Freund in **skate. (2025)** eine als Koop markierte Challenge. Teilt die Ziele unter euch auf und **spielt bis zum abholbaren Grundergebnis oder bis beide drei Anläufe gemacht haben**."
+        "objective": "Starte mit einem Freund in **skate. (2025)** eine Koop-Challenge. Sprecht ab, wer welches Ziel versucht. **Hört auf, sobald ihr das Basisergebnis abholen könnt oder ihr beide drei Anläufe gemacht habt.**",
+        "gameObjective": "Starte mit einem Freund in **skate. (2025)** eine Koop-Challenge. Sprecht ab, wer welches Ziel versucht. **Hört auf, sobald ihr das Basisergebnis abholen könnt oder ihr beide drei Anläufe gemacht habt.**"
       }
     },
     "gameGenreIds": ["sports", "mmo"],
@@ -1731,8 +1732,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Den Absprung versetzen",
-        "objective": "Stell in **skate. (2025) mit freigeschaltetem Quick Drop** einen Kicker an eine ruhige Wand. **Probier einen Wallride mit nah und weiter entfernt stehendem Kicker**.",
-        "gameObjective": "Stell in **skate. (2025) mit freigeschaltetem Quick Drop** einen Kicker an eine ruhige Wand. **Probier einen Wallride mit nah und weiter entfernt stehendem Kicker**."
+        "objective": "Stell in **skate. (2025) mit freigeschaltetem Quick Drop** einen Kicker an einer ruhigen Wand auf. **Probier einen Wallride mit dem Kicker nah an der Wand und noch einen, wenn er weiter weg steht.**",
+        "gameObjective": "Stell in **skate. (2025) mit freigeschaltetem Quick Drop** einen Kicker an einer ruhigen Wand auf. **Probier einen Wallride mit dem Kicker nah an der Wand und noch einen, wenn er weiter weg steht.**"
       }
     },
     "gameGenreIds": ["sports", "mmo"],
@@ -1917,8 +1918,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Mit dem Grab drehen",
-        "objective": "Such in **skate. (2025)** eine Rampe mit freier Landung. **Lande eine 180 mit gehaltenem Grab und roll weiter**. Nach drei Anläufen ist Schluss.",
-        "gameObjective": "Such in **skate. (2025)** eine Rampe mit freier Landung. **Lande eine 180 mit gehaltenem Grab und roll weiter**. Nach drei Anläufen ist Schluss."
+        "objective": "Such in **skate. (2025)** eine Rampe mit Platz zum Landen. **Lande einen 180er mit Grab und roll weiter.** Hör auf, sobald du den Trick so landest und weiterrollst, spätestens nach drei Anläufen.",
+        "gameObjective": "Such in **skate. (2025)** eine Rampe mit Platz zum Landen. **Lande einen 180er mit Grab und roll weiter.** Hör auf, sobald du den Trick so landest und weiterrollst, spätestens nach drei Anläufen."
       }
     },
     "gameGenreIds": ["sports", "mmo"],
@@ -2042,6 +2043,7 @@ export const GamesSkateQuests = defineQuests([
   },
   {
     "id": "skate-s3-hall-of-meat",
+    "rarity": "special",
     "moodIds": ["challenge"],
     "type": "challenge",
     "tags": ["three-attempts"],
@@ -2060,8 +2062,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Geplanter Sturz",
-        "objective": "Erreiche in Skate 3s Hall of Meat **eine Punktegrenze, indem du deinen Sturz in ein Hindernis lenkst**. Drei Versuche.",
-        "gameObjective": "Erreiche in Skate 3s Hall of Meat **eine Punktegrenze, indem du deinen Sturz in ein Hindernis lenkst**. Drei Versuche."
+        "objective": "**Erreich in Hall of Meat in Skate 3 die Zielpunktzahl, indem du den Sturz in ein Hindernis lenkst.** Hör nach dem ersten Erfolg oder nach drei Versuchen auf.",
+        "gameObjective": "**Erreich in Hall of Meat in Skate 3 die Zielpunktzahl, indem du den Sturz in ein Hindernis lenkst.** Hör nach dem ersten Erfolg oder nach drei Versuchen auf."
       }
     },
     "experience": {
@@ -2110,8 +2112,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Brett verkehrt herum",
-        "objective": "Schaff an einem passenden Geländer **einen Darkslide und roll sauber weiter**. Drei Versuche.",
-        "gameObjective": "Schaff an einem passenden Geländer **einen Darkslide und roll sauber weiter**. Drei Versuche."
+        "objective": "Such dir eine Rail, an der du sicher fahren kannst. **Lande einen Darkslide und roll sauber weiter**, oder hör nach drei Versuchen auf.",
+        "gameObjective": "Such dir eine Rail, an der du sicher fahren kannst. **Lande einen Darkslide und roll sauber weiter**, oder hör nach drei Versuchen auf."
       }
     },
     "experience": {
@@ -2421,6 +2423,7 @@ export const GamesSkateQuests = defineQuests([
   },
   {
     "id": "skate-s25-rooftop-approach",
+    "rarity": "special",
     "moodIds": ["explore"],
     "type": "objective",
     "tags": ["traversal"],
@@ -2439,8 +2442,8 @@ export const GamesSkateQuests = defineQuests([
       },
       "de": {
         "name": "Zum Spot hochklettern",
-        "objective": "Erreiche in San Vansterdam **einen Skate-Spot auf einem Dach zu Fuß kletternd und fahr von dort eine Line**.",
-        "gameObjective": "Erreiche in San Vansterdam **einen Skate-Spot auf einem Dach zu Fuß kletternd und fahr von dort eine Line**."
+        "objective": "Such dir in San Vansterdam einen Skate-Spot auf einem Dach. **Kletter zu Fuß hinauf und fahr von dort eine Line.**",
+        "gameObjective": "Such dir in San Vansterdam einen Skate-Spot auf einem Dach. **Kletter zu Fuß hinauf und fahr von dort eine Line.**"
       }
     },
     "gameGenreIds": ["sports", "sandbox", "mmo"],

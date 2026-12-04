@@ -6,6 +6,7 @@ import {
 } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { isSurpriseHand } from "../../../../domain/quest/playSession";
 import {
   MOODS,
   type MoodDefinition,
@@ -13,26 +14,29 @@ import {
 } from "../../../../data/moods";
 import { localizeMood } from "../../../../localization/catalog";
 import { normalizeLanguage } from "../../../../localization/i18n";
-import { QUEST_SHUFFLE_COST, type GameSelection, type Quest, type QuestSession } from "../../../../domain/quest/model";
-import { CoinPriceButton } from "../../../../shared/ui/CoinPriceButton/CoinPriceButton";
+import type { CompletedSession, GameSelection, PlaySession, Quest, QuestSession, QuestSkipPreference } from "../../../../domain/quest/model";
+import { QUEST_OFFER_COUNT } from "../../../../domain/quest/model";
 import type { LibraryGame } from "../../../../domain/library/model";
 import { ActiveQuestCard } from "../../../active-quest/components/ActiveQuestCard/ActiveQuestCard";
-import type { CoinImpact } from "../../../active-quest/components/FlyingCoin/FlyingCoin";
+import type { CoinReward } from "../../../active-quest/components/FlyingCoin/FlyingCoin";
 import { ArcDeck, type ArcDeckItem } from "../ArcDeck/ArcDeck";
 import { SegmentedControl } from "../../../../shared/ui/SegmentedControl/SegmentedControl";
 import { SolidButton } from "../../../../shared/ui/SolidButton/SolidButton";
 import { FullscreenDialogSurface } from "../../../../shared/ui/FullscreenDialog/FullscreenDialog";
+import { ResponsiveDrawer } from "../../../../shared/ui/ResponsiveDrawer/ResponsiveDrawer";
 import {
   QuestOfferDeck,
+  questHandLayoutSessionId,
   QUEST_CARD_PRESENCE_DURATION,
-  type NewCardsPhase,
+  QUEST_SHUFFLE_DURATION_MS,
   type QuestOfferItem,
 } from "../QuestOfferDeck/QuestOfferDeck";
 import { VisuallyHidden } from "../../../../shared/ui/VisuallyHidden/VisuallyHidden";
 import { PlayLayout } from "../../PlayLayout";
 import styles from "../../QuestFlowLayout.module.css";
-import { NAV_ENTRY_SPRING } from "../../../../shared/motion/transitions";
+import { SELECTION_HANDOFF_EASE } from "../../../../shared/motion/transitions";
 import { questOfferId, questGamesForSelection } from "../../../../domain/quest/rules";
+import { playSound } from "../../../../lib/sound";
 import type { CardReturnPose } from "../../../../lib/cardMotion";
 import {
   QuestGallery,
@@ -44,15 +48,12 @@ import {
 } from "../SelectionLayer/SelectionLayer";
 import { GameSelectionStep, gamePickerItemId } from "../GameSelectionStep/GameSelectionStep";
 import unknownIllustration from "../../../quest-gallery/assets/unknown-quest.svg";
-import { SlidersHorizontalIcon, WrenchIcon } from "@phosphor-icons/react";
-
-const NAV_ITEM_TRANSITION = NAV_ENTRY_SPRING;
+import { InfoIcon, ShuffleIcon, SlidersHorizontalIcon } from "@phosphor-icons/react";
+import { QuestPoolSettings } from "../../../profile/components/QuestPoolSettings/QuestPoolSettings";
 
 const MOOD_QUEST_HANDOFF_DURATION = 0.56;
 const SELECTION_RESET_FADE_OUT_DURATION = MOOD_QUEST_HANDOFF_DURATION;
 const SELECTION_RESET_FADE_IN_DURATION = MOOD_QUEST_HANDOFF_DURATION;
-const NEW_CARDS_SWAP_DELAY_MS = 560;
-const NEW_CARDS_COMPLETE_DELAY_MS = 1_500;
 
 type ReturnTransition = {
   action: "back" | "cancel";
@@ -67,15 +68,17 @@ type Props = {
   galleryOpen: boolean;
   onGalleryOpenChange: (open: boolean) => void;
   onOpenLibrary: () => void;
-  onOpenQuestPool: (trigger: HTMLButtonElement) => void;
+  optionsDrawerContainer: HTMLDivElement | null;
   libraryGames: readonly LibraryGame[];
   gameSelection: GameSelection | null;
   currentQuest: Quest | null;
   currentSession: QuestSession | null;
   selectedMood: MoodDefinition | null;
   offeredQuests: readonly QuestOfferItem[];
-  points: number;
-  freeShufflesRemaining: number;
+  activeFilterCount: number;
+  playSession: PlaySession | null;
+  onRandom: () => boolean;
+  onEndSession: () => boolean;
   animateEntrance: boolean;
   reduceMotion: boolean;
   onSelectMood: (moodId: MoodId) => boolean;
@@ -85,31 +88,34 @@ type Props = {
   onRevealQuest: (offerId: string) => boolean;
   onRepeatQuest: (questId: string) => boolean;
   onReturnToSelection: () => boolean;
-  onNewCards: () => boolean;
+  onShuffle: () => boolean;
+  onNewCards: (offerId?: string, preference?: QuestSkipPreference) => boolean;
   onDiscard: () => boolean;
   onCancelViaRope: () => boolean;
   onRequestBan: () => void;
   onStart: (startedAt: number) => void;
   onPause: (pausedAt: number) => void;
   onResume: (resumedAt: number) => void;
-  onComplete: () => void;
-  onCoinFlightStart: (pointsAwarded: number) => void;
-  onCoinHit: (pointsReceived: number, impact?: CoinImpact) => void;
+  onComplete: () => CompletedSession | null;
+  onCoinCelebrationStart: () => void;
+  onCoinCelebrationSettle: (reward: CoinReward) => void;
 };
 
 export function QuestScreenContent({
   galleryOpen,
   onGalleryOpenChange,
   onOpenLibrary,
-  onOpenQuestPool,
+  optionsDrawerContainer,
   libraryGames,
   gameSelection,
-  currentQuest,
-  currentSession,
+  currentQuest: liveQuest,
+  currentSession: liveSession,
   selectedMood,
   offeredQuests,
-  points,
-  freeShufflesRemaining,
+  activeFilterCount,
+  playSession,
+  onRandom,
+  onEndSession,
   animateEntrance,
   reduceMotion,
   onSelectMood,
@@ -120,6 +126,7 @@ export function QuestScreenContent({
   onRepeatQuest,
   onReturnToSelection,
   onNewCards,
+  onShuffle,
   onDiscard,
   onCancelViaRope,
   onRequestBan,
@@ -127,8 +134,8 @@ export function QuestScreenContent({
   onPause,
   onResume,
   onComplete,
-  onCoinFlightStart,
-  onCoinHit,
+  onCoinCelebrationStart,
+  onCoinCelebrationSettle,
 }: Props) {
   const { i18n, t } = useTranslation();
   const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
@@ -150,9 +157,26 @@ export function QuestScreenContent({
   const [activeSource, setActiveSource] = useState<"selection" | "gallery">(
     "selection",
   );
+  const [celebrating, setCelebrating] = useState<{ quest: Quest; session: QuestSession } | null>(null);
+  const currentQuest = liveQuest ?? celebrating?.quest ?? null;
+  const currentSession = liveSession ?? celebrating?.session ?? null;
+  const [shuffle, setShuffle] = useState<{
+    generation: number;
+    outgoingOffers?: readonly QuestOfferItem[];
+  }>({ generation: 0 });
+  const shuffleTimer = useRef<number | null>(null);
+  const dealing = shuffle.outgoingOffers !== undefined;
+  const shortHand = offeredQuests.length > 0 && offeredQuests.length < QUEST_OFFER_COUNT;
+  const [pointedOffer, setPointedOffer] = useState<string>();
+  const [selectedGame] = questGamesForSelection(
+    playSession ? playSession.game : gameSelection,
+    libraryGames,
+  );
+  const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const isActive = Boolean(currentQuest && currentSession);
   const gameReady = Boolean(gameSelection);
-  const questReady = Boolean(selectedMood || gameReady);
+  const surpriseHand = isSurpriseHand(playSession);
+  const questReady = Boolean(selectedMood || gameReady || playSession);
   const [pickerMode, setPickerMode] = useState<"mood" | "game">(
     gameSelection ? "game" : "mood",
   );
@@ -204,25 +228,20 @@ export function QuestScreenContent({
   );
   const questEntryMotion = selectionReturn
     ? "return"
-    : returnedFromActive || gameReady || previousSelectionModeRef.current === "quests"
+    : returnedFromActive || gameReady || (surpriseHand && pickerMode === "game") || previousSelectionModeRef.current === "quests"
       ? "bottom"
       : "shared";
-  const [newCardsSequence, setNewCardsSequence] = useState(0);
-  const [newCardsPhase, setNewCardsPhase] = useState<NewCardsPhase>("idle");
-  const isDealingNewCards = newCardsPhase !== "idle";
   const [editingSelection, setEditingSelection] = useState(false);
-  const [selectionPresenceGeneration, setSelectionPresenceGeneration] =
-    useState(0);
+  // Give each picker visit its own identity without dropping the outgoing layer.
+  const [pickerVisit, setPickerVisit] = useState(0);
   const [questDeckGeneration, setQuestDeckGeneration] = useState(0);
   const [questSelectionClosing, setQuestSelectionClosing] = useState(false);
   const [activeHandoffStarted, setActiveHandoffStarted] = useState(isActive);
   const [activeEntryRotation, setActiveEntryRotation] = useState(0);
-  const selectionLayoutSessionId = `${layoutSessionIdRef.current}-selection`;
+  const selectionLayoutSessionId = `${layoutSessionIdRef.current}-selection-${pickerVisit}`;
   const questLayoutSessionId = `${layoutSessionIdRef.current}-quests-${questDeckGeneration}`;
   const galleryLayoutSessionId = `${questLayoutSessionId}-gallery`;
   const editSelectionFrameRef = useRef<number | null>(null);
-  const newCardsSwapTimeoutRef = useRef<number | null>(null);
-  const newCardsCompletionTimeoutRef = useRef<number | null>(null);
   const handoffFrameRef = useRef<number | null>(null);
   const moodItems = useMemo<ArcDeckItem[]>(
     () =>
@@ -267,45 +286,52 @@ export function QuestScreenContent({
       if (editSelectionFrameRef.current !== null) {
         window.cancelAnimationFrame(editSelectionFrameRef.current);
       }
-      if (newCardsSwapTimeoutRef.current !== null) {
-        window.clearTimeout(newCardsSwapTimeoutRef.current);
-      }
-      if (newCardsCompletionTimeoutRef.current !== null) {
-        window.clearTimeout(newCardsCompletionTimeoutRef.current);
-      }
       if (handoffFrameRef.current !== null) {
         window.cancelAnimationFrame(handoffFrameRef.current);
       }
+      if (shuffleTimer.current !== null) window.clearTimeout(shuffleTimer.current);
     },
     [],
   );
 
-  function dealNewCards() {
-    if (isDealingNewCards || isReturning || (freeShufflesRemaining === 0 && points < QUEST_SHUFFLE_COST)) return;
+  function shuffleQuests() {
+    if (dealing || isReturning || !onShuffle()) return;
     setReturnTransition(null);
-    if (reduceMotion) {
-      onNewCards();
-      return;
-    }
+    playSound("newCards");
+    if (reduceMotion) return;
 
-    setNewCardsPhase("outgoing");
-    setNewCardsSequence((sequence) => sequence + 1);
-    newCardsSwapTimeoutRef.current = window.setTimeout(() => {
-      setNewCardsPhase("incoming");
-      onNewCards();
-      newCardsSwapTimeoutRef.current = null;
-    }, NEW_CARDS_SWAP_DELAY_MS);
-    newCardsCompletionTimeoutRef.current = window.setTimeout(() => {
-      setQuestDeckGeneration((generation) => generation + 1);
-      setNewCardsPhase("idle");
-      newCardsCompletionTimeoutRef.current = null;
-    }, NEW_CARDS_COMPLETE_DELAY_MS);
+    setShuffle(({ generation }) => ({
+      generation: generation + 1,
+      outgoingOffers: offeredQuests,
+    }));
+    // The last reel normally finishes the shuffle. A timeout also covers an interrupted deck.
+    shuffleTimer.current = window.setTimeout(finishShuffle, QUEST_SHUFFLE_DURATION_MS + 150);
+  }
+
+  function finishShuffle() {
+    if (shuffleTimer.current === null) return;
+    window.clearTimeout(shuffleTimer.current);
+    shuffleTimer.current = null;
+    setShuffle(({ generation }) => ({ generation }));
+  }
+
+  function skipQuest(preference?: QuestSkipPreference) {
+    if (isReturning || dealing) return;
+    if (onNewCards(pointedOffer, preference)) {
+      setReturnTransition(null);
+      playSound("newCards");
+    }
+  }
+
+  function completeActiveQuest() {
+    if (!liveQuest || !liveSession) return null;
+    const completion = onComplete();
+    if (completion) setCelebrating({ quest: liveQuest, session: liveSession });
+    return completion;
   }
 
   function resetSelectionTransition() {
     setReturnTransition(null);
-    setNewCardsSequence(0);
-    setNewCardsPhase("idle");
     setEditingSelection(false);
     setQuestSelectionClosing(false);
   }
@@ -323,21 +349,22 @@ export function QuestScreenContent({
   }
 
   function changePickerMode(mode: "mood" | "game") {
-    if (isDealingNewCards || isReturning || pickerMode === mode) return;
+    if (isReturning || pickerMode === mode) return;
+    setPickerVisit((visit) => visit + 1);
     setPickerMode(mode);
   }
 
   function editSelection() {
     if (
       editingSelection ||
-      isDealingNewCards ||
+      dealing ||
       isReturning ||
       editSelectionFrameRef.current !== null
     ) return;
-    const edit = gameReady ? onEditGame : onEditMood;
+    const edit = playSession ? onEndSession : gameReady ? onEditGame : onEditMood;
     setEditingSelection(true);
     setReturnTransition(null);
-    setSelectionPresenceGeneration((generation) => generation + 1);
+    setPickerVisit((visit) => visit + 1);
     if (reduceMotion) {
       edit();
       return;
@@ -389,21 +416,11 @@ export function QuestScreenContent({
       window.cancelAnimationFrame(editSelectionFrameRef.current);
       editSelectionFrameRef.current = null;
     }
-    if (newCardsSwapTimeoutRef.current !== null) {
-      window.clearTimeout(newCardsSwapTimeoutRef.current);
-      newCardsSwapTimeoutRef.current = null;
-    }
-    if (newCardsCompletionTimeoutRef.current !== null) {
-      window.clearTimeout(newCardsCompletionTimeoutRef.current);
-      newCardsCompletionTimeoutRef.current = null;
-    }
     if (handoffFrameRef.current !== null) {
       window.cancelAnimationFrame(handoffFrameRef.current);
       handoffFrameRef.current = null;
     }
     setReturnTransition(null);
-    setNewCardsSequence(0);
-    setNewCardsPhase("idle");
     setEditingSelection(false);
     setQuestSelectionClosing(true);
     setActiveHandoffStarted(false);
@@ -440,6 +457,7 @@ export function QuestScreenContent({
   }
 
   const selectionControlsExiting = editingSelection || questSelectionClosing;
+  const showSkipSuggestions = offeredQuests.length > 0 && (playSession?.consecutiveSkips ?? 0) >= 2;
 
   function closeGallery() {
     if (isReturning) return;
@@ -451,6 +469,7 @@ export function QuestScreenContent({
   return (
     <PlayLayout
       className={styles.screen}
+      data-skip-suggestions={showSkipSuggestions || undefined}
       data-active-handoff={
         showActive && !reduceMotion
           ? activeHandoffStarted
@@ -465,13 +484,13 @@ export function QuestScreenContent({
           ? t("ui.gallery.title")
           : showActive
             ? t("ui.task.currentQuest")
-            : selectedMood
-              ? t("ui.task.chooseMoodQuest", { mood: selectedMood.title })
-              : gameReady
-                ? t("ui.task.chooseGameQuest", { game: questGamesForSelection(gameSelection, libraryGames)[0]?.name ?? "" })
-                : pickerMode === "mood"
-                  ? t("ui.task.selectMood")
-                  : t("ui.task.selectGame")}
+            : playSession
+              ? (selectedGame ? t("ui.task.chooseGameQuest", { game: selectedGame.name }) : surpriseHand ? t("ui.session.surpriseHand") : t("ui.session.options"))
+              : selectedMood
+                ? t("ui.task.chooseMoodQuest", { mood: selectedMood.title })
+                : gameReady
+                  ? t("ui.task.chooseGameQuest", { game: selectedGame?.name ?? "" })
+                  : pickerMode === "mood" ? t("ui.task.selectMood") : t("ui.task.selectGame")}
       </VisuallyHidden>
 
       <LayoutGroup id="quest-flow">
@@ -513,7 +532,7 @@ export function QuestScreenContent({
                 layoutSessionId={
                   activeSource === "gallery"
                     ? galleryLayoutSessionId
-                    : questLayoutSessionId
+                    : questHandLayoutSessionId(questLayoutSessionId, shuffle.generation)
                 }
                 entryRotation={activeEntryRotation}
                 returnLabel={t(
@@ -528,9 +547,10 @@ export function QuestScreenContent({
                 onStart={onStart}
                 onPause={onPause}
                 onResume={onResume}
-                onComplete={onComplete}
-                onCoinFlightStart={onCoinFlightStart}
-                onCoinHit={onCoinHit}
+                onComplete={completeActiveQuest}
+                onCelebrated={() => setCelebrating(null)}
+                onCoinCelebrationStart={onCoinCelebrationStart}
+                onCoinCelebrationSettle={onCoinCelebrationSettle}
                 onLayoutHandoffStart={() => setActiveHandoffStarted(true)}
               />
             </motion.div>
@@ -550,6 +570,7 @@ export function QuestScreenContent({
               <QuestGallery
                 view={galleryView}
                 onViewChange={setGalleryView}
+                libraryGames={libraryGames}
                 position={galleryPosition}
                 layoutSessionId={
                   currentSession && !isReturning
@@ -593,9 +614,26 @@ export function QuestScreenContent({
                 },
               }}
             >
+              {/* An empty title animation must not block the deck's exit. */}
+              <AnimatePresence>
+                {questReady && selectedGame && !selectionControlsExiting && (
+                  <motion.p
+                    className={styles.sessionGameName}
+                    key={selectedGame.installmentId ?? selectedGame.id}
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
+                    transition={{
+                      duration: reduceMotion ? 0 : 0.24,
+                      ease: SELECTION_HANDOFF_EASE,
+                    }}
+                  >
+                    {selectedGame.name}
+                  </motion.p>
+                )}
+              </AnimatePresence>
               <AnimatePresence
                 initial={Boolean(selectionReturn)}
-                key={`selection-presence-${selectionPresenceGeneration}`}
                 mode={editingSelection ? "sync" : "popLayout"}
                 presenceAffectsLayout={false}
               >
@@ -610,15 +648,17 @@ export function QuestScreenContent({
                           : SELECTION_LAYER_EXIT_DURATION
                     }
                     exitOpacity={questSelectionClosing ? 0.999 : 0}
-                    key="quests"
+                    key={`quests-${questDeckGeneration}`}
                     hidden={selectionControlsExiting}
                     reduceMotion={reduceMotion}
                     zIndex={1}
                   >
-                    <>
-                      <div className={styles.questDeckGroup}>
-                        {offeredQuests.length ? <QuestOfferDeck
+                    <div className={styles.questDeckGroup}>
+                        {offeredQuests.length || dealing ? <QuestOfferDeck
                           items={offeredQuests}
+                          quickScan={surpriseHand}
+                          shuffleGeneration={shuffle.generation}
+                          outgoingItems={shuffle.outgoingOffers}
                           entryMotion={questEntryMotion}
                           layoutSessionId={questLayoutSessionId}
                           reduceMotion={reduceMotion}
@@ -631,14 +671,14 @@ export function QuestScreenContent({
                           returnPose={selectionReturn?.pose}
                           returning={isReturning}
                           returningToMoods={editingSelection}
-                          newCardsSequence={newCardsSequence}
-                          newCardsPhase={newCardsPhase}
+                          onPointedOffer={setPointedOffer}
                           onSelectionStart={(rotation) =>
                             prepareSelection(rotation, "selection")
                           }
                           onSelect={(questId) =>
                             revealSelection(questId, "selection")
                           }
+                          onShuffleComplete={finishShuffle}
                         /> : (
                           <div className={styles.emptyQuestDeck}>
                             <img
@@ -646,20 +686,14 @@ export function QuestScreenContent({
                               src={unknownIllustration}
                               alt=""
                             />
-                            <p>{t("ui.task.noMatchingQuestsBody")}</p>
-                            <SolidButton
-                              size="medium"
-                              variant="soft"
-                              iconLeft={<WrenchIcon weight="bold" />}
-                              onClick={(event) => onOpenQuestPool(event.currentTarget)}
-                            >
-                              {t("ui.pool.title")}
-                            </SolidButton>
+                            <p>{t(!activeFilterCount && playSession && !surpriseHand
+                              ? (selectedGame ? "ui.session.freePlay" : "ui.session.pickPlayedGame")
+                              : "ui.task.noMatchingQuestsBody")}</p>
                           </div>
                         )}
 
-                        {offeredQuests.length > 0 && <motion.div
-                          className={styles.newCardsControl}
+                        <motion.div
+                          className={styles.questControls}
                           initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                           animate={{
                             opacity: selectionControlsExiting ? 0 : 1,
@@ -670,61 +704,64 @@ export function QuestScreenContent({
                             duration: reduceMotion ? 0 : 0.18,
                           }}
                         >
-                          {freeShufflesRemaining > 0 ? <SolidButton
-                            data-sound-click-skip
-                            type="button"
-                            size="medium"
-                            variant="primary"
-                            aria-label={t("ui.task.newCardsLabel")}
-                            onClick={dealNewCards}
-                            disabled={isDealingNewCards || isReturning}
-                          >
-                            {t("ui.task.newCards")}
-                          </SolidButton> : <CoinPriceButton
-                            data-sound-click-skip
-                            type="button"
-                            label={t("ui.task.newCards")}
-                            price={QUEST_SHUFFLE_COST}
-                            aria-label={t("ui.task.newCardsPaidLabel", { cost: QUEST_SHUFFLE_COST })}
-                            disabled={isDealingNewCards || isReturning || points < QUEST_SHUFFLE_COST}
-                            onClick={dealNewCards}
-                          />}
-                        </motion.div>}
-
-                        <motion.span
-                          className={styles.moodEditControl}
-                          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-                          animate={{
-                            opacity: selectionControlsExiting ? 0 : 1,
-                            y: selectionControlsExiting ? 8 : 0,
-                          }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: reduceMotion ? 0 : 0.18 }}
-                        >
-                          <SolidButton
-                            className={styles.moodEditButton}
-                            size="medium"
-                            type="button"
-                            variant="soft"
-                            onClick={editSelection}
-                          >
-                            {gameReady
-                              ? t("ui.task.changeGame")
-                              : t("ui.task.changeMood")}
-                          </SolidButton>
-                          {offeredQuests.length > 0 && (
+                          {shortHand && (
+                            <p className={styles.questPoolNotice} role="status">
+                              <InfoIcon aria-hidden="true" />
+                              {t("ui.session.fewMatches", { count: offeredQuests.length })}
+                            </p>
+                          )}
+                          {showSkipSuggestions && (
+                            <div className={styles.questControlRow}>
+                              <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => skipQuest("easier")}>
+                                {t("ui.session.easier")}
+                              </SolidButton>
+                              <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => skipQuest("different")}>
+                                {t("ui.session.different")}
+                              </SolidButton>
+                            </div>
+                          )}
+                          <div className={styles.questControlRow}>
                             <SolidButton
                               size="medium"
-                              variant="secondary"
-                              aria-label={t("ui.pool.title")}
-                              onClick={(event) => onOpenQuestPool(event.currentTarget)}
+                              variant="primary"
+                              iconLeft={<ShuffleIcon aria-hidden="true" weight="bold" />}
+                              onClick={shuffleQuests}
+                              disabled={!offeredQuests.length || isReturning || dealing}
                             >
-                              <SlidersHorizontalIcon aria-hidden weight="bold" />
+                              {t("ui.session.shuffle")}
                             </SolidButton>
-                          )}
-                        </motion.span>
+                            <ResponsiveDrawer
+                              desktopDirection="right"
+                              mobileContainer={optionsDrawerContainer}
+                              mobileSnapPoints={null}
+                              triggerRef={optionsTriggerRef}
+                              variant="profile"
+                              trigger={
+                                <SolidButton
+                                  ref={optionsTriggerRef}
+                                  className={styles.questFiltersButton}
+                                  size="medium"
+                                  variant="secondary"
+                                  aria-label={activeFilterCount ? t("ui.pool.activeFilters", { count: activeFilterCount }) : undefined}
+                                  iconLeft={<SlidersHorizontalIcon aria-hidden="true" weight="bold" />}
+                                  data-sound-click-skip
+                                  disabled={dealing}
+                                >
+                                  {t("ui.gallery.filters")}
+                                  {activeFilterCount > 0 && (
+                                    <span className={styles.questFilterCount} aria-hidden="true">{activeFilterCount}</span>
+                                  )}
+                                </SolidButton>
+                              }
+                            >
+                              <QuestPoolSettings />
+                            </ResponsiveDrawer>
+                          </div>
+                          <SolidButton size="medium" variant="soft" onClick={editSelection} disabled={dealing}>
+                            {t(surpriseHand ? "ui.session.backToPicker" : playSession ? "ui.session.end" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
+                          </SolidButton>
+                        </motion.div>
                       </div>
-                    </>
                   </SelectionLayer>
                 ) : pickerMode === "mood" ? (
                   <SelectionLayer
@@ -732,7 +769,7 @@ export function QuestScreenContent({
                     enterDuration={SELECTION_RESET_FADE_IN_DURATION}
                     enterFromOpacity={0}
                     exitDuration={MOOD_QUEST_HANDOFF_DURATION}
-                    key="moods"
+                    key={`moods-${pickerVisit}`}
                     reduceMotion={reduceMotion}
                     zIndex={2}
                   >
@@ -763,7 +800,7 @@ export function QuestScreenContent({
                 ) : (
                   <SelectionLayer
                     className={styles.selectionScreen}
-                    key="games"
+                    key={`games-${pickerVisit}`}
                     enterFromOpacity={0}
                     enterDuration={SELECTION_RESET_FADE_IN_DURATION}
                     exitDuration={MOOD_QUEST_HANDOFF_DURATION}
@@ -798,6 +835,12 @@ export function QuestScreenContent({
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: reduceMotion ? 0 : 0.18 }}
                   >
+                    <SolidButton type="button" size="medium" variant="highlighted" iconLeft={<ShuffleIcon />}
+                      onClick={() => {
+                        if (onRandom()) resetSelectionTransition();
+                      }}>
+                      {t("ui.session.random")}
+                    </SolidButton>
                     <SegmentedControl
                       label={t("ui.task.pickerMode")}
                       value={pickerMode}

@@ -3,23 +3,18 @@ import { flexibleGameContexts } from "../../data/games/questCompatibility";
 import type { QuestCoreDefinition } from "../../data/questTypes";
 import { QUEST_CORES_BY_ID, questCoresForMood } from "../../data/quests";
 import { CURATED_GAMES_BY_ID } from "../../data/games";
-import { QUEST_COIN_MULTIPLIERS } from "../../data/questRarity";
 import type { GameReference } from "../../data/gameTypes";
 import type { CuratedGamePreferences, LibraryGame } from "../library/model";
 import { defaultPoolPreferences, matchesPoolPreferences } from "./pool";
 import {
   DEFAULT_PROFILE,
   DEFAULT_QUEST_STATS,
-  INITIAL_FREE_SHUFFLES,
-  MAX_COMPLETION_POINTS,
-  MOOD_RESET_MS,
-  POINTS_DURATION_CAP_MS,
-  POINTS_PER_MINUTE,
   QUEST_OFFER_COUNT,
   QUEST_OFFER_ROLES,
   type QuestOfferRole,
   type CompletedSession,
   type QuestOffer,
+  type QuestProgress,
   type QuestSession,
   type QuestState,
   type QuestStats,
@@ -70,23 +65,33 @@ export function questGamesForSelection(
   const game = libraryGames.find((entry) => entry.id === selection.gameId);
   if (!game) return [];
   if (!CURATED_GAMES_BY_ID[game.id]?.installments.length) return [game];
-  const installment = selection.installmentId
+  const installment = selection.installmentId && game.installmentIds?.includes(selection.installmentId)
     ? gameForInstallment(game, selection.installmentId)
     : null;
   return installment ? [installment] : [];
 }
 
+export function exactLibraryGames(libraryGames: readonly LibraryGame[]): LibraryGame[] {
+  return libraryGames.flatMap((game) => {
+    if (game.installmentId || !CURATED_GAMES_BY_ID[game.id]?.isSeries) return [game];
+    return (game.installmentIds ?? []).flatMap((id) => {
+      const exact = gameForInstallment(game, id);
+      return exact ? [exact] : [];
+    });
+  });
+}
+
 export function createDefaultQuestState(): QuestState {
   return {
-    freeShufflesRemaining: INITIAL_FREE_SHUFFLES,
+    playSession: null,
     blacklistedQuestIds: [],
     poolPreferences: defaultPoolPreferences(),
     profile: { ...DEFAULT_PROFILE },
     gameSelection: null,
     selectedMoodId: null,
-    moodSelectedAt: null,
     offeredQuests: [],
     offerSetsByMoodId: {},
+    skippedOffersByMoodId: {},
     offerLibraryRevision: 0,
     currentSession: null,
     completedSessions: [],
@@ -138,12 +143,18 @@ export function generateQuestOffers(
     return pick(pools.curated, "library") || pick(pools.bound, "library");
   }
 
+  const unfilledRoles: QuestOfferRole[] = [];
   for (const role of roles) {
     if (role === "library") {
       pickLibrary() ||
         (!boundOnly && (pick(pools.directed, role) || pick(pools.inspiration, role)));
-    } else {
-      pick(pools[role], role);
+    } else if (!pick(pools[role], role)) {
+      unfilledRoles.push(role);
+    }
+  }
+  if (!boundOnly) {
+    for (const role of unfilledRoles) {
+      pick(pools.bound, role) || pick(pools.directed, role) || pick(pools.inspiration, role);
     }
   }
   return selected;
@@ -173,14 +184,14 @@ export function generateGameQuestOffers(
   );
 }
 
-export function questOfferPools(moodId: MoodId | null, libraryGames: readonly LibraryGame[], preferences: QuestPoolPreferences) {
-  const moodIds = moodId ? [moodId] : MOODS.map((mood) => mood.id);
+export function questOfferPools(moods: MoodId | readonly MoodId[] | null, libraryGames: readonly LibraryGame[], preferences: QuestPoolPreferences) {
+  const moodIds = typeof moods === "string" ? [moods] : moods?.length ? moods : MOODS.map((mood) => mood.id);
   const eligible = moodIds.flatMap((id) =>
     questCoresForMood(id)
       .filter((quest) => matchesPoolPreferences(quest, preferences))
       .map((quest) => ({ quest, moodId: id })),
   );
-  const bound = libraryGames.flatMap(game => game.questIds.flatMap(id => {
+  const bound = exactLibraryGames(libraryGames).flatMap(game => game.questIds.flatMap(id => {
     const quest = QUEST_CORES_BY_ID[id];
     if (!quest?.gameBindable || (quest.curated && quest.curated.gameId !== game.id)) return [];
     const contexts = game.source === "curated" && !quest.curated
@@ -200,6 +211,22 @@ export function questOfferPools(moodId: MoodId | null, libraryGames: readonly Li
   };
 }
 
+export function galleryOfferForQuest(questId: string, progress: QuestProgress | undefined, libraryGames: readonly LibraryGame[]) {
+  if (!progress) return undefined;
+
+  const saved = progress.lastCompletion ?? progress.seenOffer;
+  const game = saved?.game;
+  const games = game
+    ? libraryGames.filter((entry) => entry.id === game.id)
+    : saved ? [] : libraryGames;
+  const pools = questOfferPools(null, games, defaultPoolPreferences());
+  const candidates = game ? pools.bound : [...pools.directed, ...pools.inspiration, ...pools.bound];
+  const matches = candidates.filter((offer) => offer.questId === questId &&
+    (!game?.installmentId || offer.game?.installmentId === game.installmentId));
+
+  return matches.find((offer) => offer.moodId === saved?.moodId) ?? matches[0];
+}
+
 export function isSessionEligible(session: QuestSession, selection: GameSelection | null,
   libraryGames: readonly LibraryGame[], preferences: QuestPoolPreferences, banned: ReadonlySet<string>) {
   if (banned.has(session.questId)) return false;
@@ -213,7 +240,8 @@ export function isSessionEligible(session: QuestSession, selection: GameSelectio
   const pools = questOfferPools(session.moodId, games, preferences);
   const offers = [...pools.bound, ...(!selection ? [...pools.directed, ...pools.inspiration] : [])];
   return offers.some(offer => offer.questId === session.questId
-    && (offer.game?.id ?? null) === (session.game?.id ?? null));
+    && (offer.game?.id ?? null) === (session.game?.id ?? null)
+    && (!exactId || offer.game?.installmentId === exactId));
 }
 
 export function poolPreviewCounts(preferences: QuestPoolPreferences, libraryGames: readonly LibraryGame[], moodId: MoodId | null, banned: ReadonlySet<string>, boundOnly = false) {
@@ -221,8 +249,8 @@ export function poolPreviewCounts(preferences: QuestPoolPreferences, libraryGame
 }
 
 /** Build the route's candidate set once; each draft/option count only filters it. */
-export function preparePoolPreview(libraryGames: readonly LibraryGame[], moodId: MoodId | null, banned: ReadonlySet<string>, boundOnly = false) {
-  const pools = questOfferPools(moodId, libraryGames, defaultPoolPreferences());
+export function preparePoolPreview(libraryGames: readonly LibraryGame[], moods: MoodId | readonly MoodId[] | null, banned: ReadonlySet<string>, boundOnly = false) {
+  const pools = questOfferPools(moods, libraryGames, defaultPoolPreferences());
   const candidates = [...pools.bound, ...(!boundOnly ? [...pools.inspiration, ...pools.directed] : [])]
     .filter(offer => !banned.has(offer.questId))
     .map(offer => {
@@ -264,33 +292,53 @@ export function countGameQuestsBySource(
   return { curated, flexible };
 }
 
-export function isQuestOfferSetValid(
+export function refreshMoodQuestOffers(
   moodId: MoodId,
   offers: readonly QuestOffer[],
   libraryGames: readonly LibraryGame[],
-  preferences: QuestPoolPreferences = defaultPoolPreferences(),
-  blacklistedQuestIds: ReadonlySet<string> = new Set(),
-) {
-  if (offers.length > QUEST_OFFER_COUNT
-    || offers.some(offer => !QUEST_OFFER_ROLES.includes(offer.role))
-    || new Set(offers.map(offer => offer.questId)).size !== offers.length) return false;
+  random: () => number,
+  preferences: QuestPoolPreferences,
+  blacklistedQuestIds: ReadonlySet<string>,
+): QuestOffer[] {
+  if (!offers.length) {
+    return generateQuestOffers(moodId, libraryGames, random, undefined,
+      undefined, blacklistedQuestIds, preferences);
+  }
+
   const pools = questOfferPools(moodId, libraryGames, preferences);
-  const byRole = {
-    library: [...pools.bound, ...pools.directed, ...pools.inspiration],
-    inspiration: pools.inspiration,
-    directed: pools.directed,
-  };
-  const occupiedIds = new Set(offers.map(offer => offer.questId));
-  const occupiedExperiences = new Set(offers.map(offer => experienceKey(offer.questId)));
-  if (new Set(offers.map(offer => offer.role)).size !== offers.length
-    || occupiedExperiences.size !== offers.length) return false;
-  const eligibleForRole = (role: QuestOfferRole) => byRole[role]
-    .filter(offer => !blacklistedQuestIds.has(offer.questId));
-  return offers.every(offer => eligibleForRole(offer.role)
-    .some(candidate => sameOfferContext(candidate, offer)))
-    && QUEST_OFFER_ROLES.every(role => offers.some(offer => offer.role === role)
-      || !eligibleForRole(role).some(offer => !occupiedIds.has(offer.questId)
-        && !occupiedExperiences.has(experienceKey(offer.questId))));
+  const candidates = [...pools.bound, ...pools.directed, ...pools.inspiration];
+  const keptByRole = new Map<QuestOfferRole, QuestOffer>();
+  const occupiedIds = new Set(blacklistedQuestIds);
+  const occupiedExperiences = new Set<string>();
+
+  for (const offer of offers) {
+    const experience = experienceKey(offer.questId);
+    if (keptByRole.has(offer.role) || occupiedIds.has(offer.questId) ||
+      occupiedExperiences.has(experience)) continue;
+    const candidate = candidates.find(
+      (entry) => entry.id === offer.id && entry.questId === offer.questId
+        && (!offer.game?.installmentId || entry.game?.installmentId === offer.game.installmentId),
+    );
+    if (!candidate) continue;
+
+    keptByRole.set(offer.role, { ...candidate, role: offer.role });
+    occupiedIds.add(offer.questId);
+    occupiedExperiences.add(experience);
+  }
+
+  const missingRoles = QUEST_OFFER_ROLES.filter((role) => !keptByRole.has(role));
+  if (missingRoles.length) {
+    const replacements = generateQuestOffers(moodId, libraryGames, random,
+      undefined, missingRoles, occupiedIds, preferences, undefined, false,
+      occupiedExperiences);
+    for (const offer of replacements) keptByRole.set(offer.role, offer);
+  }
+
+  const roleOrder = new Set([...offers.map((offer) => offer.role), ...QUEST_OFFER_ROLES]);
+  return [...roleOrder].flatMap((role) => {
+    const offer = keptByRole.get(role);
+    return offer ? [offer] : [];
+  });
 }
 
 export function isGameOfferSetValid(
@@ -374,32 +422,9 @@ export function canCompleteQuest(
   session: QuestSession | null,
   now: number = Date.now(),
 ) {
-  if (!session || session.recovery || session.startedAt === null || session.pausedAt === null) {
-    return false;
-  }
+  if (!session || session.recovery || session.startedAt === null || session.pausedAt === null) return false;
   const quest = session.snapshot?.definition ?? QUEST_CORES_BY_ID[session.questId];
   return Boolean(quest) && activeSessionDurationMs(session, now) < questTimeLimitMs(session.questId, quest);
-}
-
-export function calculateCompletionPoints(durationMs: number, questId?: string, definition?: QuestCoreDefinition) {
-  const quest = definition ?? (questId ? QUEST_CORES_BY_ID[questId] : undefined);
-  const elapsedMs = safeNonNegativeInteger(durationMs);
-  const timed = quest?.type === "countdown" || quest?.type === "speedrun";
-  let basePoints: number;
-  if (timed) {
-    const rewardDurationMs = (quest.type === "countdown" ? quest.maximumDurationMinutes ?? quest.suggestedDurationMinutes : quest.suggestedDurationMinutes) * 60_000;
-    const maximumPoints = Math.floor((rewardDurationMs * POINTS_PER_MINUTE) / 60_000);
-    basePoints = Math.min(MAX_COMPLETION_POINTS, Math.max(
-      0,
-      maximumPoints - Math.floor((elapsedMs * POINTS_PER_MINUTE) / 60_000),
-    ));
-  } else {
-    basePoints = Math.min(MAX_COMPLETION_POINTS, Math.floor(
-      (Math.min(elapsedMs, POINTS_DURATION_CAP_MS) * POINTS_PER_MINUTE) / 60_000,
-    ));
-  }
-  const rarity = quest?.rarity;
-  return basePoints * QUEST_COIN_MULTIPLIERS[rarity ?? "standard"];
 }
 
 export function statsAfterCompletion(
@@ -434,7 +459,7 @@ export function statsAfterCompletion(
       previousQuestCount === 0 ? 1 : 0,
     ),
     totalPlayedMs: safeAdd(stats.totalPlayedMs, completion.durationMs),
-    totalCoinsCollected: safeAdd(stats.totalCoinsCollected, completion.pointsAwarded),
+    totalCoinsCollected: safeAdd(stats.totalCoinsCollected, completion.coin ? 1 : 0),
     cancelledQuestCount: stats.cancelledQuestCount,
     repeatedCompletionCount: safeAdd(
       stats.repeatedCompletionCount,
@@ -452,9 +477,10 @@ export function statsAfterCompletion(
 
 export function rotateSessionOffer(
   state: QuestState,
-  session: QuestSession,
+  session: Pick<QuestOffer, "questId" | "moodId" | "game">,
   libraryGames: readonly LibraryGame[],
   random: () => number,
+  excluded: ReadonlySet<string> = new Set(state.blacklistedQuestIds),
 ): Pick<QuestState, "offeredQuests" | "offerSetsByMoodId"> {
   const storedOffers = state.gameSelection
     ? state.offeredQuests
@@ -478,7 +504,7 @@ export function rotateSessionOffer(
   }
 
   const excludedIds = new Set(moodOffers.map((offer) => offer.id));
-  const excludedQuestIds = new Set([...state.blacklistedQuestIds, ...moodOffers
+  const excludedQuestIds = new Set([...excluded, session.questId, ...moodOffers
     .filter((_, index) => index !== slotIndex).map((offer) => offer.questId)]);
   const reservedExperiences = new Set(moodOffers.filter((_, index) => index !== slotIndex).map(offer => experienceKey(offer.questId)));
   const replacement = (state.gameSelection
@@ -487,12 +513,6 @@ export function rotateSessionOffer(
     : generateQuestOffers(session.moodId, libraryGames, random, excludedIds,
         [moodOffers[slotIndex].role], excludedQuestIds, state.poolPreferences, new Set([session.questId]), false, reservedExperiences))[0];
   if (!replacement) {
-    const pools = questOfferPools(state.gameSelection ? null : session.moodId,
-      state.gameSelection ? questGamesForSelection(state.gameSelection, libraryGames) : libraryGames, state.poolPreferences);
-    const eligible = state.gameSelection ? pools.bound : [...pools.bound, ...pools.directed, ...pools.inspiration];
-    if (!state.blacklistedQuestIds.includes(session.questId) && eligible.some(offer => offer.id === moodOffers[slotIndex].id)) {
-      return { offeredQuests: state.offeredQuests, offerSetsByMoodId: state.offerSetsByMoodId };
-    }
     moodOffers.splice(slotIndex, 1);
   } else {
     moodOffers[slotIndex] = replacement;
@@ -515,32 +535,6 @@ export function cloneQuestStats(stats: QuestStats): QuestStats {
     completionCountsByMoodId: { ...stats.completionCountsByMoodId },
     latestCompletionAtByMoodId: { ...stats.latestCompletionAtByMoodId },
   };
-}
-
-export function moodWindowState(
-  state: QuestState,
-  now: number,
-): Partial<QuestState> {
-  if (state.currentSession) {
-    return state.gameSelection
-      ? state
-      : { ...state, selectedMoodId: state.currentSession.moodId };
-  }
-  if (!moodSelectionExpired(state.moodSelectedAt, now)) return state;
-  if (state.gameSelection) {
-    return { ...state, moodSelectedAt: null };
-  }
-  return {
-    ...state,
-    selectedMoodId: null,
-    moodSelectedAt: null,
-    offeredQuests: [],
-    offerSetsByMoodId: {},
-  };
-}
-
-export function moodSelectionExpired(selectedAt: number | null, now: number) {
-  return selectedAt === null || now - selectedAt >= MOOD_RESET_MS;
 }
 
 export function favoriteMoodId(

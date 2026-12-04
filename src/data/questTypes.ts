@@ -6,6 +6,8 @@ import type { QuestRarity } from "./questRarity";
 import type { QuestPlayContext } from "./questContexts";
 import type { GamePlatformId } from "./gamePlatforms";
 
+export type QuestRepeatability = "repeatable" | "one-time";
+
 export type QuestFinish = "open" | "outcome" | "attempt";
 export type QuestPrerequisite = {
   en: string;
@@ -24,6 +26,8 @@ export type QuestExperience = {
     platformIds?: readonly GamePlatformId[];
   };
   family: string;
+  sessionArea?: string;
+  followUpQuestIds?: readonly string[];
   finish: QuestFinish;
   activities: readonly QuestTagId[];
   rules: readonly QuestTagId[];
@@ -58,6 +62,7 @@ export type QuestTranslation = {
   name: string;
   objective: string;
   gameObjective?: string;
+  hint?: string;
 };
 
 export type CuratedQuestDetails = {
@@ -69,6 +74,8 @@ export type AuthoredQuestDefinition = {
   gameGenreIds?: readonly GameGenreId[];
   id: string;
   rarity?: QuestRarity;
+  repeatability?: QuestRepeatability;
+  sourceUrl?: string;
   moodIds: readonly MoodId[];
   type: QuestTypeId;
   tags: readonly QuestTagId[];
@@ -88,6 +95,9 @@ export type MoodQuestDefinition = {
   experience: QuestExperience;
   id: string;
   rarity: QuestRarity;
+  repeatability?: QuestRepeatability;
+  sourceUrl?: string;
+  hint?: string;
   moodIds: readonly MoodId[];
   type: QuestTypeId;
   tags: readonly QuestTagId[];
@@ -111,6 +121,8 @@ export type QuestCoreDefinition = Pick<
   MoodQuestDefinition,
   | "id"
   | "rarity"
+  | "repeatability"
+  | "sourceUrl"
   | "moodIds"
   | "type"
   | "tags"

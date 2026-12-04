@@ -22,8 +22,8 @@ export const GamesCyberpunk2077Quests = defineQuests([
       },
       "de": {
         "name": "Fremde Augen",
-        "objective": "Wähle in **Cyberpunk 2077** mit Cyberdeck einen offenen Diebstahl-Gig mit Kameras. Späh deinen Weg über ihre Bilder aus und lenk Wachen über Geräte ab. **Stiehl das Ziel und verschwinde ungesehen, ohne eine Wache anzugreifen**. Ein Gig-Versuch genügt.",
-        "gameObjective": "Wähle in **Cyberpunk 2077** mit Cyberdeck einen offenen Diebstahl-Gig mit Kameras. Späh deinen Weg über ihre Bilder aus und lenk Wachen über Geräte ab. **Stiehl das Ziel und verschwinde ungesehen, ohne eine Wache anzugreifen**. Ein Gig-Versuch genügt."
+        "objective": "Such dir in **Cyberpunk 2077** mit deinem Cyberdeck einen offenen Diebstahl-Gig mit Kameras aus. Schau dir den Weg über die Kameras an und lenk Wachen mit Geräten ab. **Stiehl den gesuchten Gegenstand und komm unbemerkt raus, ohne eine Wache anzugreifen.** Du hast einen Versuch für den Gig.",
+        "gameObjective": "Such dir in **Cyberpunk 2077** mit deinem Cyberdeck einen offenen Diebstahl-Gig mit Kameras aus. Schau dir den Weg über die Kameras an und lenk Wachen mit Geräten ab. **Stiehl den gesuchten Gegenstand und komm unbemerkt raus, ohne eine Wache anzugreifen.** Du hast einen Versuch für den Gig."
       }
     },
     "experience": {
@@ -66,13 +66,13 @@ export const GamesCyberpunk2077Quests = defineQuests([
     "translations": {
       "en": {
         "name": "Metro Postcards",
-        "objective": "With an NCART pass in Cyberpunk 2077, **ride to a station you rarely use** and wander the streets around it. Let that stop show you a different side of Night City.",
-        "gameObjective": "With an NCART pass in Cyberpunk 2077, **ride to a station you rarely use** and wander the streets around it. Let that stop show you a different side of Night City."
+        "objective": "With an NCART pass in **Cyberpunk 2077** on update 2.1 or later, ride to a station you rarely use. See what this part of Night City looks like on foot.",
+        "gameObjective": "With an NCART pass in **Cyberpunk 2077** on update 2.1 or later, ride to a station you rarely use. See what this part of Night City looks like on foot."
       },
       "de": {
         "name": "Postkarte aus der Metro",
-        "objective": "Fahr in Cyberpunk 2077 mit deinem NCART-Pass **zu einer selten besuchten Station** und schlendere durch die Straßen ringsum. Entdecke Night City von dieser Haltestelle aus.",
-        "gameObjective": "Fahr in Cyberpunk 2077 mit deinem NCART-Pass **zu einer selten besuchten Station** und schlendere durch die Straßen ringsum. Entdecke Night City von dieser Haltestelle aus."
+        "objective": "Nimm in **Cyberpunk 2077** ab Update 2.1 mit deinem NCART-Pass die Metro zu einer Station, an der du selten aussteigst. Schau dich in den Straßen rund um die Haltestelle um.",
+        "gameObjective": "Nimm in **Cyberpunk 2077** ab Update 2.1 mit deinem NCART-Pass die Metro zu einer Station, an der du selten aussteigst. Schau dich in den Straßen rund um die Haltestelle um."
       }
     },
     "experience": {
@@ -120,8 +120,8 @@ export const GamesCyberpunk2077Quests = defineQuests([
       },
       "de": {
         "name": "Outfit fürs Viertel",
-        "objective": "Übernimm in **Cyberpunk 2077** eine Farbe oder einen Stil von den Leuten in deinem Viertel. **Stell daraus einen Look mit deiner Garderobe zusammen, speichere ihn und trag ihn dort**.",
-        "gameObjective": "Übernimm in **Cyberpunk 2077** eine Farbe oder einen Stil von den Leuten in deinem Viertel. **Stell daraus einen Look mit deiner Garderobe zusammen, speichere ihn und trag ihn dort**."
+        "objective": "Schau in **Cyberpunk 2077**, welche Farben oder Stile die Leute in deinem Viertel tragen. **Stell mit deiner eigenen Kleidung einen passenden Look in der Garderobe zusammen, speichere ihn und trag ihn im Viertel.**",
+        "gameObjective": "Schau in **Cyberpunk 2077**, welche Farben oder Stile die Leute in deinem Viertel tragen. **Stell mit deiner eigenen Kleidung einen passenden Look in der Garderobe zusammen, speichere ihn und trag ihn im Viertel.**"
       }
     },
     "experience": {
@@ -218,8 +218,8 @@ export const GamesCyberpunk2077Quests = defineQuests([
       },
       "de": {
         "name": "Falsche Richtung",
-        "objective": "Such in **Cyberpunk 2077** mit Cyberdeck eine Wache neben einem hackbaren Gerät. Lenk sie über das Gerät ab und **schleich vorbei, während sie abgelenkt ist**. Hack die Wache selbst nicht und greif sie nicht an.",
-        "gameObjective": "Such in **Cyberpunk 2077** mit Cyberdeck eine Wache neben einem hackbaren Gerät. Lenk sie über das Gerät ab und **schleich vorbei, während sie abgelenkt ist**. Hack die Wache selbst nicht und greif sie nicht an."
+        "objective": "Such in **Cyberpunk 2077** mit deinem Cyberdeck eine Wache, die neben einem hackbaren Gerät einen Durchgang im Blick hat. Lenk sie über das Gerät ab und **schleich ungesehen vorbei**. Hack die Wache selbst nicht und greif sie nicht an.",
+        "gameObjective": "Such in **Cyberpunk 2077** mit deinem Cyberdeck eine Wache, die neben einem hackbaren Gerät einen Durchgang im Blick hat. Lenk sie über das Gerät ab und **schleich ungesehen vorbei**. Hack die Wache selbst nicht und greif sie nicht an."
       }
     },
     "experience": {
@@ -316,8 +316,8 @@ export const GamesCyberpunk2077Quests = defineQuests([
       },
       "de": {
         "name": "Dein Soundtrack",
-        "objective": "Schalte in Cyberpunk 2077 ab Update 2.1 das Radioport ein und schlendere mit einem selten gehörten Sender durch Japantown. **Lass die Musik deinen Weg bestimmen**.",
-        "gameObjective": "Schalte in Cyberpunk 2077 ab Update 2.1 das Radioport ein und schlendere mit einem selten gehörten Sender durch Japantown. **Lass die Musik deinen Weg bestimmen**."
+        "objective": "Schalte in **Cyberpunk 2077** ab Update 2.1 das Radioport ein und stell einen Sender ein, den du selten hörst. Schlender damit zu Fuß durch Japantown und bieg ab, wo es dir gefällt.",
+        "gameObjective": "Schalte in **Cyberpunk 2077** ab Update 2.1 das Radioport ein und stell einen Sender ein, den du selten hörst. Schlender damit zu Fuß durch Japantown und bieg ab, wo es dir gefällt."
       }
     },
     "experience": {
@@ -512,8 +512,8 @@ export const GamesCyberpunk2077Quests = defineQuests([
       },
       "de": {
         "name": "Fahren statt schießen",
-        "objective": "Starte in **Cyberpunk 2077** ab Update 2.1 nach The Beast in Me ein wiederholbares Straßenrennen. **Komm unter die ersten drei, ohne auf Rivalen zu schießen oder sie zu hacken**. Ein Rennen.",
-        "gameObjective": "Starte in **Cyberpunk 2077** ab Update 2.1 nach The Beast in Me ein wiederholbares Straßenrennen. **Komm unter die ersten drei, ohne auf Rivalen zu schießen oder sie zu hacken**. Ein Rennen."
+        "objective": "Start ab Update 2.1 in **Cyberpunk 2077** nach The Beast in Me ein wiederholbares Straßenrennen. **Versuch, unter die ersten drei zu kommen, ohne auf andere Fahrer zu schießen oder sie mit Quickhacks anzugreifen.** Hör nach diesem einen Rennen auf.",
+        "gameObjective": "Start ab Update 2.1 in **Cyberpunk 2077** nach The Beast in Me ein wiederholbares Straßenrennen. **Versuch, unter die ersten drei zu kommen, ohne auf andere Fahrer zu schießen oder sie mit Quickhacks anzugreifen.** Hör nach diesem einen Rennen auf."
       }
     },
     "experience": {
@@ -690,6 +690,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
   },
   {
     "id": "cyberpunk-2077-pacifica-coaster-repair",
+    "rarity": "special",
     "moodIds": ["curious", "explore"],
     "type": "objective",
     "tags": ["traversal"],
@@ -841,8 +842,8 @@ export const GamesCyberpunk2077Quests = defineQuests([
       },
       "de": {
         "name": "Dem Puffer nach",
-        "objective": "Plane in **Cyberpunk 2077** mit Cyberdeck an einem zugänglichen Zugangspunkt die Folge, bevor du den ersten Code auswählst. **Beende einen Breach und prüfe, welche Belohnungen übertragen wurden**.",
-        "gameObjective": "Plane in **Cyberpunk 2077** mit Cyberdeck an einem zugänglichen Zugangspunkt die Folge, bevor du den ersten Code auswählst. **Beende einen Breach und prüfe, welche Belohnungen übertragen wurden**."
+        "objective": "Such mit deinem Cyberdeck in **Cyberpunk 2077** einen Zugangspunkt, den du hacken kannst. Plan die Reihenfolge, bevor du den ersten Code auswählst. **Spiel den Hack zu Ende und schau nach, welche Belohnungen du bekommen hast.**",
+        "gameObjective": "Such mit deinem Cyberdeck in **Cyberpunk 2077** einen Zugangspunkt, den du hacken kannst. Plan die Reihenfolge, bevor du den ersten Code auswählst. **Spiel den Hack zu Ende und schau nach, welche Belohnungen du bekommen hast.**"
       }
     },
     "experience": {
@@ -939,8 +940,8 @@ export const GamesCyberpunk2077Quests = defineQuests([
       },
       "de": {
         "name": "Erst die Zielerfassung",
-        "objective": "Stell dich in **Cyberpunk 2077** mit Smart-Waffe und installiertem Smart Link einer Gegnergruppe aus der Deckung. **Schieß einmal vor und einmal nach vollständiger Zielerfassung**. Beende oder verlass den Kampf und vergleiche die Treffer.",
-        "gameObjective": "Stell dich in **Cyberpunk 2077** mit Smart-Waffe und installiertem Smart Link einer Gegnergruppe aus der Deckung. **Schieß einmal vor und einmal nach vollständiger Zielerfassung**. Beende oder verlass den Kampf und vergleiche die Treffer."
+        "objective": "Wenn du in **Cyberpunk 2077** eine Smart-Waffe und einen installierten Smart Link hast, such dir gegen eine Gegnergruppe Deckung. **Schieß einmal, bevor die Zielerfassung fertig ist, und einmal danach.** Beende oder verlass den Kampf und vergleich die Treffer.",
+        "gameObjective": "Wenn du in **Cyberpunk 2077** eine Smart-Waffe und einen installierten Smart Link hast, such dir gegen eine Gegnergruppe Deckung. **Schieß einmal, bevor die Zielerfassung fertig ist, und einmal danach.** Beende oder verlass den Kampf und vergleich die Treffer."
       }
     },
     "experience": {
@@ -1184,8 +1185,8 @@ export const GamesCyberpunk2077Quests = defineQuests([
       },
       "de": {
         "name": "Unter dem Stadion",
-        "objective": "Schlendere in Cyberpunk 2077 mit Phantom Liberty und zugänglichem Dogtown **zu Fuß durch den Stadionmarkt**. Schau dir die Stände und die Behausungen im alten Bauwerk an.",
-        "gameObjective": "Schlendere in Cyberpunk 2077 mit Phantom Liberty und zugänglichem Dogtown **zu Fuß durch den Stadionmarkt**. Schau dir die Stände und die Behausungen im alten Bauwerk an."
+        "objective": "Wenn du **Phantom Liberty** hast und schon nach Dogtown kommst, schlender zu Fuß durch den Markt im Stadion. Schau dir die Stände an und sieh, wie sich die Leute dort eingerichtet haben.",
+        "gameObjective": "Wenn du **Phantom Liberty** hast und schon nach Dogtown kommst, schlender zu Fuß durch den Markt im Stadion. Schau dir die Stände an und sieh, wie sich die Leute dort eingerichtet haben."
       }
     },
     "experience": {
@@ -1228,13 +1229,13 @@ export const GamesCyberpunk2077Quests = defineQuests([
     "translations": {
       "en": {
         "name": "Your Bar Seat",
-        "objective": "On update 2.1 or later in Cyberpunk 2077, step into a bar with an available seat and order from its vendor. **Stay for the music** and let the gigs wait a little.",
-        "gameObjective": "On update 2.1 or later in Cyberpunk 2077, step into a bar with an available seat and order from its vendor. **Stay for the music** and let the gigs wait a little."
+        "objective": "In **Cyberpunk 2077** on update 2.1 or later, find a bar with a free seat and order from the bartender. Stick around for the music and leave the gigs for later.",
+        "gameObjective": "In **Cyberpunk 2077** on update 2.1 or later, find a bar with a free seat and order from the bartender. Stick around for the music and leave the gigs for later."
       },
       "de": {
         "name": "Dein Platz am Tresen",
-        "objective": "Setz dich in Cyberpunk 2077 ab Update 2.1 in eine Bar mit freiem Sitzplatz und bestell beim Barkeeper. **Bleib für die Musik** und lass die Gigs noch etwas warten.",
-        "gameObjective": "Setz dich in Cyberpunk 2077 ab Update 2.1 in eine Bar mit freiem Sitzplatz und bestell beim Barkeeper. **Bleib für die Musik** und lass die Gigs noch etwas warten."
+        "objective": "Such in **Cyberpunk 2077** ab Update 2.1 eine Bar mit einem freien Platz und bestell etwas beim Barkeeper. Bleib für die Musik. Die Gigs können warten.",
+        "gameObjective": "Such in **Cyberpunk 2077** ab Update 2.1 eine Bar mit einem freien Platz und bestell etwas beim Barkeeper. Bleib für die Musik. Die Gigs können warten."
       }
     },
     "experience": {
@@ -1277,13 +1278,13 @@ export const GamesCyberpunk2077Quests = defineQuests([
     "translations": {
       "en": {
         "name": "A Tarot in the City",
-        "objective": "Follow a tarot symbol on the map and **find the mural itself before scanning it**.",
-        "gameObjective": "Follow a tarot symbol on the map and **find the mural itself before scanning it**."
+        "objective": "Follow a tarot symbol on the map. **Find the mural at that spot and scan it.**",
+        "gameObjective": "Follow a tarot symbol on the map. **Find the mural at that spot and scan it.**"
       },
       "de": {
         "name": "Tarot an der Wand",
-        "objective": "Folge einem Tarot-Symbol auf der Karte und **finde das Wandbild selbst, bevor du es scannst**.",
-        "gameObjective": "Folge einem Tarot-Symbol auf der Karte und **finde das Wandbild selbst, bevor du es scannst**."
+        "objective": "Folg einem Tarot-Symbol auf der Karte. **Such dort das Wandbild und scann es.**",
+        "gameObjective": "Folg einem Tarot-Symbol auf der Karte. **Such dort das Wandbild und scann es.**"
       }
     },
     "experience": {

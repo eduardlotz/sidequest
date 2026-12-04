@@ -17,7 +17,7 @@ export const CreateQuests = defineQuests([
       "de": {
         "name": "Kleines Zuhause",
         "objective": "Starte **ein Sandbox-Bauspiel**. **Fang ein kleineres Haus an, als du sonst bauen würdest**, und probiere verschiedene Grundrisse aus. Es darf unfertig bleiben.",
-        "gameObjective": "**Fang in {{game}} mit verfügbarem Sandbox-Bauen ein kleineres Zuhause an und probier unterschiedliche Grundrisse**. Es darf unfertig bleiben."
+        "gameObjective": "Wenn du in **{{game}}** frei bauen kannst, **fang ein kleineres Haus an als sonst und probier verschiedene Grundrisse aus**. Es darf unfertig bleiben."
       }
     },
     "experience": {
@@ -115,8 +115,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Ein kurzer Parcours",
-        "objective": "Bau in einem **Spiel, in dem du eigene Level testen kannst**, eine kurze Strecke mit Start, drei Hindernissen und Ziel. **Schaff einen Probelauf und speichere das Level**.",
-        "gameObjective": "**Bau in {{game}} im spielbaren Leveleditor eine kurze Strecke mit Start, drei Hindernissen und Ziel, schaff einen Testlauf und speichere sie**."
+        "objective": "Such dir **ein Spiel mit einem Leveleditor, in dem du deine Strecke testen kannst**. Bau einen kurzen Parcours mit Start, drei Hindernissen und Ziel. **Schaff einen Testlauf und speicher das Level.**",
+        "gameObjective": "Bau im Leveleditor von **{{game}}** einen kurzen Parcours mit Start, drei Hindernissen und Ziel. **Schaff einen Testlauf und speicher das Level.**"
       }
     },
     "customGameCompatibility": {
@@ -151,8 +151,7 @@ export const CreateQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["simulation", "sandbox"],
-    "rarity": "special"
+    "gameGenreIds": ["simulation", "sandbox"]
   },
   {
     "id": "eight-bars",
@@ -197,8 +196,7 @@ export const CreateQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["rhythm"],
-    "customGameOverrideOnly": true,
-    "rarity": "special"
+    "customGameOverrideOnly": true
   },
   {
     "id": "workshop-inspiration",
@@ -371,8 +369,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Zwei Farben",
-        "objective": "Starte ein **Spiel mit anpassbarem Aussehen**. Gestalte mit vorhandenen Kosmetikitems **einen Look in zwei Hauptfarben** und zieh ihn an.",
-        "gameObjective": "Starte **{{game}}**. Gestalte mit vorhandenen Kosmetikitems **einen Look in zwei Hauptfarben** und zieh ihn an."
+        "objective": "Such dir ein **Spiel, in dem du dein Aussehen ändern kannst**. Stell aus den Sachen, die du schon hast, **einen Look mit zwei Hauptfarben** zusammen und leg ihn an.",
+        "gameObjective": "Stell in **{{game}}** aus den Sachen, die du schon hast, **einen Look mit zwei Hauptfarben** zusammen und leg ihn an."
       }
     },
     "customGameCompatibility": {
@@ -601,8 +599,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Ein Muster pflanzen",
-        "objective": "Starte ein **Spiel mit anbaubaren Nutzpflanzen**. Pflanze mit vorhandenen Samen **zwei Sorten in abwechselnden Reihen oder Beeten**. Versorge sie nach Bedarf und speichere die Anordnung, ohne auf Wachstum zu warten.",
-        "gameObjective": "Starte **{{game}}**. Pflanze mit vorhandenen Samen **zwei Sorten in abwechselnden Reihen oder Beeten**. Versorge sie nach Bedarf und speichere die Anordnung, ohne auf Wachstum zu warten."
+        "objective": "Such dir **ein Spiel, in dem du Nutzpflanzen anbauen kannst**. **Pflanz mit deinem Saatgut zwei Sorten in abwechselnde Reihen oder Beete.** Versorg sie, falls nötig, und speicher die Anordnung. Warten, bis sie wachsen, musst du nicht.",
+        "gameObjective": "**Pflanz in {{game}} mit deinem Saatgut zwei Sorten in abwechselnde Reihen oder Beete.** Versorg sie, falls nötig, und speicher die Anordnung. Warten, bis sie wachsen, musst du nicht."
       }
     },
     "customGameCompatibility": {
@@ -654,8 +652,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Ein Lieblingsstück",
-        "objective": "Starte ein **Spiel mit anpassbarem Aussehen**. Wähle ein Kosmetikitem, das du gern trägst. **Stelle einen Look darum zusammen**, nur mit vorhandenen Items.",
-        "gameObjective": "Starte **{{game}}**. Wähle ein Kosmetikitem, das du gern trägst. **Stelle einen Look darum zusammen**, nur mit vorhandenen Items."
+        "objective": "Such dir **ein Spiel, in dem du das Aussehen deiner Figur ändern kannst**. Nimm ein Teil, das du gern trägst, und **probier aus, was aus deiner Sammlung dazu passt**.",
+        "gameObjective": "Nimm in **{{game}}** ein Teil, das du gern trägst, und **probier aus, was aus deiner Sammlung dazu passt**."
       }
     },
     "customGameCompatibility": {
@@ -885,9 +883,9 @@ export const CreateQuests = defineQuests([
         "gameObjective": "In **{{game}}**: Choose one effect on a card you own. Adjust a legal deck to support that effect, then **save the deck and finish one solo or bot battle with it**."
       },
       "de": {
-        "name": "Darum herum bauen",
-        "objective": "Starte ein **Spiel mit bearbeitbaren Decks und Kartenkämpfen**. Wähle einen Effekt einer vorhandenen Karte. Passe ein gültiges Deck so an, dass es diesen Effekt unterstützt. **Speichere das Deck und beende damit einen Solo- oder Bot-Kampf**.",
-        "gameObjective": "In **{{game}}**: Wähle einen Effekt einer vorhandenen Karte. Passe ein gültiges Deck so an, dass es diesen Effekt unterstützt. **Speichere das Deck und beende damit einen Solo- oder Bot-Kampf**."
+        "name": "Ein Deck für einen Effekt",
+        "objective": "Such dir **ein Kartenspiel, in dem du deine Decks ändern und damit kämpfen kannst**. Wähl einen Effekt auf einer Karte, die du schon hast, und ändere ein gültiges Deck so, dass es den Effekt unterstützt. **Speicher das Deck und spiel damit einen Solo- oder Bot-Kampf bis zum Ende.**",
+        "gameObjective": "Wähl in **{{game}}** einen Effekt auf einer Karte, die du schon hast, und ändere ein gültiges Deck so, dass es den Effekt unterstützt. **Speicher das Deck und spiel damit einen Solo- oder Bot-Kampf bis zum Ende.**"
       }
     },
     "customGameCompatibility": {
@@ -934,8 +932,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Anders aufstellen",
-        "objective": "Starte ein **Taktikspiel, in dem du deine Einheiten selbst aufstellen kannst**. Stelle in einem Solo-Szenario mit frei platzierbaren Einheiten eine robuste Einheit vor eine empfindlichere. **Spiel mit dieser Aufstellung einen Kampf und vergleiche sie mit deiner üblichen Taktik**.",
-        "gameObjective": "In **{{game}}**: Stelle in einem Solo-Szenario mit frei platzierbaren Einheiten eine robuste Einheit vor eine empfindlichere. **Spiel mit dieser Aufstellung einen Kampf und vergleiche sie mit deiner üblichen Taktik**."
+        "objective": "Such dir **ein Taktikspiel, in dem du deine Einheiten selbst aufstellen kannst**. Stell im Solo-Modus eine robuste Einheit vor eine, die weniger aushält. **Spiel damit einen Kampf und vergleich die Aufstellung mit deiner üblichen.**",
+        "gameObjective": "Stell in einem Solo-Szenario von **{{game}}** eine robuste Einheit vor eine, die weniger aushält. **Spiel damit einen Kampf und vergleich die Aufstellung mit deiner üblichen.**"
       }
     },
     "customGameCompatibility": {
@@ -1035,8 +1033,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "In die Höhe bauen",
-        "objective": "Starte ein **Bauspiel mit einem vorhandenen ebenerdigen Gebäude**. Ergänze mit vorhandenen Materialien eine erreichbare Plattform oder ein kleines Obergeschoss. **Verbinde es mit einer Treppe, Leiter oder einem anderen nutzbaren Weg** und speichere.",
-        "gameObjective": "In **{{game}}**: Ergänze ein vorhandenes ebenerdiges Gebäude mit einer erreichbaren Plattform oder einem kleinen Obergeschoss aus vorhandenen Materialien. **Verbinde es mit einem nutzbaren Weg** und speichere."
+        "objective": "Such dir **ein Bauspiel, in dem du schon ein ebenerdiges Gebäude hast**. Bau aus deinen Materialien eine Plattform weiter oben oder ein kleines Obergeschoss. **Bau eine Treppe, Leiter oder einen anderen Weg, über den du hochkommst**, und speicher.",
+        "gameObjective": "Nimm in **{{game}}** ein vorhandenes ebenerdiges Gebäude. Bau aus deinen Materialien eine Plattform weiter oben oder ein kleines Obergeschoss. **Bau eine Treppe, Leiter oder einen anderen Weg, über den du hochkommst**, und speicher."
       }
     },
     "customGameCompatibility": {
@@ -1083,13 +1081,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Route in Three Frames",
-        "objective": "Open a **freely explorable game with a photo mode**. Choose a short route and take one picture at its beginning, middle, and destination. **Keep the three images as a sequence that shows the journey**.",
-        "gameObjective": "In **{{game}}**: Choose a short route and take one picture at its beginning, middle, and destination. **Keep the three images as a sequence that shows the journey**."
+        "objective": "Pick a **game you can explore with photo mode** and choose a short route. **Take a photo at the start, halfway along, and at the destination**, then save the three as a sequence.",
+        "gameObjective": "Choose a short route in **{{game}}**. In photo mode, **take a photo at the start, halfway along, and at the destination**, then save the three as a sequence."
       },
       "de": {
         "name": "Drei Bilder vom Weg",
-        "objective": "Starte ein **frei erkundbares Spiel mit Fotomodus**. Wähle eine kurze Route und mache je ein Bild am Anfang, in der Mitte und am Ziel. **Speichere die drei Bilder als kleine Geschichte deiner Route**.",
-        "gameObjective": "In **{{game}}**: Wähle eine kurze Route und mache je ein Bild am Anfang, in der Mitte und am Ziel. **Speichere die drei Bilder als kleine Geschichte deiner Route**."
+        "objective": "Such dir ein **Spiel, das du frei erkunden kannst und das einen Fotomodus hat**. Wähl eine kurze Strecke und **mach je ein Foto am Start, auf halbem Weg und am Ziel**. Speichere die drei Bilder als Reihe.",
+        "gameObjective": "Wähl in **{{game}}** eine kurze Strecke und **mach im Fotomodus je ein Bild am Start, auf halbem Weg und am Ziel**. Speichere die drei Bilder als Reihe."
       }
     },
     "customGameCompatibility": {
@@ -1130,13 +1128,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Three-Frame Story",
-        "objective": "Open **a game with photo mode and a movable character**. Tell a tiny story without captions: set up a scene, change something, and show the aftermath. **Save three photos whose order makes the story clear**.",
-        "gameObjective": "Open **{{game}}**. Tell a tiny story without captions: set up a scene, change something, and show the aftermath. **Save three photos whose order makes the story clear**."
+        "objective": "Pick a game with photo mode where you can move your character. Take one photo before something changes, one as it happens, and one after. **Save all three.** Let the photos tell the story without captions.",
+        "gameObjective": "Use photo mode in {{game}}. Take one photo before something changes, one as it happens, and one after. **Save all three.** Let the photos tell the story without captions."
       },
       "de": {
         "name": "Geschichte in drei Bildern",
-        "objective": "Starte **ein Spiel mit Fotomodus und beweglicher Figur**. Erzähl eine kleine Geschichte ohne Bildtext: Zeig eine Szene, verändere etwas und zeig die Folge. **Speichere drei Fotos, deren Reihenfolge die Geschichte verständlich macht**.",
-        "gameObjective": "Starte **{{game}}**. Erzähl eine kleine Geschichte ohne Bildtext: Zeig eine Szene, verändere etwas und zeig die Folge. **Speichere drei Fotos, deren Reihenfolge die Geschichte verständlich macht**."
+        "objective": "Nimm ein Spiel mit Fotomodus, in dem du deine Figur bewegen kannst. Fotografier eine Veränderung in drei Bildern: vorher, währenddessen und danach. **Speicher alle drei Fotos.** Lass die Bilder die Geschichte ohne Text erzählen.",
+        "gameObjective": "Nutz den Fotomodus in {{game}} und fotografier eine Veränderung in drei Bildern: vorher, währenddessen und danach. **Speicher alle drei Fotos.** Lass die Bilder die Geschichte ohne Text erzählen."
       }
     },
     "customGameCompatibility": {
@@ -1396,13 +1394,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Shortcut Level",
-        "objective": "Open **a game with a level editor and playable testing**. Build a short route with one optional shortcut and **complete both routes in a test run**.",
-        "gameObjective": "Open **{{game}}**. Build a short route with one optional shortcut and **complete both routes in a test run**."
+        "objective": "Pick **a game with a level editor where you can test what you build**. Make a short route with one optional shortcut. **Test both ways and reach the finish on each.**",
+        "gameObjective": "Build a short route with one optional shortcut in the level editor in **{{game}}**. **Test both ways and reach the finish on each.**"
       },
       "de": {
         "name": "Level mit Abkürzung",
-        "objective": "Starte **ein Spiel mit Leveleditor und spielbarem Test**. Baue eine kurze Strecke mit einer optionalen Abkürzung und **beende beide Wege in Testläufen**.",
-        "gameObjective": "Starte **{{game}}**. Baue eine kurze Strecke mit einer optionalen Abkürzung und **beende beide Wege in Testläufen**."
+        "objective": "Such dir **ein Spiel mit einem Leveleditor, in dem du selbst testen kannst**. Bau eine kurze Strecke mit einer optionalen Abkürzung. **Probier beide Wege aus und komm auf beiden bis zum Ziel.**",
+        "gameObjective": "Bau im Leveleditor von **{{game}}** eine kurze Strecke mit einer optionalen Abkürzung. **Probier beide Wege aus und komm auf beiden bis zum Ziel.**"
       }
     },
     "customGameCompatibility": {
@@ -1455,8 +1453,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Anlage aufteilen",
-        "objective": "Starte **ein Spiel mit Automatisierung und einer freien Arbeitsfläche**. Verteile Material aus einer Quelle auf zwei Produktionswege und **lass über beide Wege je ein fertiges Item entstehen, ohne von Hand umzustellen**.",
-        "gameObjective": "Starte **{{game}}**. Verteile Material aus einer Quelle auf zwei Produktionswege und **lass über beide Wege je ein fertiges Item entstehen, ohne von Hand umzustellen**."
+        "objective": "Such dir **ein Spiel mit Automatisierung und einem freien Platz zum Bauen**. Teil das Material aus einer Quelle auf zwei Produktionswege auf. **Schau zu, bis an jedem Ausgang ein fertiges Item ankommt, ohne dass du etwas von Hand verschiebst.**",
+        "gameObjective": "Such dir in **{{game}}** einen freien Platz und teil das Material aus einer Quelle auf zwei Produktionswege auf. **Schau zu, bis an jedem Ausgang ein fertiges Item ankommt, ohne dass du etwas von Hand verschiebst.**"
       }
     },
     "customGameCompatibility": {
@@ -1510,8 +1508,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Aussichtsplatz",
-        "objective": "Starte **ein Bauspiel mit einem schönen erhöhten Ort**. Baue eine sichere Plattform, einen Sitzplatz und ein Licht und **stell dich darauf und prüfe, ob die Aussicht frei ist**.",
-        "gameObjective": "Starte **{{game}}**. Baue eine sichere Plattform, einen Sitzplatz und ein Licht und **stell dich darauf und prüfe, ob die Aussicht frei ist**."
+        "objective": "Such dir **ein Bauspiel mit einem hohen Punkt, von dem aus du einen schönen Ausblick hast**. Bau dort eine sichere Plattform mit Sitzplatz und einem Licht. **Geh auf die Plattform und schau nach, ob du freie Sicht hast.**",
+        "gameObjective": "Such dir in **{{game}}** einen hohen Punkt mit schönem Ausblick. Bau dort eine sichere Plattform mit Sitzplatz und einem Licht. **Geh auf die Plattform und schau nach, ob du freie Sicht hast.**"
       }
     },
     "customGameCompatibility": {
@@ -1609,8 +1607,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Asymmetrischer Look",
-        "objective": "Starte **ein Spiel mit genauer Figurenanpassung**. Gestalte linke und rechte Seite sichtbar unterschiedlich, behalte aber eine gemeinsame Farbe und **speichere den fertigen Figurenlook**.",
-        "gameObjective": "Starte **{{game}}**. Gestalte linke und rechte Seite sichtbar unterschiedlich, behalte aber eine gemeinsame Farbe und **speichere den fertigen Figurenlook**."
+        "objective": "Such dir **ein Spiel, in dem du Details am Aussehen deiner Figur ändern kannst**. Gestalte die linke und rechte Seite so, dass man den Unterschied sieht. Lass eine Farbe auf beiden Seiten gleich und **speicher den fertigen Look**.",
+        "gameObjective": "Gestalte die linke und rechte Seite deiner Figur in **{{game}}** so, dass man den Unterschied sieht. Lass eine Farbe auf beiden Seiten gleich und **speicher den fertigen Look**."
       }
     },
     "experience": {
@@ -1660,8 +1658,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Gartenweg",
-        "objective": "Starte **ein Farm- oder Bauspiel mit einer bepflanzten Fläche**. Verbinde den Eingang mit einer besonderen Pflanze oder einem Objekt und **stelle einen begehbaren Weg dazwischen fertig**.",
-        "gameObjective": "Starte **{{game}}**. Verbinde den Eingang mit einer besonderen Pflanze oder einem Objekt und **stelle einen begehbaren Weg dazwischen fertig**."
+        "objective": "Such dir **ein Farm- oder Bauspiel mit einem Bereich, der schon bepflanzt ist**. Wähl eine Pflanze oder einen Gegenstand als Ziel und **bau einen begehbaren Weg vom Eingang bis dorthin**.",
+        "gameObjective": "Wähl in **{{game}}** eine Pflanze oder einen Gegenstand in einem bepflanzten Bereich als Ziel. **Bau einen begehbaren Weg vom Eingang bis dorthin.**"
       }
     },
     "customGameCompatibility": {
@@ -1816,8 +1814,8 @@ export const CreateQuests = defineQuests([
       },
       "de": {
         "name": "Spielbares Rätsel",
-        "objective": "Starte **ein Spiel mit Rätsel- oder Leveleditor**. Baue ein kleines Rätsel, in dem du ein Objekt zweimal auf unterschiedliche Weise benutzen musst. **Löse es im Testlauf aus dem Startzustand** und speichere die spielbare Version.",
-        "gameObjective": "Starte **{{game}}**. Baue ein kleines Rätsel, in dem du ein Objekt zweimal auf unterschiedliche Weise benutzen musst. **Löse es im Testlauf aus dem Startzustand** und speichere die spielbare Version."
+        "objective": "Such dir **ein Spiel mit Rätsel- oder Leveleditor**. Bau ein kleines Rätsel, in dem du denselben Gegenstand zweimal auf unterschiedliche Art einsetzen musst. **Lös dein Rätsel im Test einmal ganz von vorn und speicher die spielbare Version.**",
+        "gameObjective": "Bau in **{{game}}** ein kleines Rätsel, in dem du denselben Gegenstand zweimal auf unterschiedliche Art einsetzen musst. **Lös dein Rätsel im Test einmal ganz von vorn und speicher die spielbare Version.**"
       }
     },
     "customGameCompatibility": {
@@ -1913,13 +1911,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Neighborhood's Character",
-        "objective": "Open a **management or city-building game with decoration tools**. **Give one settled neighborhood a character of its own** using the details and objects already available.",
-        "gameObjective": "With decoration tools in **{{game}}**, **give one settled neighborhood a character of its own** using the details and objects already available."
+        "objective": "Pick a **management or city-building game with decoration tools**. Give a neighborhood that's already there its own look using the objects you have available.",
+        "gameObjective": "Spend some time with the decoration tools in **{{game}}** and give a neighborhood that's already there its own look using the objects you have available."
       },
       "de": {
-        "name": "Charakter fürs Viertel",
-        "objective": "Starte ein **Management- oder Städtebauspiel mit Dekowerkzeugen**. **Gib einem bestehenden Viertel einen eigenen Charakter** mit den Details und Objekten, die schon verfügbar sind.",
-        "gameObjective": "**Gib mit den Dekowerkzeugen in {{game}} einem bestehenden Viertel einen eigenen Charakter**. Nutze die Details und Objekte, die schon verfügbar sind."
+        "name": "Deko fürs Viertel",
+        "objective": "Such dir ein **Aufbau- oder Managementspiel, in dem du dekorieren kannst**. Such dir ein bestehendes Viertel aus und probier mit der Deko, die du schon hast, ein paar Ideen aus.",
+        "gameObjective": "Such dir in **{{game}}** ein bestehendes Viertel aus und probier mit den Dekowerkzeugen und Gegenständen, die du schon hast, ein paar Ideen aus."
       }
     },
     "experience": {
