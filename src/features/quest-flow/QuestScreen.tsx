@@ -209,7 +209,6 @@ export function QuestScreen({
       <QuestExclusionDialog
         questName={banPrompt?.name ?? null}
         reduceMotion={reduceMotion}
-        endsAttemptForFree={currentSession?.startedAt != null}
         onClose={() => setBanPrompt(null)}
         onExclude={() => {
           if (!banPrompt) return;

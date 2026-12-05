@@ -132,7 +132,7 @@ export const germanPool: {
   empty: "Keine Quests passen zu diesen Einstellungen. Passe deinen Pool an.",
 };
 export const englishTimed = {
-  countdownExpired: "Time's up. Repeat or cancel for free.",
+  countdownExpired: "Time's up.",
   repeatCountdown: "Repeat",
   cancelCountdown: "Cancel",
   countdownReady:

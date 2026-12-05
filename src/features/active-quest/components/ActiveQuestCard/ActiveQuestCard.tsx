@@ -1358,7 +1358,7 @@ export function ActiveQuestCard({
                       ) : !countdownExpired ? (
                         <span>{t(phase === "paused" ? "ui.timer.pullResume" : "ui.timer.pullPause")}</span>
                       ) : null}
-                      <span>{t("ui.timer.cutStopFree")}</span>
+                      <span>{t("ui.timer.cutToCancel")}</span>
                     </motion.div>
                   </AnimatePresence>
                 </motion.div>

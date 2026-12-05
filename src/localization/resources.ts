@@ -9,7 +9,7 @@ export const englishUi = {
   recovery: {
     title: "Quest unavailable",
     description:
-      "This quest is no longer available after the catalog update. Return to selection for free to choose another.",
+      "This quest is no longer available after the catalog update. Return to selection to choose another.",
     returnToSelection: "Return to selection",
   },
   nav: {
@@ -162,7 +162,7 @@ export const englishUi = {
     ready: "Ready",
     paused: "Paused",
     completeQuest: "Complete quest",
-    cutStopFree: "Cut the rope to cancel for free.",
+    cutToCancel: "Cut the rope to cancel the quest.",
     lessThanMinute: "less than a minute",
     yourTime: "Your time",
     pullContinue: "Pull the timer to continue.",
@@ -370,7 +370,7 @@ export const germanUi = {
     ready: "Bereit",
     paused: "Pausiert",
     completeQuest: "Quest abschließen",
-    cutStopFree: "Schneid das Seil durch, um die Quest abzubrechen.",
+    cutToCancel: "Schneid das Seil durch, um die Quest abzubrechen.",
     lessThanMinute: "weniger als eine Minute",
     yourTime: "Deine Zeit",
     pullContinue: "Zieh am Timer, um fortzufahren.",
