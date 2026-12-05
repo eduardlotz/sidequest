@@ -99,6 +99,54 @@
     color: var(--color-muted);
   }
 
+  &:is([data-variant="navRaised"], [data-variant="navSoft"]) {
+    --button-hover-filter: brightness(0.97);
+
+    background: var(--button-nav-background);
+    box-shadow: var(--button-nav-shadow);
+
+    .icon {
+      color: inherit;
+      opacity: 0.75;
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: inset 0 1px 3px rgb(var(--color-shadow-rgb) / 0.16);
+    }
+
+    :global(:root[data-theme="dark"]) & {
+      --button-hover-filter: brightness(1.13);
+    }
+  }
+
+  &[data-variant="navRaised"] {
+    --button-nav-background: linear-gradient(180deg, #fdfdff, #f0f0f5);
+    --button-nav-shadow:
+      0 0 0 1px rgb(34 34 47 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.7),
+      0 1px 2px rgb(34 34 47 / 0.045);
+
+    :global(:root[data-theme="dark"]) & {
+      --button-nav-background: linear-gradient(180deg, #383842, #22222b);
+      --button-nav-shadow:
+        0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.14),
+        0 2px 6px rgb(0 0 0 / 0.3);
+    }
+  }
+
+  &[data-variant="navSoft"] {
+    --button-nav-background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.36), rgb(255 255 255 / 0.12)),
+      var(--color-surface-muted);
+    --button-nav-shadow:
+      0 0 0 1px rgb(34 34 47 / 0.055), inset 0 1px 0 rgb(255 255 255 / 0.45);
+
+    :global(:root[data-theme="dark"]) & {
+      --button-nav-background: linear-gradient(180deg, #25252d, #1a1a22);
+      --button-nav-shadow:
+        0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.08);
+    }
+  }
+
   &[data-variant="highlighted"] {
     --button-hover-filter: brightness(1.04);
     --button-hover-scale: 0.995;
@@ -132,11 +180,15 @@
     }
   }
 
-  &:is([data-variant="primary"], [data-variant="danger"]) {
-    --button-shade-top: #30313a;
-    --button-shade-middle: #20212a;
-    --button-shade-bottom: #11121a;
-    --button-border: #565863;
+  &:is(
+      [data-variant="primary"],
+      [data-variant="danger"],
+      [data-variant="shimmer"],
+      [data-variant="shimmerBlue"],
+      [data-variant="metallic"],
+      [data-variant="metallicGraphite"]
+    ) {
+    --button-border: var(--control-primary-border);
     --button-hover-filter: brightness(1.04);
     --button-hover-scale: 0.995;
     --button-active-scale: 0.993;
@@ -146,19 +198,14 @@
       0 4px 8px rgb(10 11 18 / 0.16);
 
     border: 1px solid var(--button-border);
-    background: linear-gradient(
-      180deg,
-      var(--button-shade-top) 0%,
-      var(--button-shade-middle) 48%,
-      var(--button-shade-bottom) 100%
-    );
+    background: var(--button-finish, var(--control-primary-gradient));
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.34),
       inset 0 3px 5px rgb(255 255 255 / 0.08),
       0 1px 2px rgb(10 11 18 / 0.42),
       0 6px 12px rgb(10 11 18 / 0.2);
-    color: #fff;
-    text-shadow: 0 1px 1px rgb(0 0 0 / 0.72);
+    color: var(--button-ink, #fff);
+    text-shadow: var(--button-text-shadow, 0 1px 1px rgb(0 0 0 / 0.72));
 
     :global(:root[data-theme="dark"]) & {
       --button-active-shadow:
@@ -184,11 +231,84 @@
     }
   }
 
+  &:is(
+      [data-variant="danger"],
+      [data-variant="shimmer"],
+      [data-variant="shimmerBlue"]
+    ) {
+    --button-finish: linear-gradient(
+      180deg,
+      var(--button-shade-top) 0%,
+      var(--button-shade-middle) 48%,
+      var(--button-shade-bottom) 100%
+    );
+  }
+
   &[data-variant="danger"] {
     --button-shade-top: var(--color-danger);
     --button-shade-middle: color-mix(in srgb, var(--color-danger), #000 18%);
     --button-shade-bottom: color-mix(in srgb, var(--color-danger), #000 36%);
     --button-border: color-mix(in srgb, var(--color-danger), #fff 20%);
+  }
+
+  &:is([data-variant="shimmer"], [data-variant="shimmerBlue"]) {
+    position: relative;
+    isolation: isolate;
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:not(:disabled)::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--button-glint) 100% 0 / 300% 100% no-repeat;
+        content: "";
+        pointer-events: none;
+        animation: button-shimmer var(--button-shimmer-duration, 4.8s)
+          ease-in-out infinite;
+      }
+    }
+  }
+
+  &[data-variant="shimmer"] {
+    --button-border: #626674;
+    --button-shade-top: #414550;
+    --button-shade-middle: #262a36;
+    --button-shade-bottom: #151820;
+    --button-glint: linear-gradient(
+      113deg, transparent 38%, rgb(222 233 255 / 0.06) 43%,
+      rgb(236 242 255 / 0.26) 49%, rgb(222 233 255 / 0.08) 57%, transparent 62%
+    );
+  }
+
+  &[data-variant="shimmerBlue"] {
+    --button-border: #557ee1;
+    --button-shade-top: #3063ca;
+    --button-shade-middle: #224baa;
+    --button-shade-bottom: #163678;
+    --button-glint: linear-gradient(
+      118deg, transparent 42%, rgb(96 224 255 / 0.16) 47%,
+      rgb(185 239 255 / 0.22) 50%, transparent 51%,
+      rgb(149 166 255 / 0.18) 53%, transparent 57%
+    );
+    --button-shimmer-duration: 3.8s;
+  }
+
+  &[data-variant="metallic"] {
+    --button-border: #979daa;
+    --button-ink: #1c2432;
+    --button-text-shadow: 0 1px 0 rgb(255 255 255 / 0.55);
+    --button-finish: linear-gradient(
+      164deg, #bdc3cf 0%, #f8faff 27%, #d8dee8 46%,
+      #afb7c5 54%, #e0e6ee 83%, #aeb6c4 100%
+    );
+  }
+
+  &[data-variant="metallicGraphite"] {
+    --button-border: #696973;
+    --button-finish:
+      linear-gradient(110deg, transparent 22%, rgb(227 234 255 / 0.13) 49%, transparent 70%),
+      linear-gradient(180deg, #51525c 0%, #33343e 44%, #24252e 50%, #33343e 83%, #252630 100%);
   }
 
   &[data-variant="ghost"] {
@@ -233,6 +353,10 @@
       [data-variant="primary"],
       [data-variant="danger"],
       [data-variant="highlighted"],
+      [data-variant="shimmer"],
+      [data-variant="shimmerBlue"],
+      [data-variant="metallic"],
+      [data-variant="metallicGraphite"],
       [data-variant="highContrast"]
     )
     .icon {
@@ -259,6 +383,10 @@
         [data-variant="primary"],
         [data-variant="danger"],
         [data-variant="highlighted"],
+        [data-variant="shimmer"],
+        [data-variant="shimmerBlue"],
+        [data-variant="metallic"],
+        [data-variant="metallicGraphite"],
         [data-variant="highContrast"]
       ):hover:not(:disabled) {
       transform: scale(var(--button-hover-scale));
@@ -277,6 +405,11 @@
       transform: none;
     }
   }
+}
+
+@keyframes button-shimmer {
+  0%, 15% { background-position: 100% 0; }
+  70%, 100% { background-position: 0 0; }
 }
 
 .icon {

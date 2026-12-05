@@ -136,7 +136,7 @@ export function LibrarySetup({
                   aria-label={t("ui.library.moreInformation")}
                   iconLeft={<InfoIcon weight="fill" />}
                   size="medium"
-                  variant="secondary"
+                  variant="navSoft"
                   onClick={() => setInformationOpen(true)}
                 >
                   <span className={styles.navLabel}>
@@ -148,7 +148,7 @@ export function LibrarySetup({
                     aria-label={t("ui.library.changeLanguage")}
                     iconLeft={<GlobeIcon weight="fill" />}
                     size="medium"
-                    variant="secondary"
+                    variant="navRaised"
                     onClick={() =>
                       void i18n.changeLanguage(language === "en" ? "de" : "en")
                     }
@@ -163,7 +163,7 @@ export function LibrarySetup({
                     })}
                     iconLeft={<CircleHalfIcon weight="fill" />}
                     size="medium"
-                    variant="secondary"
+                    variant="navRaised"
                     onClick={() => onThemeChange(nextTheme)}
                   >
                     <span className={styles.navLabel}>
@@ -190,7 +190,7 @@ export function LibrarySetup({
               <motion.div className={styles.start} variants={welcomeItem}>
                 <SolidButton
                   size="large"
-                  variant="primary"
+                  variant="shimmer"
                   onClick={() => setPersonal(true)}
                 >
                   {t("ui.library.createLibrary")}
@@ -205,7 +205,7 @@ export function LibrarySetup({
                 <SolidButton
                   iconLeft={<ShuffleIcon weight="bold" />}
                   size="small"
-                  variant="secondary"
+                  variant="shimmerBlue"
                   onClick={() => {
                     completeSetup();
                     startRandomSession();

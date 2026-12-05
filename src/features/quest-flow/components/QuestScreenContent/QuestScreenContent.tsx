@@ -835,10 +835,14 @@ export function QuestScreenContent({
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: reduceMotion ? 0 : 0.18 }}
                   >
-                    <SolidButton type="button" size="medium" variant="highlighted" iconLeft={<ShuffleIcon />}
+                    <SolidButton
+                      type="button"
+                      size="medium"
+                      variant="shimmerBlue"
                       onClick={() => {
                         if (onRandom()) resetSelectionTransition();
-                      }}>
+                      }}
+                    >
                       {t("ui.session.random")}
                     </SolidButton>
                     <SegmentedControl

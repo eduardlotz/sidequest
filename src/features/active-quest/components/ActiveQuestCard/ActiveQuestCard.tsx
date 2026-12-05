@@ -1263,7 +1263,7 @@ export function ActiveQuestCard({
                       className={styles.saveAction}
                       variants={pausePanelItemVariants}
                     >
-                      <SolidButton size="large" type="submit" variant="primary">
+                      <SolidButton size="large" type="submit" variant="shimmer">
                         {t("ui.timer.completeQuest")}
                       </SolidButton>
                     </motion.div>

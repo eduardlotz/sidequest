@@ -83,6 +83,7 @@ export function ProfileDrawer({
           <SegmentedControl
             label={t("ui.profile.language")}
             value={language}
+            variant="primary"
             options={SUPPORTED_LANGUAGES.map((choice) => ({
               value: choice,
               label: t(choice === "en" ? "ui.nav.english" : "ui.nav.german"),
@@ -98,6 +99,7 @@ export function ProfileDrawer({
           <SegmentedControl
             label={t("ui.profile.theme")}
             value={themeChoice}
+            variant="primary"
             options={(["light", "dark", "auto"] as const).map((choice) => {
               const Icon = THEME_ICONS[choice];
               return {

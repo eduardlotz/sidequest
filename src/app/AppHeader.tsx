@@ -111,7 +111,7 @@ export function AppHeader({
               aria-label={t("ui.nav.about")}
               size="medium"
               type="button"
-              variant="secondary"
+              variant="navSoft"
               onClick={() => setInformationOpen(true)}
             >
               <span className={styles.navButtonLabel}>{t("ui.nav.about")}</span>
@@ -133,7 +133,7 @@ export function AppHeader({
               iconLeft={<BookBookmarkIcon weight="fill" />}
               aria-label={t("ui.gallery.navigation")}
               size="medium"
-              variant="secondary"
+              variant="navRaised"
               onClick={onOpenGallery}
             >
               <span className={styles.navButtonLabel}>
@@ -153,7 +153,7 @@ export function AppHeader({
                   data-sound-click-skip
                   size="medium"
                   type="button"
-                  variant="secondary"
+                  variant="navRaised"
                   aria-label={t("ui.nav.profileLabel", {
                     count: displayedCoins,
                     points: formattedPoints,

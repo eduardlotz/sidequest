@@ -70,6 +70,13 @@
   --color-danger: #ff2f36;
   --color-success: #20e865;
   --color-success-strong: #0d7430;
+  --control-primary-gradient: linear-gradient(
+    180deg,
+    #30313a 0%,
+    #20212a 48%,
+    #11121a 100%
+  );
+  --control-primary-border: #565863;
   --control-shadow:
     0 0 0 1px rgb(33 33 33 / 0.07), 0 0.5px 1px rgb(33 33 33 / 0.07),
     0 1px 4px rgb(33 33 33 / 0.07);
