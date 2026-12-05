@@ -77,13 +77,10 @@
     #11121a 100%
   );
   --control-primary-border: #565863;
-  --control-raised-gradient: linear-gradient(180deg, #fdfdff, #f0f0f5);
-  --control-raised-shadow:
+  --control-indicator-gradient: linear-gradient(180deg, #fdfdff, #f0f0f5);
+  --control-indicator-shadow:
     0 0 0 1px rgb(34 34 47 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.7),
     0 1px 2px rgb(34 34 47 / 0.045);
-  --control-segment-gradient: linear-gradient(180deg, #fff, #f7f7fb);
-  --control-switch-thumb-gradient: var(--control-raised-gradient);
-  --control-selected-shadow: var(--control-raised-shadow);
   --control-shadow:
     0 0 0 1px rgb(33 33 33 / 0.07), 0 0.5px 1px rgb(33 33 33 / 0.07),
     0 1px 4px rgb(33 33 33 / 0.07);
@@ -140,13 +137,8 @@
   --color-dot: #f2f2f7;
   --color-success: #31ff6c;
   --color-success-strong: #7dff9f;
-  --control-raised-gradient: linear-gradient(180deg, #383842, #22222b);
-  --control-raised-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.14),
-    0 2px 6px rgb(0 0 0 / 0.3);
-  --control-segment-gradient: var(--control-primary-gradient);
-  --control-switch-thumb-gradient: var(--control-primary-gradient);
-  --control-selected-shadow:
+  --control-indicator-gradient: var(--control-primary-gradient);
+  --control-indicator-shadow:
     inset 0 0 0 1px var(--control-primary-border),
     inset 0 2px 0 rgb(255 255 255 / 0.18),
     0 1px 3px rgb(var(--color-shadow-rgb) / 0.24);

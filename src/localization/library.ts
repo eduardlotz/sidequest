@@ -18,8 +18,7 @@ export const englishLibrary = {
     "Activities unlock matching quests. Some quests need several activities or a specific genre.",
   suggestedActivity: "Suggested",
   welcome: "Welcome to",
-  welcomeDescription:
-    "A little starter help for everyone with too many video games.",
+  welcomeDescription: "A companion app for people with no idea what to play.",
   moreInformation: "More information",
   changeLanguage: "Change language",
   changeTheme: "Change theme",
@@ -294,7 +293,7 @@ export const germanLibrary = {
   suggestedActivity: "Vorgeschlagen",
   welcome: "Willkommen bei",
   welcomeDescription:
-    "Eine kleine Starthilfe für alle mit zu vielen Videospielen.",
+    "Eine Companion-App für alle, die keine Ahnung haben, was sie spielen sollen.",
   moreInformation: "Mehr Informationen",
   changeLanguage: "Sprache ändern",
   changeTheme: "Theme ändern",

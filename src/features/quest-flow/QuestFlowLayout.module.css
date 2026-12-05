@@ -103,6 +103,10 @@
   margin: 0;
 }
 
+.emptyQuestFilterMessage {
+  font-weight: 700;
+}
+
 .emptyQuestIllustration {
   width: 80px;
   height: 80px;

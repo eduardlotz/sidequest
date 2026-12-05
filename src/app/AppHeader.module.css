@@ -86,6 +86,10 @@
   place-items: center;
 }
 
+.profileIcon {
+  color: var(--color-muted);
+}
+
 .profileReward {
   position: absolute;
   inset: 0;

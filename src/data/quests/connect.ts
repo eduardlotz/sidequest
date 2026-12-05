@@ -11,13 +11,13 @@ export const ConnectQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Back Together",
-        "objective": "Open **a co-op game you share with someone**. Join each other’s save and **follow what they want to play today**.",
-        "gameObjective": "With someone you share a co-op save with in **{{game}}**, join up and **follow what they want to play today**."
+        "objective": "Pick a **co-op save you share with someone** and load it together. Ask what they feel like playing and go along with their pick.",
+        "gameObjective": "Load a shared co-op save in **{{game}}** together. Ask what the other person feels like playing and go along with their pick."
       },
       "de": {
         "name": "Wieder zusammen",
-        "objective": "Starte **ein Koop-Spiel, das du früher mit jemandem zusammen gespielt hast**. Ladet euren gemeinsamen Spielstand und **spielt heute das, worauf die andere Person Lust hat**.",
-        "gameObjective": "Lad in **{{game}}** den Koop-Spielstand mit der Person, mit der du ihn teilst. **Spielt heute das, worauf die andere Person Lust hat.**"
+        "objective": "Ladet einen **Koop-Spielstand, den ihr euch teilt**. Frag die andere Person, worauf sie Lust hat, und spiel mit.",
+        "gameObjective": "Ladet zusammen euren Koop-Spielstand in **{{game}}**. Frag die andere Person, worauf sie Lust hat, und spiel mit."
       }
     },
     "experience": {
@@ -159,13 +159,13 @@ export const ConnectQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Team Signals",
-        "objective": "Start a co-op mission with pings. **Mark a route, a threat and supplies** along the way. **Stay with the team until the mission ends**. Voice chat is optional.",
-        "gameObjective": "Start a co-op mission with pings in {{game}}. **Mark a route, a threat and supplies**. **Stay with the team until the mission ends**. Voice chat is optional."
+        "objective": "Pick a **co-op game where you can ping routes, threats, and supplies**. Start a mission with another player, mark one of each as you go, and **stay together until the mission ends**. Voice chat is optional.",
+        "gameObjective": "Start a co-op mission with another player in **{{game}}**. Use pings to mark a route, a threat, and supplies as you go, and **stay together until the mission ends**. Voice chat is optional."
       },
       "de": {
         "name": "Teamsignale",
-        "objective": "Starte eine Koop-Mission mit Pings. **Markiere einen Weg, eine Gefahr und Vorräte**. **Bleib bis zum Missionsende beim Team**. Sprachchat ist freiwillig.",
-        "gameObjective": "Starte in {{game}} eine Koop-Mission mit Pings. **Markiere einen Weg, eine Gefahr und Vorräte**. **Bleib bis zum Missionsende beim Team**. Sprachchat ist freiwillig."
+        "objective": "Nimm ein **Koop-Spiel, in dem du Wege, Gefahren und Vorräte markieren kannst**. Startet gemeinsam eine Mission, markiert unterwegs einen Weg, eine Gefahr und Vorräte und **bleibt bis zum Missionsende zusammen**. Sprachchat ist freiwillig.",
+        "gameObjective": "Startet gemeinsam eine Koop-Mission in **{{game}}**. Markiert unterwegs einen Weg, eine Gefahr und Vorräte und **bleibt bis zum Missionsende zusammen**. Sprachchat ist freiwillig."
       }
     },
     "experience": {
@@ -204,13 +204,13 @@ export const ConnectQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Think Together",
-        "objective": "Open **a puzzle game with someone beside you**. Let one person control it and **take turns suggesting moves**. Talk through your ideas and use hints together.",
-        "gameObjective": "With someone beside you in **{{game}}**, let one person control the puzzle and **take turns suggesting moves**. Talk through your ideas and use hints together."
+        "objective": "Sit down together with a **puzzle game you can play on one screen**. Let one person handle the controls and take turns suggesting moves. Use hints whenever you like.",
+        "gameObjective": "Sit down together in front of **{{game}}**. Let one person handle the controls and take turns suggesting moves. Use hints whenever you like."
       },
       "de": {
         "name": "Gemeinsam knobeln",
-        "objective": "Starte **ein Rätselspiel mit jemandem neben dir**. Eine Person übernimmt die Steuerung und **ihr schlagt abwechselnd Züge vor**. Sprecht über eure Ideen und nutzt gemeinsam Hinweise.",
-        "gameObjective": "Setz dich für **{{game}}** mit jemandem zusammen. Eine Person übernimmt die Steuerung und **ihr schlagt abwechselnd Züge vor**. Sprecht über eure Ideen und nutzt gemeinsam Hinweise."
+        "objective": "Setzt euch zusammen vor ein **Rätselspiel, das ihr auf einem Bildschirm spielen könnt**. Eine Person steuert. Sagt abwechselnd, was ihr als Nächstes probieren würdet, und nutzt Hinweise, wann ihr mögt.",
+        "gameObjective": "Setzt euch zusammen vor **{{game}}**. Eine Person steuert. Sagt abwechselnd, was ihr als Nächstes probieren würdet, und nutzt Hinweise, wann ihr mögt."
       }
     },
     "experience": {
@@ -1027,13 +1027,13 @@ export const ConnectQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Show the Route",
-        "objective": "Open **a shared world with a place you know well**. Invite another player to follow, lead them along one favorite route, and **arrive together at its destination**.",
-        "gameObjective": "Open **{{game}}**. Invite another player to follow, lead them along one favorite route, and **arrive together at its destination**."
+        "objective": "Pick a **shared world with a favorite route you can take with another player**. Invite them to follow you and **reach its destination together**.",
+        "gameObjective": "Invite another player to join you for a favorite route in **{{game}}**. Lead the way and **reach its destination together**."
       },
       "de": {
         "name": "Den Weg zeigen",
-        "objective": "Starte **eine geteilte Welt mit einem Ort, den du gut kennst**. Bitte eine andere Person mitzukommen, führe sie über eine Lieblingsroute und **kommt gemeinsam am Ziel an**.",
-        "gameObjective": "Starte **{{game}}**. Bitte eine andere Person mitzukommen, führe sie über eine Lieblingsroute und **kommt gemeinsam am Ziel an**."
+        "objective": "Nimm eine **gemeinsame Spielwelt mit einem Lieblingsweg, den ihr zu zweit nehmen könnt**. Bitte die andere Person mitzukommen und **kommt gemeinsam am Ziel an**.",
+        "gameObjective": "Bitte in **{{game}}** eine andere Person, dich auf einem Lieblingsweg zu begleiten. Geh voraus und **kommt gemeinsam am Ziel an**."
       }
     },
     "customGameCompatibility": {
@@ -1400,5 +1400,154 @@ export const ConnectQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["shooter", "moba", "sports"]
+  },
+  {
+    "id": "connect-shared-save-next-checkpoint",
+    "moodIds": ["connect"],
+    "type": "objective",
+    "tags": ["co-op", "current-save"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "Our Next Checkpoint",
+        "objective": "With your original partner, load a **co-op save you left mid-level with a shared checkpoint still ahead**. **Play together until that checkpoint saves your progress.**",
+        "gameObjective": "With your original partner, load the co-op save you left mid-level in **{{game}}** with a shared checkpoint still ahead. **Play together until that checkpoint saves your progress.**"
+      },
+      "de": {
+        "name": "Unser nächster Checkpoint",
+        "objective": "Ladet einen **gemeinsamen Koop-Spielstand, in dem ihr mitten im Level aufgehört habt** und noch ein Checkpoint vor euch liegt. **Spielt zusammen bis zum nächsten Checkpoint, der euren Fortschritt speichert.**",
+        "gameObjective": "Ladet in **{{game}}** euren gemeinsamen Koop-Spielstand, in dem ihr mitten im Level aufgehört habt und ein Checkpoint vor euch liegt. **Spielt zusammen bis zum nächsten Checkpoint, der euren Fortschritt speichert.**"
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "shared-campaign-resume",
+      "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
+      "finish": "outcome",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Another human player from the same co-op save; next shared checkpoint",
+          "de": "Mitspieler aus demselben Koop-Spielstand; nächster gemeinsamer Checkpoint",
+          "chips": {"en": ["Shared checkpoint"], "de": ["Gemeinsamer Checkpoint"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "others",
+          "participation": "co-op",
+          "formation": "team"
+        },
+        {
+          "connection": "online",
+          "people": "others",
+          "participation": "co-op",
+          "formation": "team"
+        }
+      ]
+    },
+    "gameGenreIds": ["adventure", "platformer"]
+  },
+  {
+    "id": "connect-mirror-a-build",
+    "moodIds": ["connect"],
+    "type": "objective",
+    "tags": ["building", "co-op", "new-approach"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Your Side, My Side",
+        "objective": "Open a **game where you and a friend can both build in the same online world**. Pick a line between you. One player places a piece and the other mirrors it across the line. Swap roles and **make a second mirrored pair**.",
+        "gameObjective": "Pick a line where you and a friend can both build in an online world in **{{game}}**. One player places a piece and the other mirrors it across the line. Swap roles and **make a second mirrored pair**."
+      },
+      "de": {
+        "name": "Deine Seite, meine Seite",
+        "objective": "Nehmt ein **Spiel, in dem ihr zu zweit in derselben Online-Welt bauen könnt**. Legt eine Mittellinie fest. Eine Person setzt ein Teil und die andere baut es auf der Gegenseite spiegelverkehrt nach. Tauscht die Rollen und **baut ein zweites gespiegeltes Paar**.",
+        "gameObjective": "Legt in einer Online-Welt in **{{game}}** eine Mittellinie fest, an der ihr beide bauen könnt. Eine Person setzt ein Teil und die andere baut es auf der Gegenseite spiegelverkehrt nach. Tauscht die Rollen und **baut ein zweites gespiegeltes Paar**."
+      }
+    },
+    "customGameCompatibility": {
+      "capabilityIds": ["building", "online-teamplay"]
+    },
+    "experience": {
+      "family": "paired-mirror-building",
+      "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
+      "finish": "outcome",
+      "activities": ["building"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Another human player and building access for both in the same world",
+          "de": "Zweite Person und Baurechte für beide in derselben Welt",
+          "chips": {"en": ["Shared building"], "de": ["Gemeinsam bauen"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "online",
+          "people": "others",
+          "participation": "co-op",
+          "formation": "team"
+        }
+      ]
+    },
+    "gameGenreIds": ["sandbox", "survival"]
+  },
+  {
+    "id": "connect-emote-reply",
+    "moodIds": ["connect"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Emote Conversation",
+        "objective": "Meet a friend in a **shared game hub where you can both use emotes**. Start with a wave or another emote you have and see how they answer.",
+        "gameObjective": "Meet a friend in a shared hub in **{{game}}** where you can both use emotes. Start with a wave or another emote you have and see how they answer."
+      },
+      "de": {
+        "name": "Gespräch ohne Worte",
+        "objective": "Triff dich mit einer anderen Person in einem **gemeinsamen Hub, in dem ihr beide Emotes nutzen könnt**. Wink oder nimm ein anderes Emote, das du schon hast, und schau, wie sie antwortet.",
+        "gameObjective": "Triff dich in **{{game}}** mit einer anderen Person in einem gemeinsamen Hub, in dem ihr beide Emotes nutzen könnt. Wink oder nimm ein anderes Emote, das du schon hast, und schau, wie sie antwortet."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "shared-hub-emote-exchange",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "open",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Another human player; shared hub with emotes",
+          "de": "Zweite Person; gemeinsamer Hub mit Emotes",
+          "chips": {"en": ["Emotes"], "de": ["Emotes"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "online",
+          "people": "others",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "others",
+          "participation": "co-op",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": []
   }
 ]);

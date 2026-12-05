@@ -8,8 +8,9 @@ type SolidButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?:
     | "soft"
     | "secondary"
-    | "navRaised"
-    | "navSoft"
+    | "navigation"
+    | "raised"
+    | "outlined"
     | "highlighted"
     | "primary"
     | "shimmer"

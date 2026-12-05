@@ -136,7 +136,7 @@ export function LibrarySetup({
                   aria-label={t("ui.library.moreInformation")}
                   iconLeft={<InfoIcon weight="fill" />}
                   size="medium"
-                  variant="navRaised"
+                  variant="secondary"
                   onClick={() => setInformationOpen(true)}
                 >
                   <span className={styles.navLabel}>
@@ -148,7 +148,7 @@ export function LibrarySetup({
                     aria-label={t("ui.library.changeLanguage")}
                     iconLeft={<GlobeIcon weight="fill" />}
                     size="medium"
-                    variant="navRaised"
+                    variant="secondary"
                     onClick={() =>
                       void i18n.changeLanguage(language === "en" ? "de" : "en")
                     }
@@ -163,7 +163,7 @@ export function LibrarySetup({
                     })}
                     iconLeft={<CircleHalfIcon weight="fill" />}
                     size="medium"
-                    variant="navRaised"
+                    variant="secondary"
                     onClick={() => onThemeChange(nextTheme)}
                   >
                     <span className={styles.navLabel}>

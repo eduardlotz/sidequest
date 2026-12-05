@@ -111,8 +111,18 @@ function playSession(value: unknown): PlaySession | null {
     }
   }
   const questIds = (ids: unknown) => Array.isArray(ids) ? [...new Set(ids.filter(quest))] : [];
+  const gameFilter: GameSelection[] = [];
+  if (Array.isArray(value.gameFilter)) {
+    for (const entry of value.gameFilter) {
+      const selection = normalizedSelection(entry);
+      if (selection && !gameFilter.some((game) => sameGame(selection, game))) gameFilter.push(selection);
+    }
+  }
   return {
     source: value.source, game, visitedGames,
+    gameFilter: value.gameFilter === "all" ? "all" : Array.isArray(value.gameFilter) ? gameFilter : undefined,
+    originIds: Array.isArray(value.originIds)
+      ? sanitizePoolPreferences({ originIds: value.originIds }).originIds : undefined,
     moodIds: Array.isArray(value.moodIds)
       ? [...new Set(value.moodIds.filter(mood))]
       : mood(value.moodId) ? [value.moodId] : [],
@@ -258,9 +268,17 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
     offerSetsByMoodId,
     skippedOffersByMoodId,
     offerLibraryRevision: count(value.offerLibraryRevision),
-    currentSession: savedSession ? { ...savedSession,
+    currentSession: savedSession ? {
+      sessionId: savedSession.sessionId,
+      questId: savedSession.questId,
+      moodId: savedSession.moodId,
       game: savedGame,
-      nextOffer: offer(savedSession.nextOffer) ? savedSession.nextOffer : undefined,
+      sessionAlternative: savedSession.sessionAlternative === true ? true : undefined,
+      recovery: savedSession.recovery === true ? true : undefined,
+      revealedAt: savedSession.revealedAt,
+      startedAt: savedSession.startedAt,
+      pausedAt: savedSession.pausedAt,
+      pausedTotalMs: savedSession.pausedTotalMs,
       snapshot: refreshActiveQuestTiming(sanitizeSnapshot(savedSession.snapshot, savedSession.questId, savedGame)
         ?? historicalQuest(savedSession.questId, savedGame)
         ?? snapshotQuest(savedSession.questId, savedGame)),

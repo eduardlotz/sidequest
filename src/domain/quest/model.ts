@@ -49,7 +49,6 @@ export type QuestSession = {
   startedAt: number | null;
   pausedAt: number | null;
   pausedTotalMs: number;
-  nextOffer?: QuestOffer;
   sessionAlternative?: true;
 };
 
@@ -102,6 +101,9 @@ export type QuestCoinVariant = (typeof QUEST_COIN_VARIANTS)[number];
 export type PlaySession = {
   source: "game" | "mood" | "random";
   game: GameSelection | null;
+  /** Undefined uses the usual session deck. An empty selection offers game-independent quests. */
+  gameFilter?: "all" | GameSelection[];
+  originIds?: QuestPoolPreferences["originIds"];
   visitedGames: GameSelection[];
   moodIds: MoodId[];
   lastQuest: QuestOffer | null;
@@ -167,7 +169,7 @@ export type QuestActions = {
   recoverCurrentSession: () => boolean;
   savePoolPreferences: (
     preferences: QuestPoolPreferences,
-    sessionOptions?: Pick<PlaySession, "game" | "moodIds">,
+    sessionOptions?: Partial<Pick<PlaySession, "game" | "gameFilter" | "moodIds" | "originIds">>,
   ) => boolean;
   selectMood: (moodId: MoodId) => boolean;
   editMood: () => boolean;

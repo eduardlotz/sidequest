@@ -11,13 +11,13 @@ export const LowEnergyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Let the Story Run",
-        "objective": "Continue a **visual novel with auto-read**. **Let the dialogue play** and make choices as they come.",
-        "gameObjective": "Turn on auto-read in **{{game}}**, **let the dialogue play**, and make choices as they come."
+        "objective": "Load a **visual novel save with auto-read available**. Turn it on and let the dialogue carry on from where you left off. Choose when the story asks you to.",
+        "gameObjective": "Load your save in **{{game}}** and turn on auto-read. Let the dialogue carry on from where you left off and choose when the story asks you to."
       },
       "de": {
         "name": "Die Geschichte läuft",
-        "objective": "Spiel eine **Visual Novel mit Auto-Modus** weiter. **Lass die Dialoge automatisch laufen** und entscheide, wenn das Spiel dich fragt.",
-        "gameObjective": "Schalt in **{{game}}** den Auto-Modus ein. **Lass die Dialoge laufen** und entscheide, wenn das Spiel dich fragt."
+        "objective": "Lad einen **Spielstand in einer Visual Novel mit Auto-Modus**. Schalt ihn ein und lass den Dialog dort weiterlaufen, wo du aufgehört hast. Wähl selbst, wenn die Geschichte dich fragt.",
+        "gameObjective": "Lad in **{{game}}** deinen Spielstand und schalt den Auto-Modus ein. Lass den Dialog dort weiterlaufen, wo du aufgehört hast, und wähl, wenn die Geschichte dich fragt."
       }
     },
     "experience": {
@@ -418,13 +418,13 @@ export const LowEnergyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Ready to Harvest",
-        "objective": "Open **a farming game with a small plot of ripe crops**. **Harvest that plot** and leave the rest of the farm for later.",
-        "gameObjective": "In **{{game}}**, **harvest a small plot of ripe crops** and leave the rest of the farm for later."
+        "objective": "Load a **farm save with a small patch that's already ripe**. **Harvest just that patch.** The rest of the farm can wait.",
+        "gameObjective": "Find one small patch that's already ripe on your farm in **{{game}}**. **Harvest just that patch.** The rest of the farm can wait."
       },
       "de": {
         "name": "Erntebereit",
-        "objective": "Starte **ein Farmspiel mit einem kleinen Beet voller reifer Pflanzen**. **Ernte das Beet.** Lass den Rest des Hofs für später.",
-        "gameObjective": "**Ernte in {{game}} ein kleines Beet mit reifen Pflanzen.** Lass den Rest des Hofs für später."
+        "objective": "Lad einen **Spielstand mit einem kleinen Beet, in dem schon etwas reif ist**. **Ernte nur dieses eine Beet.** Der Rest des Hofs kann warten.",
+        "gameObjective": "Such auf deinem Hof in **{{game}}** ein kleines Beet, in dem schon etwas reif ist. **Ernte nur dieses eine Beet.** Der Rest kann warten."
       }
     },
     "customGameCompatibility": {
@@ -472,13 +472,13 @@ export const LowEnergyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Feed the Pen",
-        "objective": "Open a **game with animals you already keep**. **Feed the hungry animals in one enclosure**.",
-        "gameObjective": "In **{{game}}**, **feed the hungry animals in one of your enclosures**."
+        "objective": "Load a **save where you already keep animals and have feed ready**. **Feed the hungry animals in one enclosure.**",
+        "gameObjective": "Load your save in **{{game}}** and use the feed you have ready to **feed the hungry animals in one enclosure**."
       },
       "de": {
         "name": "Fütterungszeit",
-        "objective": "Starte ein **Spiel mit Tieren, die du bereits hältst**. **Füttere die hungrigen Tiere in einem Gehege**.",
-        "gameObjective": "**Füttere in {{game}} die hungrigen Tiere in einem deiner Gehege**."
+        "objective": "Lad einen **Spielstand, in dem du schon Tiere und passendes Futter hast**. **Füttere die hungrigen Tiere in einem Gehege.**",
+        "gameObjective": "Lad deinen Spielstand in **{{game}}** und **füttere die hungrigen Tiere in einem Gehege** mit dem Futter, das du schon hast."
       }
     },
     "customGameCompatibility": {
@@ -627,13 +627,13 @@ export const LowEnergyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Lore Page",
-        "objective": "Open a **game with an unlocked journal or codex**. **Read one unread entry** and follow its story.",
-        "gameObjective": "Open **{{game}}**. **Read one unread entry** and follow its story."
+        "objective": "Load a **game where your journal or codex is already unlocked**. Pick an unread entry and **read it to the end**.",
+        "gameObjective": "Open your unlocked journal or codex in **{{game}}**. Pick an unread entry and **read it to the end**."
       },
       "de": {
         "name": "Eine Lore-Seite",
-        "objective": "Such dir ein Spiel, in dem **Journal oder Kodex schon freigeschaltet sind**. Such dir **einen Eintrag aus, den du noch nicht kennst, und lies ihn ganz**.",
-        "gameObjective": "Schau in **{{game}}** ins freigeschaltete Journal oder in den Kodex und **lies einen Eintrag, den du noch nicht kennst, bis zum Ende**."
+        "objective": "Nimm ein **Spiel, in dem dein Journal oder Kodex schon freigeschaltet ist**. Such dir einen ungelesenen Eintrag aus und **lies ihn bis zum Ende**.",
+        "gameObjective": "Öffne in **{{game}}** dein freigeschaltetes Journal oder deinen Kodex. Such dir einen ungelesenen Eintrag aus und **lies ihn bis zum Ende**."
       }
     },
     "customGameCompatibility": {
@@ -819,5 +819,160 @@ export const LowEnergyQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["card", "roguelike"]
+  },
+  {
+    "id": "low-energy-pick-up-the-mail",
+    "moodIds": ["low-energy"],
+    "type": "objective",
+    "tags": ["current-save"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "You’ve Got Mail",
+        "objective": "Load a **save with an accessible mailbox and a delivery already waiting**. Open the mailbox and **collect one delivered item**.",
+        "gameObjective": "Open a mailbox in **{{game}}** that already has a delivery waiting and **collect one delivered item**."
+      },
+      "de": {
+        "name": "Du hast Post",
+        "objective": "Lad einen **Spielstand mit einem erreichbaren Briefkasten, in dem schon eine Lieferung wartet**. Öffne den Briefkasten und **hol einen gelieferten Gegenstand ab**.",
+        "gameObjective": "Öffne in **{{game}}** einen Briefkasten, in dem schon eine Lieferung wartet, und **hol einen gelieferten Gegenstand ab**."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "collect-one-delivered-mail-item",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Accessible in-game mailbox containing an unclaimed item",
+          "de": "Erreichbarer Briefkasten im Spiel mit einem Gegenstand zum Abholen",
+          "chips": {"en": ["Mail delivery"], "de": ["Postlieferung"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["cozy", "simulation"]
+  },
+  {
+    "id": "low-energy-sit-for-a-bit",
+    "moodIds": ["low-energy"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Sit for a Bit",
+        "objective": "Pick a **game with a safe nearby bench you can sit on**. Take a seat and let the sounds and movement around you set the pace.",
+        "gameObjective": "Sit on a safe nearby bench in **{{game}}** and let the sounds and movement around you set the pace."
+      },
+      "de": {
+        "name": "Kurz hinsetzen",
+        "objective": "Nimm ein **Spiel mit einer Bank an einem sicheren Ort in deiner Nähe**. Setz dich und schau einfach ein bisschen, was um dich herum passiert.",
+        "gameObjective": "Setz dich in **{{game}}** an einem sicheren Ort auf eine Bank in der Nähe. Schau einfach ein bisschen, was um dich herum passiert."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "sit-on-a-nearby-bench",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "open",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Safe accessible bench with a sit interaction",
+          "de": "Erreichbare Bank an einem sicheren Ort mit Sitzfunktion",
+          "chips": {"en": ["Sittable bench"], "de": ["Bank zum Hinsetzen"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["cozy", "simulation", "rpg"]
+  },
+  {
+    "id": "low-energy-pet-a-cat",
+    "moodIds": ["low-energy"],
+    "type": "objective",
+    "tags": ["animals"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Hello, Cat",
+        "objective": "Think of a **game where you’ve already met a nearby cat you can pet**. Go over to it and **pet it once**.",
+        "gameObjective": "Go to a nearby cat you've already met in **{{game}}** and **pet it once**.",
+        "hint": "Start at a home or hub where you've seen the cat before."
+      },
+      "de": {
+        "name": "Hallo, Katze",
+        "objective": "Denk an ein **Spiel, in dem du eine Katze in der Nähe kennst, die sich streicheln lässt**. Geh zu ihr und **streichle sie einmal**.",
+        "gameObjective": "Geh in **{{game}}** zu einer Katze in der Nähe, die du schon kennst, und **streichle sie einmal**.",
+        "hint": "Schau zuerst bei einem Zuhause oder im Hub nach, wo du die Katze schon mal gesehen hast."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "pet-a-known-cat",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["animals"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Nearby known cat with a pet interaction",
+          "de": "Bekannte Katze in der Nähe, die sich streicheln lässt",
+          "chips": {"en": ["Pettable cat"], "de": ["Katze zum Streicheln"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": []
   }
 ]);

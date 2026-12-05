@@ -150,27 +150,22 @@
   z-index: 1;
   bottom: calc(100% + 10px);
   left: 50%;
-  display: flex;
   width: max-content;
   max-width: calc(100% - 8px);
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border: 1px solid var(--color-border-strong);
+  padding: 4px 10px;
+  border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 999px;
-  background: var(--color-canvas);
-  color: var(--color-text);
+  background: #292d32;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.1),
+    0 6px 14px rgb(0 0 0 / 0.14);
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.2;
+  text-align: center;
   pointer-events: none;
   translate: -50% 0;
-}
-
-.directionLabel svg {
-  flex: none;
-  width: 1em;
-  height: 1em;
 }
 
 @media (--hover) {

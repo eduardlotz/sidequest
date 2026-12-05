@@ -52,13 +52,9 @@
   margin: 0 0 10px;
 }
 
+.aboutSteps + p,
 .aboutSection p + p {
-  margin-top: 24px;
-}
-
-.aboutSection a {
-  color: inherit;
-  text-underline-offset: 3px;
+  margin-top: 12px;
 }
 
 .aboutSteps {
@@ -93,6 +89,12 @@
   text-decoration: underline;
   text-decoration-color: var(--color-faint);
   text-underline-offset: 3px;
+}
+
+.aboutLinks {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
 }
 
 .aboutWordmarkTilt {

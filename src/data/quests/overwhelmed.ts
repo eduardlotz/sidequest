@@ -201,13 +201,13 @@ export const OverwhelmedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Ease Back In",
-        "objective": "Open **a familiar solo or bot mode**. Keep your usual setup and **get comfortable with the controls again**. No difficulty changes or required wins.",
-        "gameObjective": "In a familiar solo or bot mode in **{{game}}**, keep your usual setup and **get comfortable with the controls again**."
+        "objective": "Pick a **game with a solo or bot mode you’ve played before**. Leave your setup and difficulty as they are and let the controls come back to you as you play.",
+        "gameObjective": "Open a familiar solo or bot mode in **{{game}}**. Leave your setup and difficulty as they are and let the controls come back to you as you play."
       },
       "de": {
         "name": "Wieder reinkommen",
-        "objective": "Starte **einen vertrauten Solo- oder Bot-Modus**. Behalte dein Setup und **gewöhn dich beim Spielen wieder an die Steuerung**.",
-        "gameObjective": "Behalte in **{{game}}** in einem vertrauten Solo- oder Bot-Modus dein Setup und **gewöhn dich beim Spielen wieder an die Steuerung**."
+        "objective": "Nimm ein **Spiel mit einem vertrauten Solo- oder Bot-Modus**. Lass Setup und Schwierigkeitsgrad, wie sie sind, und gewöhn dich beim Spielen wieder an die Steuerung.",
+        "gameObjective": "Starte in **{{game}}** einen vertrauten Solo- oder Bot-Modus. Lass Setup und Schwierigkeitsgrad, wie sie sind, und gewöhn dich beim Spielen wieder an die Steuerung."
       }
     },
     "experience": {
@@ -628,13 +628,13 @@ export const OverwhelmedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Nearest Activity",
-        "objective": "Open **an open-world save with a small activity nearby**. Go to that activity and **complete it**. The other markers can wait.",
-        "gameObjective": "In **{{game}}**, choose a small activity near your current save and **complete it**. The other markers can wait."
+        "objective": "Load an **open-world save with a small activity marked nearby**. Go to the nearest marked activity and **finish just that activity**.",
+        "gameObjective": "Load an open-world save in **{{game}}** with a small activity marked nearby. Go to the nearest marked activity and **finish just that activity**."
       },
       "de": {
         "name": "Nächste Aktivität",
-        "objective": "Starte **einen Open-World-Spielstand mit einer kleinen Aktivität in der Nähe**. Geh zu dieser Aktivität und **schließe sie ab**. Die übrigen Marker können warten.",
-        "gameObjective": "Such dir in **{{game}}** eine kleine Aktivität in der Nähe deines aktuellen Spielstands aus und **schließe sie ab**. Die übrigen Marker können warten."
+        "objective": "Lad einen **Open-World-Spielstand mit einer kleinen markierten Aktivität in der Nähe**. Geh zur nächsten markierten Aktivität und **schließ nur diese Aktivität ab**.",
+        "gameObjective": "Lad in **{{game}}** einen Spielstand mit einer kleinen markierten Aktivität in der Nähe. Geh zur nächsten markierten Aktivität und **schließ nur diese Aktivität ab**."
       }
     },
     "customGameCompatibility": {
@@ -727,13 +727,13 @@ export const OverwhelmedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Recommended Loadout",
-        "objective": "Open **a game offering a recommended or default loadout**. Equip it without comparison and **finish one normal encounter or round**. Keep the suggested choices throughout.",
-        "gameObjective": "Equip the recommended or default loadout in **{{game}}** and **finish one normal encounter or standalone round**."
+        "objective": "Pick a **game that offers a recommended or default loadout**. Equip it and **finish one normal encounter or standalone round with that setup**.",
+        "gameObjective": "Equip the recommended or default loadout in **{{game}}** and **finish one normal encounter or standalone round with that setup**."
       },
       "de": {
         "name": "Empfohlene Ausrüstung",
-        "objective": "Starte **ein Spiel mit empfohlener oder Standardausrüstung**. Rüste sie ohne Vergleich aus und **spiel einen normalen Kampf oder eine Runde zu Ende**. Behalte die Vorschläge bis zum Ende.",
-        "gameObjective": "Rüste in **{{game}}** das empfohlene oder Standard-Loadout aus und **spiel einen normalen Kampf oder eine eigenständige Runde zu Ende**."
+        "objective": "Nimm ein **Spiel mit einem empfohlenen oder vorgegebenen Loadout**. Rüste es aus und **spiel damit eine normale Begegnung oder eine eigenständige Runde zu Ende**.",
+        "gameObjective": "Rüste in **{{game}}** das empfohlene oder vorgegebene Loadout aus und **spiel damit eine normale Begegnung oder eine eigenständige Runde zu Ende**."
       }
     },
     "customGameCompatibility": {
@@ -865,13 +865,13 @@ export const OverwhelmedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Easy Exit Points",
-        "objective": "Open an unfinished game with frequent checkpoints. **Continue the existing save** and let its frequent stopping points keep the session easy to leave whenever you have had enough.",
-        "gameObjective": "Open {{game}}. **Continue the existing save** and let its frequent stopping points keep the session easy to leave whenever you have had enough."
+        "objective": "Load an **unfinished save in a game with frequent checkpoints**. Play one stretch at a time and decide at each checkpoint whether you feel like going on.",
+        "gameObjective": "Load your unfinished save in **{{game}}** with frequent checkpoints. Play one stretch at a time and decide at each checkpoint whether you feel like going on."
       },
       "de": {
         "name": "Jederzeit aufhören",
-        "objective": "Öffne **ein Spiel mit häufigen Checkpoints, das du noch nicht durch hast**. Lad deinen Spielstand und **spiel in kleinen Abschnitten weiter**. An den Checkpoints kannst du jederzeit eine Pause machen.",
-        "gameObjective": "Lad in **{{game}}** deinen Spielstand, wenn du noch nicht durch bist und du oft an Checkpoints vorbeikommst. **Spiel in kleinen Abschnitten weiter.** An den Checkpoints kannst du jederzeit eine Pause machen."
+        "objective": "Lad einen **angefangenen Spielstand in einem Spiel mit häufigen Checkpoints**. Spiel in kleinen Abschnitten weiter und entscheide an den Checkpoints, ob du noch Lust auf den nächsten hast.",
+        "gameObjective": "Lad in **{{game}}** deinen angefangenen Spielstand mit häufigen Checkpoints. Spiel in kleinen Abschnitten weiter und entscheide an den Checkpoints, ob du noch Lust auf den nächsten hast."
       }
     },
     "customGameCompatibility": {
@@ -902,5 +902,158 @@ export const OverwhelmedQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "platformer", "shooter"]
+  },
+  {
+    "id": "overwhelmed-talk-to-the-marker",
+    "moodIds": ["overwhelmed"],
+    "type": "objective",
+    "tags": ["current-save", "dialogue"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Just Go Talk",
+        "objective": "Load a **save where the active marker points to someone nearby you can talk to**. Follow the marker and **finish that one conversation**.",
+        "gameObjective": "Load a save in **{{game}}** where the active marker points to someone nearby you can talk to. Follow it and **finish that one conversation**."
+      },
+      "de": {
+        "name": "Nur kurz reden",
+        "objective": "Lad einen **Spielstand, in dem dich der aktive Marker zu einer Figur in der Nähe führt, mit der du reden kannst**. Geh zur Markierung und **führ nur dieses Gespräch zu Ende**.",
+        "gameObjective": "Lad in **{{game}}** einen Spielstand, in dem der aktive Marker zu einer Figur in der Nähe führt, mit der du reden kannst. Geh zur Markierung und **führ nur dieses Gespräch zu Ende**."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "one-marked-conversation",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["dialogue"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Next active marker points to an available nearby conversation",
+          "de": "Nächster aktiver Marker zeigt auf ein verfügbares Gespräch in der Nähe",
+          "chips": {"en": ["Active marker"], "de": ["Aktiver Marker"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["rpg", "adventure", "narrative"]
+  },
+  {
+    "id": "overwhelmed-color-one-number",
+    "moodIds": ["overwhelmed"],
+    "type": "inspiration",
+    "tags": ["puzzles"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Color by Number",
+        "objective": "Pick a **game with a small color-by-number picture and a preset palette**. Start with the first number and fill in areas at whatever pace feels good.",
+        "gameObjective": "Open a small color-by-number picture in **{{game}}** with its preset palette. Start with the first number and fill in areas at whatever pace feels good."
+      },
+      "de": {
+        "name": "Malen nach Zahlen",
+        "objective": "Nimm ein **Spiel mit einem kleinen Malen-nach-Zahlen-Bild und festen Farben**. Fang bei der ersten Zahl an und füll die Flächen in deinem Tempo aus.",
+        "gameObjective": "Öffne in **{{game}}** ein kleines Malen-nach-Zahlen-Bild mit festen Farben. Fang bei der ersten Zahl an und füll die Flächen in deinem Tempo aus."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "numbered-coloring-picture",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "open",
+      "activities": ["puzzles"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Available small color-by-number picture with assigned colors",
+          "de": "Verfügbares kleines Malen-nach-Zahlen-Bild mit vorgegebenen Farben",
+          "chips": {"en": ["Numbered colors"], "de": ["Feste Farben"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["puzzle"]
+  },
+  {
+    "id": "overwhelmed-auto-route",
+    "moodIds": ["overwhelmed"],
+    "type": "objective",
+    "tags": ["current-save", "new-approach"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Let It Lead",
+        "objective": "Load a **save with a safe nearby marker and a mode that moves you along its route automatically**. Turn that mode on and **let it take you to the current marker**.",
+        "gameObjective": "Use a safe nearby marker in **{{game}}** and turn on the mode that moves you along its route automatically. **Let it take you to that marker.**"
+      },
+      "de": {
+        "name": "Einfach führen lassen",
+        "objective": "Lad einen **Spielstand mit einem sicheren Ziel in der Nähe, zu dem sich deine Figur automatisch bewegen kann**. Schalt die Funktion für das markierte Ziel ein und **lass dich bis dorthin bringen**.",
+        "gameObjective": "Nimm in **{{game}}** ein sicheres markiertes Ziel in der Nähe und schalt die Funktion ein, mit der deine Figur dem Weg automatisch folgt. **Lass dich bis zur Markierung bringen.**"
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "automatic-route-to-one-marker",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Automatic movement to a marker; safe nearby destination already marked",
+          "de": "Automatische Bewegung zur Markierung; sicheres Ziel in der Nähe bereits markiert",
+          "chips": {"en": ["Auto-route"], "de": ["Automatische Route"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["rpg", "adventure", "simulation"]
   }
 ]);

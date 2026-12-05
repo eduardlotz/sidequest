@@ -1,6 +1,7 @@
 import { QUEST_CORES_BY_ID } from "../../data/quests";
 import { flexibleGameContexts } from "../../data/games/questCompatibility";
 import type { GameReference } from "../../data/gameTypes";
+import type { QuestTagId } from "../../data/questTraits";
 import type { LibraryGame } from "../library/model";
 import type {
   GameSelection, PlaySession, QuestOffer, QuestPoolPreferences, QuestSkipPreference, QuestState,
@@ -9,7 +10,7 @@ import { QUEST_OFFER_COUNT } from "./model";
 import { matchesPoolContext } from "./pool";
 import { questExclusions } from "./progress";
 import {
-  createQuestOffer, questGamesForSelection, questOfferPools,
+  createQuestOffer, exactLibraryGames, questGamesForSelection, questOfferPools,
 } from "./rules";
 
 export const SESSION_GAME_LIMIT = 3;
@@ -24,6 +25,28 @@ export function sameGame(a: GameSelection | null, b: GameSelection | null) {
 
 export function sameSessionOffer(a: QuestOffer, b: QuestOffer) {
   return a.id === b.id && sameGame(gameSelectionFor(a.game), gameSelectionFor(b.game));
+}
+
+export function gamesMatchingSessionFilter(filter: PlaySession["gameFilter"], games: readonly LibraryGame[]) {
+  const choices = exactLibraryGames(games);
+  return Array.isArray(filter)
+    ? choices.filter((game) => filter.some((selection) => sameGame(selection, gameSelectionFor(game))))
+    : choices;
+}
+
+export function sessionPoolPreferences(preferences: QuestPoolPreferences, session: PlaySession | null) {
+  return session?.originIds === undefined ? preferences : { ...preferences, originIds: session.originIds };
+}
+
+export function sessionOfferPools(
+  session: PlaySession, games: readonly LibraryGame[], preferences: QuestPoolPreferences, useLibrary = false,
+) {
+  const { gameFilter } = session;
+  const available = gameFilter !== undefined ? gamesMatchingSessionFilter(gameFilter, games)
+    : useLibrary ? games : questGamesForSelection(session.game, games);
+  const pools = questOfferPools(session.moodIds, available, sessionPoolPreferences(preferences, session));
+  return gameFilter === undefined || (Array.isArray(gameFilter) && gameFilter.length === 0)
+    ? pools : { ...pools, inspiration: [], directed: [] };
 }
 
 export function createPlaySession(
@@ -44,14 +67,14 @@ export function createPlaySession(
 }
 
 export function playSessionForOffer(state: QuestState, offer: QuestOffer) {
-  if (offer.sessionAlternative) {
-    return createPlaySession("random", gameSelectionFor(offer.game), state.playSession?.moodIds);
-  }
-  const game = gameSelectionFor(offer.game) ?? state.gameSelection;
-  if (state.playSession) {
-    return !state.playSession.game && game
-      ? updateSessionGame(state.playSession, game) ?? state.playSession
-      : state.playSession;
+  const game = gameSelectionFor(offer.game);
+  const previous = state.playSession;
+  if (previous) {
+    if (sameGame(previous.game, game)) return previous;
+    const visitedGames = game
+      ? [game, ...previous.visitedGames.filter((entry) => !sameGame(entry, game))].slice(0, SESSION_GAME_LIMIT)
+      : previous.visitedGames;
+    return { ...previous, game, visitedGames, lastQuest: null, consecutiveSkips: 0 };
   }
   const session = createPlaySession(
     state.gameSelection ? "game" : "mood",
@@ -100,20 +123,27 @@ function playCandidates(
   games: readonly LibraryGame[],
   keep: readonly QuestOffer[],
 ) {
-  const pools = questOfferPools(session.moodIds, questGamesForSelection(session.game, games), state.poolPreferences);
+  const scoped = session.gameFilter !== undefined;
+  const pools = sessionOfferPools(session, games, state.poolPreferences);
   const excluded = questExclusions(state);
   for (const id of [...session.completedQuestIds, ...session.skippedQuestIds]) excluded.add(id);
-  const candidates = session.game ? pools.bound : [...pools.inspiration, ...pools.directed];
-  const keptByQuest = new Map(keep.filter((offer) => !offer.sessionAlternative)
-    .map((offer) => [offer.questId, offer]));
-  const byQuest = new Map<string, QuestOffer>();
+  const open = [...pools.inspiration, ...pools.directed];
+  const candidates = scoped ? [...pools.bound, ...open] : session.game ? pools.bound : open;
+  const keptOffers = new Map(keep.map((offer) => [offer.questId, offer]));
+  const distinctOffers = new Map<string, QuestOffer>();
   for (const candidate of candidates) {
     if (excluded.has(candidate.questId)) continue;
-    if (!byQuest.has(candidate.questId) || keptByQuest.get(candidate.questId)?.moodId === candidate.moodId) {
-      byQuest.set(candidate.questId, candidate);
+    const game = gameSelectionFor(candidate.game);
+    const key = scoped ? JSON.stringify([candidate.questId, game]) : candidate.questId;
+    const kept = keptOffers.get(candidate.questId);
+    const savedMood = kept && sameGame(gameSelectionFor(kept.game), game) ? kept.moodId : undefined;
+    const preferredMood = savedMood ?? session.lastQuest?.moodId;
+    const changesGame = Boolean(session.game || session.lastQuest) && !sameGame(game, session.game);
+    if (!distinctOffers.has(key) || preferredMood === candidate.moodId) {
+      distinctOffers.set(key, changesGame ? { ...candidate, sessionAlternative: true } : candidate);
     }
   }
-  return [...byQuest.values()];
+  return [...distinctOffers.values()];
 }
 
 const isTimed = (offer: QuestOffer) =>
@@ -123,7 +153,7 @@ function offerContexts(offer: QuestOffer) {
   const definition = QUEST_CORES_BY_ID[offer.questId];
   const game = offer.game;
   return game?.source === "curated" && !definition.curated
-    ? flexibleGameContexts(game.id, offer.questId, game.installmentIds ?? [])
+    ? flexibleGameContexts(game.id, offer.questId, game.installmentId ? [game.installmentId] : game.installmentIds ?? [])
     : definition.experience.contexts;
 }
 
@@ -133,82 +163,127 @@ function fitModes(previous: QuestOffer, option: QuestOffer, preferences: QuestPo
     matchesPoolContext(context, preferences)
     && previousContexts.some((previousContext) => context.people === previousContext.people
       && context.connection === previousContext.connection
+      && context.participation === previousContext.participation
+      && context.formation === previousContext.formation
       && (!context.mode || !previousContext.mode || context.mode === previousContext.mode)));
 }
 
-export function playOffers(
+// Some older records put setup and rules in activities. They do not connect quests.
+const nonActivityTags = new Set<QuestTagId>([
+  "current-save", "first-play", "new-approach", "replay", "free-roam", "on-foot",
+  "no-fast-travel", "no-timer", "full-match", "one-round", "two-rounds", "three-attempts", "one-life",
+  "no-hints", "no-detection", "no-kills", "one-weapon", "no-healing", "time-trial",
+  "co-op", "local-play", "vs-bots",
+]);
+
+const FIT = {
+  none: 0,
+  mood: 1,
+  activity: 2,
+  area: 3,
+  followUp: 4,
+} as const;
+
+function sessionFit(anchor: QuestOffer | null, offer: QuestOffer, preferences: QuestPoolPreferences) {
+  if (!anchor || !sameGame(gameSelectionFor(anchor.game), gameSelectionFor(offer.game))
+    || !fitModes(anchor, offer, preferences)) return FIT.none;
+  const before = QUEST_CORES_BY_ID[anchor.questId].experience;
+  const after = QUEST_CORES_BY_ID[offer.questId].experience;
+  if (before.followUpQuestIds?.includes(offer.questId)) return FIT.followUp;
+  if (isTimed(anchor) !== isTimed(offer)) return FIT.none;
+  if (before.sessionArea && after.sessionArea) return before.sessionArea === after.sessionArea ? FIT.area : FIT.none;
+  if (after.activities.some((activity) => !nonActivityTags.has(activity) && before.activities.includes(activity))) return FIT.activity;
+  return anchor.moodId === offer.moodId ? FIT.mood : FIT.none;
+}
+
+export function isSessionChangeOfPace(offer: QuestOffer, session: PlaySession | null, preferences: QuestPoolPreferences) {
+  return offer.sessionAlternative === true || Boolean(session?.lastQuest
+    && sessionFit(session.lastQuest, offer, preferences) === FIT.none);
+}
+
+type DeckOptions = {
+  keep?: readonly QuestOffer[];
+  avoid?: ReadonlySet<string>;
+  shuffle?: boolean;
+  skipPreference?: QuestSkipPreference;
+  previousOffer?: QuestOffer;
+};
+
+function playOffers(
   state: QuestState,
   session: PlaySession,
   games: readonly LibraryGame[],
   random: () => number,
-  options: {
-    keep?: readonly QuestOffer[];
-    avoid?: ReadonlySet<string>;
-    skipPreference?: QuestSkipPreference;
-    previousOffer?: QuestOffer;
-    limit?: number;
-  } = {},
+  options: DeckOptions = {},
 ): QuestOffer[] {
-  const { keep = [], avoid, skipPreference, previousOffer, limit = QUEST_OFFER_COUNT } = options;
-  const anchor = previousOffer ?? session.lastQuest;
-  const previous = anchor ? QUEST_CORES_BY_ID[anchor.questId] : undefined;
+  const { keep = [], avoid, shuffle, skipPreference, previousOffer } = options;
+  const anchor = session.lastQuest;
   const candidates = playCandidates(state, session, games, keep);
-  const sameGameAnchor = anchor && sameGame(gameSelectionFor(anchor.game), session.game)
-    ? anchor : undefined;
   const result: QuestOffer[] = [];
   const families = new Set<string>();
+  const used = new Set<string>();
 
   function add(candidate: QuestOffer) {
     result.push(candidate);
+    used.add(candidate.questId);
     families.add(QUEST_CORES_BY_ID[candidate.questId].experience.family);
   }
 
   for (const offer of keep) {
-    if (offer.sessionAlternative) continue;
+    if (offer.sessionAlternative && session.gameFilter === undefined) continue;
     const candidate = candidates.find((candidate) => candidate.questId === offer.questId
       && sameGame(gameSelectionFor(candidate.game), gameSelectionFor(offer.game)));
-    if (candidate && result.length < limit && !result.some((item) => item.questId === candidate.questId)) {
+    if (candidate && !used.has(candidate.questId)) {
       add(candidate);
+      if (result.length === QUEST_OFFER_COUNT) return result;
     }
   }
 
-  if (result.length >= limit) return result;
-
-  const ranked = candidates.filter((candidate) => !result.some((item) => item.questId === candidate.questId))
+  const ranked = candidates.filter((candidate) => !used.has(candidate.questId))
     .map((offer) => {
       const quest = QUEST_CORES_BY_ID[offer.questId];
-      const { sessionArea, activities } = quest.experience;
-      const sharedActivity = activities.some((activity) => previous?.experience.activities.includes(activity));
-      const sameArea = Boolean(sessionArea && sessionArea === previous?.experience.sessionArea);
+      const fit = sessionFit(anchor, offer, state.poolPreferences);
+      const similarToSkip = skipPreference === "different" && previousOffer
+        && sessionFit(previousOffer, offer, state.poolPreferences) >= FIT.activity;
       const short = quest.suggestedDurationMinutes <= 5 && !isTimed(offer);
       const setup = quest.experience.prerequisites.filter((condition) => condition.critical).length;
-      const opening = !previous;
-      const sameMode = !sameGameAnchor || fitModes(sameGameAnchor, offer, state.poolPreferences);
-      let score = 0;
-      if (previous?.experience.followUpQuestIds?.includes(offer.questId)) score += 24;
-      if (sameArea) score += 12;
-      if (sharedActivity) score += 8;
-      if (quest.curated) score += 1;
-      if (opening) {
-        const gentle = quest.moodIds.some((mood) => ["low-energy", "overwhelmed", "relax"].includes(mood));
+      let score = quest.curated ? 1 : 0;
+      if (!anchor) {
+        const gentle = ["low-energy", "overwhelmed", "relax"].includes(offer.moodId);
         score += (short ? 12 : 0) + (gentle ? 6 : 0) - setup * 2 - (isTimed(offer) ? 10 : 0);
       }
       if (skipPreference === "easier") {
         score += (short ? 28 : 0) - setup * 6 - quest.suggestedDurationMinutes * 2;
       }
-      if (skipPreference === "different" && !sharedActivity) score += sameArea ? 48 : 55;
-      return { offer, sameMode, score, tie: random() };
-    })
-    .sort((a, b) => Number(b.sameMode) - Number(a.sameMode) || b.score - a.score || a.tie - b.tie);
+      return {
+        offer, fit, score, tie: random(),
+        gameSwitch: Boolean(anchor && offer.sessionAlternative),
+        similarToSkip: Boolean(similarToSkip),
+        inPreviousHand: Boolean(avoid?.has(offer.questId)),
+        family: quest.experience.family,
+        game: gameSelectionFor(offer.game),
+      };
+    });
 
-  while (result.length < limit && ranked.length) {
-    const differentFamily = ({ offer }: (typeof ranked)[number]) =>
-      !families.has(QUEST_CORES_BY_ID[offer.questId].experience.family);
-    const fresh = avoid ? ranked.findIndex((entry) => !avoid.has(entry.offer.questId) && differentFamily(entry)) : -1;
-    const fallbackFresh = avoid && fresh < 0 ? ranked.findIndex(({ offer }) => !avoid.has(offer.questId)) : -1;
-    const distinct = ranked.findIndex(differentFamily);
-    const index = [fresh, fallbackFresh, distinct, 0].find((candidate) => candidate >= 0)!;
-    const [{ offer }] = ranked.splice(index, 1);
+  const preferDistinctGames = !anchor && session.gameFilter !== undefined;
+  while (result.length < QUEST_OFFER_COUNT) {
+    // Keep a continuation available even when shuffling a narrow pool.
+    const refreshFirst = shuffle && (result.length > 0 || !ranked.some(({ fit }) => fit > FIT.none));
+    const repeatsGame = (selection: GameSelection | null) => result.some(({ game }) =>
+      sameGame(selection, gameSelectionFor(game)));
+    const [best] = ranked.filter(({ offer }) => !used.has(offer.questId)).sort((a, b) =>
+      (refreshFirst ? Number(a.inPreviousHand) - Number(b.inPreviousHand) : 0)
+      || Number(a.gameSwitch) - Number(b.gameSwitch)
+      || Number(a.similarToSkip) - Number(b.similarToSkip)
+      || Number(b.fit > FIT.none) - Number(a.fit > FIT.none)
+      || Number(a.inPreviousHand) - Number(b.inPreviousHand)
+      || (skipPreference ? 0 : Number(b.fit === FIT.followUp) - Number(a.fit === FIT.followUp))
+      || Number(families.has(a.family)) - Number(families.has(b.family))
+      || (preferDistinctGames ? Number(repeatsGame(a.game)) - Number(repeatsGame(b.game)) : 0)
+      || (skipPreference === "easier" ? 0 : b.fit - a.fit)
+      || b.score - a.score || a.tie - b.tie);
+    if (!best) break;
+    const { offer } = best;
     add(offer);
   }
   return result;
@@ -232,8 +307,8 @@ function drawQuest(offers: readonly QuestOffer[], random: () => number) {
   return quest ? pick(quest) : undefined;
 }
 
-function randomCandidates(state: QuestState, games: readonly LibraryGame[], moodIds: PlaySession["moodIds"] = []) {
-  const pools = questOfferPools(moodIds, games, state.poolPreferences);
+function randomCandidates(state: QuestState, games: readonly LibraryGame[], session: PlaySession) {
+  const pools = sessionOfferPools(session, games, state.poolPreferences, true);
   const excluded = questExclusions(state);
   return {
     named: pools.bound.filter((offer) => !excluded.has(offer.questId)),
@@ -245,17 +320,15 @@ export function isSurpriseHand(session: PlaySession | null) {
   return session?.source === "random" && !session.game && !session.lastQuest;
 }
 
-type DeckOptions = Parameters<typeof playOffers>[4];
-
 function dealSurpriseHand(
   state: QuestState, session: PlaySession, games: readonly LibraryGame[],
   random: () => number, options?: DeckOptions,
 ): QuestOffer[] {
-  const pools = randomCandidates(state, games, session.moodIds);
+  const pools = randomCandidates(state, games, session);
   const history = new Set([...session.completedQuestIds, ...session.skippedQuestIds]);
   const used = new Set<string>();
   const candidates = [...pools.named, ...pools.open];
-  const limit = options?.limit ?? QUEST_OFFER_COUNT;
+  const limit = QUEST_OFFER_COUNT;
   const hand: QuestOffer[] = [];
   const families = new Set<string>();
   const moods = new Set<QuestOffer["moodId"]>();
@@ -298,10 +371,15 @@ function dealSurpriseHand(
     const fresh = eligible.filter(({ offer }) => !options?.avoid?.has(offer.questId)
       && options?.previousOffer?.questId !== offer.questId);
     const pool = fresh.length ? fresh : eligible;
+    const otherGames = session.gameFilter !== undefined && hand.length
+      ? pool.filter(({ offer }) => hand.every((previous) =>
+        !sameGame(gameSelectionFor(offer.game), gameSelectionFor(previous.game))))
+      : [];
     const kept = !unseen.length && pool.find(({ offer }) =>
       options?.keep?.some((saved) => sameSessionOffer(saved, offer)));
     const slot = hand.length;
-    const best = kept || pool.reduce((a, b) => score(b.offer, slot) + b.tie * 8 > score(a.offer, slot) + a.tie * 8 ? b : a);
+    const best = kept || (otherGames.length ? otherGames : pool)
+      .reduce((a, b) => score(b.offer, slot) + b.tie * 8 > score(a.offer, slot) + a.tie * 8 ? b : a);
     add(best.offer);
   }
   return hand;
@@ -312,16 +390,16 @@ export function sessionDeck(
   random: () => number, options?: DeckOptions,
 ): QuestOffer[] {
   if (isSurpriseHand(session)) return dealSurpriseHand(state, session, games, random, options);
-  const limit = options?.limit ?? QUEST_OFFER_COUNT;
+  const limit = QUEST_OFFER_COUNT;
   const hand = playOffers(state, session, games, random, options);
   if (hand.length >= limit) return hand;
 
   const history = new Set([...session.skippedQuestIds, ...session.completedQuestIds]);
   const used = new Set(hand.map((offer) => offer.questId));
-  const candidates = randomCandidates(state, games, session.moodIds);
-  const alternatives = [...candidates.named, ...candidates.open]
+  const candidates = session.gameFilter === undefined ? randomCandidates(state, games, session) : null;
+  const alternatives = candidates ? [...candidates.named, ...candidates.open]
     .filter((offer) => !sameGame(gameSelectionFor(offer.game), session.game))
-    .map((offer) => ({ ...offer, sessionAlternative: true as const }));
+    .map((offer) => ({ ...offer, sessionAlternative: true as const })) : [];
 
   function fill(pool: readonly QuestOffer[], avoid?: ReadonlySet<string>) {
     while (hand.length < limit) {
@@ -332,8 +410,10 @@ export function sessionDeck(
       const saved = options?.keep?.find((offer) => eligible.some((candidate) => sameSessionOffer(candidate, offer)));
       const kept = saved && eligible.find((candidate) => sameSessionOffer(candidate, saved));
       const inCurrentGame = eligible.filter((offer) => !offer.sessionAlternative);
+      const continuations = inCurrentGame.filter((offer) => sessionFit(session.lastQuest, offer, state.poolPreferences) > FIT.none);
       const named = eligible.filter((offer) => offer.game);
-      const offer = kept ?? drawQuest(inCurrentGame.length ? inCurrentGame : named.length ? named : eligible, random);
+      const preferred = [continuations, inCurrentGame, named].find((choices) => choices.length) ?? eligible;
+      const offer = kept ?? drawQuest(preferred, random);
       if (!offer) break;
       hand.push(offer);
       used.add(offer.questId);

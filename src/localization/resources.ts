@@ -29,25 +29,22 @@ export const englishUi = {
   },
   about: {
     title: "Welcome to sidesidequest.",
-    description: "A small starting point for people with too many video games.",
+    description: englishLibrary.welcomeDescription,
     stepsHeading: "How it works",
-    step1: "Pick a mood, choose a game, or ask for a surprise.",
-    step2: "Pick a quest, pull the timer to start, and play it in the game.",
-    step3: "Pause and complete the quest when you return. Sidequest has more ideas for the same game.",
+    step1: "Pick a mood or game.",
+    step2: "Pick a quest and think of a game you’d like to complete it in.",
+    step3: "Start the timer and complete the quest in-game.",
     mismatchHeading: "Want something different?",
-    mismatchBody: "Skip the current suggestion for free. You can try another activity, switch games, or end the session whenever you're ready.",
-    difficultyBody:
-      "Read the full objective before you start. Some quests require a mode, item, mechanic, or a save with enough progress.",
-    libraryHeading: "Quests for your library",
-    libraryBody:
-      "Choose curated games or add your own. Curated games have dedicated quests as well as flexible quests that match what you can do in the game.",
-    libraryChoice:
-      "For a series, select the entries you actually play so installment-specific quests stay accurate. You can edit the library later from your profile. Cards without a named game still work with any library.",
-    coinsHeading: "Collect quest coins",
-    coinEarning: "You earn one coin per quest on your first completion. You’ll find it on the quest’s card in the gallery. Replays go into your quest history without awarding another coin. One-time discoveries and timed quests have their own coin designs.",
-    feedbackBody:
-      "Got feedback or an idea for a new quest? You're welcome to share it on",
-    feedbackLink: "GitHub",
+    mismatchBody:
+      "If you want to drop a quest, cut the timer’s rope to return to the selection and pick another. You can also ban a quest to keep it out of suggestions in future sessions.",
+    sessionBody:
+      "Each session suggests follow-up quests and the occasional random pick. To stick to one game, select only that game under Filters → Games.",
+    questSourcesBody:
+      "Sidequest has {{questCount, number}} quests, including curated quests built around the mechanics of {{curatedGameCount, number}} specific games. Flexible quests give you a goal or a constraint to guide your search through your own library, and you decide which game fits.",
+    collectionHeading: "Gallery and coins",
+    collectionBody:
+      "You earn a coin the first time you complete each quest. In the gallery, you can browse the collection, discover Special quests, and revisit repeatable quests even after you’ve collected their coins.",
+    feedbackLink: "Feedback on GitHub",
     madeBy: "Made by",
   },
   library: englishLibrary,
@@ -240,26 +237,22 @@ export const germanUi = {
   },
   about: {
     title: "Willkommen bei sidesidequest.",
-    description:
-      "Eine kleine Starthilfe für Menschen mit zu vielen Videospielen.",
-    stepsHeading: "Wie es funktioniert",
-    step1: "Wähle eine Stimmung, such dir ein Spiel aus oder lass dich überraschen.",
-    step2: "Such dir eine Quest aus, zieh den Timer zum Starten und spiel die Quest im Spiel.",
-    step3: "Pausiere und schließ die Quest danach ab. Sidequest hat weitere Ideen für dasselbe Spiel.",
+    description: germanLibrary.welcomeDescription,
+    stepsHeading: "So funktioniert’s",
+    step1: "Wähle eine Stimmung oder ein Spiel.",
+    step2: "Wähle eine Quest und überleg dir, in welchem Spiel du sie erledigen willst.",
+    step3: "Starte den Timer und schließ die Quest im Spiel ab.",
     mismatchHeading: "Lust auf etwas anderes?",
-    mismatchBody: "Überspring den Vorschlag kostenlos. Probier eine andere Aktivität, wechsel das Spiel oder beende die Session, wenn du genug hast.",
-    difficultyBody:
-      "Lies die ganze Aufgabe vor dem Start. Manche Quests brauchen einen Modus, Gegenstand, eine Mechanik oder einen ausreichend fortgeschrittenen Spielstand.",
-    libraryHeading: "Quests für deine Bibliothek",
-    libraryBody:
-      "Wähle kuratierte Spiele aus oder füge eigene hinzu. Kuratierte Spiele haben eigene Quests und passende flexible Quests.",
-    libraryChoice:
-      "Wähle bei einer Reihe die Teile aus, die du spielst, damit du passende Quests bekommst. Deine Bibliothek kannst du direkt im Profil bearbeiten.",
-    coinsHeading: "Sammle Quest-Münzen",
-    coinEarning: "Für jede Quest bekommst du beim ersten Abschluss eine Münze. Du findest sie auf der Quest-Karte in der Galerie. Weitere Abschlüsse erscheinen im Quest-Verlauf, bringen aber keine weitere Münze. Einmalige Entdeckungen und Zeitquests haben eigene Münzdesigns.",
-    feedbackBody:
-      "Feedback oder eine Idee für eine neue Quest? Teile sie gern auf",
-    feedbackLink: "GitHub",
+    mismatchBody:
+      "Wenn du eine Quest abbrechen möchtest, schneidest du das Seil am Timer durch und kehrst zur Auswahl zurück. Du kannst eine Quest auch verbannen, damit sie dir in späteren Sessions nicht mehr vorgeschlagen wird.",
+    sessionBody:
+      "In deiner Session bekommst du passende Folgequests und ab und zu eine zufällige Quest. Unter „Filter → Spiele“ kannst du die Auswahl auf ein Spiel begrenzen.",
+    questSourcesBody:
+      "Sidequest bietet {{questCount, number}} Quests. Für {{curatedGameCount, number}} Spiele gibt es kuratierte Quests, die deren Spielmechaniken aufgreifen. Flexible Quests geben dir eine Aufgabe oder eine Regel, an der du dich beim Durchstöbern deiner eigenen Spielesammlung orientieren kannst. Welches Spiel dazu passt, entscheidest du.",
+    collectionHeading: "Galerie und Münzen",
+    collectionBody:
+      "Beim ersten Abschluss jeder Quest bekommst du eine Münze. In der Galerie kannst du die Sammlung durchstöbern, besondere Quests entdecken und wiederholbare Aufgaben erneut spielen, auch wenn du die Münze dafür schon gesammelt hast.",
+    feedbackLink: "Feedback auf GitHub",
     madeBy: "Von",
   },
   library: germanLibrary,

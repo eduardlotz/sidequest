@@ -404,12 +404,12 @@ export const RelaxQuests = defineQuests([
     "translations": {
       "en": {
         "name": "From the Pantry",
-        "objective": "Open a **game with cooking**. Use ingredients you already have and **cook one portion of a known recipe**.",
-        "gameObjective": "Open **{{game}}**. Use ingredients you already have and **cook one portion of a known recipe**."
+        "objective": "Load a **save where you can cook and already have ingredients for a recipe you know**. **Cook one portion of that recipe.**",
+        "gameObjective": "In **{{game}}**, pick a recipe you know and have ingredients for, then **cook one portion**."
       },
       "de": {
         "name": "Aus der Vorratskammer",
-        "objective": "Such dir ein **Spiel, in dem du kochen kannst**. Nimm ein Rezept, das du schon kennst, und **koch eine Portion mit Zutaten, die du schon hast**.",
+        "objective": "Lad einen **Spielstand, in dem du kochen kannst und die Zutaten für ein bekanntes Rezept hast**. **Koch davon eine Portion.**",
         "gameObjective": "Nimm in **{{game}}** ein Rezept, das du schon kennst, und **koch eine Portion mit Zutaten, die du schon hast**."
       }
     },
@@ -457,13 +457,13 @@ export const RelaxQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Patch",
-        "objective": "Pick a **farming game** where you have a patch with ripe crops and seeds to replant it. **Harvest the ripe crops in that patch and replant the empty spots.** Leave the rest of the farm for later.",
-        "gameObjective": "Pick one patch in **{{game}}** where crops are ripe and you have seeds to replant. **Harvest the ripe crops and replant the empty spots.** Leave the rest of the farm for later."
+        "objective": "Load a **farm save with a small patch of ripe crops and seeds to replant it**. **Harvest what's ripe in that patch and replant the empty spots.** The rest of the farm can wait.",
+        "gameObjective": "Load your farm in **{{game}}** and choose a small patch with ripe crops and enough seeds to replant it. **Harvest what's ripe there and replant the empty spots.** The rest of the farm can wait."
       },
       "de": {
         "name": "Ein Beet",
-        "objective": "Such dir ein **Spiel mit Ackerbau** und nimm ein Beet, in dem schon etwas reif ist. **Ernte dort alles Reife und sä die freien Stellen mit deinem Saatgut neu ein.** Den Rest des Hofs kannst du später machen.",
-        "gameObjective": "Nimm in **{{game}}** ein Beet, in dem schon etwas reif ist. **Ernte dort alles Reife und sä die freien Stellen mit deinem Saatgut neu ein.** Den Rest des Hofs kannst du später machen."
+        "objective": "Lad einen **Spielstand mit einem kleinen Beet, in dem schon etwas reif ist und für das du Saatgut hast**. **Ernte dort alles Reife und sä die freien Stellen neu ein.** Der Rest des Hofs kann warten.",
+        "gameObjective": "Lad deinen Hof in **{{game}}** und nimm ein kleines Beet, in dem schon etwas reif ist und für das du Saatgut hast. **Ernte dort alles Reife und sä die freien Stellen neu ein.** Der Rest des Hofs kann warten."
       }
     },
     "customGameCompatibility": {
@@ -563,13 +563,13 @@ export const RelaxQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Along the Water",
-        "objective": "Pick a **game where you can roam on foot** and head to a river or shore nearby. **Walk along the water** and take the bends and little paths as they come.",
-        "gameObjective": "Head to a river or shore nearby in **{{game}}**. **Walk along the water** and take the bends and little paths as they come."
+        "objective": "Pick a **game with a nearby shore or riverbank you can walk along**. Head to the water and follow whatever bends or little paths catch your eye.",
+        "gameObjective": "Head to a nearby shore or riverbank you can walk along in **{{game}}**. Follow whatever bends or little paths catch your eye."
       },
       "de": {
         "name": "Am Wasser entlang",
-        "objective": "Such dir ein **Spiel mit einem Ufer, an dem du entlanglaufen kannst**. Geh zu einem Fluss oder einem anderen Ufer in der Nähe. **Lauf am Wasser entlang und schau, wohin die kleinen Wege führen.**",
-        "gameObjective": "Geh in **{{game}}** zu einem Fluss oder einem anderen Ufer in der Nähe. **Lauf am Wasser entlang und schau, wohin die kleinen Wege führen.**"
+        "objective": "Such dir ein **Spiel mit einem Ufer in der Nähe, an dem du entlanglaufen kannst**. Geh ans Wasser und schau, wohin die Kurven und kleinen Wege führen.",
+        "gameObjective": "Geh in **{{game}}** zu einem Ufer in der Nähe, an dem du entlanglaufen kannst. Schau, wohin die Kurven und kleinen Wege führen."
       }
     },
     "customGameCompatibility": {
@@ -722,13 +722,13 @@ export const RelaxQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Back in the Kitchen",
-        "objective": "Pick a **game with cooking** and head back to a kitchen you know. **Make some old favorites** with ingredients you already have. Leave new recipes for another day.",
-        "gameObjective": "Head back to a kitchen you know in **{{game}}** and **make some old favorites** with ingredients you already have. Leave new recipes for another day."
+        "objective": "Return to a **save with a familiar kitchen and ingredients for an old favorite**. Cook what you're in the mood for from the recipes you know.",
+        "gameObjective": "Head back to a kitchen you know in **{{game}}** where you have ingredients for an old favorite. Cook what you're in the mood for from the recipes you know."
       },
       "de": {
         "name": "Zurück in die Küche",
-        "objective": "Such dir ein **Spiel, in dem du kochen kannst**, und geh zurück in eine vertraute Küche. **Koch ein paar alte Lieblingsgerichte** mit Zutaten, die du schon hast. Neue Rezepte können warten.",
-        "gameObjective": "Geh in **{{game}}** zurück in eine vertraute Küche und **koch ein paar alte Lieblingsgerichte** mit Zutaten, die du schon hast. Neue Rezepte können warten."
+        "objective": "Lad einen **Spielstand mit einer vertrauten Küche und Zutaten für ein Lieblingsgericht**. Koch von deinen bekannten Rezepten, worauf du gerade Lust hast.",
+        "gameObjective": "Geh in **{{game}}** zurück in eine vertraute Küche, in der du Zutaten für ein Lieblingsgericht hast. Koch von deinen bekannten Rezepten, worauf du gerade Lust hast."
       }
     },
     "customGameCompatibility": {
@@ -1063,13 +1063,13 @@ export const RelaxQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Weather Watch",
-        "objective": "Open a game world with changing weather. Stay near a safe place and **watch the light, wind, or rain change** while you wander nearby.",
-        "gameObjective": "Find a safe spot in **{{game}}** where the weather changes. Wander nearby and see what the wind, rain, or shifting light does to the place."
+        "objective": "Pick a **game with changing weather** and wander near a safe spot. See how the wind, rain, or light makes the place feel right now.",
+        "gameObjective": "Wander near a safe spot with changing weather in **{{game}}**. See how the wind, rain, or light makes the place feel right now."
       },
       "de": {
         "name": "Wetter beobachten",
-        "objective": "Such dir ein **Spiel mit wechselndem Wetter**. Geh in der Nähe eines sicheren Ortes spazieren und schau, was sich mit dem Licht, dem Wind oder dem Regen verändert.",
-        "gameObjective": "Such dir in **{{game}}** einen sicheren Ort mit wechselndem Wetter. Geh dort ein bisschen herum und schau, was sich mit dem Licht, dem Wind oder dem Regen verändert."
+        "objective": "Such dir ein **Spiel mit wechselndem Wetter** und geh in der Nähe eines sicheren Orts spazieren. Schau, wie der Ort bei dem Licht, Wind oder Regen gerade wirkt.",
+        "gameObjective": "Geh in **{{game}}** bei wechselndem Wetter in der Nähe eines sicheren Orts spazieren. Schau, wie der Ort bei dem Licht, Wind oder Regen gerade wirkt."
       }
     },
     "customGameCompatibility": {
@@ -1278,12 +1278,12 @@ export const RelaxQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Quiet Orbit",
-        "objective": "Open a space game with free flight. Leave combat and missions aside. **Fly around one planet, moon, or station** and take in the scale.",
-        "gameObjective": "In {{game}}, **fly freely around a planet, moon or station** and take in the surroundings. Leave combat and missions for later."
+        "objective": "Pick a **space game with free flight** and drift around a planet, moon, or station to take in the view. Leave combat and missions for later.",
+        "gameObjective": "Drift freely around a planet, moon, or station in **{{game}}** to take in the view. Leave combat and missions for later."
       },
       "de": {
         "name": "Ruhige Umlaufbahn",
-        "objective": "Such dir ein **Weltraumspiel, in dem du frei fliegen kannst**. Dreh eine Runde um einen Planeten, einen Mond oder eine Station und genieß den Ausblick. Kämpfe und Missionen können warten.",
+        "objective": "Such dir ein **Weltraumspiel, in dem du frei fliegen kannst**. Flieg um einen Planeten, einen Mond oder eine Station und genieß den Ausblick. Kämpfe und Missionen können warten.",
         "gameObjective": "Flieg in **{{game}}** frei um einen Planeten, einen Mond oder eine Station und genieß den Ausblick. Kämpfe und Missionen können warten."
       }
     },

@@ -9,14 +9,12 @@ export function SegmentedControl<Value extends string>({
   options,
   onChange,
   equalWidth = false,
-  variant = "default",
 }: {
   label: string;
   value: Value;
   options: readonly { value: Value; label: string; icon?: ReactNode }[];
   onChange: (value: Value) => void;
   equalWidth?: boolean;
-  variant?: "default" | "primary";
 }) {
   const layoutGroupId = useId();
   const reduceMotion = useReducedMotion();
@@ -29,7 +27,6 @@ export function SegmentedControl<Value extends string>({
         role="group"
         aria-label={label}
         data-equal-width={equalWidth || undefined}
-        data-variant={variant}
         layout={!equalWidth}
         transition={transition}
       >

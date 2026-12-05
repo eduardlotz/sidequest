@@ -17,6 +17,7 @@ import { useLibraryStore } from "../../stores/useLibraryStore";
 import { libraryStore } from "../../stores/useLibraryStore";
 import { libraryGamesFromState } from "../../domain/library/rules";
 import { activePoolFilterCount, matchesPoolContext } from "../../domain/quest/pool";
+import { isSessionChangeOfPace, sessionPoolPreferences } from "../../domain/quest/playSession";
 import type { Quest, QuestPoolPreferences } from "../../domain/quest/model";
 
 function filterPlayContexts(quest: Quest, preferences: QuestPoolPreferences): Quest {
@@ -140,11 +141,12 @@ export function QuestScreen({
                 ...filterPlayContexts(quest, poolPreferences),
                 offerId: offer.id,
                 sessionAlternative: offer.sessionAlternative,
+                changeOfPace: isSessionChangeOfPace(offer, playSession, poolPreferences),
               },
             ]
           : [];
       }),
-    [language, offeredQuests, poolPreferences],
+    [language, offeredQuests, playSession, poolPreferences],
   );
   return (
     <motion.div
@@ -174,7 +176,8 @@ export function QuestScreen({
         currentSession={currentSession}
         selectedMood={selectedMood}
         offeredQuests={offeredQuestItems}
-        activeFilterCount={activePoolFilterCount(poolPreferences) + Number(Boolean(playSession?.moodIds.length))}
+        activeFilterCount={activePoolFilterCount(sessionPoolPreferences(poolPreferences, playSession))
+          + Number(Boolean(playSession?.moodIds.length)) + Number(playSession?.gameFilter !== undefined)}
         playSession={playSession}
         onRandom={startRandomSession}
         onEndSession={endPlaySession}

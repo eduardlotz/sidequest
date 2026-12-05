@@ -167,6 +167,8 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "crop-sale",
+      "sessionArea": "farm-crops",
+      "followUpQuestIds": ["stardew-valley-seed-maker-restart"],
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["farming", "trading"],
@@ -365,6 +367,7 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "crab-pots",
+      "followUpQuestIds": ["stardew-valley-trash-into-material"],
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["fishing"],
@@ -463,6 +466,8 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "seed-making",
+      "sessionArea": "farm-crops",
+      "followUpQuestIds": ["stardew-valley-sprinkler-morning-test"],
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["farming"],
@@ -512,6 +517,7 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "sprinkler-test",
+      "sessionArea": "farm-crops",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["farming", "automation"],

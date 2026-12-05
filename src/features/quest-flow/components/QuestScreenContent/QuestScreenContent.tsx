@@ -6,7 +6,7 @@ import {
 } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { isSurpriseHand } from "../../../../domain/quest/playSession";
+import { gamesMatchingSessionFilter, isSurpriseHand } from "../../../../domain/quest/playSession";
 import {
   MOODS,
   type MoodDefinition,
@@ -168,14 +168,19 @@ export function QuestScreenContent({
   const dealing = shuffle.outgoingOffers !== undefined;
   const shortHand = offeredQuests.length > 0 && offeredQuests.length < QUEST_OFFER_COUNT;
   const [pointedOffer, setPointedOffer] = useState<string>();
-  const [selectedGame] = questGamesForSelection(
-    playSession ? playSession.game : gameSelection,
-    libraryGames,
-  );
+  const gameFilter = playSession?.gameFilter;
+  const selectedGame = gameFilter === undefined
+    ? questGamesForSelection(playSession ? playSession.game : gameSelection, libraryGames)[0]
+    : Array.isArray(gameFilter) && gameFilter.length === 1
+      ? gamesMatchingSessionFilter(gameFilter, libraryGames)[0]
+      : undefined;
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const isActive = Boolean(currentQuest && currentSession);
   const gameReady = Boolean(gameSelection);
   const surpriseHand = isSurpriseHand(playSession);
+  const emptyQuestMessage = !activeFilterCount && playSession && !surpriseHand
+    ? (selectedGame ? "ui.session.freePlay" : "ui.session.pickPlayedGame")
+    : "ui.task.noMatchingQuestsBody";
   const questReady = Boolean(selectedMood || gameReady || playSession);
   const [pickerMode, setPickerMode] = useState<"mood" | "game">(
     gameSelection ? "game" : "mood",
@@ -686,9 +691,9 @@ export function QuestScreenContent({
                               src={unknownIllustration}
                               alt=""
                             />
-                            <p>{t(!activeFilterCount && playSession && !surpriseHand
-                              ? (selectedGame ? "ui.session.freePlay" : "ui.session.pickPlayedGame")
-                              : "ui.task.noMatchingQuestsBody")}</p>
+                            <p className={emptyQuestMessage === "ui.task.noMatchingQuestsBody" ? styles.emptyQuestFilterMessage : undefined}>
+                              {t(emptyQuestMessage)}
+                            </p>
                           </div>
                         )}
 
@@ -741,7 +746,7 @@ export function QuestScreenContent({
                                   ref={optionsTriggerRef}
                                   className={styles.questFiltersButton}
                                   size="medium"
-                                  variant="secondary"
+                                  variant="raised"
                                   aria-label={activeFilterCount ? t("ui.pool.activeFilters", { count: activeFilterCount }) : undefined}
                                   iconLeft={<SlidersHorizontalIcon aria-hidden="true" weight="bold" />}
                                   data-sound-click-skip
@@ -848,7 +853,6 @@ export function QuestScreenContent({
                     <SegmentedControl
                       label={t("ui.task.pickerMode")}
                       value={pickerMode}
-                      variant="primary"
                       options={[
                         { value: "mood", label: t("ui.task.mood") },
                         { value: "game", label: t("ui.task.game") },
