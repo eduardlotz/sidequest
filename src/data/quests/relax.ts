@@ -11,13 +11,13 @@ export const RelaxQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Scenic Drive",
-        "objective": "Open a **free-roam driving game**. Pick a familiar car and **drive wherever looks interesting**.",
-        "gameObjective": "Take a familiar car out for a **free-roam drive in {{game}}** and head wherever looks interesting."
+        "objective": "Open a **game with free driving** and take a car you know down a road you usually pass by. See where it takes you.",
+        "gameObjective": "Take a car you know out for a **free drive in {{game}}** and turn down a road you usually pass by. See where it takes you."
       },
       "de": {
         "name": "Ruhige Ausfahrt",
-        "objective": "Such dir ein **Spiel, in dem du frei herumfahren kannst**. Nimm ein Auto, das du gut kennst, und fahr dahin, wo es interessant aussieht.",
-        "gameObjective": "Nimm in **{{game}}** ein Auto, das du gut kennst, und fahr im freien Modus dahin, wo es interessant aussieht."
+        "objective": "Starte ein **Spiel, in dem du frei herumfahren kannst**. Nimm ein Auto, das du gut kennst, und bieg in eine Straße ab, an der du sonst vorbeifährst. Schau, wo du landest.",
+        "gameObjective": "Nimm in **{{game}}** im freien Modus ein Auto, das du gut kennst. Bieg in eine Straße ab, an der du sonst vorbeifährst, und schau, wo du landest."
       }
     },
     "experience": {

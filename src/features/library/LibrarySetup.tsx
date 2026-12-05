@@ -136,7 +136,7 @@ export function LibrarySetup({
                   aria-label={t("ui.library.moreInformation")}
                   iconLeft={<InfoIcon weight="fill" />}
                   size="medium"
-                  variant="navSoft"
+                  variant="navRaised"
                   onClick={() => setInformationOpen(true)}
                 >
                   <span className={styles.navLabel}>

@@ -111,7 +111,7 @@ export function AppHeader({
               aria-label={t("ui.nav.about")}
               size="medium"
               type="button"
-              variant="navSoft"
+              variant="navRaised"
               onClick={() => setInformationOpen(true)}
             >
               <span className={styles.navButtonLabel}>{t("ui.nav.about")}</span>

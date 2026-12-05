@@ -1,5 +1,6 @@
 .settingToggle {
-  position: relative;
+  --switch-checked-gradient: linear-gradient(180deg, #5ff081, #27ca53);
+
   display: flex;
   width: 52px;
   flex: none;
@@ -7,13 +8,11 @@
   padding: 4px;
   align-items: center;
   border-radius: 100px;
-  background: var(--color-surface-pressed);
+  background: var(--color-surface-sunken);
   cursor: pointer;
-  transition: background 160ms ease;
   box-shadow:
-    0 0.5px 1px rgb(33, 33, 33, 0.07),
-    0 1px 4px rgb(33, 33, 33, 0.07),
-    inset 0 1px 2px rgb(33, 33, 33, 0.2);
+    inset 0 0 0 1px var(--color-border-soft),
+    inset 0 1px 2px rgb(var(--color-shadow-rgb) / 0.16);
 }
 
 .settingToggle > span {
@@ -21,33 +20,18 @@
   height: 20px;
   flex-shrink: 0;
   border-radius: 100px;
-  background: var(--color-surface);
-  box-shadow:
-    0 0.5px 1px rgb(33, 33, 33, 0.07),
-    0 1px 4px rgb(33, 33, 33, 0.07),
-    inset 0 1px px rgb(255, 255, 255, 0.5);
+  background: var(--control-switch-thumb-gradient);
+  box-shadow: var(--control-selected-shadow);
 }
 
-:global(:root[data-theme="dark"]) .settingToggle[aria-checked="true"] > span {
-  background: var(--color-surface);
+:global(:root[data-theme="dark"]) .settingToggle {
+  --switch-checked-gradient: linear-gradient(180deg, #53bc6c, #257d39);
 }
 
 .settingToggle[aria-checked="true"] {
-  background: linear-gradient(180deg, #5ff081 100%, #14e544 100%);
-
-  span {
-    background: linear-gradient(180deg, #f7f7f9 100%, #fcfcfd 100%);
-  }
-}
-
-:global(:root[data-theme="dark"]) .settingToggle[aria-checked="true"] {
-  background: linear-gradient(180deg, #53bc6c 100%, #257d39 100%);
+  background: var(--switch-checked-gradient);
 }
 
 .settingToggle[aria-checked="true"] > span {
   margin-left: auto;
-}
-
-@media (--reduced-motion) {
-  .settingToggle, .settingToggle > span { transition: none; }
 }

@@ -77,13 +77,45 @@ function moodExclusions(state: QuestState, moodId: MoodId) {
   return new Set([...questExclusions(state), ...(state.skippedOffersByMoodId[moodId] ?? [])]);
 }
 
-function moodOfferState(state: QuestState, moodId: MoodId, options: Required<StoreOptions>) {
-  const savedOffers = state.offerSetsByMoodId[moodId]
+// Local editorial preview: stage only already-eligible offers.
+const QUEST_PILOT_HANDS = {
+  curious: [
+    ["library", "stardew-valley-secret-note-ground-clue"],
+    ["directed", "curious-shark-in-frame"],
+    ["inspiration", "least-used-character"],
+  ],
+  relax: [
+    ["library", "stardew-valley-mill-to-kitchen"],
+    ["inspiration", "scenic-drive"],
+    ["directed", "platform-next-checkpoint"],
+  ],
+} as const;
+
+function questPilotOffers(
+  moodId: MoodId,
+  games: ReturnType<typeof libraryGamesFromState>,
+  preferences: QuestState["poolPreferences"],
+): QuestOffer[] | undefined {
+  if (!import.meta.env.DEV || typeof window === "undefined"
+    || new URLSearchParams(window.location.search).get("questPilot") !== "1"
+    || (moodId !== "curious" && moodId !== "relax")) return;
+  const pools = questOfferPools(moodId, games, preferences);
+  return QUEST_PILOT_HANDS[moodId].flatMap(([role, questId]) => {
+    const pool = role === "library" ? pools.curated : [...pools.inspiration, ...pools.directed];
+    const offer = pool.find((entry) => entry.questId === questId);
+    return offer ? [{ ...offer, role }] : [];
+  });
+}
+
+function moodOfferState(state: QuestState, moodId: MoodId, options: Required<StoreOptions>, allowPilot = false) {
+  const games = options.getLibraryGames();
+  const savedOffers = (allowPilot ? questPilotOffers(moodId, games, state.poolPreferences) : undefined)
+    ?? state.offerSetsByMoodId[moodId]
     ?? (state.selectedMoodId === moodId ? state.offeredQuests : []);
   const offeredQuests = refreshMoodQuestOffers(
     moodId,
     savedOffers,
-    options.getLibraryGames(),
+    games,
     options.random,
     state.poolPreferences,
     moodExclusions(state, moodId),
@@ -339,7 +371,7 @@ function createQuestState(
       set({
         selectedMoodId: moodId,
         offerLibraryRevision: options.getLibraryRevision(),
-        ...moodOfferState(state, moodId, options),
+        ...moodOfferState(state, moodId, options, true),
       });
       return true;
     },

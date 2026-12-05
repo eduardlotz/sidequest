@@ -105,6 +105,7 @@ export function useTiltEffect({
     () => () => {
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
       }
     },
     [],

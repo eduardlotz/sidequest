@@ -24,7 +24,6 @@ import {
 import {
   questTimeLimitMs,
 } from "../../../../domain/quest/rules";
-import { questCoinVariant } from "../../../../domain/quest/progress";
 import { useQuestStore } from "../../../../stores/useQuestStore";
 import { InfoText } from "../../../../shared/ui/InfoText/InfoText";
 import { getMoodAccentStyle } from "../../../../data/questColors";
@@ -116,6 +115,7 @@ type CompletionCoin = {
 };
 const PAUSE_PULL_DISTANCE = 44;
 const COIN_REVEAL_DURATION = 0.8;
+const COLLECTED_COIN_HINT_DURATION_MS = 1_800;
 const COMPLETION_HOLD_DURATION_MS = 280;
 const CUT_TRAIL_CLEAR_DELAY_MS = 210;
 const CUT_TRAIL_FADE_DURATION_MS = 60;
@@ -519,26 +519,28 @@ export function ActiveQuestCard({
       });
     }
     const variant = completion.coin;
-    const reward = { variant: variant ?? questCoinVariant(quest), rarity: quest.rarity };
-    if (variant) setCompletionCoin({ variant, flight: null });
-    onCoinCelebrationStart();
+    const reward = variant ? { variant, rarity: quest.rarity } : undefined;
+    if (reward) {
+      setCompletionCoin({ variant: reward.variant, flight: null });
+      onCoinCelebrationStart();
+    }
     setPhase("completed");
     completionFinalizeTimeoutRef.current = window.setTimeout(
-      () => finishCelebration(variant && !reduceMotion
+      () => finishCelebration(reward && !reduceMotion
         ? { ...reward, impact: { xVelocity: 0, yVelocity: 0 } }
         : reward),
-      reduceMotion ? 420 : 4_000,
+      reward && reduceMotion ? 420 : 4_000,
     );
 
     const revealResult = () => {
       setFinishedFaceVisible(true);
       playSound("completion");
       if (variant && !reduceMotion) cardInteractionRef.current?.wobble();
-      if (!variant && !reduceMotion) {
+      if (!reward) {
         window.clearTimeout(completionFinalizeTimeoutRef.current ?? undefined);
         completionFinalizeTimeoutRef.current = window.setTimeout(
-          () => finishCelebration(reward),
-          COIN_REVEAL_DURATION * 1_000,
+          finishCelebration,
+          COLLECTED_COIN_HINT_DURATION_MS,
         );
       }
     };
@@ -567,12 +569,12 @@ export function ActiveQuestCard({
     setCompletionCoin({ variant, flight: { from, to } });
   }
 
-  function finishCelebration(reward: CoinReward) {
+  function finishCelebration(reward?: CoinReward) {
     if (celebrationFinishedRef.current) return;
     celebrationFinishedRef.current = true;
     if (completionFinalizeTimeoutRef.current !== null) window.clearTimeout(completionFinalizeTimeoutRef.current);
-    if (reward.impact) setCompletionCoin({ variant: reward.variant, flight: "landed" });
-    onCoinCelebrationSettle(reward);
+    if (reward?.impact) setCompletionCoin({ variant: reward.variant, flight: "landed" });
+    if (reward) onCoinCelebrationSettle(reward);
     completionFinalizeTimeoutRef.current = window.setTimeout(() => {
       onCelebrated?.();
       completionFinalizeTimeoutRef.current = null;
@@ -847,6 +849,7 @@ export function ActiveQuestCard({
   const canComplete = !countdownExpired;
   const cardFocusAvailable = isMobileViewport && revealFinished && !exiting;
   const cardFocus = useCardFocus(cardFocusAvailable);
+  const canFavoriteCard = !exiting && (!isMobileViewport || cardFocus.focused);
   const cardDrag = useCardSpringDrag(reduceMotion, cardFocus.dismissFromDrag);
   const timerInteractionUiVisible =
     !exiting && !timerDragging && ropeMode !== "resumePullback";
@@ -964,9 +967,10 @@ export function ActiveQuestCard({
               ref={cardInteractionRef}
               hitAreaRef={cardHitAreaRef}
               flipOnClick="triple"
-              onDoubleActivate={!isMobileViewport || cardFocus.focused ? () => toggleFavorite(quest.id) : undefined}
-              pressed={!isMobileViewport || cardFocus.focused ? favorite : undefined}
+              onDoubleActivate={canFavoriteCard ? () => toggleFavorite(quest.id) : undefined}
+              pressed={canFavoriteCard ? favorite : undefined}
               reduceMotion={reduceMotion}
+              dragEnabled
               disabled={exiting || !revealFinished}
               hoverEnabled={cardHoverArmed}
               floating={revealFinished}
@@ -1012,7 +1016,15 @@ export function ActiveQuestCard({
                           <QuestCoin variant={completionCoin.variant} />
                         </motion.span>
                       )}
-                      <span className={styles.completionLabel} data-with-coin={Boolean(completionCoin)}>
+                      {!completionCoin && (
+                        <span className={styles.completionCoinHint}>
+                          {t("ui.session.coinAlreadyCollected")}
+                        </span>
+                      )}
+                      <span
+                        className={styles.completionLabel}
+                        data-coin-slot={completionCoin ? "reward" : "hint"}
+                      >
                         {t("ui.session.completed")}
                       </span>
                     </>

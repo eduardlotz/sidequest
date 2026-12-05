@@ -120,17 +120,8 @@
   }
 
   &[data-variant="navRaised"] {
-    --button-nav-background: linear-gradient(180deg, #fdfdff, #f0f0f5);
-    --button-nav-shadow:
-      0 0 0 1px rgb(34 34 47 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.7),
-      0 1px 2px rgb(34 34 47 / 0.045);
-
-    :global(:root[data-theme="dark"]) & {
-      --button-nav-background: linear-gradient(180deg, #383842, #22222b);
-      --button-nav-shadow:
-        0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.14),
-        0 2px 6px rgb(0 0 0 / 0.3);
-    }
+    --button-nav-background: var(--control-raised-gradient);
+    --button-nav-shadow: var(--control-raised-shadow);
   }
 
   &[data-variant="navSoft"] {

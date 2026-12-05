@@ -44,7 +44,7 @@ export const englishUi = {
     libraryChoice:
       "For a series, select the entries you actually play so installment-specific quests stay accurate. You can edit the library later from your profile. Cards without a named game still work with any library.",
     coinsHeading: "Collect quest coins",
-    coinEarning: "The first time you complete each quest, a collectible coin goes on its gallery card. One-time discoveries and timed quests have their own designs.",
+    coinEarning: "You earn one coin per quest on your first completion. You’ll find it on the quest’s card in the gallery. Replays go into your quest history without awarding another coin. One-time discoveries and timed quests have their own coin designs.",
     feedbackBody:
       "Got feedback or an idea for a new quest? You're welcome to share it on",
     feedbackLink: "GitHub",
@@ -104,6 +104,7 @@ export const englishUi = {
     nameGame: "What did you open?",
     end: "End session",
     completed: "Completed",
+    coinAlreadyCollected: "Coin already collected",
     oneTime: "One-time",
     otherGame: "Switch games in Options to play this quest.",
     freePlay: "Keep playing at your own pace, switch games, or end the session here.",
@@ -255,7 +256,7 @@ export const germanUi = {
     libraryChoice:
       "Wähle bei einer Reihe die Teile aus, die du spielst, damit du passende Quests bekommst. Deine Bibliothek kannst du direkt im Profil bearbeiten.",
     coinsHeading: "Sammle Quest-Münzen",
-    coinEarning: "Beim ersten Abschluss jeder Quest landet eine Sammelmünze auf ihrer Karte in der Galerie. Einmalige Entdeckungen und Quests mit Zeitmessung haben eigene Designs.",
+    coinEarning: "Für jede Quest bekommst du beim ersten Abschluss eine Münze. Du findest sie auf der Quest-Karte in der Galerie. Weitere Abschlüsse erscheinen im Quest-Verlauf, bringen aber keine weitere Münze. Einmalige Entdeckungen und Zeitquests haben eigene Münzdesigns.",
     feedbackBody:
       "Feedback oder eine Idee für eine neue Quest? Teile sie gern auf",
     feedbackLink: "GitHub",
@@ -315,6 +316,7 @@ export const germanUi = {
     nameGame: "Was hast du gespielt?",
     end: "Session beenden",
     completed: "Abgeschlossen",
+    coinAlreadyCollected: "Münze bereits gesammelt",
     oneTime: "Einmalig",
     otherGame: "Wechsle das Spiel in den Optionen, um diese Quest zu spielen.",
     freePlay: "Spiel in deinem Tempo weiter, wechsel das Spiel oder beende die Session hier.",

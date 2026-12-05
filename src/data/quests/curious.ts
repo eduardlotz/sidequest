@@ -2,6 +2,75 @@ import { defineQuests } from "./defineQuests";
 
 export const CuriousQuests = defineQuests([
   {
+    "id": "curious-shark-in-frame",
+    "moodIds": [
+      "curious"
+    ],
+    "type": "objective",
+    "tags": [
+      "photography"
+    ],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "A Shark in the Frame",
+        "objective": "Find a game with sharks where you can take photos or screenshots. **Get one shot with the whole shark in frame.**",
+        "gameObjective": "In **{{game}}**, take a photo or screenshot with **the whole shark in frame**.",
+        "hint": "Start with a game in your library that lets you explore underwater."
+      },
+      "de": {
+        "name": "Ein Hai im Bild",
+        "objective": "Such dir ein Spiel mit Haien, in dem du Fotos oder Screenshots machen kannst. **Mach ein Bild, auf dem der ganze Hai zu sehen ist.**",
+        "gameObjective": "Mach in **{{game}}** ein Foto oder einen Screenshot, auf dem **der ganze Hai** zu sehen ist.",
+        "hint": "Schau zuerst nach einem Spiel in deiner Bibliothek, in dem du unter Wasser unterwegs sein kannst."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "shark-photo-hunt",
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "finish": "outcome",
+      "activities": [
+        "photography"
+      ],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Reachable shark; ability to take a photo or screenshot",
+          "de": "Erreichbarer Hai; Foto- oder Screenshot-Funktion",
+          "chips": {
+            "en": [
+              "Shark"
+            ],
+            "de": [
+              "Hai"
+            ]
+          },
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": []
+  },
+  {
     "id": "genre-swap",
     "moodIds": ["curious"],
     "type": "inspiration",

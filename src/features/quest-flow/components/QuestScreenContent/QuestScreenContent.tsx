@@ -848,6 +848,7 @@ export function QuestScreenContent({
                     <SegmentedControl
                       label={t("ui.task.pickerMode")}
                       value={pickerMode}
+                      variant="primary"
                       options={[
                         { value: "mood", label: t("ui.task.mood") },
                         { value: "game", label: t("ui.task.game") },

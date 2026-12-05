@@ -693,13 +693,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Next Checkpoint",
-        "objective": "Pick a **platformer with checkpoints** and a level you've already started. Continue from where you left off and **activate the next checkpoint**. Retries and assists are fine.",
-        "gameObjective": "In **{{game}}**, pick up where you left off in a level with checkpoints and **activate the next one**. Retries and assists are fine."
+        "objective": "Think of the last **platformer with checkpoints** you left mid-level. Load that save and **activate the next checkpoint**. Retries and assists are fine.",
+        "gameObjective": "Load the level you left unfinished in **{{game}}** and **activate the next checkpoint**. Retries and assists are fine."
       },
       "de": {
         "name": "Der nächste Checkpoint",
-        "objective": "Starte einen **Plattformer mit Checkpoints** und spiel in einem Level weiter, das du schon begonnen hast. **Aktiviere den nächsten Checkpoint.** Du kannst Spielhilfen nutzen und es mehrmals versuchen.",
-        "gameObjective": "Spiel in **{{game}}** an der Stelle weiter, an der du aufgehört hast, und **aktiviere den nächsten Checkpoint**. Du kannst Spielhilfen nutzen und es mehrmals versuchen."
+        "objective": "Nimm den **Plattformer mit Checkpoints**, bei dem du zuletzt mitten im Level aufgehört hast. Lad den Spielstand und **aktiviere den nächsten Checkpoint**. Spielhilfen und weitere Versuche sind okay.",
+        "gameObjective": "Lad in **{{game}}** das Level, in dem du aufgehört hast, und **aktiviere den nächsten Checkpoint**. Spielhilfen und weitere Versuche sind okay."
       }
     },
     "customGameCompatibility": {

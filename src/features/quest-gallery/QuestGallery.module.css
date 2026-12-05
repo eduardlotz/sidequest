@@ -98,6 +98,15 @@
   touch-action: none;
   cursor: grab;
 }
+
+@media (--mobile), (any-pointer: coarse) {
+  .viewport {
+    /* The carousel measures this height to size cards. Keep it stable under the keyboard. */
+    bottom: auto;
+    height: calc(100svh - var(--gallery-deck-top));
+  }
+}
+
 .viewport:active {
   cursor: grabbing;
 }
