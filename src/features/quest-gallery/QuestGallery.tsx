@@ -261,6 +261,14 @@ export function QuestGallery({
       }),
     [language, progress],
   );
+  const foundCount = useMemo(
+    () => catalog.filter(({ id }) => progress[id]).length,
+    [catalog, progress],
+  );
+  const foundProgress = t("ui.gallery.foundProgress", {
+    found: foundCount,
+    total: catalog.length,
+  });
   const items = useMemo(
     () =>
       catalog.filter((quest) => {
@@ -657,9 +665,20 @@ export function QuestGallery({
           />
         </div>
         <div className={styles.results}>
-          <span role="status">
-            {t("ui.gallery.results", { count: items.length })}
-          </span>
+          <div className={styles.collectionProgress}>
+            <span aria-hidden="true">{foundProgress}</span>
+            <progress
+              aria-label={t("ui.gallery.collectionProgress")}
+              aria-valuetext={foundProgress}
+              value={foundCount}
+              max={Math.max(1, catalog.length)}
+            />
+          </div>
+          {(hasActiveFilters || normalizedQuery) && (
+            <span role="status">
+              {t("ui.gallery.results", { count: items.length })}
+            </span>
+          )}
           <SolidButton
             size="small"
             variant="soft"

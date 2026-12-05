@@ -190,7 +190,7 @@ export function LibrarySetup({
               <motion.div className={styles.start} variants={welcomeItem}>
                 <SolidButton
                   size="large"
-                  variant="primary"
+                  variant="shimmer"
                   onClick={() => setPersonal(true)}
                 >
                   {t("ui.library.createLibrary")}
@@ -205,7 +205,7 @@ export function LibrarySetup({
                 <SolidButton
                   iconLeft={<ShuffleIcon weight="bold" />}
                   size="small"
-                  variant="secondary"
+                  variant="shimmerBlue"
                   onClick={() => {
                     completeSetup();
                     startRandomSession();

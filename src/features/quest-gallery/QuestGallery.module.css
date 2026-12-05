@@ -37,12 +37,43 @@
 }
 .results {
   display: flex;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: 8px;
   color: var(--color-muted);
   font-size: 0.8125rem;
   font-weight: 600;
+}
+.collectionProgress {
+  display: grid;
+  min-width: 96px;
+  gap: 3px;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.collectionProgress progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-border-strong);
+}
+.collectionProgress progress::-webkit-progress-bar {
+  background: transparent;
+}
+.collectionProgress progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--color-text);
+}
+.collectionProgress progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--color-text);
 }
 .clearSearch[data-size="small"] {
   --button-inline-padding: 0px;
@@ -98,6 +129,15 @@
   touch-action: none;
   cursor: grab;
 }
+
+@media (--mobile), (any-pointer: coarse) {
+  .viewport {
+    /* The carousel measures this height to size cards. Keep it stable under the keyboard. */
+    bottom: auto;
+    height: calc(100svh - var(--gallery-deck-top));
+  }
+}
+
 .viewport:active {
   cursor: grabbing;
 }

@@ -11,13 +11,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Life",
-        "objective": "Open **a roguelike where death ends the run**. **Spend the resources you usually hoard** and see how far they take you.",
-        "gameObjective": "In a run of **{{game}}** where death ends the run, **spend the resources you usually hoard** and see how far they take you."
+        "objective": "Pick a **familiar roguelike where death ends the run**. Try spending the resources you usually hold in reserve and see how far that gets you.",
+        "gameObjective": "Start a run in **{{game}}** where death ends the run. Try spending the resources you usually hold in reserve and see how far that gets you."
       },
       "de": {
         "name": "Ein Leben",
-        "objective": "Starte **ein Roguelike, bei dem der Tod deinen Run beendet**. **Verbrauch die Vorräte, die du sonst für später aufhebst**, und schau, wie weit du kommst.",
-        "gameObjective": "Nimm in **{{game}}** einen Run, der bei deinem Tod endet. **Verbrauch die Vorräte, die du sonst für später aufhebst**, und schau, wie weit du kommst."
+        "objective": "Nimm ein **vertrautes Roguelike, in dem der Run beim Tod endet**. Setz die Vorräte ein, die du sonst für später aufhebst, und schau, wie weit du damit kommst.",
+        "gameObjective": "Starte in **{{game}}** einen Run, der beim Tod endet. Setz die Vorräte ein, die du sonst für später aufhebst, und schau, wie weit du damit kommst."
       }
     },
     "experience": {
@@ -55,14 +55,14 @@ export const ChallengeQuests = defineQuests([
     "suggestedDurationMinutes": 15,
     "translations": {
       "en": {
-        "name": "A Step Harder",
-        "objective": "Open **a rhythm game**. Choose songs just above your usual difficulty and **take on the harder patterns**. No required combo or score.",
-        "gameObjective": "In **{{game}}**, choose rhythm songs just above your usual difficulty and **try their harder patterns**. No combo or score is required."
+        "name": "Try a Harder Chart",
+        "objective": "Pick a **rhythm game you play regularly** and browse songs just above your usual difficulty. Try a pattern that looks fun to learn. Keep playing as long as you like.",
+        "gameObjective": "Browse songs just above your usual difficulty in **{{game}}**. Try a pattern that looks fun to learn. Keep playing as long as you like."
       },
       "de": {
-        "name": "Eine Stufe schwerer",
-        "objective": "Starte **ein Rhythmusspiel**. Wähle Songs eine Stufe über deinem üblichen Schwierigkeitsgrad und **probier die schwereren Muster aus**. Du brauchst weder eine perfekte Kombo noch eine bestimmte Punktzahl.",
-        "gameObjective": "Wähl in **{{game}}** Songs, die etwas schwerer sind als deine üblichen. **Probier die kniffligeren Muster aus.** Kombo und Punktzahl sind egal."
+        "name": "Kniffligere Muster",
+        "objective": "Nimm ein **Rhythmusspiel, das du öfter spielst**, und schau dir Songs knapp über deiner üblichen Schwierigkeit an. Probier ein Muster aus, auf das du Lust hast. Spiel so lange, wie du magst.",
+        "gameObjective": "Schau dir in **{{game}}** Songs knapp über deiner üblichen Schwierigkeit an. Probier ein Muster aus, auf das du Lust hast. Spiel so lange, wie du magst."
       }
     },
     "experience": {
@@ -96,13 +96,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Beat Your Lap",
-        "objective": "In a racing **time trial**, set a clean lap on a familiar short track. Keep the same setup and **beat your time within three more attempts**.",
-        "gameObjective": "In a time trial in **{{game}}**, set a clean lap on a familiar short track. Keep the same setup and **beat your time within three more attempts**, or stop after the third result."
+        "objective": "Pick a **racer with a short time-trial track you know** and set a clean lap. Keep your setup and **stop after your first faster lap or three more attempts**.",
+        "gameObjective": "Set a clean time-trial lap on a short track you know in **{{game}}**. Keep your setup and **stop after your first faster lap or three more attempts**."
       },
       "de": {
         "name": "Schlag deine Zeit",
-        "objective": "Fahr im **Zeitfahren** eine saubere Runde auf einer vertrauten kurzen Strecke. Behalte dein Setup und **schlag deine Zeit in höchstens drei weiteren Versuchen**.",
-        "gameObjective": "Fahr im Zeitfahren in **{{game}}** eine saubere Runde auf einer kurzen Strecke, die du kennst. Behalt dein Setup und **versuch, die Zeit zu unterbieten**. Hör nach der ersten schnelleren Runde oder nach drei weiteren Versuchen auf."
+        "objective": "Nimm ein **Rennspiel mit einer kurzen Zeitfahrstrecke, die du kennst**, und fahr dort eine saubere Runde. Behalt dein Setup und **hör nach der ersten schnelleren Runde oder nach drei weiteren Versuchen auf**.",
+        "gameObjective": "Fahr in **{{game}}** im Zeitfahren eine saubere Runde auf einer kurzen Strecke, die du kennst. Behalt dein Setup und **hör nach der ersten schnelleren Runde oder nach drei weiteren Versuchen auf**."
       }
     },
     "experience": {
@@ -143,13 +143,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Land the Combo",
-        "objective": "Open a **fighting game with combo trials and CPU matches**. Learn an unfinished combo and **land it in a CPU match, then finish that match**, or stop after three full matches.",
-        "gameObjective": "In **{{game}}**, practise an unfamiliar combo and **land it in a CPU match, then finish that match**, or stop after three full matches."
+        "objective": "Pick a **fighting game with combo training and CPU matches** and practise a combo you haven't mastered. Try it against the CPU and **finish the first match where you land it, or stop after three full matches**.",
+        "gameObjective": "Practise a combo you haven't mastered in **{{game}}**. Try it against the CPU and **finish the first match where you land it, or stop after three full matches**."
       },
       "de": {
         "name": "Die Kombo landen",
-        "objective": "Such dir **ein Kampfspiel mit Kombo-Training und CPU-Matches**. Üb eine Kombo, die dir noch nicht sicher gelingt. **Versuch, sie im Match gegen die CPU einzusetzen, und spiel bis zum Ergebnis.** Hör nach dem ersten Match mit gelungener Kombo oder nach drei ganzen Matches auf.",
-        "gameObjective": "Üb in **{{game}}** eine Kombo, die dir noch nicht sicher gelingt. **Versuch, sie im Match gegen die CPU einzusetzen, und spiel bis zum Ergebnis.** Hör nach dem ersten Match mit gelungener Kombo oder nach drei ganzen Matches auf."
+        "objective": "Such dir **ein Kampfspiel mit Kombo-Training und CPU-Matches** und üb eine Kombo, die dir noch nicht sicher gelingt. Probier sie gegen die CPU und **hör nach dem ersten Match auf, in dem sie gelingt, spätestens nach drei ganzen Matches**.",
+        "gameObjective": "Üb in **{{game}}** eine Kombo, die dir noch nicht sicher gelingt. Probier sie gegen die CPU und **hör nach dem ersten Match auf, in dem sie gelingt, spätestens nach drei ganzen Matches**."
       }
     },
     "experience": {
@@ -402,13 +402,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "No Hints",
-        "objective": "Open a **game with puzzles**. Pick an unfinished puzzle and **solve it without hints or a walkthrough**. Restarting and undo are allowed.",
-        "gameObjective": "Open **{{game}}**. Pick an unfinished puzzle and **solve it without hints or a walkthrough**. Restarting and undo are allowed."
+        "objective": "Go back to a **game where you still have an unsolved puzzle**. **Solve that puzzle without hints or a walkthrough.** You can restart it or undo moves.",
+        "gameObjective": "Pick an unsolved puzzle in **{{game}}**. **Solve it without hints or a walkthrough.** You can restart it or undo moves."
       },
       "de": {
         "name": "Ohne Hinweise",
-        "objective": "Such dir ein **Spiel mit Rätseln** und nimm eins, das du noch nicht gelöst hast. **Lös es ohne Hinweise oder Komplettlösung.** Du kannst neu anfangen oder Züge rückgängig machen.",
-        "gameObjective": "Nimm in **{{game}}** ein Rätsel, das du noch nicht gelöst hast. **Lös es ohne Hinweise oder Komplettlösung.** Du kannst neu anfangen oder Züge rückgängig machen."
+        "objective": "Geh zurück in ein **Spiel, in dem du noch ein ungelöstes Rätsel hast**. **Lös es ohne Hinweise oder Komplettlösung.** Du kannst das Rätsel neu starten oder Züge rückgängig machen.",
+        "gameObjective": "Nimm dir in **{{game}}** ein ungelöstes Rätsel vor. **Lös es ohne Hinweise oder Komplettlösung.** Du kannst das Rätsel neu starten oder Züge rückgängig machen."
       }
     },
     "customGameCompatibility": {
@@ -417,7 +417,7 @@ export const ChallengeQuests = defineQuests([
     "experience": {
       "family": "puzzles",
       "cardMetadata": { "genreIds": ["puzzle", "narrative"], "playStyleIds": [] },
-      "finish": "attempt",
+      "finish": "outcome",
       "activities": ["puzzles"],
       "rules": ["no-hints"],
       "prerequisites": [],
@@ -544,13 +544,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Rematch",
-        "objective": "Open a **game with repeatable boss fights**. Return to an available boss that once gave you trouble. **Try the rematch with your current gear and skills**. Stop between attempts whenever you like.",
-        "gameObjective": "Open **{{game}}**. Return to an available boss that once gave you trouble. **Try the rematch with your current gear and skills**. Stop between attempts whenever you like."
+        "objective": "Return to a **save where you can fight a boss that gave you trouble before**. Try the rematch with your current gear and skills. Take another attempt whenever you feel like it.",
+        "gameObjective": "Return to a boss in **{{game}}** that gave you trouble and is still available to fight. Try the rematch with your current gear and skills. Take another attempt whenever you feel like it."
       },
       "de": {
-        "name": "Das Wiedersehen",
-        "objective": "Starte ein **Spiel mit wiederholbaren Bosskämpfen**. Kehre zu einem verfügbaren Boss zurück, der dir früher Probleme machte. **Stell dich ihm noch einmal mit deiner jetzigen Ausrüstung und Erfahrung**. Hör zwischen Versuchen auf, wann du möchtest.",
-        "gameObjective": "Starte **{{game}}**. Kehre zu einem verfügbaren Boss zurück, der dir früher Probleme machte. **Stell dich ihm noch einmal mit deiner jetzigen Ausrüstung und Erfahrung**. Hör zwischen Versuchen auf, wann du möchtest."
+        "name": "Die Revanche",
+        "objective": "Lad einen **Spielstand mit einem Boss, der dir früher Probleme gemacht hat** und gegen den du noch mal antreten kannst. Versuch die Revanche mit deiner jetzigen Ausrüstung und deinen Fähigkeiten. Ob du es danach noch mal versuchst, entscheidest du.",
+        "gameObjective": "Such dir in **{{game}}** einen Boss, gegen den du erneut antreten kannst und der dir früher Probleme gemacht hat. Versuch die Revanche mit deiner jetzigen Ausrüstung und deinen Fähigkeiten. Ob du es danach noch mal versuchst, entscheidest du."
       }
     },
     "customGameCompatibility": {
@@ -1072,13 +1072,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "No Lock-On",
-        "objective": "Open **a boss fight where lock-on can be disabled**. Keep the camera under manual control and **defeat the boss without lock-on, or finish three attempts**.",
-        "gameObjective": "Open **{{game}}**. Keep the camera under manual control and **defeat the boss without lock-on, or finish three attempts**."
+        "objective": "Pick a **game with a boss fight that lets you turn off lock-on**. Keep it off and control the camera yourself. **Stop when you beat the boss or finish three attempts.**",
+        "gameObjective": "Pick a boss fight in **{{game}}** that lets you turn off lock-on. Keep it off and control the camera yourself. **Stop when you beat the boss or finish three attempts.**"
       },
       "de": {
         "name": "Ohne Zielerfassung",
-        "objective": "Starte **einen Bosskampf mit abschaltbarer Zielerfassung**. Steuere die Kamera selbst und **besiege den Boss ohne Zielerfassung**. Wenn es nicht klappt, hör nach drei Versuchen auf.",
-        "gameObjective": "Starte **{{game}}**. Steuere die Kamera selbst und **besiege den Boss ohne Zielerfassung**. Wenn es nicht klappt, hör nach drei Versuchen auf."
+        "objective": "Nimm ein **Spiel mit einem Bosskampf, in dem du die Zielerfassung ausschalten kannst**. Lass sie aus und steuer die Kamera selbst. **Hör nach dem Sieg oder nach drei Versuchen auf.**",
+        "gameObjective": "Wähl in **{{game}}** einen Bosskampf, in dem du die Zielerfassung ausschalten kannst. Lass sie aus und steuer die Kamera selbst. **Hör nach dem Sieg oder nach drei Versuchen auf.**"
       }
     },
     "experience": {
@@ -1210,13 +1210,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Step Harder",
-        "objective": "Open **a rhythm game with a song you can finish**. Raise that song by one difficulty step and **finish it, or complete three attempts**.",
-        "gameObjective": "Open **{{game}}**. Raise that song by one difficulty step and **finish it, or complete three attempts**."
+        "objective": "Pick a **rhythm game with a song you can clear** and take the same song up one difficulty step. **Stop when you clear it or finish three attempts.**",
+        "gameObjective": "Take a song you can already clear in **{{game}}** up one difficulty step. **Stop when you clear it or finish three attempts.**"
       },
       "de": {
         "name": "Eine Stufe schwerer",
-        "objective": "Nimm **ein Rhythmusspiel mit einem Song, den du schon schaffst**. Stell ihn eine Schwierigkeitsstufe höher und **spiel ihn bis zum Ende**. Hör auf, sobald du ihn schaffst, spätestens nach drei Versuchen.",
-        "gameObjective": "Wähl in **{{game}}** einen Song, den du schon schaffst. Stell ihn eine Schwierigkeitsstufe höher und **spiel ihn bis zum Ende**. Hör auf, sobald du ihn schaffst, spätestens nach drei Versuchen."
+        "objective": "Nimm ein **Rhythmusspiel mit einem Song, den du schon schaffst** und noch höher stellen kannst. Stell ihn eine Stufe höher und **hör auf, sobald du ihn schaffst, spätestens nach drei Versuchen**.",
+        "gameObjective": "Wähl in **{{game}}** einen Song, den du schon schaffst und noch höher stellen kannst. Stell ihn eine Stufe höher und **hör auf, sobald du ihn schaffst, spätestens nach drei Versuchen**."
       }
     },
     "customGameCompatibility": {
@@ -1353,13 +1353,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Bench Deck",
-        "objective": "Open **a card game with a legal deck you rarely use**. Play solo or against bots and **win once with that deck, or finish three matches**. Do not edit it between matches.",
-        "gameObjective": "Open **{{game}}**. Play solo or against bots and **win once with that deck, or finish three matches**. Do not edit it between matches."
+        "objective": "Pick a **card game where you have a legal deck you rarely use**. Keep that deck as it is for every solo or bot match. **Stop after your first win or three matches.**",
+        "gameObjective": "Pick a legal deck you rarely use in **{{game}}** and keep it as it is for every solo or bot match. **Stop after your first win or three matches.**"
       },
       "de": {
         "name": "Das selten gespielte Deck",
-        "objective": "Starte **ein Kartenspiel mit einem gültigen Deck, das du selten spielst**. Spiel solo oder gegen Bots und **gewinn ein Match mit diesem Deck**. Änder es zwischendurch nicht und hör nach drei Matches auf, falls es nicht klappt.",
-        "gameObjective": "Nimm in **{{game}}** ein gültiges Deck, das du selten spielst. **Gewinn damit ein Match solo oder gegen Bots.** Änder das Deck zwischendurch nicht und hör spätestens nach drei Matches auf."
+        "objective": "Nimm ein **Kartenspiel, in dem du ein gültiges Deck hast, das du selten spielst**. Spiel damit solo oder gegen Bots und lass das Deck unverändert. **Hör nach dem ersten Sieg oder nach drei Matches auf.**",
+        "gameObjective": "Nimm in **{{game}}** ein gültiges Deck, das du selten spielst. Spiel damit solo oder gegen Bots und lass das Deck unverändert. **Hör nach dem ersten Sieg oder nach drei Matches auf.**"
       }
     },
     "customGameCompatibility": {
@@ -1632,13 +1632,13 @@ export const ChallengeQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Found on the Way",
-        "objective": "Open **a solo combat game with weapon pickups in a reachable area**. Pick up one weapon you find during this session and **win the next ordinary encounter using that weapon for damage**. Keep your stored gear out of that fight.",
-        "gameObjective": "Open **{{game}}**. Pick up one weapon you find during this session and **win the next ordinary encounter using that weapon for damage**. Keep your stored gear out of that fight."
+        "objective": "Pick a **solo combat game with a weapon you can reach and pick up**. Grab it and **win the next ordinary fight using only that weapon to deal damage**. Leave your stored gear out of the fight.",
+        "gameObjective": "Pick up a weapon you find in a reachable solo area in **{{game}}**. **Win the next ordinary fight using only that weapon to deal damage.** Leave your stored gear out of the fight."
       },
       "de": {
         "name": "Unterwegs gefunden",
-        "objective": "Starte **ein Solo-Kampfspiel mit Waffenfunden in einem erreichbaren Gebiet**. Nimm eine Waffe, die du in dieser Session findest, und **gewinn den nächsten normalen Kampf, indem du nur mit ihr Schaden machst**. Deine mitgebrachten Waffen bleiben draußen.",
-        "gameObjective": "Starte **{{game}}**. Nimm eine Waffe, die du in dieser Session findest, und **gewinn den nächsten normalen Kampf, indem du nur mit ihr Schaden machst**. Deine mitgebrachten Waffen bleiben draußen."
+        "objective": "Nimm ein **Solo-Kampfspiel mit einer erreichbaren Waffe zum Aufheben**. Heb sie auf und **gewinn den nächsten normalen Kampf, indem du nur mit dieser Waffe Schaden machst**. Deine mitgebrachte Ausrüstung bleibt außen vor.",
+        "gameObjective": "Heb in einem erreichbaren Solo-Gebiet in **{{game}}** eine Waffe auf, die du dort findest. **Gewinn den nächsten normalen Kampf, indem du nur mit dieser Waffe Schaden machst.** Deine mitgebrachte Ausrüstung bleibt außen vor."
       }
     },
     "customGameCompatibility": {

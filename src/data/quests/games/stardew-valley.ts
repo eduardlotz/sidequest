@@ -167,6 +167,8 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "crop-sale",
+      "sessionArea": "farm-crops",
+      "followUpQuestIds": ["stardew-valley-seed-maker-restart"],
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["farming", "trading"],
@@ -365,6 +367,7 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "crab-pots",
+      "followUpQuestIds": ["stardew-valley-trash-into-material"],
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["fishing"],
@@ -463,6 +466,8 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "seed-making",
+      "sessionArea": "farm-crops",
+      "followUpQuestIds": ["stardew-valley-sprinkler-morning-test"],
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["farming"],
@@ -512,6 +517,7 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "sprinkler-test",
+      "sessionArea": "farm-crops",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["farming", "automation"],
@@ -733,7 +739,7 @@ export const GamesStardewValleyQuests = defineQuests([
   },
   {
     "id": "stardew-valley-secret-note-ground-clue",
-    "moodIds": ["explore", "focused"],
+    "moodIds": ["explore", "focused", "curious"],
     "type": "objective",
     "tags": ["puzzles", "collectibles"],
     "minimumDurationMinutes": 2,
@@ -745,14 +751,14 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "Dig at the Clue",
-        "objective": "In **Stardew Valley**, with a readable Secret Note that points to a reachable buried object, take a hoe and **follow its clue to dig up the object**. Use the note rather than an online map.",
-        "gameObjective": "In **Stardew Valley**, with a readable Secret Note that points to a reachable buried object, take a hoe and **follow its clue to dig up the object**. Use the note rather than an online map."
+        "name": "A Note Worth Digging For",
+        "objective": "Grab your hoe and open a **Secret Note that points to a buried item you can reach**. Follow the clue and **dig up what’s there**. Leave online maps closed.",
+        "gameObjective": "Grab your hoe and open a **Secret Note that points to a buried item you can reach**. Follow the clue and **dig up what’s there**. Leave online maps closed."
       },
       "de": {
-        "name": "Graben nach Hinweis",
-        "objective": "Nimm in **Stardew Valley** eine Hacke und eine lesbare Geheimnotiz mit, die zu einem vergrabenen Gegenstand an einem erreichbaren Ort führt. **Folg dem Hinweis und grab den Gegenstand aus.** Verlass dich auf die Notiz und schau auf keiner Online-Karte nach.",
-        "gameObjective": "Nimm in **Stardew Valley** eine Hacke und eine lesbare Geheimnotiz mit, die zu einem vergrabenen Gegenstand an einem erreichbaren Ort führt. **Folg dem Hinweis und grab den Gegenstand aus.** Verlass dich auf die Notiz und schau auf keiner Online-Karte nach."
+        "name": "Was unter der Erde liegt",
+        "objective": "Hol deine Hacke und lies eine **Geheimnotiz, die auf etwas Vergrabenes an einem erreichbaren Ort hinweist**. Folg dem Hinweis und **grab aus, was dort liegt**. Schau auf keiner Online-Karte nach.",
+        "gameObjective": "Hol deine Hacke und lies eine **Geheimnotiz, die auf etwas Vergrabenes an einem erreichbaren Ort hinweist**. Folg dem Hinweis und **grab aus, was dort liegt**. Schau auf keiner Online-Karte nach."
       }
     },
     "experience": {

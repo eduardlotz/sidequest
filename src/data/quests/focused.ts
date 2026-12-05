@@ -159,13 +159,13 @@ export const FocusedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Follow One Lead",
-        "objective": "Continue **a detective game with an open lead and evidence board**. Follow its clues and conversations until **one new piece of evidence is recorded**.",
-        "gameObjective": "Pick an open lead in **{{game}}**. Follow the clues and conversations until **one new piece of evidence goes on your evidence board**."
+        "objective": "Load a **detective save with an open lead and an evidence board**. Follow that lead through clues and conversations until **one new piece of evidence goes on the board**.",
+        "gameObjective": "Pick an open lead in **{{game}}**. Follow its clues and conversations until **one new piece of evidence goes on your board**."
       },
       "de": {
         "name": "Eine Spur verfolgen",
-        "objective": "Setze **ein Detektivspiel mit einer offenen Spur** fort. Geh den Hinweisen nach und sprich mit den Beteiligten, bis **ein neuer Beweis auf deiner Beweistafel landet**.",
-        "gameObjective": "Such dir in **{{game}}** eine offene Spur aus. Geh den Hinweisen nach und sprich mit den Beteiligten, bis **ein neuer Beweis auf deiner Beweistafel landet**."
+        "objective": "Lad einen **Detektiv-Spielstand mit einer offenen Spur und einer Tafel für Beweise**. Geh dieser Spur durch Hinweise und Gespräche nach, bis **ein neuer Beweis auf der Tafel landet**.",
+        "gameObjective": "Nimm in **{{game}}** eine offene Spur. Geh ihr durch Hinweise und Gespräche nach, bis **ein neuer Beweis auf deiner Tafel landet**."
       }
     },
     "experience": {
@@ -251,13 +251,13 @@ export const FocusedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Ending in Sight",
-        "objective": "Return to **an unfinished story game whose ending feels close**. **Give the final stretch of its main story your attention**. Side quests can wait.",
-        "gameObjective": "Return to your save near the ending in **{{game}}**. **Give the final stretch of the main story your attention**. Side quests can wait."
+        "objective": "Load a **story save you left near the ending**. Pick up the main story where you stopped and use a save point whenever you feel like calling it a day.",
+        "gameObjective": "Load the save you left near the ending in **{{game}}**. Pick up the main story where you stopped and use a save point whenever you feel like calling it a day."
       },
       "de": {
         "name": "Das Ende in Sicht",
-        "objective": "Kehre zu **einem Storyspiel zurück, dessen Ende in Sicht ist**. **Nimm dir Zeit für den letzten Abschnitt der Hauptgeschichte**. Nebenquests können warten.",
-        "gameObjective": "Kehre in **{{game}}** zu deinem Spielstand kurz vor dem Ende zurück. **Nimm dir Zeit für den letzten Abschnitt der Hauptgeschichte**. Nebenquests können warten."
+        "objective": "Lad einen **Story-Spielstand, den du kurz vor dem Ende liegen gelassen hast**. Spiel die Hauptgeschichte dort weiter, wo du aufgehört hast. Wenn es dir reicht, hör an einem Speicherpunkt auf.",
+        "gameObjective": "Lad in **{{game}}** deinen Spielstand kurz vor dem Ende und spiel die Hauptgeschichte dort weiter, wo du aufgehört hast. Wenn es dir reicht, hör an einem Speicherpunkt auf."
       }
     },
     "experience": {
@@ -351,13 +351,13 @@ export const FocusedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Same Road",
-        "objective": "Open a **free-roam driving game**. Drive to a nearby landmark. **Take the same road back** and try to make the return smoother.",
-        "gameObjective": "Open **{{game}}**. Drive to a nearby landmark. **Take the same road back** and try to make the return smoother."
+        "objective": "Pick a **game where you can drive freely** and head to a nearby landmark by road. **Take the same road back** and notice which turns feel different the other way.",
+        "gameObjective": "Drive to a nearby landmark in **{{game}}**. **Take the same road back** and notice which turns feel different in the other direction."
       },
       "de": {
         "name": "Dieselbe Straße",
-        "objective": "Starte ein **Spiel mit freien Autofahrten**. Fahre zu einem Orientierungspunkt in der Nähe. **Nimm dieselbe Straße zurück** und versuche, ruhiger zu fahren.",
-        "gameObjective": "Starte **{{game}}**. Fahre zu einem Orientierungspunkt in der Nähe. **Nimm dieselbe Straße zurück** und versuche, ruhiger zu fahren."
+        "objective": "Nimm ein **Spiel, in dem du frei herumfahren kannst**, und fahr zu einem markanten Ort in der Nähe. **Nimm dieselbe Straße zurück** und achte darauf, welche Kurven sich auf dem Rückweg anders anfühlen.",
+        "gameObjective": "Fahr in **{{game}}** zu einem markanten Ort in der Nähe. **Nimm dieselbe Straße zurück** und achte darauf, welche Kurven sich auf dem Rückweg anders anfühlen."
       }
     },
     "customGameCompatibility": {
@@ -1115,20 +1115,20 @@ export const FocusedQuests = defineQuests([
   {
     "id": "sports-defend-first",
     "moodIds": ["focused", "curious"],
-    "type": "objective",
+    "type": "experiment",
     "tags": ["new-approach"],
     "minimumDurationMinutes": 2,
     "suggestedDurationMinutes": 15,
     "translations": {
       "en": {
         "name": "Defense First",
-        "objective": "Open a **sports game with CPU opponents**. Play one full match against the CPU with a familiar team. Prioritize marking, positioning, saves, or possession recovery before attacking. **Finish the match and accept the result**.",
-        "gameObjective": "In **{{game}}**, play one full match against the CPU with a familiar team. Prioritize marking, positioning, saves, or possession recovery before attacking. **Finish the match and accept the result**."
+        "objective": "Pick a **sports game with full matches against the CPU** and take a team you know. Before you look for chances to attack, focus on positioning, marking, saves, or winning the ball back. **Play to the final result.**",
+        "gameObjective": "Take a team you know into a full CPU match in **{{game}}**. Before you look for chances to attack, focus on positioning, marking, saves, or winning the ball back. **Play to the final result.**"
       },
       "de": {
         "name": "Erst die Defensive",
-        "objective": "Starte ein **Sportspiel mit CPU-Gegnern**. Spiel mit einem vertrauten Team gegen die CPU. Achte zuerst auf Deckung, Position und Ballgewinn, bevor du angreifst. **Bring die Partie zu Ende, egal wie sie ausgeht**.",
-        "gameObjective": "In **{{game}}**: Spiel mit einem vertrauten Team gegen die CPU. Achte zuerst auf Deckung, Position und Ballgewinn, bevor du angreifst. **Bring die Partie zu Ende, egal wie sie ausgeht**."
+        "objective": "Nimm ein **Sportspiel mit ganzen Partien gegen die CPU** und spiel mit einem vertrauten Team. Achte erst auf Stellungsspiel, Deckung, Paraden oder Ballgewinne, bevor du nach Chancen im Angriff suchst. **Spiel die Partie bis zum Ergebnis.**",
+        "gameObjective": "Spiel in **{{game}}** mit einem vertrauten Team eine ganze Partie gegen die CPU. Achte erst auf Stellungsspiel, Deckung, Paraden oder Ballgewinne, bevor du nach Chancen im Angriff suchst. **Spiel bis zum Ergebnis.**"
       }
     },
     "customGameCompatibility": {
@@ -1230,13 +1230,13 @@ export const FocusedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Journal Navigation",
-        "objective": "Open a quest-driven game whose journal gives written directions. Untrack the marker and **follow one quest using its written clues and the world itself**. Re-enable guidance whenever the trail stops being enjoyable.",
-        "gameObjective": "Open {{game}}. Untrack the marker and **follow one quest using its written clues and the world itself**. Re-enable guidance whenever the trail stops being enjoyable."
+        "objective": "Pick a **game with an active quest whose journal gives written directions**. Turn off that quest’s marker and follow what the journal and the world show you. Turn guidance back on whenever you like.",
+        "gameObjective": "Pick an active quest in **{{game}}** with written directions in its journal. Turn off its marker and follow the directions using what you see around you. Turn guidance back on whenever you like."
       },
       "de": {
         "name": "Nach dem Journal",
-        "objective": "Such dir ein Spiel, dessen Questjournal Wege beschreibt. Schalt den Marker aus und **folg einer Quest mit den Hinweisen aus dem Journal und der Umgebung**. Wenn dir die Suche keinen Spaß mehr macht, schalt den Marker wieder ein.",
-        "gameObjective": "Schalt in {{game}} den Questmarker aus und **folg einer Quest mit den Hinweisen aus dem Journal und der Umgebung**. Wenn dir die Suche keinen Spaß mehr macht, schalt den Marker wieder ein."
+        "objective": "Nimm ein **Spiel mit einer aktiven Quest, deren Journal den Weg beschreibt**. Schalt ihren Marker aus und orientier dich mit dem Journal und der Umgebung. Den Marker kannst du jederzeit wieder einschalten.",
+        "gameObjective": "Such in **{{game}}** eine aktive Quest mit einer Wegbeschreibung im Journal. Schalt ihren Marker aus und orientier dich mit dem Journal und der Umgebung. Den Marker kannst du jederzeit wieder einschalten."
       }
     },
     "experience": {
@@ -2086,5 +2086,160 @@ export const FocusedQuests = defineQuests([
     },
     "gameGenreIds": ["mmo"],
     "customGameOverrideOnly": true
+  },
+  {
+    "id": "focused-close-one-circuit",
+    "moodIds": ["focused"],
+    "type": "objective",
+    "tags": ["puzzles", "current-save"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "Close the Circuit",
+        "objective": "Load a **save with an unfinished wiring puzzle and a device that still needs power**. Trace the circuit from its source and **connect the device so it switches on**.",
+        "gameObjective": "Load an unfinished wiring puzzle in **{{game}}** and choose a device that still needs power. Trace the circuit from its source and **connect the device so it switches on**."
+      },
+      "de": {
+        "name": "Stromkreis schließen",
+        "objective": "Lad einen **Spielstand mit einem offenen Stromrätsel und einem Gerät ohne Strom**. Verfolg die Leitung von der Stromquelle und **schließ das Gerät so an, dass es angeht**.",
+        "gameObjective": "Lad in **{{game}}** ein begonnenes Stromrätsel und nimm ein Gerät, das noch keinen Strom hat. Verfolg die Leitung von der Stromquelle und **schließ das Gerät so an, dass es angeht**."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "resume-and-power-one-circuit",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["puzzles"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Unfinished wiring puzzle with a source and an unpowered device",
+          "de": "Begonnenes Stromrätsel mit Stromquelle und einem Gerät ohne Strom",
+          "chips": {"en": ["Wiring puzzle"], "de": ["Stromrätsel"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["puzzle", "adventure"]
+  },
+  {
+    "id": "focused-effects-without-music",
+    "moodIds": ["focused"],
+    "type": "experiment",
+    "tags": ["new-approach"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "Listen Past the Music",
+        "objective": "Pick a **familiar game with separate music and sound effect settings**. Mute just the music and **play one short familiar section through**. Compare how easy it is to hear a cue you know.",
+        "gameObjective": "In **{{game}}**, mute just the music and **play one short familiar section through**. Compare how easy it is to hear a cue you know.",
+        "hint": "Try a section with a sound you can recognize, like a door opening or footsteps. You can restore the music afterward."
+      },
+      "de": {
+        "name": "Nur die Spielgeräusche",
+        "objective": "Nimm ein **vertrautes Spiel, in dem du Musik und Geräusche getrennt einstellen kannst**. Schalt nur die Musik stumm und **spiel einen kurzen vertrauten Abschnitt zu Ende**. Achte darauf, wie gut du ein bekanntes Geräusch jetzt hörst.",
+        "gameObjective": "Schalt in **{{game}}** nur die Musik stumm und **spiel einen kurzen vertrauten Abschnitt zu Ende**. Achte darauf, wie gut du ein bekanntes Geräusch jetzt hörst.",
+        "hint": "Nimm einen Abschnitt mit einem Geräusch, das du wiedererkennst, etwa einer Tür oder Schritten. Danach kannst du die Musik wieder einschalten."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "music-muted-gameplay-cues",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Separate music and effects controls; short familiar section with an audible cue",
+          "de": "Getrennte Regler für Musik und Effekte; kurzer bekannter Abschnitt mit hörbarem Signal",
+          "chips": {"en": ["Separate audio sliders"], "de": ["Getrennte Tonregler"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": []
+  },
+  {
+    "id": "focused-watch-one-routine",
+    "moodIds": ["focused"],
+    "type": "inspiration",
+    "tags": ["free-roam"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "One Town Routine",
+        "objective": "Pick a **game with a safe town where characters go about their own routines**. Choose someone already on the move and see where they go and what they stop to do.",
+        "gameObjective": "In a safe town in **{{game}}**, choose a character who's already out and about. See where their routine takes them and what they stop to do."
+      },
+      "de": {
+        "name": "Alltag im Ort",
+        "objective": "Nimm ein **Spiel mit einem sicheren Ort, an dem Figuren ihrem Alltag nachgehen**. Such dir eine Figur aus, die schon unterwegs ist, und schau, wohin sie geht und was sie unterwegs macht.",
+        "gameObjective": "Such in **{{game}}** an einem sicheren Ort eine Figur aus, die schon unterwegs ist. Schau, wohin sie geht und was sie unterwegs macht."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "observe-one-character-routine",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "open",
+      "activities": ["free-roam"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Safe walkable town and characters with observable routines",
+          "de": "Sicherer begehbarer Ort mit Figuren, deren Alltag sich beobachten lässt",
+          "chips": {"en": ["Character routines"], "de": ["Tagesabläufe"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["cozy", "rpg", "simulation"]
   }
 ]);

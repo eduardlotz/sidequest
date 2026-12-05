@@ -11,13 +11,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Still Unfinished",
-        "objective": "Open your **oldest installed, unfinished story game**. Read its recap or quest log and **pick up the main story**. No chapter target today.",
-        "gameObjective": "On your oldest unfinished story save in **{{game}}**, read the recap or quest log and **pick up the main story**."
+        "objective": "Pick the **installed story game you started longest ago and never finished**. Use its recap or quest log to get your bearings, then pick up the main story.",
+        "gameObjective": "Load your unfinished story save in **{{game}}**. Use the recap or quest log to get your bearings, then pick up the main story."
       },
       "de": {
         "name": "Noch nicht fertig",
-        "objective": "Starte dein **ältestes installiertes, unfertiges Storyspiel**. Lies die Zusammenfassung oder das Questlog und **spiele die Hauptgeschichte weiter**. Du musst heute kein Kapitel schaffen.",
-        "gameObjective": "Lies in **{{game}}** in deinem ältesten unfertigen Storyspielstand die Zusammenfassung oder das Questlog und **spiele die Hauptgeschichte weiter**."
+        "objective": "Nimm das **installierte Storyspiel, das bei dir schon am längsten offen ist**. Schau in den Rückblick oder ins Questlog und spiel die Hauptgeschichte weiter.",
+        "gameObjective": "Lad deinen unfertigen Story-Spielstand in **{{game}}**. Schau in den Rückblick oder ins Questlog, damit du weißt, wo du warst, und spiel die Hauptgeschichte weiter."
       }
     },
     "experience": {
@@ -58,13 +58,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Loose Ends",
-        "objective": "Open **an RPG with unfinished side quests**. **Return to their people and places** and follow those stories for a while. Leave new quests for later.",
-        "gameObjective": "In **{{game}}**, **return to the people and places of an unfinished side quest** and follow its story for a while."
+        "objective": "Load an **RPG save with a side quest you left open**. Pick one whose character or location you remember and follow its story for a while.",
+        "gameObjective": "Pick an unfinished side quest in **{{game}}** whose character or location you remember and follow its story for a while."
       },
       "de": {
         "name": "Offene Geschichten",
-        "objective": "Starte **ein Rollenspiel mit offenen Nebenquests**. Such dir eine aus, deren Figur oder Ort dich interessiert, und **folge ihrer Geschichte ein Stück weiter**. Neue Quests können warten.",
-        "gameObjective": "**Kehre in {{game}} zu den Figuren und Orten einer offenen Nebenquest zurück** und folge ihrer Geschichte ein Stück weiter."
+        "objective": "Lad einen **Spielstand in einem RPG mit offenen Nebenquests**. Such dir eine aus, an deren Figur oder Ort du dich erinnerst, und folg ihrer Geschichte ein Stück.",
+        "gameObjective": "Such dir in **{{game}}** eine offene Nebenquest aus, an deren Figur oder Ort du dich erinnerst, und folg ihrer Geschichte ein Stück."
       }
     },
     "experience": {
@@ -105,13 +105,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Missing Piece",
-        "objective": "Choose **a collection missing one item** with a known location. **Find that item and complete the set**. Claim its reward if there is one.",
-        "gameObjective": "Find a set in **{{game}}** with one piece left and a known spot to look. **Find that piece and complete the set.** Claim the reward if there is one."
+        "objective": "Load a **save where one collectible would finish a set and you know where to find it**. **Pick it up and complete the set.** Claim the reward if there is one.",
+        "gameObjective": "Pick a set in **{{game}}** with one collectible missing and a known spot to find it. **Pick it up and complete the set.** Claim the reward if there is one."
       },
       "de": {
         "name": "Das fehlende Stück",
-        "objective": "Such dir **eine Sammlung aus, der nur noch ein Stück fehlt** und bei der du den Fundort kennst. **Hol das letzte Stück und vervollständige die Sammlung.** Hol die Belohnung ab, falls es eine gibt.",
-        "gameObjective": "Such dir in **{{game}}** eine Sammlung aus, der nur noch ein Stück fehlt und bei der du den Fundort kennst. **Hol das letzte Stück und vervollständige die Sammlung.** Hol die Belohnung ab, falls es eine gibt."
+        "objective": "Lad einen **Spielstand, in dem dir für eine Sammlung nur noch ein Stück fehlt und du den Fundort kennst**. **Hol das Stück und mach die Sammlung voll.** Wenn es eine Belohnung gibt, hol sie ab.",
+        "gameObjective": "Such dir in **{{game}}** eine Sammlung aus, der nur noch ein Stück fehlt und bei der du den Fundort kennst. **Hol das Stück und mach die Sammlung voll.** Wenn es eine Belohnung gibt, hol sie ab."
       }
     },
     "experience": {
@@ -250,8 +250,8 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Second Session",
-        "objective": "Open **a game you stopped after its first session** and load that save. Look up the controls if you need to, then **reach the next save point or finish one small objective**.",
-        "gameObjective": "Open **{{game}}**, which you set aside after its first session. Refresh the controls if needed, then **reach the next save point or finish one small objective**."
+        "objective": "Load your save from a **game you put down after one session**. Check the controls if you're rusty, then **play to the next save point or finish one small objective**.",
+        "gameObjective": "Load the save from your first session in **{{game}}**. Check the controls if you're rusty, then **play to the next save point or finish one small objective**."
       },
       "de": {
         "name": "Die zweite Session",
@@ -295,13 +295,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Close the Chapter",
-        "objective": "Return to **a story game with a chapter already in progress**. Follow its main path and **finish that chapter or episode**. Leave the next one for another session.",
-        "gameObjective": "On a story chapter already in progress in **{{game}}**, follow its main path and **finish the chapter or episode**."
+        "objective": "Load a **story save with a short chapter or episode already in progress**. Follow the main story and **stop at the end of that chapter or episode**.",
+        "gameObjective": "Load a story save in **{{game}}** with a short chapter or episode already underway. Follow the main story and **stop at the end of that chapter or episode**."
       },
       "de": {
         "name": "Kapitel abschließen",
-        "objective": "Kehre zu **einem Storyspiel mit einem begonnenen Kapitel** zurück. Folge dem Hauptweg und **beende dieses Kapitel oder diese Episode**. Das nächste kommt in einer anderen Session.",
-        "gameObjective": "Folge in **{{game}}** in einem begonnenen Storykapitel dem Hauptweg und **beende dieses Kapitel oder diese Episode**."
+        "objective": "Lad einen **Story-Spielstand mit einem kurzen Kapitel oder einer kurzen Episode, die du schon angefangen hast**. Folge der Hauptgeschichte und **hör auf, wenn dieses Kapitel oder diese Episode endet**.",
+        "gameObjective": "Lad in **{{game}}** einen Spielstand, in dem du ein kurzes Kapitel oder eine kurze Episode schon angefangen hast. Folge der Hauptgeschichte und **hör am Ende dieses Abschnitts auf**."
       }
     },
     "experience": {
@@ -348,13 +348,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Move the Story",
-        "objective": "Open a **game with a short main mission available**. Continue your current save and **finish the next main mission**.",
-        "gameObjective": "Open **{{game}}**. Continue your current save and **finish the next main mission**."
+        "objective": "Load a **save with a short main mission up next**. **Play through that one mission.**",
+        "gameObjective": "Load your current save in **{{game}}** where a short main mission is next. **Play through that one mission.**"
       },
       "de": {
         "name": "Story weiterspielen",
-        "objective": "Starte ein **Spiel mit einer verfügbaren kurzen Hauptmission**. Setze deinen Spielstand fort und **schließe die nächste Hauptmission ab**.",
-        "gameObjective": "Starte **{{game}}**. Setze deinen Spielstand fort und **schließe die nächste Hauptmission ab**."
+        "objective": "Lad einen **Spielstand, in dem als Nächstes eine kurze Hauptmission ansteht**. **Spiel diese eine Mission zu Ende.**",
+        "gameObjective": "Lad deinen Spielstand in **{{game}}**, in dem als Nächstes eine kurze Hauptmission ansteht. **Spiel diese eine Mission zu Ende.**"
       }
     },
     "customGameCompatibility": {
@@ -441,13 +441,15 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Gap Less",
-        "objective": "Open a **game with collectibles**. Pick an item missing from your collection and **find it without guides or outside help**.",
-        "gameObjective": "Open **{{game}}**. Pick an item missing from your collection and **find it without guides or outside help**."
+        "objective": "Pick a **save where you know of a clue to a collectible you're missing**. Follow that lead and **pick up the item without a guide or outside help**.",
+        "gameObjective": "Follow a clue in **{{game}}** to an item missing from your collection. **Pick it up without a guide or outside help.**",
+        "hint": "Start with an in-game clue you already have, such as a landmark in the item's description."
       },
       "de": {
         "name": "Eine Lücke weniger",
-        "objective": "Starte ein **Spiel mit Sammelobjekten**. Wähle ein noch fehlendes Sammelobjekt und **finde es ohne Guides oder Hilfe von außen**.",
-        "gameObjective": "Starte **{{game}}**. Wähle ein noch fehlendes Sammelobjekt und **finde es ohne Guides oder Hilfe von außen**."
+        "objective": "Lad einen **Spielstand, in dem du schon eine Spur zu einem fehlenden Sammelobjekt hast**. Folg der Spur und **hol das Stück ohne Guide oder Hilfe von außen**.",
+        "gameObjective": "Folg in **{{game}}** einer Spur zu einem fehlenden Sammelobjekt. **Hol das Stück ohne Guide oder Hilfe von außen.**",
+        "hint": "Nimm einen Hinweis, den du schon im Spiel hast, etwa einen Ort, der in der Beschreibung erwähnt wird."
       }
     },
     "customGameCompatibility": {
@@ -693,13 +695,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Next Checkpoint",
-        "objective": "Pick a **platformer with checkpoints** and a level you've already started. Continue from where you left off and **activate the next checkpoint**. Retries and assists are fine.",
-        "gameObjective": "In **{{game}}**, pick up where you left off in a level with checkpoints and **activate the next one**. Retries and assists are fine."
+        "objective": "Load a **platformer save you left mid-level** with a checkpoint still ahead. **Stop when you activate that checkpoint.** Retries and assists are fine.",
+        "gameObjective": "Load a save in **{{game}}** where you left off mid-level with a checkpoint still ahead. **Stop when you activate that checkpoint.** Retries and assists are fine."
       },
       "de": {
         "name": "Der nächste Checkpoint",
-        "objective": "Starte einen **Plattformer mit Checkpoints** und spiel in einem Level weiter, das du schon begonnen hast. **Aktiviere den nächsten Checkpoint.** Du kannst Spielhilfen nutzen und es mehrmals versuchen.",
-        "gameObjective": "Spiel in **{{game}}** an der Stelle weiter, an der du aufgehört hast, und **aktiviere den nächsten Checkpoint**. Du kannst Spielhilfen nutzen und es mehrmals versuchen."
+        "objective": "Lad einen **Spielstand in einem Plattformer, in dem du mitten im Level aufgehört hast** und der nächste Checkpoint noch vor dir liegt. **Hör auf, sobald du den Checkpoint aktiviert hast.** Spielhilfen und neue Versuche sind okay.",
+        "gameObjective": "Lad in **{{game}}** einen Spielstand, bei dem du mitten im Level aufgehört hast und der nächste Checkpoint noch vor dir liegt. **Hör auf, sobald du den Checkpoint aktiviert hast.** Spielhilfen und neue Versuche sind okay."
       }
     },
     "customGameCompatibility": {
@@ -929,13 +931,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Turn It In",
-        "objective": "Open **a save with a finished mission ready to turn in**. Return to its character or terminal and **complete the turn-in through its reward screen**. Do not accept another mission yet.",
-        "gameObjective": "Open **{{game}}**. Return to its character or terminal and **complete the turn-in through its reward screen**. Do not accept another mission yet."
+        "objective": "Load a **save with a finished mission you can turn in**. Hand it in at its character or terminal and **stop when the reward appears**. Leave the next mission for later.",
+        "gameObjective": "Load a save in **{{game}}** with a finished mission you can turn in. Hand it in at its character or terminal and **stop when the reward appears**. Leave the next mission for later."
       },
       "de": {
         "name": "Auftrag abgeben",
-        "objective": "Starte **einen Spielstand mit einem erledigten Auftrag, den du noch abgeben musst**. Geh zurück zur Person oder zum Terminal und **gib den Auftrag ab, bis du die Belohnung bekommst**. Nimm noch keinen neuen an.",
-        "gameObjective": "Starte **{{game}}**. Geh zurück zur Person oder zum Terminal und **gib den Auftrag ab, bis du die Belohnung bekommst**. Nimm noch keinen neuen an."
+        "objective": "Lad einen **Spielstand mit einem erledigten Auftrag, den du noch abgeben kannst**. Gib ihn bei der zuständigen Figur oder am Terminal ab und **hör auf, wenn die Belohnung angezeigt wird**. Der nächste Auftrag kann warten.",
+        "gameObjective": "Lad in **{{game}}** einen Spielstand mit einem erledigten Auftrag, den du noch abgeben kannst. Gib ihn bei der zuständigen Figur oder am Terminal ab und **hör auf, wenn die Belohnung angezeigt wird**. Der nächste Auftrag kann warten."
       }
     },
     "customGameCompatibility": {
@@ -977,13 +979,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Claim and Use",
-        "objective": "Open **a save with a completed mission reward still unclaimed**. Claim that reward, equip or activate it, and **finish one normal encounter using it**.",
-        "gameObjective": "Open **{{game}}**. Claim that reward, equip or activate it, and **finish one normal encounter using it**."
+        "objective": "Load a **save with an unclaimed gear reward from a finished mission**. Claim it, equip or activate it, and **use it in a nearby normal encounter that you play to the end**.",
+        "gameObjective": "Claim an uncollected gear reward from a finished mission in **{{game}}**. Equip or activate it and **use it in a nearby normal encounter that you play to the end**."
       },
       "de": {
         "name": "Abholen und nutzen",
-        "objective": "Lad **einen Spielstand mit einer Missionsbelohnung, die du noch abholen kannst**. Hol sie ab und rüste sie aus oder aktiviere sie. **Nutz die Belohnung in einem normalen Kampf und spiel ihn zu Ende.**",
-        "gameObjective": "Hol in **{{game}}** eine ausstehende Missionsbelohnung ab und rüste sie aus oder aktiviere sie. **Nutz sie in einem normalen Kampf und spiel ihn zu Ende.**"
+        "objective": "Lad einen **Spielstand mit einer fertigen Mission, für die du noch Ausrüstung als Belohnung abholen kannst**. Hol sie ab und rüste sie aus oder aktiviere sie. **Setz sie in einem normalen Kampf in der Nähe ein und spiel ihn zu Ende.**",
+        "gameObjective": "Hol in **{{game}}** eine ausstehende Ausrüstungsbelohnung aus einer fertigen Mission ab. Rüste sie aus oder aktiviere sie. **Setz sie in einem normalen Kampf in der Nähe ein und spiel ihn zu Ende.**"
       }
     },
     "customGameCompatibility": {
@@ -1025,13 +1027,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Spend One Point",
-        "objective": "Open **a game with an unspent skill point and usable unlocked abilities**. Choose one affordable ability, unlock it, and **finish an encounter after using the new ability once**.",
-        "gameObjective": "Open **{{game}}**. Choose one affordable ability, unlock it, and **finish an encounter after using the new ability once**."
+        "objective": "Load a **save where you can spend a spare skill point on a new ability you can use in combat**. Unlock it, **use it once in a fight, and play the fight to the end**.",
+        "gameObjective": "Spend one spare skill point on an active combat ability in **{{game}}**. **Use it once in a fight and play the fight to the end.**"
       },
       "de": {
         "name": "Einen Punkt ausgeben",
-        "objective": "Starte **ein Spiel mit einem freien Fähigkeitspunkt und Fähigkeiten, die du im Kampf nutzen kannst**. Wähle eine Fähigkeit, die du mit dem Punkt freischalten kannst. Schalte sie frei, **nutze sie einmal in einem Kampf und spiel ihn zu Ende**.",
-        "gameObjective": "Starte **{{game}}**. Wähle eine Fähigkeit, die du mit dem Punkt freischalten kannst. Schalte sie frei, **nutze sie einmal in einem Kampf und spiel ihn zu Ende**."
+        "objective": "Lad einen **Spielstand, in dem du für einen freien Fähigkeitspunkt eine neue Fähigkeit für den Kampf freischalten kannst**. Schalte sie frei, **nutz sie einmal in einem Kampf und spiel ihn zu Ende**.",
+        "gameObjective": "Schalte in **{{game}}** für einen freien Fähigkeitspunkt eine neue Fähigkeit für den Kampf frei. **Nutz sie einmal in einem Kampf und spiel ihn zu Ende.**"
       }
     },
     "customGameCompatibility": {
@@ -1180,13 +1182,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Fill One Gap",
-        "objective": "Open **a game with an incomplete saved loadout**. Identify one empty or clearly outdated slot, obtain or equip an available improvement, and **save the completed loadout**.",
-        "gameObjective": "Open **{{game}}**. Identify one empty or clearly outdated slot, obtain or equip an available improvement, and **save the completed loadout**."
+        "objective": "Load a **game with a saved loadout that has one empty slot or an outdated piece of gear**. **Fill that slot with a better piece you already own and save the loadout.**",
+        "gameObjective": "Find a slot in a saved loadout in **{{game}}** that's empty or holds an outdated piece of gear. **Fill that slot with a better piece you already own and save the loadout.**"
       },
       "de": {
         "name": "Eine Lücke schließen",
-        "objective": "Starte **ein Spiel mit einer unvollständigen gespeicherten Ausrüstung**. Such in deiner gespeicherten Ausrüstung einen leeren oder veralteten Platz. **Rüste dort etwas Besseres aus und speichere das Loadout**.",
-        "gameObjective": "Starte **{{game}}**. Such in deiner gespeicherten Ausrüstung einen leeren oder veralteten Platz. **Rüste dort etwas Besseres aus und speichere das Loadout**."
+        "objective": "Lad ein **Spiel mit einem gespeicherten Loadout, in dem ein Slot frei ist oder noch ein altes Teil steckt**. **Rüste dort ein besseres Teil aus, das du schon hast, und speicher das Loadout.**",
+        "gameObjective": "Such in einem gespeicherten Loadout in **{{game}}** einen freien Slot oder ein altes Teil. **Rüste dort ein besseres Teil aus, das du schon hast, und speicher das Loadout.**"
       }
     },
     "customGameCompatibility": {
@@ -1470,13 +1472,13 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Recap Then Continue",
-        "objective": "Open an unfinished game with an in-game recap. Read or watch the current recap, then **load the furthest save and follow the thread** it just refreshed. Do not restart the opening.",
-        "gameObjective": "Open {{game}}. Read or watch the current recap, then **load the furthest save and follow the thread** it just refreshed. Do not restart the opening."
+        "objective": "Pick an **unfinished game with its own recap**. Read or watch it, then load the save where you've made the most progress and follow the story it brought back to mind.",
+        "gameObjective": "Read or watch the recap in **{{game}}**, then load your furthest unfinished save and follow the story it brought back to mind."
       },
       "de": {
         "name": "Rückblick und weiter",
-        "objective": "Such dir ein Spiel, das du noch nicht durch hast und das eine eigene Zusammenfassung hat. Lies oder schau sie dir an. **Lad den Spielstand, in dem du am weitesten bist, und spiel dort weiter.** Fang nicht von vorn an.",
-        "gameObjective": "Lies oder schau dir in {{game}} die Zusammenfassung an. **Lad den Spielstand, in dem du am weitesten bist, und spiel dort weiter.** Fang nicht von vorn an."
+        "objective": "Nimm ein **Spiel mit eigener Zusammenfassung, das du noch nicht durch hast**. Lies oder schau den Rückblick, lad den Spielstand, in dem du am weitesten bist, und spiel die Geschichte von dort weiter.",
+        "gameObjective": "Lies oder schau den Rückblick in **{{game}}**. Lad den Spielstand, in dem du am weitesten bist, und spiel die Geschichte von dort weiter."
       }
     },
     "experience": {
@@ -1558,5 +1560,164 @@ export const ProgressQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["survival", "sandbox", "rpg"]
+  },
+  {
+    "id": "progress-unlock-next-waypoint",
+    "moodIds": ["progress"],
+    "type": "objective",
+    "tags": ["current-save", "exploration"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "One More Waypoint",
+        "objective": "Load a **save with a nearby fast-travel point you can unlock**. Travel there and **unlock it as a new destination**.",
+        "gameObjective": "Load a save in **{{game}}** with a nearby fast-travel point you can unlock. Travel there and **unlock it as a new destination**.",
+        "hint": "If the map marks locked travel points, look for one just off a route you already use."
+      },
+      "de": {
+        "name": "Neuer Schnellreisepunkt",
+        "objective": "Lad einen **Spielstand mit einem Schnellreisepunkt in der Nähe, den du freischalten kannst**. Reise dorthin und **schalte ihn als neues Ziel frei**.",
+        "gameObjective": "Lad in **{{game}}** einen Spielstand mit einem Schnellreisepunkt in der Nähe, den du freischalten kannst. Reise dorthin und **schalte ihn als neues Ziel frei**.",
+        "hint": "Wenn die Karte gesperrte Reisepunkte markiert, schau nach einem in der Nähe einer Strecke, die du oft nimmst."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "fast-travel-point-unlock",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Existing save with a nearby fast-travel point that can be unlocked now",
+          "de": "Spielstand mit einem nahen Schnellreisepunkt, der jetzt freigeschaltet werden kann",
+          "chips": {"en": ["Fast-travel point"], "de": ["Schnellreisepunkt"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["adventure", "rpg", "sandbox"]
+  },
+  {
+    "id": "progress-keys-to-a-home",
+    "moodIds": ["progress"],
+    "type": "objective",
+    "tags": ["current-save"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "A Key of Your Own",
+        "objective": "Find a **game with a home for sale that you can already afford and enter after buying**. **Buy it and step inside as its owner.**",
+        "gameObjective": "Find an available home in **{{game}}** that you can afford with the money you already have and enter after buying. **Buy it and step inside as its owner.**",
+        "hint": "Start in a town or hub where you've seen a for-sale sign or met someone who sells property."
+      },
+      "de": {
+        "name": "Dein eigener Schlüssel",
+        "objective": "Such ein **Spiel mit einem Zuhause, das du dir schon leisten und nach dem Kauf betreten kannst**. **Kauf es und geh in dein neues Zuhause.**",
+        "gameObjective": "Such in **{{game}}** ein Zuhause, für das du schon genug Geld hast und das du nach dem Kauf betreten kannst. **Kauf es und geh in dein neues Zuhause.**",
+        "hint": "Schau zuerst in einem Ort nach, an dem du schon ein Verkaufsschild oder jemanden gesehen hast, der Häuser verkauft."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "enter-newly-purchased-home",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "An available player home you can enter and afford with funds already on hand",
+          "de": "Verfügbares, betretbares Zuhause, das du dir mit vorhandenem Spielgeld leisten kannst",
+          "chips": {"en": ["Purchasable home"], "de": ["Kaufbares Zuhause"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["rpg", "simulation", "cozy"]
+  },
+  {
+    "id": "progress-lighten-the-pack",
+    "moodIds": ["progress"],
+    "type": "inspiration",
+    "tags": ["current-save"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Lighten the Pack",
+        "objective": "Load a **save with storage you can get to and items you want to keep for later**. Start at your stash and put away what you can leave behind for the next trip.",
+        "gameObjective": "Open your stash in **{{game}}** and put away items you want to keep for later. Leave what you'll need on the next trip in your pack."
+      },
+      "de": {
+        "name": "Weniger im Gepäck",
+        "objective": "Lad einen **Spielstand mit einem erreichbaren Lager und Dingen, die du für später aufheben willst**. Geh zum Lager und leg ab, was du für den nächsten Ausflug nicht brauchst.",
+        "gameObjective": "Geh in **{{game}}** zu deinem Lager und leg Dinge ab, die du für später aufheben willst. Behalt im Inventar, was du für den nächsten Ausflug brauchst."
+      }
+    },
+    "customGameCompatibility": {
+      "capabilityIds": ["inventory-storage"]
+    },
+    "experience": {
+      "family": "sort-pack-into-storage",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "open",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Existing inventory and accessible storage",
+          "de": "Vorhandenes Inventar und erreichbares Lager",
+          "chips": {"en": ["Inventory storage"], "de": ["Inventarlager"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["survival", "sandbox", "rpg", "cozy"]
   }
 ]);

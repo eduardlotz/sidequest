@@ -11,13 +11,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Side Street",
-        "objective": "Open a game with **a city you barely know**. Leave the mission route and **follow alleys, stairs, and open doors**. See where they lead.",
-        "gameObjective": "In a city you barely know in **{{game}}**, leave the mission route and **follow alleys, stairs and open doors**."
+        "objective": "Pick a **game with a walkable city you barely know**. Step off the mission route and see where a side street, stairway, or open door takes you.",
+        "gameObjective": "In a city you barely know in **{{game}}**, step off the mission route and see where a side street, stairway, or open door takes you."
       },
       "de": {
         "name": "Eine Nebenstraße",
-        "objective": "Starte ein Spiel mit **einer Stadt, die du kaum kennst**. Verlasse den Missionsweg und **folge Gassen, Treppen und offenen Türen**. Schau, wohin sie führen.",
-        "gameObjective": "Verlass in **{{game}}** in einer kaum bekannten Stadt den Missionsweg und **folge Gassen, Treppen und offenen Türen**."
+        "objective": "Nimm ein **Spiel mit einer Stadt, die du zu Fuß erkunden kannst und kaum kennst**. Verlass den Missionsweg und schau, wohin dich eine Seitengasse, eine Treppe oder eine offene Tür führt.",
+        "gameObjective": "Verlass in einer Stadt, die du in **{{game}}** kaum kennst, den Missionsweg. Schau, wohin dich eine Seitengasse, eine Treppe oder eine offene Tür führt."
       }
     },
     "experience": {
@@ -117,13 +117,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Beyond That Door",
-        "objective": "Find a game whose map shows **exits you haven’t explored**. Take the nearest one you can reach and **find the next exit from the new room before opening the map again**.",
-        "gameObjective": "On the map in **{{game}}**, pick the nearest unexplored exit you can reach. Go through and **find the next exit from the new room before checking the map again**."
+        "objective": "Find a **game whose map marks exits you haven't explored**. Take the nearest one you can reach, then **find another exit from the new room before you look at the map again**.",
+        "gameObjective": "On the map in **{{game}}**, find the nearest unexplored exit you can reach and go through it. **Find another exit from the new room before you look at the map again.**"
       },
       "de": {
         "name": "Hinter der Tür",
-        "objective": "Such dir ein Spiel, dessen Karte **noch unerforschte Ausgänge** zeigt. Geh durch den nächsten, den du erreichen kannst. **Finde den nächsten Ausgang aus dem neuen Raum, bevor du wieder auf die Karte schaust.**",
-        "gameObjective": "Such auf der Karte in **{{game}}** den nächsten unerforschten Ausgang, den du erreichen kannst, und geh durch. **Finde den nächsten Ausgang aus dem neuen Raum, bevor du wieder auf die Karte schaust.**"
+        "objective": "Nimm ein **Spiel, dessen Karte noch unerforschte Ausgänge markiert**. Geh durch den nächsten, den du erreichen kannst, und **find im neuen Raum einen anderen Ausgang, bevor du wieder auf die Karte schaust**.",
+        "gameObjective": "Such auf der Karte in **{{game}}** den nächsten unerforschten Ausgang, den du erreichen kannst, und geh hindurch. **Find im neuen Raum einen anderen Ausgang, bevor du wieder auf die Karte schaust.**"
       }
     },
     "experience": {
@@ -215,13 +215,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Next Stop",
-        "objective": "Open a game with **public transport and explorable stops**. Take an unfamiliar line and get off somewhere new. **Wander the streets around the stop**.",
-        "gameObjective": "With public transport and explorable stops in **{{game}}**, ride an unfamiliar line. Get off somewhere new and **wander the streets around the stop**."
+        "objective": "Pick a **game with public transport that lets you get off and explore**. Ride a line you haven't tried and get off at an unfamiliar stop. See what the nearby streets are like.",
+        "gameObjective": "In **{{game}}**, ride a public transport line you haven't tried and get off at an unfamiliar stop. See what the nearby streets are like."
       },
       "de": {
         "name": "Nächste Haltestelle",
-        "objective": "Starte ein Spiel, in dem du **mit Bus oder Bahn neue Orte erreichen kannst**. Nimm eine Linie, die du noch nicht kennst, steig an einer neuen Haltestelle aus und **schau dich in den Straßen dort um**.",
-        "gameObjective": "Nimm in **{{game}}** eine Bus- oder Bahnlinie, die du noch nicht kennst. Steig an einer Haltestelle aus, an der du noch nie warst, und **schau dich in den Straßen dort um**."
+        "objective": "Nimm ein **Spiel, in dem du mit öffentlichen Verkehrsmitteln unterwegs sein und zwischendurch aussteigen kannst**. Nimm eine neue Linie und steig an einer Haltestelle aus, die du noch nicht kennst. Schau dich in den Straßen dort um.",
+        "gameObjective": "Fahr in **{{game}}** mit einer Linie, die du noch nicht ausprobiert hast, und steig an einer unbekannten Haltestelle aus. Schau dich in den Straßen dort um."
       }
     },
     "experience": {
@@ -677,13 +677,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Unvisited Corner",
-        "objective": "Open a **freely explorable game with collectibles**. Pick a nearby area with gaps in its collection. Check its side paths and **find one new tracked item**.",
-        "gameObjective": "Open **{{game}}**. Pick a nearby area with gaps in its collection. Check its side paths and **find one new tracked item**."
+        "objective": "Load a **save with a nearby area where you're still missing a collectible**. Check its side paths and **pick up one item your collection still needs**.",
+        "gameObjective": "Pick a nearby area in **{{game}}** where you're still missing a collectible. Check its side paths and **pick up one item your collection still needs**."
       },
       "de": {
         "name": "Eine neue Ecke",
-        "objective": "Such dir ein **frei erkundbares Spiel mit Sammelobjekten**. Nimm ein Gebiet in der Nähe, in dem dir laut Sammlung noch etwas fehlt. Schau auf den Nebenwegen nach und **find eins der fehlenden Sammelobjekte**.",
-        "gameObjective": "Such dir in **{{game}}** ein Gebiet in der Nähe, in dem dir laut Sammlung noch etwas fehlt. Schau auf den Nebenwegen nach und **find eins der fehlenden Sammelobjekte**."
+        "objective": "Lad einen **Spielstand, in dem dir in einem Gebiet in der Nähe noch ein Sammelobjekt fehlt**. Schau auf den Nebenwegen nach und **hol eins der fehlenden Stücke**.",
+        "gameObjective": "Nimm in **{{game}}** ein Gebiet in der Nähe, in dem dir laut Sammlung noch etwas fehlt. Schau auf den Nebenwegen nach und **hol eins der fehlenden Stücke**."
       }
     },
     "customGameCompatibility": {
@@ -923,13 +923,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Different View",
-        "objective": "Open a **game with a controllable scouting camera or drone**. View a room from two positions in solo or training play and **try an approach you discovered through those views**.",
-        "gameObjective": "In solo or training play in **{{game}}**, use a controllable scouting camera or drone to view a room from two positions. **Try getting in from a route you spotted.**"
+        "objective": "Pick a **game with a controllable scouting camera or drone**. In solo or training play, use it to inspect a room from two positions, then **try an entrance you spotted with it**.",
+        "gameObjective": "In solo or training play in **{{game}}**, inspect a room from two positions with a controllable scouting camera or drone. **Try an entrance you spotted with it.**"
       },
       "de": {
         "name": "Ein anderer Blick",
-        "objective": "Starte ein **Spiel mit einer steuerbaren Aufklärungskamera oder Drohne**. Sieh dir in einem Solo- oder Trainingsbereich einen Raum aus zwei Positionen an und **probier einen Zugang aus, den du dadurch entdeckt hast**.",
-        "gameObjective": "Nutz in **{{game}}** eine steuerbare Aufklärungskamera oder Drohne im Solo- oder Trainingsmodus. Schau dir einen Raum aus zwei Positionen an und **probier einen Zugang aus, den du dabei entdeckt hast**."
+        "objective": "Nimm ein **Spiel mit einer steuerbaren Aufklärungskamera oder Drohne**. Schau dir damit im Solo- oder Trainingsmodus einen Raum aus zwei Positionen an und **probier einen Zugang aus, den du dabei entdeckt hast**.",
+        "gameObjective": "Schau dir in **{{game}}** im Solo- oder Trainingsmodus mit einer steuerbaren Aufklärungskamera oder Drohne einen Raum aus zwei Positionen an. **Probier einen Zugang aus, den du dabei entdeckt hast.**"
       }
     },
     "customGameCompatibility": {
@@ -1131,13 +1131,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Leave the Route",
-        "objective": "Open an open world with a journey already marked. Start toward the marker, then **take one promising side road**. Explore it without worrying about the original arrival time.",
-        "gameObjective": "Open {{game}}. Start toward the marker, then **take one promising side road**. Explore it without worrying about the original arrival time."
+        "objective": "Load an **open-world save with a destination already marked**. Start toward the marker and turn down a side path that catches your eye. There's time to see where it goes.",
+        "gameObjective": "Load your save in **{{game}}** with a destination already marked. Start toward it and turn down a side path that catches your eye. There's time to see where it goes."
       },
       "de": {
         "name": "Den Weg verlassen",
-        "objective": "Starte eine offene Welt mit einem bereits markierten Ziel. Geh erst in Richtung Zielmarkierung und **bieg dann auf einen Seitenweg ab**, der interessant aussieht. Erkunde ihn, ohne dich um dein ursprüngliches Ziel zu kümmern.",
-        "gameObjective": "Starte {{game}}. Geh erst in Richtung Zielmarkierung und **bieg dann auf einen Seitenweg ab**, der interessant aussieht. Erkunde ihn, ohne dich um dein ursprüngliches Ziel zu kümmern."
+        "objective": "Lad einen **Open-World-Spielstand mit einem bereits markierten Ziel**. Geh erst in Richtung der Markierung und bieg dann auf einen Seitenweg ab, der dich neugierig macht. Schau in Ruhe, wohin er führt.",
+        "gameObjective": "Lad in **{{game}}** deinen Spielstand mit einem bereits markierten Ziel. Geh erst darauf zu und bieg dann auf einen Seitenweg ab, der dich neugierig macht. Schau in Ruhe, wohin er führt."
       }
     },
     "customGameCompatibility": {
@@ -1341,13 +1341,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Cave Chamber",
-        "objective": "Open **a game with a reachable cave or ruin**. Enter carefully and **reach the first distinct chamber or room**. Leave deeper paths for another session.",
-        "gameObjective": "Open **{{game}}**. Enter carefully and **reach the first distinct chamber or room**. Leave deeper paths for another session."
+        "objective": "Find a **game with a reachable cave or ruin you can enter on foot**. Go inside and **stop at the first chamber or room beyond the entrance**.",
+        "gameObjective": "Find a reachable cave or ruin in **{{game}}**. Go in on foot and **stop at the first chamber or room beyond the entrance**."
       },
       "de": {
         "name": "Eine Höhlenkammer",
-        "objective": "Such dir **ein Spiel mit einer Höhle oder Ruine, die du erreichen kannst**. Geh vorsichtig hinein und **hör im ersten klar erkennbaren Raum auf**. Den Rest kannst du ein andermal erkunden.",
-        "gameObjective": "Such dir in **{{game}}** eine erreichbare Höhle oder Ruine. Geh vorsichtig hinein und **hör im ersten klar erkennbaren Raum auf**. Den Rest kannst du ein andermal erkunden."
+        "objective": "Such dir ein **Spiel mit einer erreichbaren Höhle oder Ruine, in die du zu Fuß reinkommst**. Geh hinein und **hör im ersten Raum hinter dem Eingang auf**.",
+        "gameObjective": "Such dir in **{{game}}** eine erreichbare Höhle oder Ruine. Geh zu Fuß hinein und **hör im ersten Raum hinter dem Eingang auf**."
       }
     },
     "customGameCompatibility": {
@@ -1395,13 +1395,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Neighboring Moon",
-        "objective": "Open a **space game with an unvisited moon or planet in reach**. Travel there and **land somewhere new**.",
-        "gameObjective": "In **{{game}}**, travel to an unvisited moon or planet in reach and **land somewhere new**."
+        "objective": "Pick a **space game where you can reach a moon or planet you've never landed on**. Fly there and **touch down on its surface**.",
+        "gameObjective": "Pick a moon or planet in reach in **{{game}}** that you've never landed on. Fly there and **touch down on its surface**."
       },
       "de": {
         "name": "Der Nachbarmond",
-        "objective": "Starte **ein Weltraumspiel mit einem unbesuchten Mond oder Planeten in Reichweite**. Reise dorthin und **lande an einem Ort, den du noch nicht kennst**.",
-        "gameObjective": "Reise in **{{game}}** zu einem unbesuchten Mond oder Planeten in Reichweite und **lande an einem Ort, den du noch nicht kennst**."
+        "objective": "Nimm ein **Weltraumspiel mit einem erreichbaren Mond oder Planeten, auf dem du noch nie gelandet bist**. Flieg hin und **setz auf der Oberfläche auf**.",
+        "gameObjective": "Such dir in **{{game}}** einen erreichbaren Mond oder Planeten, auf dem du noch nie gelandet bist. Flieg hin und **setz auf der Oberfläche auf**."
       }
     },
     "customGameCompatibility": {
@@ -1496,13 +1496,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Scout the Way",
-        "objective": "Open a **game with a scouting tool**. **Scout a route to one promising landmark, then follow the approach you found**.",
-        "gameObjective": "Open **{{game}}**. **Scout a route to one promising landmark, then follow the approach you found**."
+        "objective": "Pick a **game where you can scout a reachable landmark with a tool**. Use it to look for a route in, then **follow that route to the landmark**.",
+        "gameObjective": "In **{{game}}**, use a scouting tool to find a route to a reachable landmark. **Follow that route to the landmark.**"
       },
       "de": {
         "name": "Erst spähen",
-        "objective": "Starte ein **Spiel mit Aufklärungswerkzeug**. **Späh einen Weg zu einem interessanten Ort aus und probier den gefundenen Zugang aus**.",
-        "gameObjective": "Starte **{{game}}**. **Späh einen Weg zu einem interessanten Ort aus und probier den gefundenen Zugang aus**."
+        "objective": "Nimm ein **Spiel, in dem du mit einem Aufklärungswerkzeug einen erreichbaren Ort ausspähen kannst**. Such damit nach einem Zugang und **folg dem Weg bis zu diesem Ort**.",
+        "gameObjective": "Späh in **{{game}}** mit einem Aufklärungswerkzeug einen Weg zu einem erreichbaren Ort aus. **Folg dem Weg bis dorthin.**"
       }
     },
     "customGameCompatibility": {
@@ -1598,13 +1598,13 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Alternate Route",
-        "objective": "Open **a platforming area with branching obstacles**. Avoid your usual line and **reach the next checkpoint by another visible route**. Use assists if needed.",
-        "gameObjective": "Open **{{game}}**. Avoid your usual line and **reach the next checkpoint by another visible route**. Use assists if needed."
+        "objective": "Go back to a **platforming section you know with a visible alternate route**. Take that route and **reach the next checkpoint**. Assists are fine.",
+        "gameObjective": "Return to a familiar platforming section in **{{game}}** with a visible alternate route. Take that route and **reach the next checkpoint**. Assists are fine."
       },
       "de": {
         "name": "Alternative Route",
-        "objective": "Such dir **einen Plattformer mit einem Abschnitt, in dem mehrere Wege am Hindernis vorbeiführen**. Lass deinen üblichen Weg aus und **komm auf einem anderen sichtbaren Weg bis zum nächsten Checkpoint**. Spielhilfen sind erlaubt.",
-        "gameObjective": "Such dir in **{{game}}** einen Sprungabschnitt mit mehreren Wegen. Lass deinen üblichen Weg aus und **komm auf einem anderen sichtbaren Weg bis zum nächsten Checkpoint**. Spielhilfen sind erlaubt."
+        "objective": "Such einen **vertrauten Abschnitt in einem Plattformer, in dem du einen anderen Weg sehen kannst**. Nimm diesen Weg und **erreich den nächsten Checkpoint**. Spielhilfen sind okay.",
+        "gameObjective": "Geh in **{{game}}** zu einem vertrauten Sprungabschnitt zurück, in dem du einen anderen Weg sehen kannst. Nimm diesen Weg und **erreich den nächsten Checkpoint**. Spielhilfen sind okay."
       }
     },
     "customGameCompatibility": {
@@ -1700,18 +1700,18 @@ export const ExploreQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Visible Wreck",
-        "objective": "Open a **game with diving and a reachable underwater structure**. **Dive inside and explore its nearest accessible room**. Surface for air as needed.",
-        "gameObjective": "In **{{game}}**, **dive into a reachable wreck or underwater structure and explore its nearest accessible room**. Replenish your air as needed."
+        "objective": "Find a **game where you can dive inside a reachable wreck or other sunken structure**. Go in and **explore the first room you can get into**. Replenish your air if you need to.",
+        "gameObjective": "In **{{game}}**, dive into a reachable wreck or other sunken structure and **explore the first room you can get into**. Replenish your air if you need to.",
+        "hint": "Start with a dive spot where you've seen a doorway or hatch underwater."
       },
       "de": {
         "name": "Sichtbares Wrack",
-        "objective": "Starte ein **Spiel mit Tauchen und einer erreichbaren Unterwasserstruktur**. **Tauch hinein und erkunde den nächsten zugänglichen Raum**. Hol nach Bedarf Luft.",
-        "gameObjective": "**Tauch in {{game}} in ein erreichbares Wrack oder anderes Unterwasserbauwerk und erkunde seinen nächsten zugänglichen Raum**. Hol nach Bedarf Luft."
+        "objective": "Such ein **Spiel, in dem du in ein erreichbares Wrack oder Bauwerk unter Wasser tauchen kannst**. Tauch hinein und **erkunde den ersten Raum, in den du reinkommst**. Hol bei Bedarf Luft.",
+        "gameObjective": "Tauch in **{{game}}** in ein erreichbares Wrack oder Bauwerk unter Wasser und **erkunde den ersten Raum, in den du reinkommst**. Hol bei Bedarf Luft.",
+        "hint": "Schau zuerst an einer Tauchstelle nach, an der du unter Wasser schon eine Tür oder Luke gesehen hast."
       }
     },
-    "customGameCompatibility": {
-      "capabilityIds": ["diving", "open-world"]
-    },
+    "customGameOverrideOnly": true,
     "experience": {
       "family": "wreck-exploration",
       "cardMetadata": { "genreIds": ["adventure", "survival"], "playStyleIds": [] },
@@ -1720,8 +1720,8 @@ export const ExploreQuests = defineQuests([
       "rules": [],
       "prerequisites": [
         {
-          "en": "Reachable underwater structure; air supply",
-          "de": "Erreichbare Unterwasserstruktur; Luftversorgung",
+          "en": "Reachable underwater structure with an accessible room; air supply",
+          "de": "Erreichbares Bauwerk unter Wasser mit zugänglichem Raum; Luftversorgung",
           "chips": {"en": ["Air supply"], "de": ["Luftversorgung"]},
           "critical": true
         }
@@ -1849,5 +1849,160 @@ export const ExploreQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "survival", "sandbox"]
+  },
+  {
+    "id": "explore-behind-the-falls",
+    "moodIds": ["explore"],
+    "type": "objective",
+    "tags": ["exploration", "on-foot"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "Behind the Falls",
+        "objective": "Find a **game with a waterfall you can get behind on foot**. **Step onto solid ground behind the falling water.**",
+        "gameObjective": "Find a reachable waterfall in **{{game}}** with a way behind it on foot. **Step onto solid ground behind the falling water.**",
+        "hint": "Look for a waterfall that drops past a cliff ledge or has a path coming in from the side."
+      },
+      "de": {
+        "name": "Hinter dem Wasserfall",
+        "objective": "Such ein **Spiel mit einem Wasserfall, hinter den du zu Fuß kommst**. **Stell dich hinter dem fallenden Wasser auf festen Boden.**",
+        "gameObjective": "Such in **{{game}}** einen erreichbaren Wasserfall, hinter den du zu Fuß kommst. **Stell dich dahinter auf festen Boden.**",
+        "hint": "Schau nach einem Wasserfall mit einem Felsvorsprung dahinter oder einem Weg, der seitlich hineinführt."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "waterfall-passage",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["exploration"],
+      "rules": ["on-foot"],
+      "prerequisites": [
+        {
+          "en": "Reachable waterfall with walkable ground behind it",
+          "de": "Erreichbarer Wasserfall mit begehbarem Boden dahinter",
+          "chips": {"en": ["Waterfall"], "de": ["Wasserfall"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["adventure", "rpg", "sandbox"]
+  },
+  {
+    "id": "explore-at-eye-level",
+    "moodIds": ["explore"],
+    "type": "experiment",
+    "tags": ["exploration", "on-foot", "new-approach"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "At Eye Level",
+        "objective": "Pick a **game you know where you can walk in both first and third person**. Walk a short familiar route in third person, then return to the start and **walk that same route in first person to compare what you notice**.",
+        "gameObjective": "Walk a short familiar route in third person in **{{game}}**. Return to the start, switch to first person, and **walk the same route again to compare what you notice**."
+      },
+      "de": {
+        "name": "Auf Augenhöhe",
+        "objective": "Nimm ein **vertrautes Spiel, in dem du zwischen Außen- und Ego-Perspektive wechseln kannst**. Geh einen kurzen vertrauten Weg in der Außenperspektive. Kehre zum Start zurück und **geh denselben Weg in der Ego-Perspektive. Vergleich, was dir auffällt.**",
+        "gameObjective": "Geh in **{{game}}** einen kurzen vertrauten Weg in der Außenperspektive. Kehre zum Start zurück und **geh denselben Weg in der Ego-Perspektive. Vergleich, was dir auffällt.**"
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "walking-camera-perspective",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["exploration"],
+      "rules": ["on-foot"],
+      "prerequisites": [
+        {
+          "en": "Switchable first- and third-person views; a short familiar walking route",
+          "de": "Wechsel zwischen Außen- und Ego-Perspektive; kurzer vertrauter Fußweg",
+          "chips": {"en": ["Switchable camera"], "de": ["Kamerawechsel"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["adventure", "rpg", "sandbox"]
+  },
+  {
+    "id": "explore-follow-a-sign",
+    "moodIds": ["explore"],
+    "type": "inspiration",
+    "tags": ["exploration", "on-foot"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Follow the Sign",
+        "objective": "Pick a **game with a readable sign pointing somewhere you haven't been**. Start at the crossroads, follow the sign on foot, and see what you pass along the way.",
+        "gameObjective": "At a crossroads in **{{game}}**, look for a sign pointing somewhere you haven't been. Follow it on foot and see what you pass along the way."
+      },
+      "de": {
+        "name": "Immer dem Schild nach",
+        "objective": "Nimm ein **Spiel mit einem lesbaren Wegweiser zu einem Ort, an dem du noch nie warst**. Starte an der Kreuzung, folg dem Schild zu Fuß und schau, woran du vorbeikommst.",
+        "gameObjective": "Such in **{{game}}** an einer Kreuzung nach einem Wegweiser zu einem Ort, an dem du noch nie warst. Folg dem Schild zu Fuß und schau, woran du vorbeikommst."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "in-world-signpost-roaming",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "open",
+      "activities": ["exploration"],
+      "rules": ["on-foot"],
+      "prerequisites": [
+        {
+          "en": "Readable signpost pointing to an unfamiliar reachable place",
+          "de": "Lesbarer Wegweiser zu einem unbekannten, erreichbaren Ort",
+          "chips": {"en": ["Signpost"], "de": ["Wegweiser"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["adventure", "rpg"]
   }
 ]);

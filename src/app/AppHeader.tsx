@@ -111,7 +111,7 @@ export function AppHeader({
               aria-label={t("ui.nav.about")}
               size="medium"
               type="button"
-              variant="secondary"
+              variant="navigation"
               onClick={() => setInformationOpen(true)}
             >
               <span className={styles.navButtonLabel}>{t("ui.nav.about")}</span>
@@ -133,7 +133,7 @@ export function AppHeader({
               iconLeft={<BookBookmarkIcon weight="fill" />}
               aria-label={t("ui.gallery.navigation")}
               size="medium"
-              variant="secondary"
+              variant="navigation"
               onClick={onOpenGallery}
             >
               <span className={styles.navButtonLabel}>
@@ -153,81 +153,83 @@ export function AppHeader({
                   data-sound-click-skip
                   size="medium"
                   type="button"
-                  variant="secondary"
+                  variant="navigation"
                   aria-label={t("ui.nav.profileLabel", {
                     count: displayedCoins,
                     points: formattedPoints,
                   })}
-                >
-                  <span className={styles.navButtonLabel}>{t("ui.nav.profile")}</span>
-                  <span className={styles.profileIconSlot} data-profile-coin-target aria-hidden="true">
-                    <motion.span
-                      className={styles.profileIcon}
-                      initial={false}
-                      animate={{ opacity: coinReward ? 0 : 1 }}
-                      transition={{ duration: coinReward || reduceMotion ? 0 : PROFILE_ICON_FADE_SECONDS }}
-                    >
-                      <UserIcon weight="fill" />
-                    </motion.span>
-                    <AnimatePresence>
-                      {coinReward && (
-                        <motion.span
-                          className={`${styles.profileReward} ${coinStyles.rewardPalette}`}
-                          data-coin-variant={coinReward.variant}
-                          data-rarity={coinReward.rarity}
-                          initial={false}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: reduceMotion ? 0 : PROFILE_ICON_FADE_SECONDS }}
-                        >
+                  iconLeft={
+                    <span className={styles.profileIconSlot} data-profile-coin-target>
+                      <motion.span
+                        className={styles.profileIcon}
+                        initial={false}
+                        animate={{ opacity: coinReward ? 0 : 1 }}
+                        transition={{ duration: coinReward || reduceMotion ? 0 : PROFILE_ICON_FADE_SECONDS }}
+                      >
+                        <UserIcon weight="fill" />
+                      </motion.span>
+                      <AnimatePresence>
+                        {coinReward && (
                           <motion.span
-                            className={styles.profileRewardSpin}
-                            initial={{ rotateY: 0, scale: 1 }}
-                            animate={animateCoinImpact
-                              ? { rotateY: 720, scale: [1, 1.26, 0.92, 1.08, 1] }
-                              : { rotateY: 0, scale: 1 }}
-                            transition={{
-                              rotateY: { duration: COIN_LANDING_SPIN_SECONDS, ease: [0.26, 0.29, 0.6, 1] },
-                              scale: { duration: 0.48 },
+                            className={`${styles.profileReward} ${coinStyles.rewardPalette}`}
+                            data-coin-variant={coinReward.variant}
+                            data-rarity={coinReward.rarity}
+                            initial={false}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: reduceMotion ? 0 : PROFILE_ICON_FADE_SECONDS }}
+                          >
+                            <motion.span
+                              className={styles.profileRewardSpin}
+                              initial={{ rotateY: 0, scale: 1 }}
+                              animate={animateCoinImpact
+                                ? { rotateY: 720, scale: [1, 1.26, 0.92, 1.08, 1] }
+                                : { rotateY: 0, scale: 1 }}
+                              transition={{
+                                rotateY: { duration: COIN_LANDING_SPIN_SECONDS, ease: [0.26, 0.29, 0.6, 1] },
+                                scale: { duration: 0.48 },
+                              }}
+                            >
+                              <QuestCoin variant={coinReward.variant} depth={animateCoinImpact} />
+                            </motion.span>
+                            {!reduceMotion && <span className={styles.coinTriggerFlash} />}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                      <AnimatePresence>
+                        {showCoinCounter && (
+                          <motion.span
+                            className={styles.coinTriggerBadge}
+                            initial={reduceMotion ? false : { opacity: 0, scale: 0.35, y: 5 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={reduceMotion ? { opacity: 0 } : {
+                              opacity: [1, 1, 0],
+                              scale: [1, 1.18, 0.28],
+                              y: [0, -3, 5],
+                              transition: { duration: 0.24, times: [0, 0.3, 1], ease: ["easeOut", "easeIn"] },
+                            }}
+                            transition={reduceMotion ? { duration: 0 } : {
+                              type: "spring", duration: 0.38, bounce: 0.5,
+                              opacity: { duration: 0.13 },
                             }}
                           >
-                            <QuestCoin variant={coinReward.variant} depth={animateCoinImpact} />
+                            <motion.strong
+                              className={styles.coinTriggerCount}
+                              initial={false}
+                              animate={animateCoinImpact ? {
+                                scale: [1, 1.3, 0.93, 1],
+                                y: [0, -3, 1, 0],
+                              } : { scale: 1, y: 0 }}
+                              transition={{ duration: animateCoinImpact ? 0.32 : 0 }}
+                            >
+                              {formattedPoints}
+                            </motion.strong>
                           </motion.span>
-                          {!reduceMotion && <span className={styles.coinTriggerFlash} />}
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                    <AnimatePresence>
-                      {showCoinCounter && (
-                        <motion.span
-                          className={styles.coinTriggerBadge}
-                          initial={reduceMotion ? false : { opacity: 0, scale: 0.35, y: 5 }}
-                          animate={{ opacity: 1, scale: 1, y: 0 }}
-                          exit={reduceMotion ? { opacity: 0 } : {
-                            opacity: [1, 1, 0],
-                            scale: [1, 1.18, 0.28],
-                            y: [0, -3, 5],
-                            transition: { duration: 0.24, times: [0, 0.3, 1], ease: ["easeOut", "easeIn"] },
-                          }}
-                          transition={reduceMotion ? { duration: 0 } : {
-                            type: "spring", duration: 0.38, bounce: 0.5,
-                            opacity: { duration: 0.13 },
-                          }}
-                        >
-                          <motion.strong
-                            className={styles.coinTriggerCount}
-                            initial={false}
-                            animate={animateCoinImpact ? {
-                              scale: [1, 1.3, 0.93, 1],
-                              y: [0, -3, 1, 0],
-                            } : { scale: 1, y: 0 }}
-                            transition={{ duration: animateCoinImpact ? 0.32 : 0 }}
-                          >
-                            {formattedPoints}
-                          </motion.strong>
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </span>
+                        )}
+                      </AnimatePresence>
+                    </span>
+                  }
+                >
+                  <span className={styles.navButtonLabel}>{t("ui.nav.profile")}</span>
                 </SolidButton>
               }
             >

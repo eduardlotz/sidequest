@@ -91,7 +91,6 @@ function WelcomeQuestPreview({
   const { focused, backdropRef, close } = cardFocus;
   const cardDrag = useCardSpringDrag(reduceMotion, cardFocus.dismissFromDrag);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const dragged = useRef(false);
   const canFavorite = !mobile || focused;
 
   useLayoutEffect(() => {
@@ -100,20 +99,9 @@ function WelcomeQuestPreview({
   }, [focused]);
 
   const card = (
-    <motion.div
-      {...cardDrag}
-      className={styles.previewDrag}
-      onPointerDownCapture={() => {
-        dragged.current = false;
-      }}
-      onDragStart={() => {
-        dragged.current = true;
-      }}
-      onClickCapture={(event) => {
-        if (event.detail > 0 && dragged.current) event.stopPropagation();
-      }}
-    >
+    <motion.div {...cardDrag} className={styles.previewDrag}>
       <InteractiveQuestCard
+        dragEnabled
         flipOnClick={canFavorite ? "triple" : false}
         reduceMotion={reduceMotion}
         label={t(

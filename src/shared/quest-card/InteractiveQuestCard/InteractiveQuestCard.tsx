@@ -22,6 +22,8 @@ import styles from "./InteractiveQuestCard.module.css";
 export const COMPLETION_FLIP_DURATION_MS = 1_200;
 const CLICK_FLIP_DURATION_MS = 720;
 const CARD_TRIPLE_CLICK_WINDOW_MS = 520;
+// Match Motion's default drag threshold. Check the pointer before a click can fire.
+const CARD_DRAG_THRESHOLD_PX = 3;
 
 type CompletionCallbacks = { onHidden: () => void; onReveal: () => void };
 export type InteractiveQuestCardHandle = {
@@ -42,6 +44,7 @@ type Props = {
   flipOnClick?: "single" | "triple" | false;
   press?: boolean;
   disabled?: boolean;
+  dragEnabled?: boolean;
   hoverEnabled?: boolean;
   floating?: boolean;
   floatPaused?: boolean;
@@ -64,6 +67,7 @@ export function InteractiveQuestCard({
   flipOnClick = false,
   press = true,
   disabled = false,
+  dragEnabled = false,
   hoverEnabled = true,
   floating = false,
   floatPaused = false,
@@ -76,6 +80,8 @@ export function InteractiveQuestCard({
   const [cardFlipActive, setCardFlipActive] = useState(false);
   const cardClickTimesRef = useRef<number[]>([]);
   const favoriteTapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pointerPressRef = useRef<{ id: number; x: number; y: number } | null>(null);
+  const suppressPointerClickRef = useRef(false);
   const onDoubleActivateRef = useRef(onDoubleActivate);
   const doubleActivationEnabled = Boolean(onDoubleActivate);
   const cardFlipAnimationRef = useRef<{ stop: () => void } | null>(null);
@@ -184,6 +190,27 @@ export function InteractiveQuestCard({
     ],
   );
 
+  const resetCardClicks = useCallback(() => {
+    if (favoriteTapTimerRef.current !== null) clearTimeout(favoriteTapTimerRef.current);
+    favoriteTapTimerRef.current = null;
+    cardClickTimesRef.current = [];
+  }, []);
+
+  function cancelPointerClick(event: PointerEvent<HTMLElement>) {
+    if (pointerPressRef.current?.id !== event.pointerId) return;
+    pointerPressRef.current = null;
+    suppressPointerClickRef.current = true;
+    resetCardClicks();
+  }
+
+  function checkPointerMovement(event: PointerEvent<HTMLElement>) {
+    const press = pointerPressRef.current;
+    if (press?.id !== event.pointerId) return;
+    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) >= CARD_DRAG_THRESHOLD_PX) {
+      cancelPointerClick(event);
+    }
+  }
+
   const handleCardClick = useCallback(() => {
     if (!disabled) onActivate?.();
     if (
@@ -194,17 +221,13 @@ export function InteractiveQuestCard({
       return;
 
     const now = performance.now();
-    if (favoriteTapTimerRef.current !== null) {
-      clearTimeout(favoriteTapTimerRef.current);
-      favoriteTapTimerRef.current = null;
-    }
     const recentClicks = cardClickTimesRef.current.filter(
       (clickedAt) => now - clickedAt <= CARD_TRIPLE_CLICK_WINDOW_MS,
     );
+    resetCardClicks();
     recentClicks.push(now);
 
     if (recentClicks.length >= (flipOnClick === "single" ? 1 : 3)) {
-      cardClickTimesRef.current = [];
       if (flipOnClick && !reduceMotion) startFlip(cardFlipDirectionRef.current);
       return;
     }
@@ -223,6 +246,7 @@ export function InteractiveQuestCard({
     disabled,
     flipOnClick,
     reduceMotion,
+    resetCardClicks,
     startFlip,
     onActivate,
     onDoubleActivate,
@@ -232,11 +256,7 @@ export function InteractiveQuestCard({
     onDoubleActivateRef.current = onDoubleActivate;
   }, [onDoubleActivate]);
 
-  useEffect(() => () => {
-    if (favoriteTapTimerRef.current !== null) clearTimeout(favoriteTapTimerRef.current);
-    favoriteTapTimerRef.current = null;
-    cardClickTimesRef.current = [];
-  }, [disabled, doubleActivationEnabled]);
+  useEffect(() => resetCardClicks, [disabled, doubleActivationEnabled, resetCardClicks]);
 
   useImperativeHandle(
     ref,
@@ -316,9 +336,7 @@ export function InteractiveQuestCard({
         if (!onActivate && !onDoubleActivate) return;
         event.preventDefault();
         if (onDoubleActivate) {
-          if (favoriteTapTimerRef.current !== null) clearTimeout(favoriteTapTimerRef.current);
-          favoriteTapTimerRef.current = null;
-          cardClickTimesRef.current = [];
+          resetCardClicks();
           onDoubleActivate();
           return;
         }
@@ -329,17 +347,33 @@ export function InteractiveQuestCard({
           handlePointerEnter(event);
       }}
       onPointerDown={(event) => {
+        if (dragEnabled && event.isPrimary && event.button === 0) {
+          pointerPressRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          suppressPointerClickRef.current = false;
+        }
         if (!disabled && !cardFlipActive) handlePointerDown(event);
       }}
       onPointerMove={(event) => {
+        checkPointerMovement(event);
         if (hoverEnabled && !disabled && !cardFlipActive)
           handlePointerMove(event);
       }}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerLeave}
+      onPointerUp={(event) => {
+        checkPointerMovement(event);
+        if (pointerPressRef.current?.id === event.pointerId) pointerPressRef.current = null;
+        handlePointerUp(event);
+      }}
+      onPointerCancel={(event) => {
+        cancelPointerClick(event);
+        handlePointerLeave(event);
+      }}
       onPointerLeave={(event) => {
+        cancelPointerClick(event);
         handlePointerLeave(event);
         onPointerLeave?.(event);
+      }}
+      onClickCapture={(event) => {
+        if (event.detail > 0 && suppressPointerClickRef.current) event.stopPropagation();
       }}
       onClick={(event) => {
         // The mobile focus button opens the card without counting as a card tap.

@@ -152,13 +152,13 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Old Route",
-        "objective": "Open **an older racing game**. Take a car you used to drive to a familiar track and **finish one race**. Your placing does not matter.",
-        "gameObjective": "Take a car you used to drive onto a familiar track in **{{game}}**. **Finish one full race.** Your placing doesn’t matter."
+        "objective": "Pick a **racer you used to play on a track you remember**. Take a car you used to drive and **finish one race on that track**, whatever your placing.",
+        "gameObjective": "Take a car you used to drive onto a track you remember in **{{game}}**. **Finish one race on that track**, whatever your placing."
       },
       "de": {
         "name": "Die alte Strecke",
-        "objective": "Starte **ein älteres Rennspiel**. Nimm einen Wagen von früher auf eine vertraute Strecke und **fahre ein Rennen zu Ende**. Deine Platzierung ist egal.",
-        "gameObjective": "**Fahr in {{game}} mit einem Wagen von früher ein ganzes Rennen auf einer vertrauten Strecke**. Die Platzierung ist egal."
+        "objective": "Nimm ein **Rennspiel von früher mit einer Strecke, an die du dich erinnerst**. Hol deinen Wagen von damals raus und **fahr dort ein Rennen zu Ende**. Die Platzierung ist egal.",
+        "gameObjective": "Nimm in **{{game}}** einen Wagen, den du früher gefahren bist, und **fahr damit ein Rennen auf einer vertrauten Strecke zu Ende**. Die Platzierung ist egal."
       }
     },
     "experience": {
@@ -199,13 +199,13 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your First Character",
-        "objective": "Load **your first character or an early save**. Revisit a place where you learned the game and **play with your old setup**. Change only what you need.",
-        "gameObjective": "Load your first character or an early save of **{{game}}**. Revisit where you learned the game and **play with your old setup**."
+        "objective": "Load **your first character or an early save you still have**. Go back to a place where you learned the game and play with your old setup, changing only what you need.",
+        "gameObjective": "Load your first character or an early save you still have in **{{game}}**. Go back to a place where you learned the game and play with your old setup, changing only what you need."
       },
       "de": {
         "name": "Deine erste Figur",
-        "objective": "Lade **deine erste Figur oder einen frühen Spielstand**. Besuche einen Ort, an dem du das Spiel gelernt hast, und **spiele mit deinem alten Setup**. Ändere nur das Nötigste.",
-        "gameObjective": "Lade in **{{game}}** deine erste Figur oder einen frühen Spielstand. Besuch den Ort, an dem du das Spiel gelernt hast, und **spiel mit deinem alten Setup**."
+        "objective": "Lad **deine erste Figur oder einen frühen Spielstand, den du noch hast**. Geh an einen Ort zurück, an dem du das Spiel gelernt hast. Spiel mit deinem alten Setup und ändere nur, was du brauchst.",
+        "gameObjective": "Lad in **{{game}}** deine erste Figur oder einen frühen Spielstand, den du noch hast. Geh an einen Ort zurück, an dem du das Spiel gelernt hast. Spiel mit deinem alten Setup und ändere nur, was du brauchst."
       }
     },
     "experience": {
@@ -1090,13 +1090,13 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Retired Loadout",
-        "objective": "Open a **game where your old loadout is still available**. Equip it and **finish one familiar mission or standalone round**.",
-        "gameObjective": "Equip your still-available old loadout in **{{game}}** and **finish one familiar mission or standalone round with it**."
+        "objective": "Load a **game where you can still equip the loadout you used to play with**. Bring it to a mission or standalone round you remember and **play that one through with the old setup**.",
+        "gameObjective": "Equip the old loadout you can still use in **{{game}}**. Bring it to a mission or standalone round you remember and **play that one through with the old setup**."
       },
       "de": {
         "name": "Ausrüstung von früher",
-        "objective": "Starte ein **Spiel, in dem deine alte Ausrüstung noch verfügbar ist**. Rüste sie aus und **beende eine vertraute Mission oder eigenständige Runde**.",
-        "gameObjective": "Rüste in **{{game}}** dein noch verfügbares Loadout von früher aus und **beende damit eine vertraute Mission oder eigenständige Runde**."
+        "objective": "Lad ein **Spiel, in dem du dein Loadout von früher noch ausrüsten kannst**. Wähl eine Mission oder eigenständige Runde, an die du dich erinnerst, und **spiel sie mit der alten Ausrüstung zu Ende**.",
+        "gameObjective": "Rüste in **{{game}}** dein noch verfügbares Loadout von früher aus. Wähl eine Mission oder eigenständige Runde, an die du dich erinnerst, und **spiel sie mit der alten Ausrüstung zu Ende**."
       }
     },
     "customGameCompatibility": {
@@ -1386,5 +1386,162 @@ export const NostalgicQuests = defineQuests([
     },
     "gameGenreIds": ["narrative", "rpg"],
     "customGameOverrideOnly": true
+  },
+  {
+    "id": "nostalgic-pickup-jingle",
+    "moodIds": ["nostalgic"],
+    "type": "objective",
+    "tags": ["collectibles"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "That Old Jingle",
+        "objective": "Find a **game you used to play whose coin or ring pickup sound you remember**. Turn the sound up if needed, then **collect one of those pickups and hear the jingle again**.",
+        "gameObjective": "Turn the sound up if needed in **{{game}}** and find a coin or ring whose pickup sound you remember. **Collect it and hear the jingle again.**",
+        "hint": "Try an early level or hub you remember having loose coins or rings."
+      },
+      "de": {
+        "name": "Dieser alte Klang",
+        "objective": "Such ein **Spiel von früher, in dem du den Sound beim Einsammeln von Münzen oder Ringen noch kennst**. Stell den Ton bei Bedarf lauter, **sammle eine Münze oder einen Ring ein und hör den Klang wieder**.",
+        "gameObjective": "Stell in **{{game}}** bei Bedarf den Ton lauter und such eine Münze oder einen Ring, dessen Klang du noch kennst. **Sammle das Stück ein und hör den Klang wieder.**",
+        "hint": "Schau in einem frühen Level oder Hub nach, in dem du dich an Münzen oder Ringe erinnerst."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "remembered-collectible-sound",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["collectibles"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Reachable coin or ring with a remembered pickup sound; game audio on",
+          "de": "Erreichbare Münze oder erreichbarer Ring mit bekanntem Sound; Spielton an",
+          "chips": {"en": ["Pickup sound"], "de": ["Sammel-Sound"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["platformer", "adventure"]
+  },
+  {
+    "id": "nostalgic-finish-an-old-puzzle",
+    "moodIds": ["nostalgic"],
+    "type": "objective",
+    "tags": ["puzzles", "current-save"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "That One Puzzle",
+        "objective": "Load an **old save with a short, unsolved puzzle you remember getting stuck on**. **Solve that puzzle** with whatever hints or assists you have available.",
+        "gameObjective": "Load an old save in **{{game}}** with a short, unsolved puzzle you remember getting stuck on. **Solve that puzzle** with whatever hints or assists you have available."
+      },
+      "de": {
+        "name": "Genau dieses Rätsel",
+        "objective": "Lad einen **alten Spielstand mit einem kurzen, ungelösten Rätsel, an dem du früher hängen geblieben bist**. **Lös dieses Rätsel.** Hinweise und Spielhilfen darfst du benutzen.",
+        "gameObjective": "Lad in **{{game}}** einen alten Spielstand mit einem kurzen, ungelösten Rätsel, an dem du früher hängen geblieben bist. **Lös dieses Rätsel.** Hinweise und Spielhilfen darfst du benutzen."
+      }
+    },
+    "customGameCompatibility": {
+      "capabilityIds": ["puzzles"]
+    },
+    "experience": {
+      "family": "solve-remembered-unfinished-puzzle",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["puzzles"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Old save with a reachable short puzzle you remember leaving unsolved",
+          "de": "Alter Spielstand mit einem erreichbaren kurzen Rätsel, das dir noch ungelöst in Erinnerung ist",
+          "chips": {"en": ["Old save"], "de": ["Alter Spielstand"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["puzzle", "adventure"]
+  },
+  {
+    "id": "nostalgic-old-level-new-character",
+    "moodIds": ["nostalgic"],
+    "type": "objective",
+    "tags": ["replay", "new-approach"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "Same Level, New Face",
+        "objective": "Pick a **game with a short level you used to replay and another unlocked character who can play it**. **Finish the old favorite with the other character** and see where you take a different approach.",
+        "gameObjective": "Pick a short level you used to replay in **{{game}}** and another unlocked character who can play it. **Finish the level with that character** and see where you take a different approach."
+      },
+      "de": {
+        "name": "Altes Level, neue Figur",
+        "objective": "Nimm ein **Spiel mit einem kurzen Level, das du früher oft gespielt hast und mit einer anderen freigeschalteten Figur spielen kannst**. **Spiel das Level mit dieser Figur zu Ende** und schau, wo du anders vorgehst.",
+        "gameObjective": "Such dir in **{{game}}** ein kurzes Level aus, das du früher oft gespielt hast, und eine andere freigeschaltete Figur, die dort spielbar ist. **Spiel das Level mit ihr zu Ende** und schau, wo du anders vorgehst."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "revisit-favorite-level-different-character",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Short replayable favorite level; another unlocked character playable there",
+          "de": "Kurzes wiederholbares Lieblingslevel; andere freigeschaltete Figur dort spielbar",
+          "chips": {"en": ["Replayable level"], "de": ["Wiederholbares Level"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["platformer"]
   }
 ]);

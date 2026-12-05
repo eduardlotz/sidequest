@@ -2,6 +2,75 @@ import { defineQuests } from "./defineQuests";
 
 export const CuriousQuests = defineQuests([
   {
+    "id": "curious-shark-in-frame",
+    "moodIds": [
+      "curious"
+    ],
+    "type": "objective",
+    "tags": [
+      "photography"
+    ],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "A Shark in the Frame",
+        "objective": "Find a **game where you can get a clear view of a shark** and take a photo or screenshot. **Get one shot with the whole shark in frame.**",
+        "gameObjective": "In **{{game}}**, find a shark you can see clearly. **Get the whole shark in one photo or screenshot.**",
+        "hint": "Start with a game where you've already seen a shark. A view from the shore or a boat also works if you can see the whole shark."
+      },
+      "de": {
+        "name": "Ein Hai im Bild",
+        "objective": "Such dir ein **Spiel, in dem du freie Sicht auf einen Hai hast** und Fotos oder Screenshots machen kannst. **Mach ein Bild, auf dem der ganze Hai zu sehen ist.**",
+        "gameObjective": "Such in **{{game}}** einen Hai, den du gut sehen kannst. **Mach ein Foto oder einen Screenshot, auf dem er ganz zu sehen ist.**",
+        "hint": "Schau zuerst in einem Spiel nach, in dem du schon mal einen Hai gesehen hast. Vom Ufer oder vom Boot aus geht es auch, wenn du den ganzen Hai siehst."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "shark-photo-hunt",
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "finish": "outcome",
+      "activities": [
+        "photography"
+      ],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Reachable shark; ability to take a photo or screenshot",
+          "de": "Erreichbarer Hai; Foto- oder Screenshot-Funktion",
+          "chips": {
+            "en": [
+              "Shark"
+            ],
+            "de": [
+              "Hai"
+            ]
+          },
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": []
+  },
+  {
     "id": "genre-swap",
     "moodIds": ["curious"],
     "type": "inspiration",
@@ -11,13 +80,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "A Different Genre",
-        "objective": "Open **an installed game from an unfamiliar genre**. Start its introduction and **try what feels new**. You do not need to master it today.",
-        "gameObjective": "If **{{game}}** belongs to a genre you rarely play, enter its introduction and **try what feels new**."
+        "objective": "Pick an **installed game from a genre you rarely play**. Start the introduction and try whichever unfamiliar mechanic catches your interest.",
+        "gameObjective": "If **{{game}}** is installed and from a genre you rarely play, start its introduction and try whichever unfamiliar mechanic catches your interest."
       },
       "de": {
         "name": "Ein anderes Genre",
-        "objective": "Starte **ein installiertes Spiel aus einem Genre, das du kaum spielst**. Spiel den Einstieg und **probier eine Mechanik aus, die dir neu ist**. Du musst sie heute nicht meistern.",
-        "gameObjective": "Wenn **{{game}}** zu einem ungewohnten Genre gehört, beginne seinen Einstieg und **probier aus, was neu wirkt**."
+        "objective": "Nimm ein **installiertes Spiel aus einem Genre, das du kaum spielst**. Fang mit dem Einstieg an und probier aus, was dich an den neuen Mechaniken interessiert.",
+        "gameObjective": "Wenn **{{game}}** installiert ist und du das Genre selten spielst, fang mit dem Einstieg an und probier aus, was dich an den neuen Mechaniken interessiert."
       }
     },
     "experience": {
@@ -94,13 +163,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Someone New",
-        "objective": "Open **a character-based game with short rounds**. Pick an unplayed, unlocked character and read their abilities. **Use an unfamiliar ability and finish the round**.",
-        "gameObjective": "Pick an unlocked character you’ve never played in **{{game}}** and read what their abilities do. **Use an unfamiliar ability in a short standalone round and play it to the end.**"
+        "objective": "Pick a **game you know with character abilities and short standalone solo or bot rounds**. Read the abilities of an unlocked character you've never played. **Try one unfamiliar ability and finish the round.**",
+        "gameObjective": "In **{{game}}**, pick an unlocked character you've never played for a short standalone solo or bot round. Read their abilities, then **try an unfamiliar one and finish the round**."
       },
       "de": {
         "name": "Jemand Neues",
-        "objective": "Such dir **ein Spiel mit Figurenwahl und kurzen, eigenständigen Runden**. Nimm eine freigeschaltete Figur, die du noch nie gespielt hast, und lies nach, was ihre Fähigkeiten machen. **Setz eine Fähigkeit ein, die du noch nicht kennst, und spiel die Runde zu Ende.**",
-        "gameObjective": "Nimm in **{{game}}** für eine kurze, eigenständige Runde eine freigeschaltete Figur, die du noch nie gespielt hast. Lies nach, was ihre Fähigkeiten machen, **setz eine davon ein, die du noch nicht kennst, und spiel die Runde zu Ende**."
+        "objective": "Nimm ein **vertrautes Spiel mit Figurenfähigkeiten und kurzen Einzelrunden solo oder gegen Bots**. Lies nach, was eine freigeschaltete Figur kann, die du noch nie gespielt hast. **Probier eine Fähigkeit aus, die du noch nicht kennst, und spiel die Runde zu Ende.**",
+        "gameObjective": "Wähl in **{{game}}** für eine kurze Einzelrunde solo oder gegen Bots eine freigeschaltete Figur, die du noch nie gespielt hast. Lies nach, was sie kann, **probier eine unbekannte Fähigkeit aus und spiel die Runde zu Ende**."
       }
     },
     "experience": {
@@ -307,13 +376,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Weapon Swap",
-        "objective": "Open a **game with selectable weapons**. Equip a weapon you rarely use and **finish one fight with it**. Keep the rest of your gear.",
-        "gameObjective": "Open **{{game}}**. Equip a weapon you rarely use and **finish one fight with it**. Keep the rest of your gear."
+        "objective": "Pick a **combat game where you already have a usual loadout**. Swap in one weapon you rarely use, keep the rest of your gear, and **use the new weapon in one fight and play it out**.",
+        "gameObjective": "In **{{game}}**, swap one weapon in your usual loadout for one you rarely use. Keep the rest of your gear, **use the new weapon in one fight, and play it out**."
       },
       "de": {
         "name": "Waffenwechsel",
-        "objective": "Starte ein **Spiel mit wählbaren Waffen**. Rüste eine selten genutzte Waffe aus und **beende einen Kampf damit**. Behalte den Rest deiner Ausrüstung.",
-        "gameObjective": "Starte **{{game}}**. Rüste eine selten genutzte Waffe aus und **beende einen Kampf damit**. Behalte den Rest deiner Ausrüstung."
+        "objective": "Nimm ein **Kampfspiel, in dem du ein gewohntes Loadout hast**. Tausch eine Waffe gegen eine, die du selten nutzt, und lass den Rest so, wie er ist. **Setz die neue Waffe in einem Kampf ein und spiel ihn zu Ende.**",
+        "gameObjective": "Tausch in deinem üblichen Loadout in **{{game}}** eine Waffe gegen eine, die du selten nutzt. Lass den Rest so, wie er ist. **Setz die neue Waffe in einem Kampf ein und spiel ihn zu Ende.**"
       }
     },
     "customGameCompatibility": {
@@ -687,13 +756,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Put the Hint to Work",
-        "objective": "Open a **puzzle game with hints**. Read one hint for an unfinished puzzle and **use it to solve the puzzle**. Take more hints if needed.",
-        "gameObjective": "Open **{{game}}**. Read one hint for an unfinished puzzle and **use it to solve the puzzle**. Take more hints if needed."
+        "objective": "Go back to a **puzzle you left unsolved in a game with hints**. Read a hint and **use it to solve that puzzle**. Take more hints if you need them.",
+        "gameObjective": "Go back to a puzzle you left unsolved in **{{game}}**. Read a hint and **use it to solve that puzzle**. Take more hints if you need them."
       },
       "de": {
         "name": "Den Hinweis nutzen",
-        "objective": "Starte ein **Rätselspiel mit Hinweisen**. Lies einen Hinweis zu einem offenen Rätsel und **nutze ihn zum Lösen**. Weitere Hinweise sind erlaubt.",
-        "gameObjective": "Starte **{{game}}**. Lies einen Hinweis zu einem offenen Rätsel und **nutze ihn zum Lösen**. Weitere Hinweise sind erlaubt."
+        "objective": "Geh zurück zu einem **ungelösten Rätsel in einem Spiel mit Hinweisen**. Lies einen Hinweis und **lös damit das Rätsel**. Hol dir weitere Hinweise, wenn du sie brauchst.",
+        "gameObjective": "Geh in **{{game}}** zurück zu einem Rätsel, das du offen gelassen hast. Lies einen Hinweis und **lös damit das Rätsel**. Hol dir weitere Hinweise, wenn du sie brauchst."
       }
     },
     "customGameCompatibility": {
@@ -1593,13 +1662,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Follow the Reference",
-        "objective": "Open a **game with readable lore and explorable locations**. Read one unlocked entry that names a person, place, or event, then **visit a related location or character in the game world**.",
-        "gameObjective": "In **{{game}}**: Read one unlocked lore entry that names a person, place, or event, then **visit a related location or character in the game world**."
+        "objective": "Pick a **save with an unlocked journal or codex entry** about a place, person, or event you can follow up on. Read it, then **visit a place or person it leads you to in the world**.",
+        "gameObjective": "Read an unlocked journal or codex entry in **{{game}}** about a place, person, or event you can follow up on. **Visit a place or person it leads you to in the world.**"
       },
       "de": {
         "name": "Der Erwähnung folgen",
-        "objective": "Starte ein **Spiel mit lesbarer Lore und erkundbaren Orten**. Lies einen freigeschalteten Eintrag, der eine Person, einen Ort oder ein Ereignis erwähnt, und **besuche danach einen passenden Ort oder eine passende Figur in der Spielwelt**.",
-        "gameObjective": "In **{{game}}**: Lies einen freigeschalteten Lore-Eintrag, der eine Person, einen Ort oder ein Ereignis erwähnt, und **besuche danach einen passenden Ort oder eine passende Figur in der Spielwelt**."
+        "objective": "Lad einen **Spielstand mit einem freigeschalteten Tagebuch- oder Kodexeintrag**, der von einem Ort, einer Figur oder einem Ereignis erzählt. Lies den Eintrag und **besuch einen Ort oder eine Figur, die damit zu tun haben und die du erreichen kannst**.",
+        "gameObjective": "Lies in **{{game}}** einen freigeschalteten Tagebuch- oder Kodexeintrag über einen Ort, eine Figur oder ein Ereignis. **Besuch einen Ort oder eine Figur, die damit zu tun haben und die du erreichen kannst.**"
       }
     },
     "customGameCompatibility": {
@@ -1970,13 +2039,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Forgotten Demo",
-        "objective": "Open an installed demo or trial you never opened. **Enter its first playable section** and learn what it values through play. Leave as soon as your question about it is answered.",
-        "gameObjective": "If **{{game}}** is an installed demo or trial you have not opened, **try its introduction** and see what interests you."
+        "objective": "Pick an **installed demo or trial you've never opened**. Try the first playable part and see what makes you want to keep going.",
+        "gameObjective": "If you've installed the demo or trial of **{{game}}** and never opened it, try the first playable part and see what makes you want to keep going."
       },
       "de": {
         "name": "Vergessene Demo",
-        "objective": "Starte eine installierte Demo oder Testversion, die du nie geöffnet hast. **Spiel den ersten Abschnitt der Demo** und find dabei heraus, was das Spiel von dir verlangt. Hör auf, wenn du genug gesehen hast.",
-        "gameObjective": "Wenn **{{game}}** eine installierte Demo oder Testversion ist, die du noch nicht geöffnet hast, **probier ihren Einstieg aus** und schau, was dich neugierig macht."
+        "objective": "Nimm eine **installierte Demo oder Testversion, die du noch nie geöffnet hast**. Probier den Einstieg aus und schau, was Lust aufs Weiterspielen macht.",
+        "gameObjective": "Wenn du die Demo oder Testversion von **{{game}}** schon installiert und noch nie geöffnet hast, probier den Einstieg aus. Schau, was Lust aufs Weiterspielen macht."
       }
     },
     "experience": {
@@ -2060,13 +2129,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Unplayed Mode",
-        "objective": "Open a familiar game with an unlocked mode you never tried. Read its short rules, keep the defaults, and **see how the familiar mechanics feel inside that structure**.",
-        "gameObjective": "Pick an unlocked mode you’ve never played in **{{game}}**. Read its short rules, keep the defaults, and **see how the familiar mechanics feel in that mode**."
+        "objective": "Pick a **game you know with an unlocked mode you've never played**. Read the mode's rules, leave the settings on default, and see what plays differently once you're in.",
+        "gameObjective": "Pick an unlocked mode you've never played in **{{game}}**. Read the mode's rules, leave the settings on default, and see what plays differently once you're in."
       },
       "de": {
         "name": "Ungespielter Modus",
-        "objective": "Starte ein vertrautes Spiel mit einem freigeschalteten ungespielten Modus. Lies die kurzen Regeln, lass die Standardeinstellungen an und **probier den Modus aus**. Schau, was sich gegenüber deinem gewohnten Spiel verändert.",
-        "gameObjective": "Wähl in **{{game}}** einen freigeschalteten Modus, den du noch nie gespielt hast. Lies die kurzen Regeln, lass die Standardeinstellungen an und **schau beim Spielen, was sich anders anfühlt**."
+        "objective": "Nimm ein **vertrautes Spiel mit einem freigeschalteten Modus, den du noch nie gespielt hast**. Lies die Regeln für den Modus, lass die Standardeinstellungen an und schau, was sich beim Spielen anders anfühlt.",
+        "gameObjective": "Wähl in **{{game}}** einen freigeschalteten Modus, den du noch nie gespielt hast. Lies die Regeln für den Modus, lass die Standardeinstellungen an und schau, was sich beim Spielen anders anfühlt."
       }
     },
     "customGameCompatibility": {
@@ -2108,13 +2177,15 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Enemy Journal",
-        "objective": "Open **a game with a bestiary or enemy codex and reachable combat**. Read one unlocked enemy entry, find that enemy, and **finish an encounter after observing one described behavior**.",
-        "gameObjective": "Open **{{game}}**. Read one unlocked enemy entry, find that enemy, and **finish an encounter after observing one described behavior**."
+        "objective": "Find a **game with an unlocked bestiary or codex entry for an enemy you can reach**. Pick a move or behavior described in the entry. **Spot it during a fight with that enemy, then play the fight out.**",
+        "gameObjective": "Read an unlocked bestiary or codex entry in **{{game}}** for an enemy you can reach and pick a move or behavior it describes. **Spot it in a fight with that enemy, then play the fight out.**",
+        "hint": "Look up an enemy you've fought near your current save so you can get back to it easily."
       },
       "de": {
         "name": "Gegnereintrag",
-        "objective": "Starte **ein Spiel mit Bestiarium oder Gegnerkodex und erreichbarem Kampf**. Lies einen freigeschalteten Eintrag über einen Gegner und such ihn im Spiel. **Achte im Kampf auf eines der beschriebenen Verhaltensmuster und spiel ihn zu Ende**.",
-        "gameObjective": "Starte **{{game}}**. Lies einen freigeschalteten Eintrag über einen Gegner und such ihn im Spiel. **Achte im Kampf auf eines der beschriebenen Verhaltensmuster und spiel ihn zu Ende**."
+        "objective": "Such ein **Spiel mit einem freigeschalteten Bestiariums- oder Kodexeintrag zu einem erreichbaren Gegner**. Such dir im Eintrag einen Angriff oder ein Verhalten aus. **Erkenn es im Kampf gegen diesen Gegner und spiel den Kampf zu Ende.**",
+        "gameObjective": "Lies in **{{game}}** einen freigeschalteten Bestiariums- oder Kodexeintrag zu einem erreichbaren Gegner und such dir einen Angriff oder ein Verhalten daraus aus. **Erkenn es im Kampf und spiel den Kampf zu Ende.**",
+        "hint": "Schlag einen Gegner nach, gegen den du in der Nähe deines aktuellen Spielstands schon gekämpft hast. Dann findest du leichter zu ihm zurück."
       }
     },
     "experience": {
@@ -2153,13 +2224,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Gadget First",
-        "objective": "Open **a solo mission with an unlocked tactical gadget**. Open an encounter with the gadget before drawing a weapon and **finish that encounter after testing the new opening**.",
-        "gameObjective": "In **{{game}}**, open a solo encounter with an unlocked tactical gadget instead of your weapon. **Finish the encounter and notice what the opening changes**."
+        "objective": "Pick a **game with a solo mission and a tactical gadget you already have**. Start one encounter with the gadget before you draw your weapon. **Play the encounter out** and see what the new opening changes.",
+        "gameObjective": "In a solo mission in **{{game}}**, start one encounter with an unlocked tactical gadget before you draw your weapon. **Play the encounter out** and see what the new opening changes."
       },
       "de": {
         "name": "Gadget zuerst",
-        "objective": "Starte **eine Solo-Mission mit einem freigeschalteten taktischen Gadget**. Eröffne eine Begegnung mit dem Gadget, bevor du die Waffe ziehst. **Spiel den Kampf zu Ende und achte darauf, was dieser Einstieg verändert**.",
-        "gameObjective": "Eröffne in **{{game}}** eine Solo-Begegnung mit einem freigeschalteten taktischen Gadget statt mit deiner Waffe. **Spiel den Kampf zu Ende und achte darauf, was der Einstieg verändert**."
+        "objective": "Nimm ein **Spiel mit einer Solo-Mission und einem taktischen Gadget, das du schon hast**. Eröffne eine Begegnung mit dem Gadget, bevor du die Waffe ziehst. **Spiel die Begegnung zu Ende** und schau, was der Einstieg verändert.",
+        "gameObjective": "Eröffne in einer Solo-Mission in **{{game}}** eine Begegnung mit einem freigeschalteten taktischen Gadget, bevor du die Waffe ziehst. **Spiel die Begegnung zu Ende** und schau, was der Einstieg verändert."
       }
     },
     "customGameCompatibility": {

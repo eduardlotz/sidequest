@@ -57,13 +57,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Around One Object",
-        "objective": "Open **a game with rooms you can redecorate**. Pick an object already there and **let its color or shape guide your changes**.",
-        "gameObjective": "In **{{game}}**, choose an object in a room you can redecorate. **Let its color or shape guide your changes**."
+        "objective": "Open a **game where you can rearrange a furnished room**. Pick something that's already there and try moving things around to bring out its color or shape.",
+        "gameObjective": "Pick an item already in a furnished room you can rearrange in **{{game}}**. Try moving things around to bring out its color or shape."
       },
       "de": {
         "name": "Um einen Gegenstand",
-        "objective": "Starte **ein Spiel mit umgestaltbaren Räumen**. Wähle einen vorhandenen Gegenstand und **lass seine Farbe oder Form deine Änderungen bestimmen**.",
-        "gameObjective": "Wähle in **{{game}}** einen Gegenstand in einem umgestaltbaren Raum. **Lass seine Farbe oder Form deine Änderungen bestimmen**."
+        "objective": "Nimm ein **Spiel, in dem du ein eingerichtetes Zimmer umgestalten kannst**. Such dir etwas aus, das schon dort steht, und probier, wie du seine Farbe oder Form beim Umstellen zur Geltung bringst.",
+        "gameObjective": "Such dir in **{{game}}** etwas aus, das schon in einem Zimmer steht, das du umgestalten kannst. Probier, wie du seine Farbe oder Form beim Umstellen zur Geltung bringst."
       }
     },
     "customGameCompatibility": {
@@ -208,13 +208,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Borrow an Idea",
-        "objective": "Open a building game with a **community gallery**. Browse a few small creations and **try your own version of one idea** with your existing tools. It can stay unfinished.",
-        "gameObjective": "With a community building gallery in **{{game}}**, browse small creations and **try your own version of one idea**. It may stay unfinished."
+        "objective": "Pick a **building game with a community build gallery**. Browse a few small builds and try putting your own spin on one idea with the tools you already have.",
+        "gameObjective": "Browse small builds in the community gallery in **{{game}}** and try putting your own spin on one idea with the tools you already have."
       },
       "de": {
         "name": "Eine Idee aufgreifen",
-        "objective": "Starte ein Bauspiel mit **Community-Galerie**. Schau dir ein paar kleine Kreationen an und **probiere deine eigene Version einer Idee** mit vorhandenen Werkzeugen. Sie darf unfertig bleiben.",
-        "gameObjective": "Schau in **{{game}}** in der Community-Baugalerie kleine Kreationen an und **probier deine eigene Version einer Idee**. Sie darf unfertig bleiben."
+        "objective": "Nimm ein **Bauspiel mit einer Community-Galerie für Bauwerke**. Schau dir ein paar kleine Bauten an und probier mit deinen vorhandenen Werkzeugen deine eigene Variante einer Idee aus.",
+        "gameObjective": "Schau dir in der Community-Galerie von **{{game}}** ein paar kleine Bauten an und probier mit deinen vorhandenen Werkzeugen deine eigene Variante einer Idee aus."
       }
     },
     "experience": {
@@ -456,13 +456,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your Waymarker",
-        "objective": "Open a **game with free building**. Use owned materials to **build a marker beside a familiar path**. Walk down the path to check its visibility, then save.",
-        "gameObjective": "Open **{{game}}**. Use owned materials to **build a marker beside a familiar path**. Walk down the path to check its visibility, then save."
+        "objective": "Load a **building save with a path you use often**. Build a marker next to the path with materials you already have. **Walk past to check that you can see it and save the build.**",
+        "gameObjective": "Pick a path you use often in **{{game}}** and build a marker beside it with materials you already have. **Walk past to check that you can see it and save the build.**"
       },
       "de": {
         "name": "Dein Wegzeichen",
-        "objective": "Starte ein **Spiel mit freiem Bauen**. Baue mit vorhandenen Materialien **ein Wegzeichen an einem vertrauten Pfad**. Geh den Pfad entlang, prüfe die Sichtbarkeit und speichere.",
-        "gameObjective": "Starte **{{game}}**. Baue mit vorhandenen Materialien **ein Wegzeichen an einem vertrauten Pfad**. Geh den Pfad entlang, prüfe die Sichtbarkeit und speichere."
+        "objective": "Lad einen **Spielstand, in dem du an einem vertrauten Weg frei bauen kannst**. Bau dort mit deinem Material ein Wegzeichen. **Geh den Weg entlang, schau, ob du das Zeichen siehst, und speicher den Bau.**",
+        "gameObjective": "Bau in **{{game}}** mit deinem Material ein Wegzeichen an einem Weg, den du öfter nimmst. **Geh den Weg entlang, schau, ob du das Zeichen siehst, und speicher den Bau.**"
       }
     },
     "customGameCompatibility": {
@@ -548,13 +548,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "At the Workbench",
-        "objective": "Open **a game with crafting**. Browse what your stored materials could become and **let your supplies suggest something new to make**.",
-        "gameObjective": "In **{{game}}**, browse what your stored materials could become and **let your supplies suggest something new to make**."
+        "objective": "Load a **crafting save with materials already in storage**. Open the recipe list and see what your supplies make you want to try.",
+        "gameObjective": "In **{{game}}**, check the recipes you can make with the materials you already have in storage. See what you'd like to try."
       },
       "de": {
         "name": "An der Werkbank",
-        "objective": "Starte **ein Spiel mit Crafting**. Schau dir an, was sich aus deinen Vorräten machen lässt, und **lass dich davon zu etwas Neuem inspirieren**.",
-        "gameObjective": "Schau dir in **{{game}}** an, was sich aus deinen Vorräten machen lässt, und **lass dich davon zu etwas Neuem inspirieren**."
+        "objective": "Lad einen **Spielstand, in dem du craften kannst und Material auf Vorrat hast**. Schau dir die Rezepte an und probier aus, worauf du mit deinen Vorräten Lust hast.",
+        "gameObjective": "Schau in **{{game}}** nach, welche Rezepte mit deinen vorhandenen Vorräten gehen. Probier aus, worauf du Lust hast."
       }
     },
     "customGameCompatibility": {
@@ -647,13 +647,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Favorite Piece",
-        "objective": "Open a **game with appearance customization**. Choose a cosmetic item you enjoy wearing. **Build a look around it** using only items you own.",
-        "gameObjective": "Open **{{game}}**. Choose a cosmetic item you enjoy wearing. **Build a look around it** using only items you own."
+        "objective": "Pick a **game where you already have a favorite piece of clothing or gear for your character**. Put it on and try combinations with the other pieces you own.",
+        "gameObjective": "Put on a favorite piece of clothing or gear in **{{game}}** and try combinations with the other pieces you own."
       },
       "de": {
         "name": "Ein Lieblingsstück",
-        "objective": "Such dir **ein Spiel, in dem du das Aussehen deiner Figur ändern kannst**. Nimm ein Teil, das du gern trägst, und **probier aus, was aus deiner Sammlung dazu passt**.",
-        "gameObjective": "Nimm in **{{game}}** ein Teil, das du gern trägst, und **probier aus, was aus deiner Sammlung dazu passt**."
+        "objective": "Nimm ein **Spiel, in dem deine Figur ein Lieblingsteil hat, das du gern anziehst**. Zieh es an und probier aus, was aus deiner Sammlung dazu passt.",
+        "gameObjective": "Zieh deiner Figur in **{{game}}** ein Lieblingsteil an und probier aus, was aus deiner Sammlung dazu passt."
       }
     },
     "customGameCompatibility": {
@@ -1128,13 +1128,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Three-Frame Story",
-        "objective": "Pick a game with photo mode where you can move your character. Take one photo before something changes, one as it happens, and one after. **Save all three.** Let the photos tell the story without captions.",
-        "gameObjective": "Use photo mode in {{game}}. Take one photo before something changes, one as it happens, and one after. **Save all three.** Let the photos tell the story without captions."
+        "objective": "Pick a **game with photo mode where you can move your character**. Find a change you can catch as it happens, like a gate opening. **Save three photos showing before, during, and after.** Let the photos tell the story without captions.",
+        "gameObjective": "Move your character into position in **{{game}}** for a change you can catch in photo mode. **Save three photos showing before, during, and after.** Let the photos tell the story without captions."
       },
       "de": {
         "name": "Geschichte in drei Bildern",
-        "objective": "Nimm ein Spiel mit Fotomodus, in dem du deine Figur bewegen kannst. Fotografier eine Veränderung in drei Bildern: vorher, währenddessen und danach. **Speicher alle drei Fotos.** Lass die Bilder die Geschichte ohne Text erzählen.",
-        "gameObjective": "Nutz den Fotomodus in {{game}} und fotografier eine Veränderung in drei Bildern: vorher, währenddessen und danach. **Speicher alle drei Fotos.** Lass die Bilder die Geschichte ohne Text erzählen."
+        "objective": "Nimm ein **Spiel mit Fotomodus, in dem du deine Figur bewegen kannst**. Such dir etwas, das sich vor deinen Augen verändert, etwa ein Tor, das aufgeht. **Speicher drei Fotos, eins davor, eins mittendrin und eins danach.** Lass die Bilder die Geschichte ohne Text erzählen.",
+        "gameObjective": "Bring deine Figur in **{{game}}** für eine Veränderung in Position, die du im Fotomodus festhalten kannst. **Speicher drei Fotos, eins davor, eins mittendrin und eins danach.** Lass die Bilder die Geschichte ohne Text erzählen."
       }
     },
     "customGameCompatibility": {
@@ -1182,13 +1182,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One-Item Room",
-        "objective": "Open **a game with interior decoration and stored furniture**. Pick one favorite item as the centerpiece and **finish a small room arrangement around it**.",
-        "gameObjective": "Open **{{game}}**. Pick one favorite item as the centerpiece and **finish a small room arrangement around it**."
+        "objective": "Load a **save with a small room you can decorate and furniture in storage**. Pick a favorite piece from storage and **arrange the room with that piece as the centerpiece**.",
+        "gameObjective": "Pick a favorite piece from storage in **{{game}}** and **arrange a small room around it as the centerpiece**."
       },
       "de": {
         "name": "Raum um ein Objekt",
-        "objective": "Starte **ein Spiel mit Inneneinrichtung und gelagerten Möbeln**. Such dir ein Lieblingsmöbelstück als Mittelpunkt aus und **richte den Rest eines kleinen Raums darum herum ein**.",
-        "gameObjective": "Starte **{{game}}**. Such dir ein Lieblingsmöbelstück als Mittelpunkt aus und **richte den Rest eines kleinen Raums darum herum ein**."
+        "objective": "Lad einen **Spielstand mit einem kleinen Zimmer zum Einrichten und Möbeln im Lager**. Hol ein Lieblingsstück aus dem Lager und **richte das Zimmer so ein, dass dieses Stück im Mittelpunkt steht**.",
+        "gameObjective": "Hol in **{{game}}** ein Lieblingsmöbelstück aus dem Lager und **richte ein kleines Zimmer so ein, dass dieses Stück im Mittelpunkt steht**."
       }
     },
     "customGameCompatibility": {
@@ -1448,13 +1448,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Split the Line",
-        "objective": "Open **a game with automation and an empty work area**. Feed one input into two different outputs and **watch one finished item reach each output without manual transfer**.",
-        "gameObjective": "Open **{{game}}**. Feed one input into two different outputs and **watch one finished item reach each output without manual transfer**."
+        "objective": "Pick an **automation save with space, one material source, and parts for two production paths**. Split that source between the paths and **let one finished item reach each output without moving anything by hand**.",
+        "gameObjective": "Find an empty work area in **{{game}}** and use the parts you have to split one material source between two production paths. **Let one finished item reach each output without moving anything by hand.**"
       },
       "de": {
         "name": "Anlage aufteilen",
-        "objective": "Such dir **ein Spiel mit Automatisierung und einem freien Platz zum Bauen**. Teil das Material aus einer Quelle auf zwei Produktionswege auf. **Schau zu, bis an jedem Ausgang ein fertiges Item ankommt, ohne dass du etwas von Hand verschiebst.**",
-        "gameObjective": "Such dir in **{{game}}** einen freien Platz und teil das Material aus einer Quelle auf zwei Produktionswege auf. **Schau zu, bis an jedem Ausgang ein fertiges Item ankommt, ohne dass du etwas von Hand verschiebst.**"
+        "objective": "Lad einen **Automatisierungs-Spielstand mit freier Fläche, einer Materialquelle und Teilen für zwei Produktionswege**. Teil das Material auf beide Wege auf und **lass an jedem Ausgang ein fertiges Item ankommen, ohne etwas von Hand zu verschieben**.",
+        "gameObjective": "Such dir in **{{game}}** einen freien Platz und verteil mit deinen Bauteilen das Material aus einer Quelle auf zwei Produktionswege. **Lass an jedem Ausgang ein fertiges Item ankommen, ohne etwas von Hand zu verschieben.**"
       }
     },
     "customGameCompatibility": {
@@ -1557,13 +1557,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Call and Response",
-        "objective": "Open **a music game with a sequencer or composition tool**. Write a short musical question, then answer it with the same rhythm and different notes. **Save or play back a loop where both phrases take turns**.",
-        "gameObjective": "Open **{{game}}**. Write a short musical question, then answer it with the same rhythm and different notes. **Save or play back a loop where both phrases take turns**."
+        "objective": "Pick a **game with a sequencer or another tool for composing music**. Write a short melody, then answer it with the same rhythm and different notes. **Save or play back a loop that alternates between the two.**",
+        "gameObjective": "Use the sequencer or composition tool in **{{game}}** to write a short melody. Answer it with the same rhythm and different notes, then **save or play back a loop that alternates between the two**."
       },
       "de": {
         "name": "Call and Response",
-        "objective": "Starte **ein Musikspiel mit Sequenzer oder Kompositionswerkzeug**. Schreibe eine kurze musikalische Frage und antworte mit demselben Rhythmus und anderen Tönen. **Speichere oder spiele einen Loop ab, in dem sich beide Phrasen abwechseln**.",
-        "gameObjective": "Starte **{{game}}**. Schreibe eine kurze musikalische Frage und antworte mit demselben Rhythmus und anderen Tönen. **Speichere oder spiele einen Loop ab, in dem sich beide Phrasen abwechseln**."
+        "objective": "Nimm ein **Spiel mit Sequenzer oder einem anderen Werkzeug zum Komponieren**. Schreib eine kurze Melodie und antworte mit demselben Rhythmus und anderen Tönen. **Speicher einen Loop, in dem sich beide Melodien abwechseln, oder spiel ihn ab.**",
+        "gameObjective": "Schreib mit dem Sequenzer oder Kompositionswerkzeug in **{{game}}** eine kurze Melodie. Antworte mit demselben Rhythmus und anderen Tönen. **Speicher einen Loop, in dem sich beide Melodien abwechseln, oder spiel ihn ab.**"
       }
     },
     "experience": {
@@ -1653,13 +1653,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Garden Path",
-        "objective": "Open **a farming or building game with a planted area**. Connect its entrance to one focal plant or object and **finish a walkable path between them**.",
-        "gameObjective": "Open **{{game}}**. Connect its entrance to one focal plant or object and **finish a walkable path between them**."
+        "objective": "Load a **save with an area you've already planted and materials for a path**. Pick one plant or object inside it and **build a walkable path from the entrance to that spot**.",
+        "gameObjective": "Choose a plant or object in a planted area in **{{game}}**. Use the materials you already have to **build a walkable path from the entrance to that spot**."
       },
       "de": {
         "name": "Gartenweg",
-        "objective": "Such dir **ein Farm- oder Bauspiel mit einem Bereich, der schon bepflanzt ist**. Wähl eine Pflanze oder einen Gegenstand als Ziel und **bau einen begehbaren Weg vom Eingang bis dorthin**.",
-        "gameObjective": "Wähl in **{{game}}** eine Pflanze oder einen Gegenstand in einem bepflanzten Bereich als Ziel. **Bau einen begehbaren Weg vom Eingang bis dorthin.**"
+        "objective": "Lad einen **Spielstand mit einem bepflanzten Bereich und Material für einen Weg**. Such dir dort eine Pflanze oder einen Gegenstand aus und **bau einen begehbaren Weg vom Eingang bis dorthin**.",
+        "gameObjective": "Wähl in **{{game}}** eine Pflanze oder einen Gegenstand in einem bepflanzten Bereich. **Bau mit deinem Material einen begehbaren Weg vom Eingang bis dorthin.**"
       }
     },
     "customGameCompatibility": {
@@ -1706,13 +1706,13 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Deck Curve",
-        "objective": "Open **a card game with deck building and visible card costs**. Choose an early, middle, and late cost band and **save a legal deck containing playable options in all three**.",
-        "gameObjective": "Open **{{game}}**. Choose an early, middle, and late cost band and **save a legal deck containing playable options in all three**."
+        "objective": "Pick a **card game where you can edit decks and own cards at several costs**. Put low-, mid-, and high-cost cards into one deck. **Save it once it's legal and has playable options at all three costs.**",
+        "gameObjective": "In **{{game}}**, build a deck from cards you own at low, middle, and high costs. **Save it once it's legal and has playable options at all three costs.**"
       },
       "de": {
         "name": "Deck-Kurve",
-        "objective": "Starte **ein Kartenspiel mit Deckbau und sichtbaren Kartenkosten**. Wähle günstige, mittlere und teure Karten und **speichere ein gültiges Deck mit spielbaren Optionen in allen drei Bereichen**.",
-        "gameObjective": "Starte **{{game}}**. Wähle günstige, mittlere und teure Karten und **speichere ein gültiges Deck mit spielbaren Optionen in allen drei Bereichen**."
+        "objective": "Nimm ein **Kartenspiel mit Deckbau, in dem du Karten mit verschiedenen Kosten besitzt**. Bau ein Deck mit günstigen, mittleren und teuren Karten. **Speicher es, sobald es gültig ist und du in allen drei Kostenbereichen spielbare Karten hast.**",
+        "gameObjective": "Bau in **{{game}}** ein Deck aus deinen günstigen, mittleren und teuren Karten. **Speicher es, sobald es gültig ist und du in allen drei Kostenbereichen spielbare Karten hast.**"
       }
     },
     "customGameCompatibility": {
@@ -1950,5 +1950,162 @@ export const CreateQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["management"]
+  },
+  {
+    "id": "create-subject-and-reflection",
+    "moodIds": ["create"],
+    "type": "creation",
+    "tags": ["photography"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "In the Reflection",
+        "objective": "Find a **game with photo mode and a clear reflection in water or a mirror**. Choose a subject you can see reflected there and **save one photo with the subject and its reflection together**.",
+        "gameObjective": "In **{{game}}**, use photo mode near water or a mirror where you can see a clear reflection of your subject. **Save one photo with the subject and its reflection together.**",
+        "hint": "Still water beside a building is a good place to look for both shapes from one angle."
+      },
+      "de": {
+        "name": "Motiv mit Spiegelbild",
+        "objective": "Such ein **Spiel mit Fotomodus und einer klaren Spiegelung im Wasser oder in einem Spiegel**. Wähl ein Motiv, das sich darin spiegelt, und **speicher ein Foto mit dem Motiv und seinem Spiegelbild**.",
+        "gameObjective": "Such in **{{game}}** ein Motiv, das du im Wasser oder in einem Spiegel deutlich gespiegelt siehst. **Speicher im Fotomodus ein Foto mit dem Motiv und seinem Spiegelbild.**",
+        "hint": "Schau an ruhigem Wasser neben einem Gebäude, ob du beides aus demselben Winkel ins Bild bekommst."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "subject-and-reflection-photo",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["photography"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Photo mode that can capture a subject and its visible reflection together",
+          "de": "Fotomodus, der ein Motiv zusammen mit seinem sichtbaren Spiegelbild zeigt",
+          "chips": {"en": ["Reflection"], "de": ["Spiegelbild"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": []
+  },
+  {
+    "id": "create-finish-a-bridge",
+    "moodIds": ["create"],
+    "type": "creation",
+    "tags": ["building", "current-save"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "Bridge the Gap",
+        "objective": "Load a **building save with a bridge you left unfinished and enough pieces to close the gap**. Connect the two ends and **walk across the finished bridge**.",
+        "gameObjective": "Return to a bridge you left unfinished in **{{game}}**. Use the pieces you already have to close the gap, then **walk across the finished bridge**."
+      },
+      "de": {
+        "name": "Die Brücke schließen",
+        "objective": "Lad einen **Spielstand mit einer angefangenen Brücke und genug Bauteilen für die Lücke**. Verbinde die beiden Enden und **geh über die fertige Brücke**.",
+        "gameObjective": "Kehre in **{{game}}** zu einer Brücke zurück, die du angefangen hast. Schließ die Lücke mit deinen vorhandenen Bauteilen und **geh über die fertige Brücke**."
+      }
+    },
+    "customGameCompatibility": {
+      "capabilityIds": ["building", "open-world"]
+    },
+    "experience": {
+      "family": "finish-and-cross-existing-bridge",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["building"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Unfinished bridge and enough building pieces to close its gap",
+          "de": "Angefangene Brücke und genug Bauteile, um die Lücke zu schließen",
+          "chips": {"en": ["Unfinished bridge"], "de": ["Angefangene Brücke"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["survival", "sandbox"]
+  },
+  {
+    "id": "create-move-one-lamp",
+    "moodIds": ["create"],
+    "type": "experiment",
+    "tags": ["decorating", "new-approach"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "One Lamp, Two Moods",
+        "objective": "Pick a **game with a furnished room you know and a lit lamp you can move**. Look around from one spot, move just that lamp, then **return to the same spot and compare which parts of the room it lights**.",
+        "gameObjective": "Look around a furnished room you know in **{{game}}** from one spot. Move just one lit lamp, then **return to that spot and compare which parts of the room it lights**."
+      },
+      "de": {
+        "name": "Eine Lampe, zwei Stimmungen",
+        "objective": "Nimm ein **Spiel, in dem du eine leuchtende Lampe in einem vertrauten, eingerichteten Zimmer versetzen kannst**. Schau dich von einer Stelle aus um und versetz nur diese Lampe. **Kehre zur selben Stelle zurück und vergleich, welche Teile des Zimmers sie beleuchtet.**",
+        "gameObjective": "Schau dich in einem vertrauten, eingerichteten Zimmer in **{{game}}** von einer Stelle aus um. Versetz nur eine leuchtende Lampe. **Kehre zur selben Stelle zurück und vergleich, welche Teile des Zimmers sie beleuchtet.**"
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "room-lighting-position-comparison",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["decorating"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Familiar furnished room with a lit lamp whose placement changes the room lighting",
+          "de": "Vertrautes eingerichtetes Zimmer mit einer leuchtenden Lampe, deren Position die Beleuchtung verändert",
+          "chips": {"en": ["Movable lamp"], "de": ["Versetzbare Lampe"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["simulation", "sandbox", "cozy"]
   }
 ]);

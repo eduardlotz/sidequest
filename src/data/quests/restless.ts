@@ -465,13 +465,13 @@ export const RestlessQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Movement Loop",
-        "objective": "Open **a game with a hub and advanced movement**. Choose three visible landmarks, move through them in a loop, and **return to the starting landmark** without fast travel.",
-        "gameObjective": "Open **{{game}}**. Choose three visible landmarks, move through them in a loop, and **return to the starting landmark** without fast travel."
+        "objective": "Pick a **game with a hub you can move through by climbing, jumping, or using movement abilities**. Choose three landmarks you can see there. **Make a loop through all three and return to your starting landmark without fast travel.**",
+        "gameObjective": "Choose three visible landmarks in a hub in **{{game}}** you can climb, jump, or use movement abilities to navigate. **Make a loop through all three and return to your starting landmark without fast travel.**"
       },
       "de": {
         "name": "Runde durch den Hub",
-        "objective": "Such dir **ein Spiel mit einem Hub und erweiterten Bewegungsmöglichkeiten**. Such drei markante Orte aus, die du sehen kannst. **Mach eine Runde über alle drei Orte und kehr zum Ausgangspunkt zurück, ohne Schnellreise zu benutzen.**",
-        "gameObjective": "Such dir im Hub von **{{game}}** drei markante Orte aus, die du sehen kannst. **Mach eine Runde über alle drei Orte und kehr zum Ausgangspunkt zurück, ohne Schnellreise zu benutzen.**"
+        "objective": "Nimm ein **Spiel mit einem Hub, in dem du klettern, springen oder Bewegungsfähigkeiten nutzen kannst**. Such dir dort drei sichtbare Orientierungspunkte. **Mach eine Runde über alle drei und kehr ohne Schnellreise zum ersten zurück.**",
+        "gameObjective": "Such in einem Hub in **{{game}}**, in dem du klettern, springen oder Bewegungsfähigkeiten nutzen kannst, drei sichtbare Orientierungspunkte. **Mach eine Runde über alle drei und kehr ohne Schnellreise zum ersten zurück.**"
       }
     },
     "customGameCompatibility": {
@@ -519,19 +519,19 @@ export const RestlessQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Horde Wave",
-        "objective": "Open **an action game with a wave or arena mode**. Use a familiar setup and **finish one complete enemy wave**. Stop at the preparation screen for the next.",
-        "gameObjective": "Open **{{game}}**. Use a familiar setup and **finish one complete enemy wave**. Stop at the preparation screen for the next."
+        "objective": "Pick an **action game with a wave mode that gives you a break between waves**. Use a familiar setup and **clear one wave, then stop when the next prep phase begins**.",
+        "gameObjective": "Enter a wave mode in **{{game}}** that gives you a break between waves and use a familiar setup. **Clear one wave and stop when the next prep phase begins.**"
       },
       "de": {
         "name": "Eine Hordenwelle",
-        "objective": "Nimm **ein Actionspiel mit Wellen- oder Arenamodus** und ein Setup, das du kennst. **Spiel eine Gegnerwelle zu Ende und hör am Vorbereitungsbildschirm der nächsten Welle auf.**",
-        "gameObjective": "Nimm im Wellen- oder Arenamodus von **{{game}}** ein Setup, das du kennst. **Spiel eine Gegnerwelle zu Ende und hör am Vorbereitungsbildschirm der nächsten Welle auf.**"
+        "objective": "Nimm ein **Actionspiel mit einem Wellenmodus, in dem du zwischen den Wellen kurz Zeit hast**. Nimm ein vertrautes Setup, **schließ eine Welle ab und hör bei der Vorbereitung auf die nächste auf**.",
+        "gameObjective": "Wähl in **{{game}}** einen Wellenmodus mit Zeit zwischen den Wellen und nimm ein vertrautes Setup. **Schließ eine Welle ab und hör bei der Vorbereitung auf die nächste auf.**"
       }
     },
     "experience": {
       "family": "horde-wave",
       "cardMetadata": { "genreIds": ["shooter", "fighting"], "playStyleIds": [] },
-      "finish": "attempt",
+      "finish": "outcome",
       "activities": [],
       "rules": ["one-round"],
       "prerequisites": [
@@ -752,13 +752,13 @@ export const RestlessQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Freeway Rush",
-        "objective": "Open a driving sandbox with open roads. Take a fast vehicle onto a long road and **follow the traffic flow at whatever pace feels lively**. No race or destination is required.",
-        "gameObjective": "Open {{game}}. Take a fast vehicle onto a long road and **follow the traffic flow at whatever pace feels lively**. No race or destination is required."
+        "objective": "Pick a **game where you can drive freely on long roads with traffic**. Take a fast vehicle out, join the flow, and drive at a pace that feels lively.",
+        "gameObjective": "Take a fast vehicle onto a long road with traffic in **{{game}}**. Join the flow and drive at a pace that feels lively."
       },
       "de": {
         "name": "Rausch auf der Schnellstraße",
-        "objective": "Starte eine Fahrsandbox mit offenen Straßen. Nimm ein schnelles Fahrzeug und fahr auf eine lange Straße. Halt dich an den Verkehr und **fahr so flott, wie es sich gut anfühlt**. Du brauchst kein Rennen und kein Ziel.",
-        "gameObjective": "Starte {{game}}. Nimm ein schnelles Fahrzeug und fahr auf eine lange Straße. Halt dich an den Verkehr und **fahr so flott, wie es sich gut anfühlt**. Du brauchst kein Rennen und kein Ziel."
+        "objective": "Nimm ein **Spiel, in dem du auf langen Straßen mit Verkehr frei herumfahren kannst**. Nimm ein schnelles Fahrzeug, fädel dich ein und fahr so flott, wie es sich gut anfühlt.",
+        "gameObjective": "Fahr in **{{game}}** mit einem schnellen Fahrzeug auf eine lange Straße mit Verkehr. Fädel dich ein und fahr so flott, wie es sich gut anfühlt."
       }
     },
     "customGameCompatibility": {
@@ -851,13 +851,13 @@ export const RestlessQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Use What Drops",
-        "objective": "Open **a short solo or bot round with weapon pickups**. Start with your usual setup, pick up the first usable dropped weapon, and **finish the round using it instead of switching back**.",
-        "gameObjective": "Open **{{game}}**. Start with your usual setup, pick up the first usable dropped weapon, and **finish the round using it instead of switching back**."
+        "objective": "Pick a **game with short solo or bot rounds and weapon drops**. Start with your usual setup, pick up the first dropped weapon you can use, and **finish the round with it without switching back**.",
+        "gameObjective": "Start a short solo or bot round with weapon drops in **{{game}}** using your usual setup. Pick up the first dropped weapon you can use and **finish the round with it without switching back**."
       },
       "de": {
         "name": "Nimm, was fällt",
-        "objective": "Such dir **ein Spiel mit kurzen Solo- oder Bot-Runden, in denen Waffen fallen gelassen werden**. Fang mit deiner üblichen Ausrüstung an und heb die erste Waffe auf, die du benutzen kannst. **Spiel die Runde mit ihr zu Ende, ohne zurückzuwechseln.**",
-        "gameObjective": "Geh in **{{game}}** mit deiner üblichen Ausrüstung in eine kurze Solo- oder Bot-Runde. Heb die erste fallen gelassene Waffe auf, die du benutzen kannst. **Spiel die Runde mit ihr zu Ende, ohne zurückzuwechseln.**"
+        "objective": "Nimm ein **Spiel mit kurzen Solo- oder Bot-Runden, in denen Waffen fallen gelassen werden**. Starte mit deiner üblichen Ausrüstung und heb die erste Waffe auf, die du benutzen kannst. **Spiel die Runde mit ihr zu Ende, ohne zurückzuwechseln.**",
+        "gameObjective": "Starte in **{{game}}** eine kurze Solo- oder Bot-Runde mit Waffenfunden und deiner üblichen Ausrüstung. Heb die erste fallen gelassene Waffe auf, die du benutzen kannst. **Spiel die Runde mit ihr zu Ende, ohne zurückzuwechseln.**"
       }
     },
     "customGameCompatibility": {
@@ -887,5 +887,160 @@ export const RestlessQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["shooter"]
+  },
+  {
+    "id": "restless-slide-the-slope",
+    "moodIds": ["restless"],
+    "type": "objective",
+    "tags": ["traversal"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Down the Slope",
+        "objective": "Find a **game where you can slide downhill and reach the bottom of a short slope safely**. Start at the top and **slide all the way to the bottom in one go**.",
+        "gameObjective": "Find a short slope in **{{game}}** you can slide down safely. Start at the top and **slide all the way to the bottom in one go**.",
+        "hint": "Start with a slope you’ve already walked down and can see clearly from the top."
+      },
+      "de": {
+        "name": "Bis ganz nach unten",
+        "objective": "Such ein **Spiel, in dem du einen kurzen Hang sicher hinunterrutschen kannst**. Starte oben und **rutsch in einem Zug bis ganz nach unten**.",
+        "gameObjective": "Such in **{{game}}** einen kurzen Hang, den du sicher hinunterrutschen kannst. Starte oben und **rutsch in einem Zug bis ganz nach unten**.",
+        "hint": "Nimm zuerst einen Hang, den du schon zu Fuß hinuntergelaufen bist und von oben gut überblickst."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "downhill-slide-to-bottom",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["traversal"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Available slide move and short safe downhill slope",
+          "de": "Verfügbare Rutschbewegung und kurzer sicherer Hang",
+          "chips": {"en": ["Downhill slide"], "de": ["Hang zum Rutschen"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["platformer", "adventure"]
+  },
+  {
+    "id": "restless-breakable-scenery",
+    "moodIds": ["restless"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Break Some Crates",
+        "objective": "Pick a **game with breakable scenery and one of your usual moves ready**. Start with a crate or pot in reach, then keep moving and see what else breaks along the way.",
+        "gameObjective": "In **{{game}}**, break a nearby crate or pot with one of your usual moves. Keep moving and see what else breaks along the way."
+      },
+      "de": {
+        "name": "Kisten zu Kleinholz",
+        "objective": "Nimm ein **Spiel mit zerstörbaren Gegenständen, in dem dir einer deiner üblichen Moves schon zur Verfügung steht**. Fang mit einer Kiste oder einem Topf in der Nähe an. Bleib in Bewegung und schau, was unterwegs noch kaputtgeht.",
+        "gameObjective": "Mach in **{{game}}** mit einem deiner üblichen Moves eine Kiste oder einen Topf in der Nähe kaputt. Bleib in Bewegung und schau, was unterwegs noch kaputtgeht."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "break-props-in-motion",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "open",
+      "activities": [],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Breakable crates, pots, or similar props within reach and a usable move that breaks them",
+          "de": "Zerstörbare Kisten, Töpfe oder ähnliche Gegenstände in Reichweite; passender Move verfügbar",
+          "chips": {"en": ["Breakable props"], "de": ["Zerstörbare Objekte"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["adventure", "sandbox"]
+  },
+  {
+    "id": "restless-melee-opening",
+    "moodIds": ["restless"],
+    "type": "objective",
+    "tags": ["traversal", "new-approach"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 5,
+    "translations": {
+      "en": {
+        "name": "Close the Gap",
+        "objective": "Return to a **short solo fight you usually open from range** in a game where you can sprint or dash into melee. **Rush in and make your first attack up close**, then play the rest of the fight normally to its end.",
+        "gameObjective": "Return to a short solo fight you usually open from range in **{{game}}**. Sprint or dash in, **make your first attack up close**, then play the rest of the fight normally to its end."
+      },
+      "de": {
+        "name": "Ran an den Gegner",
+        "objective": "Kehre zu einem **kurzen Solo-Kampf zurück, den du sonst aus der Distanz eröffnest** und in dem du nah an den Gegner sprinten oder dashen kannst. **Greif zuerst aus der Nähe an** und spiel den Rest des Kampfs wie gewohnt zu Ende.",
+        "gameObjective": "Kehre in **{{game}}** zu einem kurzen Solo-Kampf zurück, den du sonst aus der Distanz eröffnest. Sprinte oder dashe zum Gegner, **greif zuerst aus der Nähe an** und spiel den Rest des Kampfs wie gewohnt zu Ende."
+      }
+    },
+    "customGameOverrideOnly": true,
+    "experience": {
+      "family": "sprint-into-melee-opener",
+      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "finish": "outcome",
+      "activities": ["traversal"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Familiar solo fight; sprint or dash and an available close-range attack",
+          "de": "Vertrauter Solo-Kampf; Sprint oder Dash und verfügbarer Nahkampfangriff",
+          "chips": {"en": ["Close-range opener"], "de": ["Nahkampfeinstieg"]},
+          "critical": true
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "gameGenreIds": ["rpg", "shooter"]
   }
 ]);

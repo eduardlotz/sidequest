@@ -1,5 +1,4 @@
 import { motion } from "motion/react";
-import { ShuffleIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { QUEST_OFFER_COUNT, type Quest } from "../../../../domain/quest/model";
@@ -25,7 +24,7 @@ import { usePlayLayout } from "../../usePlayLayout";
 import { useQuestCardDrag } from "./useQuestCardDrag";
 import { useQuestStore } from "../../../../stores/useQuestStore";
 
-export type QuestOfferItem = Quest & { offerId: string; sessionAlternative?: true };
+export type QuestOfferItem = Quest & { offerId: string; sessionAlternative?: true; changeOfPace: boolean };
 type QuestDealPhase = "idle" | "outgoing" | "incoming";
 type QuestEntryMotion = "bottom" | "shared" | "return";
 
@@ -267,7 +266,7 @@ export function QuestOfferDeck({
         className={`${styles.hand} ${layoutStyles.questHand}`}
         data-deal-phase={dealPhase}
         data-short-hand={handSize < QUEST_OFFER_COUNT || undefined}
-        data-direction-labels={handItems.some((item) => item.sessionAlternative) || undefined}
+        data-direction-labels={handItems.some((item) => item.changeOfPace) || undefined}
         inert={dealing}
         key={generation}
       >
@@ -544,7 +543,7 @@ function QuestOfferCard({
           aria-label={[
             t("ui.offers.selectQuest", { name: item.name, title: plainObjectiveText(item.objective) }),
             item.rarity === "special" ? t("ui.gallery.special") : null,
-            item.sessionAlternative ? t("ui.session.randomAlternative") : null,
+            item.changeOfPace ? t(item.sessionAlternative ? "ui.session.randomAlternative" : "ui.session.directionChange") : null,
           ].filter(Boolean).join(" ")}
           aria-pressed={selected}
         >
@@ -612,7 +611,7 @@ function QuestOfferCard({
                       : CARD_DISPLAY_TRANSITION.scale
                 }
               >
-                {item.sessionAlternative && (
+                {item.changeOfPace && (
                   <motion.span
                     className={styles.directionLabel}
                     aria-hidden="true"
@@ -623,7 +622,6 @@ function QuestOfferCard({
                     }}
                     transition={{ duration: reduceMotion ? 0 : 0.18 }}
                   >
-                    <ShuffleIcon weight="bold" />
                     {t("ui.session.directionChange")}
                   </motion.span>
                 )}
