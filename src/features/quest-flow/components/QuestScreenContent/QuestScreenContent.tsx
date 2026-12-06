@@ -748,7 +748,7 @@ export function QuestScreenContent({
                                   size="medium"
                                   variant="raised"
                                   aria-label={activeFilterCount ? t("ui.pool.activeFilters", { count: activeFilterCount }) : undefined}
-                                  iconLeft={<SlidersHorizontalIcon aria-hidden="true" weight="bold" />}
+                                  iconLeft={<SlidersHorizontalIcon aria-hidden="true" weight="fill" />}
                                   data-sound-click-skip
                                   disabled={dealing}
                                 >

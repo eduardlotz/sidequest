@@ -13,7 +13,7 @@ export type ArcCardBodyProps<Item extends ArcCarouselItem> = {
   item: Item;
   layoutSessionId: number | string;
   reduceMotion: boolean;
-  shaded: boolean;
+  textBevel: boolean;
   centeredTiltEffects: boolean;
   contentVisible: boolean;
   contentOpacity: MotionValue<number>;
@@ -34,6 +34,7 @@ type Props<Item extends ArcCarouselItem> = {
   position: MotionValue<number>;
   reduceMotion: boolean;
   richEffects: boolean;
+  carouselDepth: boolean;
   tiltEffects: boolean;
   revealCards: boolean;
   returningFromQuests: boolean;
@@ -111,6 +112,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
   position,
   reduceMotion,
   richEffects,
+  carouselDepth,
   tiltEffects,
   revealCards,
   returningFromQuests,
@@ -183,7 +185,6 @@ export function ArcCard<Item extends ArcCarouselItem>({
 
   const selected = selectedId === item.id;
   const centeredTiltEffects = tiltEffects && center;
-  const shaded = richEffects;
 
   /*
    * The mood layer disappears either after selecting a mood
@@ -204,8 +205,8 @@ export function ArcCard<Item extends ArcCarouselItem>({
       ? absoluteDistance * CARD_CENTER_STAGGER_SECONDS
       : 0;
 
-  const canTilt =
-    centeredTiltEffects && !reduceMotion && !selectedId && layerPresent;
+  const canHover = center && !reduceMotion && !selectedId && layerPresent;
+  const canTilt = centeredTiltEffects && canHover;
 
   const {
     handlePointerEnter,
@@ -239,7 +240,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
     <motion.div
       className={styles.arcCardSlot}
       data-center={center || undefined}
-      data-shaded={shaded || undefined}
+      data-shaded={richEffects || undefined}
       data-tilt-effects={centeredTiltEffects || undefined}
       data-visible={visible || undefined}
       style={{
@@ -253,7 +254,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
         rotate,
         scale,
         zIndex,
-        ...(richEffects
+        ...(carouselDepth
           ? {
               z,
               rotateY: rotateYOuter,
@@ -274,7 +275,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
                 x: 0,
                 y: 0,
                 filter:
-                  !shaded || reduceMotion || returningFromQuests
+                  !carouselDepth || reduceMotion || returningFromQuests
                     ? "none"
                     : "blur(0px)",
               }
@@ -335,8 +336,8 @@ export function ArcCard<Item extends ArcCarouselItem>({
           })}
           animate="rest"
           style={cardStyle}
-          whileHover={canTilt ? "hover" : undefined}
-          whileFocus={canTilt ? "focus" : undefined}
+          whileHover={canHover ? "hover" : undefined}
+          whileFocus={canHover ? "focus" : undefined}
           whileTap={reduceMotion || !center ? undefined : "pressed"}
           onClick={(event) => {
             const keyboardClick = event.detail === 0;
@@ -382,7 +383,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
             transition={TILT_TRANSITION}
           >
             {renderBody({
-              item, layoutSessionId, reduceMotion, shaded, centeredTiltEffects,
+              item, layoutSessionId, reduceMotion, textBevel: carouselDepth, centeredTiltEffects,
               contentVisible: !foregroundExiting || primaryExit,
               contentOpacity, illustrationX, illustrationY,
             })}

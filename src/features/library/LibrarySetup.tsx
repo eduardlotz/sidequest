@@ -203,7 +203,7 @@ export function LibrarySetup({
                   {t("ui.library.browseMoodsAndGames")}
                 </SolidButton>
                 <SolidButton
-                  iconLeft={<ShuffleIcon weight="bold" />}
+                  iconLeft={<ShuffleIcon aria-hidden="true" weight="fill" />}
                   size="small"
                   variant="shimmerBlue"
                   onClick={() => {

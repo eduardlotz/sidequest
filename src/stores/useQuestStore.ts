@@ -50,7 +50,7 @@ import {
 import {
   advancePlaySession, createPlaySession, gameSelectionFor, playSessionForOffer,
   gamesMatchingSessionFilter, sameGame, sameSessionOffer, sessionDeck, sessionOfferForQuest,
-  sessionOfferPools, updateSessionGame,
+  sessionOfferPools, shuffleSessionDeck, updateSessionGame,
 } from "../domain/quest/playSession";
 
 export * from "../domain/quest/model";
@@ -229,7 +229,13 @@ function createQuestState(
           offeredQuests = [];
         }
         playSession = { ...playSession };
-        if (moodIds) playSession.moodIds = [...new Set(moodIds.filter((id) => Object.hasOwn(MOODS_BY_ID, id)))];
+        if (moodIds) {
+          const previousMoodIds = playSession.moodIds;
+          const nextMoodIds = [...new Set(moodIds.filter((id) => Object.hasOwn(MOODS_BY_ID, id)))];
+          if (nextMoodIds.length !== previousMoodIds.length
+            || nextMoodIds.some((id) => !previousMoodIds.includes(id))) offeredQuests = [];
+          playSession.moodIds = nextMoodIds;
+        }
         if ("gameFilter" in sessionOptions) {
           const filter = sessionOptions.gameFilter;
           if (filter !== playSession.gameFilter) offeredQuests = [];
@@ -420,11 +426,14 @@ function createQuestState(
 
       const games = options.getLibraryGames();
       const before = state.offeredQuests;
-      const avoid = new Set(before.map((offer) => offer.questId));
+      let playSession = state.playSession;
       let offeredQuests: QuestOffer[];
-      if (state.playSession) {
-        offeredQuests = sessionDeck(state, state.playSession, games, options.random, { avoid, shuffle: true });
+      if (playSession) {
+        const next = shuffleSessionDeck(state, playSession, games, options.random);
+        playSession = next.playSession;
+        offeredQuests = next.offeredQuests;
       } else if (moodId) {
+        const avoid = new Set(before.map((offer) => offer.questId));
         const excluded = moodExclusions(state, moodId);
         const fresh = generateQuestOffers(moodId, games, options.random, undefined,
           undefined, new Set([...excluded, ...avoid]), state.poolPreferences);
@@ -440,8 +449,9 @@ function createQuestState(
       if (offeredQuests.length === before.length
         && offeredQuests.every((offer) => before.some((previous) => sameSessionOffer(previous, offer)))) return false;
       set({
+        playSession,
         offeredQuests,
-        ...(!state.playSession && moodId
+        ...(!playSession && moodId
           ? { offerSetsByMoodId: { ...state.offerSetsByMoodId, [moodId]: offeredQuests } }
           : {}),
       });

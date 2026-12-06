@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { useId } from "react";
 import type { MoodId } from "../../../../data/moods";
-import { getMoodArtStyle } from "../../../../data/questColors";
+import { getMoodCardStyle } from "../../../../data/questColors";
 import { moodCardLayoutId } from "../../../../lib/cardMotion";
 import { MoodIllustration } from "../MoodIllustration/MoodIllustration";
 import { SelectionCardBody } from "../SelectionCard/SelectionCard";
@@ -15,18 +15,18 @@ export type ArcDeckItem = { id: MoodId; title: string; subtitle: string };
 type Props = Omit<ArcCarouselProps<ArcDeckItem>, "renderCardBody" | "cardStyle" | "cardShape">;
 
 export function ArcDeck(props: Props) {
-  return <ArcCarousel {...props} cardStyle={(item) => getMoodArtStyle(item.id)}
+  return <ArcCarousel {...props} cardStyle={(item) => getMoodCardStyle(item.id)}
     renderCardBody={(body) => <MoodCardBody {...body} />} />;
 }
 
 function MoodCardBody({
-  item, layoutSessionId, reduceMotion, shaded, centeredTiltEffects,
+  item, layoutSessionId, reduceMotion, textBevel, centeredTiltEffects,
   contentVisible, contentOpacity, illustrationX, illustrationY,
 }: ArcCardBodyProps<ArcDeckItem>) {
   const shadingId = useId().replace(/:/g, "");
   const textFilterId = `${shadingId}-mood-text`;
   return <>
-    {shaded && <MoodCardFilters textFilterId={textFilterId} />}
+    {textBevel && <MoodCardFilters textFilterId={textFilterId} />}
     <SelectionCardBody
       className={styles.moodSelectionCardBody}
       contentKey={`mood-${item.id}`}
@@ -45,7 +45,7 @@ function MoodCardBody({
           <strong
             className={styles.arcCardTitle}
             style={
-              shaded
+              textBevel
                 ? {
                     filter: `url("#${textFilterId}")`,
                   }
@@ -58,7 +58,7 @@ function MoodCardBody({
           <span
             className={styles.arcCardDescription}
             style={
-              shaded
+              textBevel
                 ? {
                     filter: `url("#${textFilterId}")`,
                   }

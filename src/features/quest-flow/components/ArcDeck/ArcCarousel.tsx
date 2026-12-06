@@ -104,11 +104,11 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
   const revealTimeoutRef = useRef<number | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const { mode } = usePlayLayout();
-  const richEffectsAvailable = useMediaQuery(
+  const richEffects = useMediaQuery(
     `${DESKTOP_VIEWPORT_QUERY} and (hover: hover) and (pointer: fine)`,
   );
-  const safariPerformanceMode = isSafariBrowser();
-  const richEffects = richEffectsAvailable && !safariPerformanceMode;
+  const flatDesktop = richEffects && isSafariBrowser();
+  const carouselDepth = richEffects && !flatDesktop;
   const [revealCards, setRevealCards] = useState(
     reduceMotion || !initialItemId,
   );
@@ -338,7 +338,7 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
     <div
       className={styles.arcDeck}
       data-card-shape={cardShape}
-      data-low-power={!richEffects || undefined}
+      data-flat-carousel={!carouselDepth || undefined}
       data-rich-effects={richEffects || undefined}
       ref={deckRef}
       role="region"
@@ -366,7 +366,8 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
             position={position}
             reduceMotion={reduceMotion}
             richEffects={richEffects}
-            tiltEffects={!reduceMotion}
+            carouselDepth={carouselDepth}
+            tiltEffects={!reduceMotion && !flatDesktop}
             revealCards={revealCards}
             returningFromQuests={returningFromQuests}
             selectedId={selectedId}

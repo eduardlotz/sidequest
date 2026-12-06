@@ -1349,15 +1349,17 @@ export function ActiveQuestCard({
                       exit={{ opacity: 0, y: reduceMotion ? 0 : -3 }}
                       transition={{ duration: reduceMotion ? 0 : 0.16, ease: "easeOut" }}
                     >
-                      {phase === "ready" ? (
-                        <span className={styles.readyTimerInstructions}>
-                          {countdown
-                            ? t("ui.timer.countdownReady", { minutes: quest.maximumDurationMinutes })
-                            : quest.type === "speedrun" ? t("ui.timer.speedrunReady") : t("ui.timer.pullStart")}
+                      {!countdownExpired && (
+                        <span>
+                          {t(
+                            phase === "ready"
+                              ? "ui.timer.pullStart"
+                              : phase === "paused"
+                                ? "ui.timer.pullResume"
+                                : "ui.timer.pullPause",
+                          )}
                         </span>
-                      ) : !countdownExpired ? (
-                        <span>{t(phase === "paused" ? "ui.timer.pullResume" : "ui.timer.pullPause")}</span>
-                      ) : null}
+                      )}
                       <span>{t("ui.timer.cutToCancel")}</span>
                     </motion.div>
                   </AnimatePresence>

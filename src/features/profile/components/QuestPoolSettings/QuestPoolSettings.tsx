@@ -102,10 +102,6 @@ export function QuestPoolSettings() {
     save(preferences, { moodIds: nextMoodIds });
   }
 
-  function includeAllMoods() {
-    setMoodIds([...availableMoodIds.filter((id) => !moodIds.includes(id)), ...moodIds]);
-  }
-
   function toggleMood(id: MoodId) {
     const next = checkedMoodIds.includes(id)
       ? checkedMoodIds.filter((moodId) => moodId !== id)
@@ -203,7 +199,7 @@ export function QuestPoolSettings() {
                 <div className={styles.group}>
                   <FilterAccordion title={t("ui.task.mood")} summary={moodSummary}>
                     <div className={styles.filterActions}>
-                      <SolidButton variant="soft" disabled={allMoodsChecked} onClick={includeAllMoods}>
+                      <SolidButton variant="soft" disabled={!moodIds.length} onClick={() => setMoodIds([])}>
                         {t("ui.pool.includeAll")}
                       </SolidButton>
                       <SolidButton variant="soft" disabled={checkedMoodIds.length <= 1}

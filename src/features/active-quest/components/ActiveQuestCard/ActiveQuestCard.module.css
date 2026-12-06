@@ -246,11 +246,6 @@
   pointer-events: none;
 }
 
-.readyTimerInstructions strong {
-  color: var(--color-text);
-  font-weight: 750;
-}
-
 .timerInstructions {
   display: grid;
   justify-items: center;

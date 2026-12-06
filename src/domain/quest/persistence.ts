@@ -129,6 +129,7 @@ function playSession(value: unknown): PlaySession | null {
     lastQuest: offer(value.lastQuest) ? value.lastQuest : null,
     completedQuestIds: questIds(value.completedQuestIds),
     skippedQuestIds: questIds(value.skippedQuestIds),
+    shuffleCountsByQuestId: countsByKey(value.shuffleCountsByQuestId, quest),
     consecutiveSkips: count(value.consecutiveSkips),
   };
 }

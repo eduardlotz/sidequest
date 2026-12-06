@@ -135,10 +135,6 @@ export const englishTimed = {
   countdownExpired: "Time's up.",
   repeatCountdown: "Repeat",
   cancelCountdown: "Cancel",
-  countdownReady:
-    "Pull to start. Pause and complete before the {{minutes}} minutes run out.",
-  speedrunReady:
-    "Pull to start. Pause as soon as you finish, then save your time.",
   countdownLimit: "{{minutes}} min limit",
   stopwatch: "Stopwatch",
 };
@@ -146,10 +142,6 @@ export const germanTimed: Record<keyof typeof englishTimed, string> = {
   countdownExpired: "Zeit abgelaufen.",
   repeatCountdown: "Wiederholen",
   cancelCountdown: "Abbrechen",
-  countdownReady:
-    "Ziehe zum Starten. Pausiere und schließe die Quest ab, bevor die {{minutes}} Minuten ablaufen.",
-  speedrunReady:
-    "Ziehe zum Starten. Pausiere direkt am Ziel und speichere deine Zeit.",
   countdownLimit: "{{minutes}} Min Zeitlimit",
   stopwatch: "Stoppuhr",
 };
