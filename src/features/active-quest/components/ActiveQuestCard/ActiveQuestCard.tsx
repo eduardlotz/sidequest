@@ -10,6 +10,7 @@ import {
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -49,6 +50,8 @@ import {
   type InteractiveQuestCardHandle,
 } from "../../../../shared/quest-card/InteractiveQuestCard/InteractiveQuestCard";
 import { QuestCard } from "../../../../shared/quest-card/QuestCard/QuestCard";
+import { plainObjectiveText } from "../../../../shared/quest-card/QuestObjectiveText/QuestObjectiveText";
+import { VisuallyHidden } from "../../../../shared/ui/VisuallyHidden/VisuallyHidden";
 import { QuestCoin } from "../../../../shared/quest-card/QuestCoin/QuestCoin";
 import coinStyles from "../../../../shared/quest-card/QuestCoin/QuestCoin.module.css";
 import { useCardSpringDrag } from "../../../../shared/quest-card/useCardSpringDrag";
@@ -93,7 +96,7 @@ type Props = {
   returnLabel: string;
   reduceMotion: boolean;
   onDiscard: () => boolean;
-  onRequestBan: () => void;
+  onRequestBan: (trigger: HTMLButtonElement) => void;
   onReturnToSelection: (
     pose: CardReturnPose,
     action: "back" | "cancel",
@@ -175,6 +178,7 @@ export function ActiveQuestCard({
   onLayoutHandoffStart,
 }: Props) {
   const { t } = useTranslation();
+  const objectiveDescriptionId = useId();
   const isPresent = useIsPresent();
   const countdown = quest.type === "countdown";
   const timed = countdown || quest.type === "speedrun";
@@ -898,6 +902,7 @@ export function ActiveQuestCard({
         className={`${cardStyles.questCardFrame} ${styles.activeCardStage}`}
         style={getMoodAccentStyle(quest.mood.id)}
       >
+        <VisuallyHidden id={objectiveDescriptionId}>{plainObjectiveText(quest.objective)}</VisuallyHidden>
         <motion.div
           ref={cardProjectionRef}
           className={styles.activeCardProjection}
@@ -966,6 +971,8 @@ export function ActiveQuestCard({
             <InteractiveQuestCard
               ref={cardInteractionRef}
               hitAreaRef={cardHitAreaRef}
+              mainFocus={!exiting && revealFinished}
+              describedBy={objectiveDescriptionId}
               flipOnClick="triple"
               onDoubleActivate={canFavoriteCard ? () => toggleFavorite(quest.id) : undefined}
               pressed={canFavoriteCard ? favorite : undefined}
@@ -979,7 +986,7 @@ export function ActiveQuestCard({
               onPointerLeave={(event) => {
                 if (event.pointerType === "mouse") setCardHoverArmed(true);
               }}
-              label={t("ui.quest.favoriteCardLabel", {
+              label={t(canFavoriteCard ? "ui.quest.favoriteCardLabel" : "ui.quest.activeLabel", {
                 mood: quest.mood.title,
                 title: quest.name,
                 game: quest.game?.name ?? "",
@@ -1074,10 +1081,10 @@ export function ActiveQuestCard({
             size="small"
             variant="soft"
             aria-label={t("ui.gallery.excludeQuest")}
-            onClick={() => {
+            onClick={(event) => {
               if (phase === "running") pause();
               cardFocus.close();
-              onRequestBan();
+              onRequestBan(event.currentTarget);
             }}
           >
             {t("ui.gallery.excludeQuest")}

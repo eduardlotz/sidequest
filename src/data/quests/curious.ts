@@ -223,7 +223,7 @@ export const CuriousQuests = defineQuests([
       "family": "simulation-comparison",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["new-approach"],
+      "activities": ["new-approach", "simulation-experiments"],
       "rules": [],
       "prerequisites": [
         {
@@ -998,7 +998,7 @@ export const CuriousQuests = defineQuests([
       "family": "companion-flank",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["animal-companions"],
       "rules": [],
       "prerequisites": [
         {
@@ -1085,7 +1085,7 @@ export const CuriousQuests = defineQuests([
       "family": "pass-build",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["support", "passing"],
       "rules": [],
       "prerequisites": [
         {
@@ -1290,7 +1290,7 @@ export const CuriousQuests = defineQuests([
       "family": "time-trial-route-comparison",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["time-trial"],
+      "activities": ["time-trial", "traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -1862,7 +1862,7 @@ export const CuriousQuests = defineQuests([
       "family": "navigation-comparison",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -2097,7 +2097,7 @@ export const CuriousQuests = defineQuests([
       "family": "simulation-recovery",
       "cardMetadata": { "genreIds": ["simulation", "strategy"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["new-approach"],
+      "activities": ["new-approach", "simulation-experiments"],
       "rules": [],
       "prerequisites": [
         {
@@ -2335,7 +2335,7 @@ export const CuriousQuests = defineQuests([
       "family": "difficulty-comparison",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["difficulty-settings"],
       "rules": [],
       "prerequisites": [
         {

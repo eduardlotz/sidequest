@@ -56,7 +56,7 @@
 
 .brandMark:focus-visible {
   border-radius: 999px;
-  outline: 3px solid rgb(var(--color-text-rgb) / 0.24);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 

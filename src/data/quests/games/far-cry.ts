@@ -716,7 +716,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "sling-headshot",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["aiming-practice"],
       "rules": ["one-weapon", "three-attempts"],
       "prerequisites": [
         {
@@ -814,7 +814,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "fire-spread",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["environmental-physics"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -856,7 +856,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "flame-extinguish",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["environmental-physics"],
       "rules": ["one-weapon"],
       "prerequisites": [],
       "contexts": [
@@ -1242,7 +1242,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "village-roaming",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -1782,7 +1782,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "fire-spread",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["environmental-physics"],
       "rules": [],
       "prerequisites": [
         {
@@ -2027,7 +2027,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "southern-roaming",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "exploration"],
       "rules": [],
       "prerequisites": [
         {
@@ -2258,7 +2258,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "pistol-outpost",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["loadout", "outpost-capture"],
       "rules": ["one-weapon", "one-life"],
       "prerequisites": [
         {
@@ -2896,7 +2896,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "fortress-capture",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["outpost-capture"],
       "rules": ["one-life"],
       "prerequisites": [
         {
@@ -3092,7 +3092,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "familiar-village",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -3241,7 +3241,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "shared-ride",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": ["co-op"] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -3970,7 +3970,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "player-map-exploration",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["exploration"],
       "rules": [],
       "prerequisites": [
         {
@@ -4218,7 +4218,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "familiar-town",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -4316,7 +4316,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "firelit-travel",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["one-weapon", "one-life"],
       "prerequisites": [
         {
@@ -4701,7 +4701,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "alarm-control",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["stealth", "outpost-capture"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -5038,7 +5038,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "animal-distraction",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["combat-distractions"],
       "rules": [],
       "prerequisites": [
         {
@@ -5670,7 +5670,7 @@ export const GamesFarCryQuests = defineQuests([
       "family": "companion-combat",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["animal-companions", "outpost-capture"],
       "rules": [],
       "prerequisites": [
         {

@@ -33,7 +33,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "boost-management",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["boost-management"],
       rules: ["full-match"],
       prerequisites: [
         {
@@ -87,7 +87,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "wall-shots",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["sports-finishing"],
       rules: ["full-match", "three-attempts"],
       prerequisites: [],
       contexts: [
@@ -134,7 +134,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "goal-rotation",
       cardMetadata: { genreIds: ["sports"], playStyleIds: ["co-op"] },
       finish: "attempt",
-      activities: ["support"],
+      activities: ["support", "boost-management"],
       rules: ["full-match"],
       prerequisites: [],
       contexts: [
@@ -181,7 +181,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "backboard-defense",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["sports-defense", "training-drills"],
       rules: ["three-attempts"],
       prerequisites: [
         {
@@ -235,7 +235,8 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "training-shots",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      followUpQuestIds: ["rocket-league-mirrored-shot-read", "rocket-league-backboard-saves"],
+      activities: ["sports-finishing", "training-drills"],
       rules: [],
       prerequisites: [
         {
@@ -289,7 +290,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "kickoff-attack",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["sports-finishing"],
       rules: ["three-attempts", "full-match"],
       prerequisites: [
         {
@@ -343,7 +344,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "car-handling",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "outcome",
-      activities: [],
+      activities: ["loadout"],
       rules: [],
       prerequisites: [
         {
@@ -398,7 +399,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       followUpQuestIds: ["rocket-league-powerslide-cut-goal", "rocket-league-bounce-before-shot"],
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "outcome",
-      activities: [],
+      activities: ["ball-control", "sports-finishing"],
       rules: [],
       prerequisites: [],
       contexts: [
@@ -489,7 +490,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "ground-only",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["driving"],
       rules: [],
       prerequisites: [
         {
@@ -543,7 +544,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "shadow-defense",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["driving"],
       rules: ["full-match"],
       prerequisites: [
         {
@@ -645,7 +646,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       followUpQuestIds: ["rocket-league-hood-to-flick"],
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["driving", "ball-control", "sports-finishing"],
       rules: ["three-attempts"],
       prerequisites: [],
       contexts: [
@@ -692,7 +693,8 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "bounce-shot",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      followUpQuestIds: ["rocket-league-hood-to-flick"],
+      activities: ["sports-finishing"],
       rules: [],
       prerequisites: [],
       contexts: [
@@ -739,7 +741,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "dribble-flick",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["ball-control", "sports-finishing"],
       rules: ["three-attempts"],
       prerequisites: [],
       contexts: [
@@ -885,7 +887,7 @@ export const GamesRocketLeagueQuests = defineQuests([
         playStyleIds: ["co-op", "local-play"],
       },
       finish: "attempt",
-      activities: [],
+      activities: ["support", "passing"],
       rules: ["full-match"],
       prerequisites: [
         {
@@ -986,7 +988,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "hoop-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "open",
-      activities: [],
+      activities: ["ball-control"],
       rules: [],
       prerequisites: [],
       contexts: [
@@ -1033,7 +1035,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "puck-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["ball-control"],
       rules: ["full-match"],
       prerequisites: [],
       contexts: [
@@ -1080,7 +1082,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "aerial-gravity",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["traversal", "boost-management"],
       rules: ["full-match"],
       prerequisites: [],
       contexts: [
@@ -1127,7 +1129,8 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "camera-perspectives",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      followUpQuestIds: ["rocket-league-wall-bank-goal"],
+      activities: ["ball-control"],
       rules: ["full-match"],
       prerequisites: [
         {
@@ -1181,7 +1184,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "replay-analysis",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["scouting"],
       rules: [],
       prerequisites: [
         {
@@ -1235,7 +1238,8 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "aerial-interception",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      followUpQuestIds: ["rocket-league-hood-to-flick"],
+      activities: ["ball-control"],
       rules: ["three-attempts"],
       prerequisites: [],
       contexts: [
@@ -1282,7 +1286,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "reverse-defense",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["driving", "sports-defense"],
       rules: ["three-attempts"],
       prerequisites: [],
       contexts: [
@@ -1329,7 +1333,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "opponent-bumping",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["driving"],
       rules: ["full-match"],
       prerequisites: [
         {
@@ -1383,7 +1387,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       family: "mirrored-shots",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
-      activities: [],
+      activities: ["sports-finishing", "training-drills"],
       rules: [],
       prerequisites: [
         {

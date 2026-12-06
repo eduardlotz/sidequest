@@ -1,6 +1,6 @@
 import type { GameGenreId } from "../../gameGenres";
 import type { QuestPlayContext } from "../../questContexts";
-import type { QuestTagId } from "../../questTraits";
+import type { QuestActivityId, QuestTagId } from "../../questTraits";
 import type { AuthoredQuestDefinition, QuestPrerequisite } from "../../questTypes";
 import { defineQuests } from "../defineQuests";
 
@@ -11,6 +11,7 @@ type Entry = Pick<AuthoredQuestDefinition, "id" | "type" | "moodIds" | "repeatab
   hint?: Bilingual;
   area: string;
   tags: readonly QuestTagId[];
+  activities?: readonly QuestActivityId[];
   minutes: number;
   setup?: QuestPrerequisite;
   context?: QuestPlayContext;
@@ -56,7 +57,7 @@ export function defineGameQuests(
       sessionArea: entry.area,
       followUpQuestIds: entry.followUps?.map((id) => `${prefix}-${id}`),
       finish: entry.type === "inspiration" ? "open" : entry.type === "challenge" ? "attempt" : "outcome",
-      activities: entry.tags,
+      activities: entry.activities ?? entry.tags,
       rules: [],
       prerequisites: entry.setup ? [entry.setup] : [],
       contexts: [entry.context ?? context],

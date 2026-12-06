@@ -1,7 +1,7 @@
 import { QUEST_CORES_BY_ID } from "../../data/quests";
 import { flexibleGameContexts } from "../../data/games/questCompatibility";
 import type { GameReference } from "../../data/gameTypes";
-import type { QuestTagId } from "../../data/questTraits";
+import type { QuestActivityId } from "../../data/questTraits";
 import type { LibraryGame } from "../library/model";
 import type {
   GameSelection, PlaySession, QuestOffer, QuestPoolPreferences, QuestSkipPreference, QuestState,
@@ -160,10 +160,10 @@ function fitModes(previous: QuestOffer, option: QuestOffer, preferences: QuestPo
 }
 
 // Some older records put setup and rules in activities. They do not connect quests.
-const nonActivityTags = new Set<QuestTagId>([
+const nonActivityTags = new Set<QuestActivityId>([
   "current-save", "first-play", "new-approach", "replay", "free-roam", "on-foot",
   "no-fast-travel", "no-timer", "full-match", "one-round", "two-rounds", "three-attempts", "one-life",
-  "no-hints", "no-detection", "no-kills", "one-weapon", "no-healing", "time-trial",
+  "no-hints", "no-detection", "no-kills", "one-weapon", "no-healing",
   "co-op", "local-play", "vs-bots",
 ]);
 

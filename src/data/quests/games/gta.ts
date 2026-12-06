@@ -668,7 +668,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "basketball",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["sports-finishing"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -717,7 +717,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "arcade",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["arcade-games"],
       "rules": [],
       "prerequisites": [
         {
@@ -1060,6 +1060,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "companion-combat",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
+      "followUpQuestIds": ["gta-sa-territory-defend"],
       "activities": ["support"],
       "rules": [],
       "prerequisites": [
@@ -1158,7 +1159,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "familiar-neighborhood",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -1207,7 +1208,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "pool",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["precision-minigames"],
       "rules": [],
       "prerequisites": [
         {
@@ -1256,7 +1257,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "darts",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["precision-minigames"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1306,7 +1307,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "metro-exploration",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["exploration"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -1895,7 +1896,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "healing-meal",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["rest-and-recovery"],
       "rules": [],
       "prerequisites": [
         {
@@ -2042,7 +2043,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "waterfront-walk",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["on-foot"],
       "prerequisites": [],
       "contexts": [
@@ -2084,7 +2085,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "familiar-neighborhood",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -2133,7 +2134,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "cage-fight",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["melee-combat"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -2182,7 +2183,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "golf",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["precision-minigames"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -2231,7 +2232,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "darts",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["precision-minigames"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -2273,7 +2274,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "yoga",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["current-save"],
+      "activities": ["current-save", "rest-and-recovery"],
       "rules": [],
       "prerequisites": [
         {
@@ -2322,7 +2323,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "shooting-drill",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["aiming-practice"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -2568,7 +2569,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "live-bounty",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["bounty-hunting"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -2908,7 +2909,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "fairground",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -4211,7 +4212,7 @@ export const GamesGtaQuests = defineQuests([
       "family": "tennis",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["precision-minigames"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {

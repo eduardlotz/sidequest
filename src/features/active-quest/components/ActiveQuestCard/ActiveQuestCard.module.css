@@ -142,7 +142,7 @@
 }
 
 .timerPosition:focus-visible .timerCapsule {
-  outline: 3px solid color-mix(in srgb, var(--color-focus) 50%, transparent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 5px;
 }
 

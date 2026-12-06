@@ -1,4 +1,4 @@
-import type { QuestTypeId, QuestTagId } from "./questTraits";
+import type { QuestActivityId, QuestTypeId, QuestTagId } from "./questTraits";
 import type { CustomGameCompatibility } from "./gameCompatibility";
 import type { QuestConnectionModeId, QuestPlayStyleId } from "./questPoolTraits";
 import type { GameGenreId } from "./gameGenres";
@@ -29,7 +29,7 @@ export type QuestExperience = {
   sessionArea?: string;
   followUpQuestIds?: readonly string[];
   finish: QuestFinish;
-  activities: readonly QuestTagId[];
+  activities: readonly QuestActivityId[];
   rules: readonly QuestTagId[];
   prerequisites: readonly QuestPrerequisite[];
   contexts: readonly QuestPlayContext[];

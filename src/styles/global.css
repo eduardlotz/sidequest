@@ -178,8 +178,7 @@ button {
   border: 0;
 }
 
-button:focus-visible,
-a:focus-visible {
+:where(button, a[href], input, select, textarea, summary, [tabindex], [contenteditable]):focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }

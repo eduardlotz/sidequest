@@ -203,7 +203,7 @@ export const RestlessQuests = defineQuests([
       "family": "brawler-roaming",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["melee-combat"],
       "rules": [],
       "prerequisites": [
         {
@@ -338,6 +338,7 @@ export const RestlessQuests = defineQuests([
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
+      "followUpQuestIds": ["restless-one-horde-wave"],
       "activities": [],
       "rules": [],
       "prerequisites": [
@@ -577,7 +578,7 @@ export const RestlessQuests = defineQuests([
       "family": "brawler-stage",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["melee-combat"],
       "rules": [],
       "prerequisites": [
         {
@@ -819,7 +820,7 @@ export const RestlessQuests = defineQuests([
       "family": "first-branch",
       "cardMetadata": { "genreIds": ["roguelike"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -965,7 +966,7 @@ export const RestlessQuests = defineQuests([
       "family": "break-props-in-motion",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["environmental-physics"],
       "rules": [],
       "prerequisites": [
         {

@@ -1,7 +1,7 @@
 import { SolidButton } from "../../shared/ui/SolidButton/SolidButton";
 import { DESKTOP_VIEWPORT_QUERY, useMediaQuery } from "../../shared/hooks/useMediaQuery";
 import { motion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 import { QuestScreenContent } from "./components/QuestScreenContent/QuestScreenContent";
@@ -28,6 +28,7 @@ function filterPlayContexts(quest: Quest, preferences: QuestPoolPreferences): Qu
 
 type Props = {
   galleryOpen: boolean;
+  galleryTriggerRef: RefObject<HTMLButtonElement | null>;
   onGalleryOpenChange: (open: boolean) => void;
   onOpenLibrary: () => void;
   optionsDrawerContainer: HTMLDivElement | null;
@@ -38,6 +39,7 @@ type Props = {
 
 export function QuestScreen({
   galleryOpen,
+  galleryTriggerRef,
   onGalleryOpenChange,
   onOpenLibrary,
   optionsDrawerContainer,
@@ -102,6 +104,7 @@ export function QuestScreen({
     })),
   );
   const introReady = useIntroReady(reduceMotion);
+  const banTriggerRef = useRef<HTMLButtonElement>(null);
   const [banPrompt, setBanPrompt] = useState<{
     id: string;
     name: string;
@@ -160,13 +163,14 @@ export function QuestScreen({
       {currentSession?.recovery && !galleryOpen ? (
         <div className={styles.sessionRecovery}>
           <div className={styles.sessionRecoveryCopy}>
-            <h2>{t("ui.recovery.title")}</h2>
+            <h2 data-main-focus tabIndex={-1}>{t("ui.recovery.title")}</h2>
             <p>{t("ui.recovery.description")}</p>
           </div>
           <SolidButton size={desktop ? "medium" : "large"} variant="highlighted" onClick={recoverCurrentSession}>{t("ui.recovery.returnToSelection")}</SolidButton>
         </div>
       ) : <QuestScreenContent
         galleryOpen={galleryOpen}
+        galleryTriggerRef={galleryTriggerRef}
         onGalleryOpenChange={onGalleryOpenChange}
         onOpenLibrary={onOpenLibrary}
         optionsDrawerContainer={optionsDrawerContainer}
@@ -193,8 +197,9 @@ export function QuestScreen({
         onNewCards={dealNewCards}
         onShuffle={shuffleOffers}
         onDiscard={discardCurrentSession}
-        onRequestBan={() => {
+        onRequestBan={(trigger) => {
           if (!currentQuest || !currentSession) return;
+          banTriggerRef.current = trigger;
           setBanPrompt({ id: currentQuest.id, name: currentQuest.name });
         }}
         onCancelViaRope={discardCurrentSession}
@@ -209,6 +214,7 @@ export function QuestScreen({
       <QuestExclusionDialog
         questName={banPrompt?.name ?? null}
         reduceMotion={reduceMotion}
+        triggerRef={banTriggerRef}
         onClose={() => setBanPrompt(null)}
         onExclude={() => {
           if (!banPrompt) return;

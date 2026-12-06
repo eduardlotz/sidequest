@@ -129,11 +129,6 @@
 }
 
 .arcCardHitArea:focus-visible {
-  outline: 3px solid rgb(8 8 10 / 0.28);
-  outline-offset: 9px;
-}
-
-.arcCardHitArea[data-selected]:focus-visible {
   outline: none;
 }
 
@@ -261,6 +256,16 @@
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+}
+
+.arcCardHitArea:focus-visible .moodSelectionCardBody::before {
+  padding: 0;
+  border: var(--mood-outline-width) solid var(--color-focus);
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  opacity: 1;
+  transform: scale(1);
 }
 
 .moodSelectionCardBody::after {
@@ -407,6 +412,15 @@
   font-weight: 600;
   opacity: 1;
   white-space: nowrap;
+}
+
+.keyboardHelp,
+.arcDeck:has(.arcCardHitArea:focus-visible) .pointerHelp {
+  display: none;
+}
+
+.arcDeck:has(.arcCardHitArea:focus-visible) .keyboardHelp {
+  display: inline;
 }
 
 .moodArrow {

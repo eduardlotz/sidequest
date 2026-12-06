@@ -1,12 +1,12 @@
 import { motion, useTransform, type MotionValue } from "motion/react";
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type FocusEvent, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useTiltEffect } from "../../../../hooks/useTiltEffect";
 import { SELECTION_HANDOFF_EASE } from "../../../../shared/motion/transitions";
 import { usePlayLayout } from "../../usePlayLayout";
 import styles from "./ArcDeck.module.css";
 import type { ArcCarouselItem } from "./ArcCarousel";
-import { loopDistance, modulo } from "./arcDeckMath";
+import { loopDistance } from "./arcDeckMath";
 import { ARC_GEOMETRY, type ArcCardShape } from "./arcDeckGeometry";
 
 export type ArcCardBodyProps<Item extends ArcCarouselItem> = {
@@ -39,7 +39,10 @@ type Props<Item extends ArcCarouselItem> = {
   revealCards: boolean;
   returningFromQuests: boolean;
   selectedId: Item["id"] | null;
-  onCenter: (index: number, focus?: boolean) => void;
+  tabStop: boolean;
+  onCenter: (index: number) => void;
+  onFocus: (index: number, event: FocusEvent<HTMLButtonElement>) => void;
+  onKeyDown: (index: number, event: KeyboardEvent<HTMLButtonElement>) => void;
   onSelect: (id: Item["id"], focusNext?: boolean) => void;
 };
 
@@ -117,7 +120,10 @@ export function ArcCard<Item extends ArcCarouselItem>({
   revealCards,
   returningFromQuests,
   selectedId,
+  tabStop,
   onCenter,
+  onFocus,
+  onKeyDown,
   onSelect,
 }: Props<Item>) {
   const { t } = useTranslation();
@@ -322,15 +328,16 @@ export function ArcCard<Item extends ArcCarouselItem>({
       >
         <motion.button
           className={styles.arcCardHitArea}
-          data-flow-focus={center || undefined}
+          data-arc-index={index}
+          data-main-focus={(layerPresent && tabStop && !selectedId) || undefined}
           data-selected={selected || undefined}
           data-sound-card={center || undefined}
           data-sound-skip={!center || undefined}
           type="button"
-          tabIndex={center ? 0 : -1}
-          aria-current={center ? "true" : undefined}
+          tabIndex={tabStop ? 0 : -1}
+          aria-current={tabStop ? "true" : undefined}
           aria-label={t("ui.arc.cardLabel", {
-            action: t(center ? "ui.arc.choose" : "ui.arc.center"),
+            action: t(center || tabStop ? "ui.arc.choose" : "ui.arc.center"),
             title: item.title,
             subtitle: item.subtitle,
           })}
@@ -342,25 +349,16 @@ export function ArcCard<Item extends ArcCarouselItem>({
           onClick={(event) => {
             const keyboardClick = event.detail === 0;
 
-            if (center) {
+            if (center || (keyboardClick && tabStop)) {
               onSelect(item.id, keyboardClick);
 
               return;
             }
 
-            onCenter(index, keyboardClick);
+            onCenter(index);
           }}
-          onKeyDown={(event) => {
-            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
-              return;
-            }
-
-            event.preventDefault();
-
-            const direction = event.key === "ArrowRight" ? 1 : -1;
-
-            onCenter(modulo(activeIndex + direction, itemCount), true);
-          }}
+          onFocus={(event) => onFocus(index, event)}
+          onKeyDown={(event) => onKeyDown(index, event)}
           onPointerEnter={canTilt ? handlePointerEnter : undefined}
           onPointerDown={canTilt ? handlePointerDown : undefined}
           onPointerUp={canTilt ? handlePointerUp : undefined}

@@ -217,7 +217,7 @@ export const FocusedQuests = defineQuests([
       "family": "strategy-front",
       "cardMetadata": { "genreIds": ["strategy"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["units"],
       "rules": [],
       "prerequisites": [
         {
@@ -317,7 +317,7 @@ export const FocusedQuests = defineQuests([
       "family": "direct-mission-route",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -494,7 +494,7 @@ export const FocusedQuests = defineQuests([
       "family": "companion-opening",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["animal-companions"],
       "rules": [],
       "prerequisites": [
         {
@@ -998,7 +998,7 @@ export const FocusedQuests = defineQuests([
       "family": "squad-plan",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["support"],
       "rules": ["full-match"],
       "prerequisites": [],
       "contexts": [
@@ -1138,7 +1138,7 @@ export const FocusedQuests = defineQuests([
       "family": "sports-defense",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["sports-defense"],
       "rules": [],
       "prerequisites": [
         {
@@ -1291,7 +1291,7 @@ export const FocusedQuests = defineQuests([
       "family": "careful-room-route",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["scouting"],
       "rules": [],
       "prerequisites": [
         {
@@ -1830,7 +1830,7 @@ export const FocusedQuests = defineQuests([
       "family": "fighting-counter",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": ["one-round", "three-attempts"],
       "prerequisites": [
         {
@@ -1927,7 +1927,7 @@ export const FocusedQuests = defineQuests([
       "family": "rival-pattern",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["scouting"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -2215,7 +2215,7 @@ export const FocusedQuests = defineQuests([
       "family": "observe-one-character-routine",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "scouting"],
       "rules": [],
       "prerequisites": [
         {

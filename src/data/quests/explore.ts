@@ -1663,7 +1663,7 @@ export const ExploreQuests = defineQuests([
       "family": "world-navigation",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": [],
       "prerequisites": [
         {

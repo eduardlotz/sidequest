@@ -127,6 +127,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       id: "one-rack-of-pool", area: "indoor-leisure", type: "challenge",
       title: ["One Rack of Pool", "Eine Runde Billard"],
       moodIds: ["challenge", "focused"], tags: ["one-round", "replay"], minutes: 10,
+      activities: ["one-round", "replay", "precision-minigames"],
      setup: questSetup(["A pool table that offers a game", "Billardtisch mit verfügbarem Spiel"], ["Pool table", "Billardtisch"]),
       objective: [
         "Play two racks of pool to the end. **Try to win a rack without sinking the cue ball.**",
@@ -330,6 +331,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       id: "hand-in-hand", area: "vice-city", type: "inspiration",
       title: ["A Date on the Boardwalk", "Zu zweit auf der Promenade"],
       moodIds: ["relax", "low-energy"], tags: ["on-foot", "free-roam"], minutes: 5,
+      activities: ["on-foot", "free-roam", "traversal"],
       setup: questSetup(["Jason and Lucia together", "Jason und Lucia zusammen"], ["Jason and Lucia together", "Jason und Lucia zusammen"]),
       followUps: ["phone-duo-photo"],
       objective: [
@@ -352,6 +354,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       id: "home-joysystem-first-go", area: "vice-city", type: "objective",
       title: ["A Game Inside the Game", "Ein Spiel im Spiel"],
       moodIds: ["low-energy", "nostalgic"], tags: ["one-round", "replay"], minutes: 5,
+      activities: ["one-round", "replay", "arcade-games"],
       setup: questSetup(["JoySystem at a safehouse", "JoySystem in einem Unterschlupf"]),
       followUps: ["home-joysystem-clear"],
       objective: [
@@ -363,6 +366,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       id: "home-joysystem-clear", area: "vice-city", type: "challenge",
       title: ["Tenebrae, First Clear", "Tenebrae: erster Sieg"],
       moodIds: ["challenge", "focused"], tags: ["one-round", "replay"], minutes: 10,
+      activities: ["one-round", "replay", "arcade-games"],
       setup: questSetup(["Tenebrae Lux on JoySystem", "Tenebrae Lux auf dem JoySystem"]),
       objective: [
         "Launch Tenebrae Lux on the JoySystem. **Try to clear its opening level.** Give yourself three attempts before calling it a day.",
@@ -384,6 +388,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       id: "king-gator-clean-round", area: "indoor-leisure", type: "challenge", rarity: "special",
       title: ["Two Strokes at King Gator", "Mit zwei Schlägen bei King Gator"],
       moodIds: ["challenge", "focused"], tags: ["full-match", "one-round"], minutes: 15,
+      activities: ["full-match", "one-round", "precision-minigames"],
       setup: questSetup(["King Gator Adventure Golf open", "King Gator Adventure Golf offen"]),
       followUps: ["one-rack-of-pool"],
       objective: [
@@ -558,6 +563,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       id: "unplanned-stop", area: "vice-city", type: "inspiration",
       title: ["A Detour Through Little Cuba", "Ein Umweg durch Little Cuba"],
       moodIds: ["explore", "overwhelmed"], tags: ["free-roam", "on-foot"], minutes: 10,
+      activities: ["free-roam", "on-foot", "dialogue"],
       followUps: ["beach-side-street"],
       objective: [
         "Start near the Little Cuba waterfront and **follow the painted storefronts into the neighborhood**. If you come across an open place with a conversation you can join, try the first one you find and see where it goes.",

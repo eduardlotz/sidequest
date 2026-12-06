@@ -9,7 +9,7 @@ import {
   SunIcon,
 } from "@phosphor-icons/react";
 import { InfoLabel } from "../../../../shared/ui/InfoLabel/InfoLabel";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { SettingToggle } from "../../../../shared/ui/SettingToggle/SettingToggle";
 import { useTranslation } from "react-i18next";
 import styles from "./ProfileDrawer.module.css";
@@ -25,6 +25,7 @@ import type { QuestStats, UserProfile } from "../../../../domain/quest/model";
 import { CoinIcon } from "../../../../shared/ui/Icons/Icons";
 import { LibraryCollectionEditor } from "../../../library/components/LibraryCollectionEditor/LibraryCollectionEditor";
 import { ProfilePanel } from "./ProfilePanel";
+import { VisuallyHidden } from "../../../../shared/ui/VisuallyHidden/VisuallyHidden";
 
 const THEME_ICONS = {
   light: SunIcon,
@@ -55,6 +56,8 @@ export function ProfileDrawer({
     ? localizeMood(stats.favoriteMoodId, language)
     : null;
   const [soundEnabled, setSoundEnabled] = useState(readSoundEnabled);
+  const sectionId = useId();
+  const libraryTitleRef = useRef<HTMLHeadingElement>(null);
 
   function changeSound(enabled: boolean) {
     setSoundEnabled(enabled);
@@ -74,7 +77,19 @@ export function ProfileDrawer({
         </span>
       }
     >
-      <section className={styles.profileSection}>
+      <a
+        className={styles.libraryJump}
+        href="#profile-library-title"
+        onClick={(event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          event.preventDefault();
+          libraryTitleRef.current?.focus();
+        }}
+      >
+        {t("ui.profile.skipToLibrary")}
+      </a>
+      <section className={styles.profileSection} aria-labelledby={`${sectionId}-settings`}>
+        <VisuallyHidden as="h3" id={`${sectionId}-settings`}>{t("ui.profile.settings")}</VisuallyHidden>
         <div className={styles.profileSettingRow}>
           <span className={styles.settingLabelWithInfo}>
             <GlobeIcon aria-hidden weight="bold" />
@@ -135,7 +150,8 @@ export function ProfileDrawer({
           />
         </div> */}
       </section>
-      <section className={styles.profileSection}>
+      <section className={styles.profileSection} aria-labelledby={`${sectionId}-statistics`}>
+        <VisuallyHidden as="h3" id={`${sectionId}-statistics`}>{t("ui.profile.statistics")}</VisuallyHidden>
         <dl className={styles.profileMetrics}>
           <ProfileMetric
             label={t("ui.profile.completedQuests")}
@@ -168,7 +184,7 @@ export function ProfileDrawer({
         className={styles.profileLibrary}
         aria-labelledby="profile-library-title"
       >
-        <h3 id="profile-library-title">{t("ui.library.title")}</h3>
+        <h3 ref={libraryTitleRef} id="profile-library-title" tabIndex={-1}>{t("ui.library.title")}</h3>
         <LibraryCollectionEditor presentation="drawer" />
       </section>
     </ProfilePanel>

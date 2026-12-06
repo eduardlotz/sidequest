@@ -104,3 +104,39 @@ export const QUEST_TAGS = {
 } as const;
 
 export type QuestTagId = keyof typeof QUEST_TAGS;
+
+// Activity tags used by session matching without adding gallery filters.
+export const SESSION_ACTIVITY_IDS = [
+  "aiming-practice",
+  "animal-companions",
+  "arcade-games",
+  "archery",
+  "arm-wrestling",
+  "ball-control",
+  "boost-management",
+  "bounty-hunting",
+  "character-progression",
+  "combat-distractions",
+  "difficulty-settings",
+  "environmental-physics",
+  "inventory-management",
+  "melee-combat",
+  "outpost-capture",
+  "passing",
+  "precision-minigames",
+  "resource-gathering",
+  "rest-and-recovery",
+  "room-clearing",
+  "set-pieces",
+  "shared-controller",
+  "simulation-experiments",
+  "sports-defense",
+  "sports-finishing",
+  "tabletop-games",
+  "throwable-weapons",
+  "training-drills",
+  "tutorials",
+  "vehicle-customization",
+] as const;
+
+export type QuestActivityId = QuestTagId | (typeof SESSION_ACTIVITY_IDS)[number];

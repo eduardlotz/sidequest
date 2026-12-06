@@ -7,7 +7,6 @@ import { Drawer } from "vaul";
 import { LibraryDrawerFrame } from "../LibraryDrawerFrame/LibraryDrawerFrame";
 import {
   useId,
-  useEffect,
   useMemo,
   useRef,
   useState,
@@ -19,12 +18,11 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import {
   GAME_CAPABILITY_IDS,
-  GAME_ICON_IDS,
   type GameCapabilityId,
   type GameColorId,
   type GameIconId,
 } from "../../../../data/gameTypes";
-import { GAME_PICKER_COLOR_IDS, gameColor } from "../../../../data/gameVisuals";
+import { gameColor } from "../../../../data/gameVisuals";
 import { compatibilityUsesCapability, compatibilityRequirement, missingCapabilityRequirement, type CapabilityRequirement } from "../../../../data/gameCompatibility";
 import {
   GAME_GENRES,
@@ -52,13 +50,12 @@ import { CountBadge } from "../../../../shared/ui/CountBadge/CountBadge";
 import { FilterAccordion } from "../../../../shared/ui/FilterAccordion/FilterAccordion";
 import { SegmentedControl } from "../../../../shared/ui/SegmentedControl/SegmentedControl";
 import { FlowFrame } from "../../../../shared/ui/FlowFrame/FlowFrame";
-import { CapabilityIcon, ChevronIcon, SearchIcon } from "../LibraryIcons";
+import { CapabilityIcon, SearchIcon } from "../LibraryIcons";
 import { InfoLabel } from "../../../../shared/ui/InfoLabel/InfoLabel";
 import { LibraryStep } from "../LibraryStep";
-import { LIBRARY_SELECTION_SPRING } from "../../../../shared/motion/transitions";
+import { GameAppearancePickers } from "./GameAppearancePickers";
 import styles from "./CustomGameEditor.module.css";
 
-const ICONS_PER_PAGE = 10;
 const ACTIVITY_QUEST_COUNTS = Object.fromEntries(GAME_CAPABILITY_IDS.map(id => [
   id,
   AUTOMATIC_CUSTOM_GAME_QUESTS.filter(quest => quest.customGameCompatibility
@@ -81,11 +78,8 @@ export function CustomGameEditor({
   const saveButtonRef = useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion();
   const identityRef = useRef<HTMLDivElement>(null);
-  const iconGridRef = useRef<HTMLDivElement>(null);
   const pageScrollRef = useRef<HTMLDivElement>(null);
   const appearanceScrollRef = useRef<HTMLDivElement>(null);
-  const colorScrollRef = useRef<HTMLFieldSetElement>(null);
-  const [colorEdges, setColorEdges] = useState({ left: false, right: false });
   const scrollPositions = useRef({ appearance: 0, activities: 0, quests: 0 });
   const [name, setName] = useState(game?.name ?? "");
   const [iconId, setIconId] = useState<GameIconId>(game?.iconId ?? "sports");
@@ -103,11 +97,6 @@ export function CustomGameEditor({
   );
   const [page, setPage] = useState<"appearance" | "activities" | "quests">(
     "appearance",
-  );
-  const [iconPage, setIconPage] = useState(() =>
-    Math.floor(
-      GAME_ICON_IDS.indexOf(game?.iconId ?? "sports") / ICONS_PER_PAGE,
-    ),
   );
   const [pendingOverrides, setPendingOverrides] = useState(questOverrides);
   const [search, setSearch] = useState("");
@@ -218,32 +207,6 @@ export function CustomGameEditor({
       setPendingOverrides(questOverrides);
     setPage(next);
   }
-  useEffect(() => {
-    const node = colorScrollRef.current;
-    if (!node) return;
-    const update = () =>
-      setColorEdges({
-        left: node.scrollLeft > 4,
-        right: node.scrollWidth - node.clientWidth - node.scrollLeft > 4,
-      });
-    const observer = new ResizeObserver(update);
-    observer.observe(node);
-    node.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => {
-      observer.disconnect();
-      node.removeEventListener("scroll", update);
-    };
-  }, [page]);
-  function showIconPage(nextPage: number) {
-    const pageIndex = Math.max(0, Math.min(pageCount - 1, nextPage));
-    setIconPage(pageIndex);
-    const viewport = iconGridRef.current;
-    viewport?.scrollTo({
-      left: pageIndex * viewport.clientWidth,
-      behavior: reduced ? "instant" : "smooth",
-    });
-  }
   function submit(event: FormEvent) {
     event.preventDefault();
     if (page !== "appearance") return;
@@ -270,40 +233,10 @@ export function CustomGameEditor({
       trigger
     );
   }
-  const pageCount = Math.ceil(GAME_ICON_IDS.length / ICONS_PER_PAGE);
   const activityPage = page === "appearance" ? "activities" : page;
   const renderPage = (view: typeof page): ReactElement => {
     const page = view;
-    const iconChoices = GAME_ICON_IDS.map((icon) => (
-      <button
-        key={icon}
-        data-icon={icon}
-        type="button"
-        aria-label={t("ui.library.iconChoice", {
-          icon: t(`ui.library.icons.${icon}`),
-        })}
-        aria-pressed={iconId === icon}
-        onClick={() => setIconId(icon)}
-      >
-        <motion.span
-          className={styles.iconChoiceVisual}
-          initial={false}
-          animate={{ scale: iconId === icon ? 0.82 : 1 }}
-          transition={reduced ? { duration: 0 } : LIBRARY_SELECTION_SPRING}
-        >
-          <GameVisual
-            size="picker"
-            game={{
-              id: "preview",
-              name: "",
-              source: "custom",
-              iconId: icon,
-              colorId,
-            }}
-          />
-        </motion.span>
-      </button>
-    ));
+
     const saveGameButton = (
       <SolidButton
         ref={saveButtonRef}
@@ -495,6 +428,7 @@ export function CustomGameEditor({
                   />
                 </div>
                 <input
+                  data-main-focus={presentation === "page" || undefined}
                   required
                   maxLength={80}
                   aria-label={t("ui.library.gameName")}
@@ -504,135 +438,13 @@ export function CustomGameEditor({
                   autoComplete="off"
                 />
               </div>
-              <fieldset className={styles.picker}>
-                <legend>{t("ui.library.gameIcon")}</legend>
-                <div
-                  className={styles.iconViewport}
-                  ref={iconGridRef}
-                  onScroll={(event) => {
-                    const node = event.currentTarget;
-                    const available = node.scrollWidth - node.clientWidth;
-                    if (available <= 0) return;
-                    setIconPage(
-                      Math.round(
-                        (node.scrollLeft / available) * (pageCount - 1),
-                      ),
-                    );
-                  }}
-                >
-                  <div className={styles.iconGrid}>
-                    {Array.from({ length: pageCount }, (_, index) => (
-                      <div
-                        className={styles.iconPage}
-                        key={index}
-                        data-icon-page={index}
-                      >
-                        {iconChoices.slice(
-                          index * ICONS_PER_PAGE,
-                          (index + 1) * ICONS_PER_PAGE,
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <nav
-                  className={styles.pagination}
-                  aria-label={t("ui.library.gameIcon")}
-                >
-                  <SolidButton
-                    data-direction="previous"
-                    disabled={iconPage === 0}
-                    aria-label={t("ui.library.previousIcons")}
-                    iconLeft={<ChevronIcon className={styles.previous} />}
-                    size="small"
-                    variant="soft"
-                    onClick={() => showIconPage(iconPage - 1)}
-                  />
-                  {Array.from({ length: pageCount }, (_, p) => (
-                    <button
-                      type="button"
-                      key={p}
-                      aria-label={t("ui.library.iconPage", { page: p + 1 })}
-                      aria-current={p === iconPage ? "page" : undefined}
-                      onClick={() => showIconPage(p)}
-                    />
-                  ))}
-                  <SolidButton
-                    data-direction="next"
-                    disabled={iconPage === pageCount - 1}
-                    aria-label={t("ui.library.nextIcons")}
-                    iconLeft={<ChevronIcon />}
-                    size="small"
-                    variant="soft"
-                    onClick={() => showIconPage(iconPage + 1)}
-                  />
-                </nav>
-              </fieldset>
-              <div className={styles.colorPicker}>
-                <fieldset className={styles.colors} ref={colorScrollRef}>
-                  <legend>{t("ui.library.gameColor")}</legend>
-                  {[
-                    ...GAME_PICKER_COLOR_IDS,
-                    ...(!GAME_PICKER_COLOR_IDS.includes(colorId)
-                      ? [colorId]
-                      : []),
-                  ].map((color) => (
-                    <button
-                      key={color}
-                      type="button"
-                      style={
-                        { "--swatch": gameColor(color).color } as CSSProperties
-                      }
-                      aria-label={t("ui.library.colorChoice", {
-                        color: t(`ui.library.colorNames.${color}`),
-                      })}
-                      aria-pressed={colorId === color}
-                      onClick={() => setColorId(color)}
-                    >
-                      <motion.span
-                        className={styles.colorChoiceVisual}
-                        initial={false}
-                        animate={{ scale: colorId === color ? 0.84 : 1 }}
-                        transition={
-                          reduced ? { duration: 0 } : LIBRARY_SELECTION_SPRING
-                        }
-                      />
-                    </button>
-                  ))}
-                </fieldset>
-                {colorEdges.left && (
-                  <SolidButton
-                    className={styles.moreColors}
-                    data-direction="previous"
-                    size="small"
-                    variant="soft"
-                    aria-label={t("ui.library.previousColors")}
-                    iconLeft={<ChevronIcon className={styles.previous} />}
-                    onClick={() =>
-                      colorScrollRef.current?.scrollBy({
-                        left: -192,
-                        behavior: reduced ? "instant" : "smooth",
-                      })
-                    }
-                  />
-                )}
-                {colorEdges.right && (
-                  <SolidButton
-                    className={styles.moreColors}
-                    data-direction="next"
-                    size="small"
-                    variant="soft"
-                    aria-label={t("ui.library.moreColors")}
-                    iconLeft={<ChevronIcon />}
-                    onClick={() =>
-                      colorScrollRef.current?.scrollBy({
-                        left: 192,
-                        behavior: reduced ? "instant" : "smooth",
-                      })
-                    }
-                  />
-                )}
-              </div>
+              <GameAppearancePickers
+                iconId={iconId}
+                colorId={colorId}
+                reduceMotion={Boolean(reduced)}
+                onIconChange={setIconId}
+                onColorChange={setColorId}
+              />
               {presentation === "drawer" ? (
                 <ResponsiveNestedDrawerRoot
                   onAnimationEnd={(open) => {

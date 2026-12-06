@@ -53,7 +53,7 @@ export function GameSelectionStep({
     <div className={styles.empty}>
       <strong>{t("ui.task.noLibraryGamesTitle")}</strong>
       <p>{t("ui.task.noLibraryGamesBody")}</p>
-      <SolidButton type="button" size="medium" variant="soft" onClick={onOpenLibrary}>
+      <SolidButton data-main-focus type="button" size="medium" variant="soft" onClick={onOpenLibrary}>
         {t("ui.task.openLibrary")}
       </SolidButton>
     </div>

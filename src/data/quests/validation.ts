@@ -1,7 +1,7 @@
 import { GAME_CAPABILITY_IDS } from "../gameTypes";
 import { GAME_GENRE_IDS } from "../gameGenres";
 import { GAME_PLATFORMS } from "../gamePlatforms";
-import { QUEST_TYPES, QUEST_TAGS, isQuestTypeAllowed } from "../questTraits";
+import { QUEST_TYPES, QUEST_TAGS, SESSION_ACTIVITY_IDS, isQuestTypeAllowed } from "../questTraits";
 import { QUEST_PEOPLE, QUEST_PARTICIPATION, QUEST_FORMATIONS, type QuestPlayContext } from "../questContexts";
 import { MOOD_IDS, type AuthoredQuestDefinition } from "../questTypes";
 import type { CapabilityRequirement } from "../gameCompatibility";
@@ -52,9 +52,13 @@ export function validateQuest(quest: AuthoredQuestDefinition) {
   if (!experience.family.trim() || !experience.contexts.length) fail("missing authored experience/context");
   if (!["open", "outcome", "attempt"].includes(experience.finish)
     || (quest.type === "inspiration") !== (experience.finish === "open")) fail("finish kind contradicts the type");
-  for (const labels of [quest.tags, experience.activities, experience.rules]) {
+  for (const labels of [quest.tags, experience.rules]) {
     if (new Set(labels).size !== labels.length || labels.some(id => !Object.hasOwn(QUEST_TAGS, id))) fail("unknown or duplicate scan label");
   }
+  const { activities } = experience;
+  if (new Set(activities).size !== activities.length
+    || activities.some(id => !Object.hasOwn(QUEST_TAGS, id)
+      && !(SESSION_ACTIVITY_IDS as readonly string[]).includes(id))) fail("unknown or duplicate session activity");
   experience.contexts.forEach(context => validateContext(context, quest.id));
   if (new Set(experience.contexts.map(context => JSON.stringify(context))).size !== experience.contexts.length) fail("duplicate context");
   if (quest.moodIds.includes("connect") && !experience.contexts.every(context => context.people === "others")) fail("Connect requires real human interaction");

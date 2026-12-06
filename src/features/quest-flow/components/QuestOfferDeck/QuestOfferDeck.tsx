@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { QUEST_OFFER_COUNT, type Quest } from "../../../../domain/quest/model";
 import { getMoodAccentStyle } from "../../../../data/questColors";
@@ -52,6 +52,7 @@ type CardProps = {
   dealPhase: QuestDealPhase;
   index: number;
   isTopCard: boolean;
+  mainFocus: boolean;
   stackPosition: "front" | "middle" | "back";
   reduceMotion: boolean;
   returnPose?: CardReturnPose;
@@ -61,6 +62,7 @@ type CardProps = {
   selectionStarted: boolean;
   layoutSessionId: string;
   onCycle: (direction: -1 | 1, focusNext?: boolean) => void;
+  onFocus: () => void;
   onSelect: (questId: string, previewRotation: number) => void;
   onSwipeComplete: (questId: string) => void;
   onSwipeReturnStart: (questId: string) => void;
@@ -143,6 +145,7 @@ export function QuestOfferDeck({
   onShuffleComplete,
 }: Props) {
   const { t } = useTranslation();
+  const keyboardHelpId = useId();
   const itemKey = items.map((item) => item.offerId).join("-");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [activeCardIndex, setActiveCardIndex] = useState(() =>
@@ -239,17 +242,12 @@ export function QuestOfferDeck({
   function cycleCard(direction: -1 | 1, focusNext = false) {
     if (selectedId || returning || dealing || items.length < 2) return;
     playSound("cardHover");
-    setActiveCardIndex(
-      (current) => (current + direction + items.length) % items.length,
-    );
+    const next = (activeCardIndex + direction + items.length) % items.length;
+    setActiveCardIndex(next);
     if (focusNext) {
-      window.requestAnimationFrame(() => {
-        deckRef.current
-          ?.querySelector<HTMLButtonElement>(
-            '[data-stack-position="front"] button',
-          )
-          ?.focus({ preventScroll: true });
-      });
+      deckRef.current
+        ?.querySelectorAll<HTMLButtonElement>("button[data-offer-id]")
+        .item(next)?.focus({ preventScroll: true });
     }
   }
 
@@ -303,6 +301,7 @@ export function QuestOfferDeck({
                 dealPhase={dealPhase}
                 index={displayIndex}
                 isTopCard={stackOffset === 0}
+                mainFocus={isCompact ? stackOffset === 0 : index === 0}
                 key={handLayoutSessionId}
                 layoutSessionId={handLayoutSessionId}
                 stackPosition={stackPosition}
@@ -315,6 +314,9 @@ export function QuestOfferDeck({
                 selected={selectedId === item.offerId}
                 selectionStarted={selectedId !== null}
                 onCycle={cycleCard}
+                onFocus={() => {
+                  if (!isCompact && !dealing) setActiveCardIndex(index);
+                }}
                 onSelect={selectCard}
                 onShuffleComplete={dealPhase === "incoming" && reelIndex === handSize - 1
                   ? onShuffleComplete
@@ -349,7 +351,9 @@ export function QuestOfferDeck({
     <div
       className={styles.deck}
       data-quick-scan={quickScan || undefined}
+      role="group"
       aria-label={t("ui.offers.deckLabel")}
+      aria-describedby={items.length > 1 ? keyboardHelpId : undefined}
       aria-busy={dealing || undefined}
       ref={deckRef}
       style={{ "--reel-duration": `${REEL_DURATION_MS}ms` } as CSSProperties}
@@ -366,6 +370,7 @@ export function QuestOfferDeck({
         dealing ? "incoming" : "idle",
         dealing ? 0 : activeCardIndex,
       )}
+      <VisuallyHidden id={keyboardHelpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
 
       <VisuallyHidden aria-live="polite">
         {!dealing && isCompact && items[activeCardIndex]
@@ -393,6 +398,7 @@ function QuestOfferCard({
   dealPhase,
   index,
   isTopCard,
+  mainFocus,
   layoutSessionId,
   stackPosition,
   reduceMotion,
@@ -402,6 +408,7 @@ function QuestOfferCard({
   selected,
   selectionStarted,
   onCycle,
+  onFocus,
   onSelect,
   onSwipeComplete,
   onSwipeReturnStart,
@@ -511,7 +518,7 @@ function QuestOfferCard({
       >
         <button
           className={styles.previewCardHitArea}
-          data-flow-focus={(isCompact ? isTopCard : index === 1) || undefined}
+          data-main-focus={(mainFocus && !returning && !returningToMoods && dealPhase === "idle") || undefined}
           data-sound-card
           data-quest-id={item.id}
           data-offer-id={item.offerId}
@@ -519,8 +526,9 @@ function QuestOfferCard({
           data-returning={(returning && returnPose !== undefined) || undefined}
           type="button"
           disabled={returning || dealPhase !== "idle"}
-          tabIndex={isCompact && !isTopCard ? -1 : undefined}
+          tabIndex={isTopCard ? 0 : -1}
           style={getMoodAccentStyle(item.mood.id)}
+          onFocus={onFocus}
           onClick={() => {
             if (suppressClickRef.current || (isCompact && !isTopCard)) return;
             resetTilt();
@@ -530,7 +538,7 @@ function QuestOfferCard({
             );
           }}
           onKeyDown={(event) => {
-            if (!isCompact || !isTopCard) return;
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
               event.preventDefault();
               onCycle(event.key === "ArrowRight" ? 1 : -1, true);

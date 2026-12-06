@@ -4,7 +4,7 @@ import {
   motion,
   useMotionValue,
 } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { gamesMatchingSessionFilter, isSurpriseHand } from "../../../../domain/quest/playSession";
 import {
@@ -66,6 +66,7 @@ type ReturnTransition = {
 
 type Props = {
   galleryOpen: boolean;
+  galleryTriggerRef: RefObject<HTMLButtonElement | null>;
   onGalleryOpenChange: (open: boolean) => void;
   onOpenLibrary: () => void;
   optionsDrawerContainer: HTMLDivElement | null;
@@ -92,7 +93,7 @@ type Props = {
   onNewCards: (offerId?: string, preference?: QuestSkipPreference) => boolean;
   onDiscard: () => boolean;
   onCancelViaRope: () => boolean;
-  onRequestBan: () => void;
+  onRequestBan: (trigger: HTMLButtonElement) => void;
   onStart: (startedAt: number) => void;
   onPause: (pausedAt: number) => void;
   onResume: (resumedAt: number) => void;
@@ -103,6 +104,7 @@ type Props = {
 
 export function QuestScreenContent({
   galleryOpen,
+  galleryTriggerRef,
   onGalleryOpenChange,
   onOpenLibrary,
   optionsDrawerContainer,
@@ -568,6 +570,7 @@ export function QuestScreenContent({
               contentLayout="full"
               handoffOnSelection
               showCloseButton={false}
+              triggerRef={galleryTriggerRef}
               inert={isReturning}
               reduceMotion={reduceMotion}
               onClose={closeGallery}
@@ -691,7 +694,7 @@ export function QuestScreenContent({
                               src={unknownIllustration}
                               alt=""
                             />
-                            <p className={emptyQuestMessage === "ui.task.noMatchingQuestsBody" ? styles.emptyQuestFilterMessage : undefined}>
+                            <p data-main-focus tabIndex={-1} className={emptyQuestMessage === "ui.task.noMatchingQuestsBody" ? styles.emptyQuestFilterMessage : undefined}>
                               {t(emptyQuestMessage)}
                             </p>
                           </div>

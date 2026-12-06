@@ -29,7 +29,7 @@ export const GamesFortniteQuests = defineQuests([
       "family": "first-weapon",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["loadout"],
       "rules": ["one-weapon", "full-match"],
       "prerequisites": [],
       "contexts": [
@@ -72,7 +72,7 @@ export const GamesFortniteQuests = defineQuests([
       "family": "overshield-reset",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -430,7 +430,7 @@ export const GamesFortniteQuests = defineQuests([
       "family": "reboot-routing",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["full-match"],
       "prerequisites": [],
       "contexts": [
@@ -1111,7 +1111,7 @@ export const GamesFortniteQuests = defineQuests([
       "family": "storm-traversal",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["one-life"],
       "prerequisites": [],
       "contexts": [
@@ -1290,7 +1290,7 @@ export const GamesFortniteQuests = defineQuests([
       "family": "creative-rules",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["exploration"],
       "rules": [],
       "prerequisites": [
         {

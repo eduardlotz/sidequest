@@ -598,7 +598,7 @@ export const NostalgicQuests = defineQuests([
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["animal-companions"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -679,7 +679,7 @@ export const NostalgicQuests = defineQuests([
       "family": "time-trial",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["time-trial"],
+      "activities": ["time-trial", "traversal"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -842,7 +842,7 @@ export const NostalgicQuests = defineQuests([
       "family": "story",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["photography"],
       "rules": [],
       "prerequisites": [
         {
@@ -1162,7 +1162,7 @@ export const NostalgicQuests = defineQuests([
       "family": "free-roam",
       "cardMetadata": { "genreIds": ["adventure", "rpg"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [
         {

@@ -524,7 +524,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "familiar-skate-routes",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "skating"],
       "rules": [],
       "prerequisites": [
         {
@@ -574,7 +574,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "career-filming",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["skating"],
       "rules": [],
       "prerequisites": [
         {
@@ -724,7 +724,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "guided-skating",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "skating"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -918,7 +918,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "downhill-carving",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "skating"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -1398,7 +1398,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "plaza-skating",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "skating"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -1441,7 +1441,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "gentle-free-skate",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "skating"],
       "rules": [],
       "prerequisites": [
         {
@@ -1591,7 +1591,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "shared-challenges",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": ["co-op"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["skating"],
       "rules": [],
       "prerequisites": [
         {
@@ -1834,7 +1834,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "water-edge-skating",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "skating"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -2020,7 +2020,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "familiar-skate-routes",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "skating"],
       "rules": [],
       "prerequisites": [
         {
@@ -2070,7 +2070,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "bail-scoring",
       "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -2306,7 +2306,7 @@ export const GamesSkateQuests = defineQuests([
       "family": "shared-challenges",
       "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": ["co-op"] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["skating"],
       "rules": [],
       "prerequisites": [
         {

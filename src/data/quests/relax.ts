@@ -217,7 +217,7 @@ export const RelaxQuests = defineQuests([
       "family": "town-roaming",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["dialogue"],
       "rules": [],
       "prerequisites": [
         {
@@ -273,7 +273,7 @@ export const RelaxQuests = defineQuests([
       "family": "free-roam",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": ["on-foot"],
       "prerequisites": [],
       "contexts": [
@@ -579,7 +579,7 @@ export const RelaxQuests = defineQuests([
       "family": "waterfront-walk",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -890,6 +890,7 @@ export const RelaxQuests = defineQuests([
       "family": "sports-roaming",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
+      "followUpQuestIds": ["sports-defend-first", "sports-answer-back"],
       "activities": [],
       "rules": [],
       "prerequisites": [
@@ -1026,7 +1027,7 @@ export const RelaxQuests = defineQuests([
       "family": "familiar-road",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": ["no-fast-travel"],
       "prerequisites": [
         {
@@ -1079,7 +1080,7 @@ export const RelaxQuests = defineQuests([
       "family": "weather-roam",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [
         {

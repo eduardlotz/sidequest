@@ -116,8 +116,8 @@
   color: var(--color-muted);
   opacity: 0.75;
 }
-.search:focus-within {
-  outline: 3px solid rgb(var(--color-text-rgb) / 0.24);
+.search:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 .viewport {
@@ -140,6 +140,10 @@
 
 .viewport:active {
   cursor: grabbing;
+}
+
+.viewport:focus-visible {
+  outline-offset: -3px;
 }
 .card {
   position: absolute;

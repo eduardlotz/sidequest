@@ -139,7 +139,7 @@ export const TimedQuests = defineQuests([
       "family": "inventory-storage",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["inventory-management"],
       "rules": [],
       "prerequisites": [
         {
@@ -661,7 +661,7 @@ export const TimedQuests = defineQuests([
       "family": "target-practice",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["aiming-practice"],
       "rules": ["one-weapon"],
       "prerequisites": [
         {
@@ -805,7 +805,7 @@ export const TimedQuests = defineQuests([
       "family": "resource-gathering",
       "cardMetadata": { "genreIds": ["strategy", "survival"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["resource-gathering"],
       "rules": [],
       "prerequisites": [
         {

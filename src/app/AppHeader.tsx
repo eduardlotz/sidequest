@@ -34,7 +34,7 @@ type Props = {
   setup: boolean;
   themeChoice: ThemeChoice;
   onThemeChange: (choice: ThemeChoice) => void;
-  onOpenGallery: () => void;
+  onOpenGallery: (trigger: HTMLButtonElement) => void;
 };
 
 export function AppHeader({
@@ -134,7 +134,7 @@ export function AppHeader({
               aria-label={t("ui.gallery.navigation")}
               size="medium"
               variant="navigation"
-              onClick={onOpenGallery}
+              onClick={(event) => onOpenGallery(event.currentTarget)}
             >
               <span className={styles.navButtonLabel}>
                 {t("ui.gallery.navigation")}
