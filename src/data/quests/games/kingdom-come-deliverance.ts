@@ -179,7 +179,8 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "dice-roaming",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "followUpQuestIds": ["kingdom-come-deliverance-kcd2-badge-play", "kingdom-come-deliverance-kcd2-dice-stop-early"],
+      "activities": ["tabletop-games"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -319,7 +320,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "river-archery",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["archery"],
       "rules": ["one-round"],
       "prerequisites": [],
       "contexts": [
@@ -361,7 +362,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "archery",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["archery"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -795,7 +796,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "tournament",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["melee-combat"],
       "rules": ["one-life"],
       "prerequisites": [
         {
@@ -844,7 +845,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "rampart-roaming",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["exploration"],
       "rules": ["on-foot"],
       "prerequisites": [],
       "contexts": [
@@ -984,7 +985,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "familiar-hunt",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -1376,7 +1377,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "crossbow",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["archery"],
       "rules": ["one-round"],
       "prerequisites": [
         {
@@ -1426,7 +1427,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "popinjay",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["archery"],
       "rules": ["one-round"],
       "prerequisites": [
         {
@@ -1475,7 +1476,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "dice-badge",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["tabletop-games"],
       "rules": [],
       "prerequisites": [
         {
@@ -1524,7 +1525,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "dice-press",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["tabletop-games"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -1615,7 +1616,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "mine-roaming",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["exploration"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -1811,7 +1812,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "fistfight",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["melee-combat"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1958,7 +1959,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "city-night",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -2483,7 +2484,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "needs-routine",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["rest-and-recovery"],
       "rules": [],
       "prerequisites": [
         {
@@ -2728,7 +2729,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       "family": "backroad-riding",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": [],
       "prerequisites": [
         {

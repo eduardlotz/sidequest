@@ -126,7 +126,7 @@ export function CuratedGameEditor({
       <div className={styles.editor}>
         <section className={styles.collectionSection}>
           <div className={styles.sectionHeader}>
-            <h3>
+            <h3 data-main-focus={presentation === "page" || undefined} tabIndex={presentation === "page" ? -1 : undefined}>
               <InfoLabel
                 label={t("ui.library.supportedGames")}
                 hint={t("ui.library.collectionHint")}

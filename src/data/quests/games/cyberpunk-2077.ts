@@ -79,7 +79,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       "family": "city-wandering",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "exploration"],
       "rules": [],
       "prerequisites": [
         {
@@ -324,7 +324,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       "family": "city-wandering",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -569,7 +569,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       "family": "vehicle-paint",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["driving"],
+      "activities": ["driving", "vehicle-customization"],
       "rules": [],
       "prerequisites": [
         {
@@ -801,7 +801,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       "family": "arcade-combat",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["arcade-games"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1193,7 +1193,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       "family": "market-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["exploration"],
       "rules": ["on-foot"],
       "prerequisites": [
         {

@@ -78,7 +78,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "live-bounty",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["bounty-hunting"],
       "rules": [],
       "prerequisites": [
         {
@@ -127,7 +127,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "liar-dice",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["tabletop-games"],
       "rules": ["one-round"],
       "prerequisites": [],
       "contexts": [
@@ -366,7 +366,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "nightwatch",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["on-foot"],
       "prerequisites": [
         {
@@ -464,7 +464,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "horseshoes",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["precision-minigames"],
       "rules": ["one-round"],
       "prerequisites": [],
       "contexts": [
@@ -555,7 +555,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "finger-fillet",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["rhythm"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -597,7 +597,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "arm-wrestling",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["arm-wrestling"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -793,7 +793,8 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "bandana",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "followUpQuestIds": ["red-dead-redemption-rdr1-pardon-letter"],
+      "activities": ["outfit"],
       "rules": [],
       "prerequisites": [
         {
@@ -842,7 +843,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "stagecoach",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -884,7 +885,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "train-journey",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -926,7 +927,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "familiar-railway",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["no-fast-travel"],
       "prerequisites": [
         {
@@ -975,7 +976,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "railroad-fight",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["outpost-capture"],
       "rules": ["one-weapon"],
       "prerequisites": [
         {
@@ -1073,7 +1074,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "camping",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["rest-and-recovery"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -1115,7 +1116,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "manual-aim",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["aiming-practice"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1213,7 +1214,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "familiar-ranch",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -1311,7 +1312,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "dominoes",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["tabletop-games"],
       "rules": ["one-round"],
       "prerequisites": [],
       "contexts": [
@@ -1395,7 +1396,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "finger-fillet",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["rhythm"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -1437,7 +1438,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "bath",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["rest-and-recovery"],
       "rules": [],
       "prerequisites": [
         {
@@ -2025,7 +2026,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "train-journey",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -2158,7 +2159,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "dead-eye",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -2207,7 +2208,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "familiar-camp",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -2256,7 +2257,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "disarm",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -2439,7 +2440,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       "family": "gang-hideout",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["outpost-capture"],
       "rules": ["one-life"],
       "prerequisites": [
         {

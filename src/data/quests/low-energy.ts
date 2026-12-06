@@ -69,7 +69,7 @@ export const LowEnergyQuests = defineQuests([
       "family": "museum-browsing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "exploration"],
       "rules": [],
       "prerequisites": [
         {
@@ -387,6 +387,7 @@ export const LowEnergyQuests = defineQuests([
       "family": "bot-round",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
+      "followUpQuestIds": ["challenge-starter-bot-win"],
       "activities": [],
       "rules": ["one-round"],
       "prerequisites": [
@@ -596,7 +597,7 @@ export const LowEnergyQuests = defineQuests([
       "family": "replay-tutorial",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["tutorials"],
       "rules": [],
       "prerequisites": [
         {
@@ -895,7 +896,7 @@ export const LowEnergyQuests = defineQuests([
       "family": "sit-on-a-nearby-bench",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["rest-and-recovery"],
       "rules": [],
       "prerequisites": [
         {

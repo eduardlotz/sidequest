@@ -109,6 +109,7 @@ export type PlaySession = {
   lastQuest: QuestOffer | null;
   completedQuestIds: string[];
   skippedQuestIds: string[];
+  shuffleCountsByQuestId: Record<string, number>;
   consecutiveSkips: number;
 };
 

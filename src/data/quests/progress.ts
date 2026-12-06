@@ -71,7 +71,7 @@ export const ProgressQuests = defineQuests([
       "family": "side-story-roaming",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["story"],
       "rules": [],
       "prerequisites": [
         {
@@ -165,7 +165,7 @@ export const ProgressQuests = defineQuests([
       "family": "unlock-and-use",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["character-progression"],
       "rules": [],
       "prerequisites": [
         {
@@ -263,6 +263,7 @@ export const ProgressQuests = defineQuests([
       "family": "second-first-impression",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
+      "followUpQuestIds": ["overwhelmed-checkpoint-and-decide"],
       "activities": [],
       "rules": [],
       "prerequisites": [
@@ -806,6 +807,7 @@ export const ProgressQuests = defineQuests([
       "family": "time-trial-baseline",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
+      "followUpQuestIds": ["challenge-bronze-time", "time-trial-compare-a-route"],
       "activities": ["time-trial"],
       "rules": [],
       "prerequisites": [
@@ -1640,7 +1642,7 @@ export const ProgressQuests = defineQuests([
       "family": "enter-newly-purchased-home",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["trading"],
       "rules": [],
       "prerequisites": [
         {
@@ -1693,7 +1695,8 @@ export const ProgressQuests = defineQuests([
       "family": "sort-pack-into-storage",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "followUpQuestIds": ["countdown-clean-inventory"],
+      "activities": ["inventory-management"],
       "rules": [],
       "prerequisites": [
         {

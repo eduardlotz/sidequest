@@ -9,6 +9,7 @@ import {
   type RefObject,
 } from "react";
 import { AnimatePresence, motion, useIsPresent, usePresenceData } from "motion/react";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { BottomCloseButton } from "../BottomCloseButton/BottomCloseButton";
 import styles from "./FullscreenDialog.module.css";
 
@@ -30,6 +31,9 @@ type Props = SurfaceProps & {
   onOpenChange: (open: boolean) => void;
   open: boolean;
 };
+
+let scrollLocks = 0;
+let previousOverflow = "";
 
 export function FullscreenDialog({ onOpenChange, open, ...props }: Props) {
   return (
@@ -64,42 +68,26 @@ export const FullscreenDialogSurface = forwardRef<HTMLDivElement,
   const isPresent = useIsPresent();
   const exitReason = usePresenceData();
   const handingOff = handoffOnSelection && !isPresent && exitReason === "gallery-selection";
-  const handingOffRef = useRef(false);
-  handingOffRef.current = handingOff;
   useImperativeHandle(forwardedRef, () => dialogRef.current!, []);
 
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const firstControl = dialog.querySelector<HTMLElement>('button:not([disabled]), input, [tabindex="0"]');
-    (initialFocusRef?.current ?? firstControl ?? dialog).focus({ preventScroll: true });
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      if (!handingOffRef.current) {
-        window.requestAnimationFrame(() => {
-          const target = triggerRef?.current ?? previousFocus;
-          if (target instanceof HTMLElement && target.isConnected) target.focus({ preventScroll: true });
-        });
-      }
-    };
-  }, [initialFocusRef, triggerRef]);
+  useFocusTrap(dialogRef, {
+    active: isPresent && !inert,
+    initialFocusRef,
+    returnFocusRef: triggerRef,
+    shouldRestoreFocus: () => !handingOff,
+    onEscape: onClose,
+  });
 
-  useEffect(() => {
-    if (!isPresent || inert) return;
-    const dismissOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      const dialogs = document.querySelectorAll('[data-fullscreen-dialog]:not([inert])');
-      if (dialogs[dialogs.length - 1] !== dialogRef.current) return;
-      // Drawers and tooltips handle Escape first; also close when focus is outside the root.
-      event.preventDefault();
-      onClose();
+  useLayoutEffect(() => {
+    const { style } = document.body;
+    if (scrollLocks++ === 0) {
+      previousOverflow = style.overflow;
+      style.overflow = "hidden";
+    }
+    return () => {
+      if (--scrollLocks === 0) style.overflow = previousOverflow;
     };
-    window.addEventListener("keydown", dismissOnEscape);
-    return () => window.removeEventListener("keydown", dismissOnEscape);
-  }, [inert, isPresent, onClose]);
+  }, []);
 
   useEffect(() => {
     const node = scrollRef.current;
@@ -135,28 +123,6 @@ export const FullscreenDialogSurface = forwardRef<HTMLDivElement,
       data-handoff={handingOff || undefined}
       onClick={(event) => {
         if (closeOnOutsideClick && event.target === event.currentTarget) onClose();
-      }}
-      onKeyDown={(event) => {
-        if (event.defaultPrevented || !(event.target instanceof Element)) return;
-        // Vaul keeps ownership of keyboard events in its unchanged portaled drawers.
-        if (event.target.closest('[role="dialog"]') !== event.currentTarget) return;
-        if (event.key === "Tab") {
-          const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), input:not([disabled]), a[href], [tabindex="0"]',
-          )).filter((node) => !node.closest('[inert]') && node.getClientRects().length > 0);
-          const first = controls[0];
-          const last = controls[controls.length - 1];
-          if (!first) {
-            event.preventDefault();
-            event.currentTarget.focus();
-          } else if (event.shiftKey && (document.activeElement === first || document.activeElement === event.currentTarget)) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
       }}
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}

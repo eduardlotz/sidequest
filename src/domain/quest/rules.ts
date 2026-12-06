@@ -563,7 +563,7 @@ export function favoriteMoodId(
   return favorite;
 }
 
-function sampleWithoutReplacement<T>(
+export function sampleWithoutReplacement<T>(
   values: readonly T[],
   count: number,
   random: () => number,

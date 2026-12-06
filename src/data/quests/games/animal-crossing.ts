@@ -323,7 +323,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       "family": "rock-harvest",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["resource-gathering"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {

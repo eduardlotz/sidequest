@@ -710,7 +710,7 @@ export const GamesZeldaQuests = defineQuests([
       "family": "shock-disarm",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -906,7 +906,7 @@ export const GamesZeldaQuests = defineQuests([
       "family": "flurry-rush",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1200,7 +1200,7 @@ export const GamesZeldaQuests = defineQuests([
       "family": "sword-trial",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1250,7 +1250,7 @@ export const GamesZeldaQuests = defineQuests([
       "family": "mounted-archery",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["archery"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1397,7 +1397,7 @@ export const GamesZeldaQuests = defineQuests([
       "family": "mounted-combat",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {

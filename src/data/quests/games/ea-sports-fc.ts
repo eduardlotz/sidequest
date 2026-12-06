@@ -29,7 +29,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "pass-build",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "followUpQuestIds": ["ea-sports-fc-fc25-precision-through"],
+      "activities": ["passing"],
       "rules": ["vs-bots"],
       "prerequisites": [
         {
@@ -129,7 +130,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "cross-finish",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["passing", "sports-finishing"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -215,7 +216,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "authentic-match",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["difficulty-settings"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -265,7 +266,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "preset-comparison",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["difficulty-settings"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -316,7 +317,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "corner-routine",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["passing", "set-pieces"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -366,7 +367,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "grounds-roaming",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "exploration"],
       "rules": [],
       "prerequisites": [
         {
@@ -466,7 +467,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "standing-defense",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["sports-defense"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -610,7 +611,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "wind-passing",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["passing"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -803,7 +804,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "wingback",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["loadout"],
       "rules": ["vs-bots"],
       "prerequisites": [
         {
@@ -853,7 +854,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "false-nine",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["loadout"],
       "rules": ["vs-bots"],
       "prerequisites": [
         {
@@ -903,7 +904,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "tactics-switch",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["loadout"],
       "rules": ["full-match"],
       "prerequisites": [],
       "contexts": [
@@ -990,7 +991,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "rush-offside",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["passing"],
       "rules": ["vs-bots"],
       "prerequisites": [
         {
@@ -1040,7 +1041,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "rush-width",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["passing"],
       "rules": ["vs-bots"],
       "prerequisites": [
         {
@@ -1090,7 +1091,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "shared-rush",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op", "local-play"] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["support"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -1183,7 +1184,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "through-ball",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["passing"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -1276,7 +1277,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "defensive-shape",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["sports-defense"],
       "rules": ["full-match", "three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -1863,7 +1864,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "substitution",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["loadout"],
       "rules": ["full-match"],
       "prerequisites": [],
       "contexts": [
@@ -1906,7 +1907,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "wind-crosses",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["passing"],
       "rules": ["vs-bots"],
       "prerequisites": [
         {
@@ -1956,7 +1957,8 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "close-control",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "followUpQuestIds": ["ea-sports-fc-fc26-shield-and-release"],
+      "activities": ["ball-control"],
       "rules": ["vs-bots"],
       "prerequisites": [
         {
@@ -2056,7 +2058,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "shield-release",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["ball-control", "passing"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -2149,7 +2151,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "shared-rush",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
       "finish": "outcome",
-      "activities": ["support"],
+      "activities": ["support", "passing"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -2442,7 +2444,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "bocce",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["sports-finishing"],
       "rules": [],
       "prerequisites": [
         {
@@ -2492,7 +2494,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "team-keepaway",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
       "finish": "outcome",
-      "activities": ["support"],
+      "activities": ["support", "passing"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -2593,7 +2595,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "bucketball",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["sports-finishing"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -2643,7 +2645,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "balloonball",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["sports-finishing"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -2693,7 +2695,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "goal-control",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["sports-finishing"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -2793,7 +2795,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "shared-scenario",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["support"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -2843,7 +2845,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "small-sided-football",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["passing"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -3112,7 +3114,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "reserve-match",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["loadout"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -3412,7 +3414,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "park-roaming",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "exploration"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -3455,7 +3457,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "rush-overlap",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["support"],
       "rules": ["full-match"],
       "prerequisites": [],
       "contexts": [
@@ -3598,7 +3600,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "penalty-shootout",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["set-pieces", "sports-finishing"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -3698,7 +3700,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "short-corner",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["passing", "set-pieces"],
       "rules": ["full-match"],
       "prerequisites": [],
       "contexts": [
@@ -3841,7 +3843,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "rebound",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["sports-finishing"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -3891,6 +3893,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "event-rules",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
+      "followUpQuestIds": ["ea-sports-fc-fc26-keeper-rebound"],
       "activities": [],
       "rules": ["full-match", "three-attempts"],
       "prerequisites": [
@@ -4034,7 +4037,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "street-duel",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["ball-control"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -4334,7 +4337,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       "family": "dynamic-corner",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["passing", "set-pieces"],
       "rules": [],
       "prerequisites": [
         {

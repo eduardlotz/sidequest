@@ -78,7 +78,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "melee-clear",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["melee-combat"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -127,7 +127,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "combo-clear",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -176,7 +176,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "alternate-entry",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": [],
       "prerequisites": [
         {
@@ -323,7 +323,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "fighting-style",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": [],
       "prerequisites": [
         {
@@ -372,7 +372,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "fists-clear",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["melee-combat"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -421,7 +421,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "hard-mode",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["difficulty-settings"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1158,7 +1158,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "hot-water",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["throwable-weapons"],
       "rules": [],
       "prerequisites": [
         {
@@ -1207,7 +1207,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "multi-hit-throw",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["throwable-weapons"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1256,7 +1256,8 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "bounce-retrieval",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "followUpQuestIds": ["hotline-miami-hm1-door-throw"],
+      "activities": ["throwable-weapons"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -1298,7 +1299,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "familiar-chapter",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": [],
       "prerequisites": [
         {
@@ -1347,7 +1348,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "building-replay",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["scouting"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -1389,7 +1390,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "shared-entry",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": ["local-play"] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["shared-controller"],
       "rules": [],
       "prerequisites": [
         {
@@ -1880,7 +1881,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "flamethrower",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": ["one-weapon", "three-attempts"],
       "prerequisites": [
         {
@@ -1929,7 +1930,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "pistol-combo",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": ["one-weapon", "three-attempts"],
       "prerequisites": [
         {
@@ -2077,7 +2078,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "hard-layout",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["scouting", "difficulty-settings"],
       "rules": [],
       "prerequisites": [
         {
@@ -2373,7 +2374,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "shared-fans",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": ["local-play"] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["abilities", "shared-controller"],
       "rules": [],
       "prerequisites": [
         {
@@ -2423,7 +2424,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "door-throw",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing", "throwable-weapons"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -2465,7 +2466,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "noise-entry",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["combat-distractions"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -2605,7 +2606,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "nonlethal-clear",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": ["no-kills", "three-attempts"],
       "prerequisites": [
         {
@@ -2703,7 +2704,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "ammunition-limit",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -2752,7 +2753,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "alternate-entry",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["room-clearing"],
       "rules": [],
       "prerequisites": [
         {
@@ -2801,7 +2802,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       "family": "signature-ability",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": [],
       "prerequisites": [
         {

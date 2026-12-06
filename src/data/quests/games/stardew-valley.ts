@@ -716,7 +716,7 @@ export const GamesStardewValleyQuests = defineQuests([
       "family": "energy-recovery",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["rest-and-recovery"],
       "rules": [],
       "prerequisites": [
         {
@@ -814,7 +814,7 @@ export const GamesStardewValleyQuests = defineQuests([
       "family": "arcade",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["arcade-games"],
       "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -856,7 +856,7 @@ export const GamesStardewValleyQuests = defineQuests([
       "family": "darts",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["precision-minigames"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1003,7 +1003,7 @@ export const GamesStardewValleyQuests = defineQuests([
       "family": "quarry-blast",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["resource-gathering"],
       "rules": [],
       "prerequisites": [
         {
@@ -1297,7 +1297,7 @@ export const GamesStardewValleyQuests = defineQuests([
       "family": "mine-descent",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": ["no-healing", "three-attempts"],
       "prerequisites": [
         {

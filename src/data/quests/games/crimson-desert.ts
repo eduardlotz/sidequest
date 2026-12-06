@@ -324,7 +324,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       "family": "pinball",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["arcade-games"],
       "rules": [],
       "prerequisites": [
         {
@@ -905,7 +905,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       "family": "horse-roaming",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["free-roam"],
+      "activities": ["free-roam", "traversal"],
       "rules": [],
       "prerequisites": [
         {
@@ -954,7 +954,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       "family": "arm-wrestling",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["arm-wrestling"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -996,7 +996,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       "family": "archery",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["archery"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -1045,7 +1045,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       "family": "marksmanship",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["aiming-practice"],
       "rules": [],
       "prerequisites": [
         {
@@ -1095,7 +1095,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       "family": "ranged-mining",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": ["abilities", "crafting"],
+      "activities": ["abilities", "crafting", "resource-gathering"],
       "rules": [],
       "prerequisites": [
         {

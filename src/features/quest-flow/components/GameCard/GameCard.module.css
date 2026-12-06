@@ -7,6 +7,10 @@
   transform-style: preserve-3d;
 }
 
+:global([data-flat-carousel][data-rich-effects]) .card {
+  transform-style: flat;
+}
+
 .body.body {
   --mood-card-border-width: 0px;
   --mood-card-border: #a8b4ae;

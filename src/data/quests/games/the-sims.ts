@@ -29,7 +29,7 @@ export const GamesTheSimsQuests = defineQuests([
       "family": "wish",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["character-progression"],
       "rules": [],
       "prerequisites": [
         {
@@ -176,7 +176,7 @@ export const GamesTheSimsQuests = defineQuests([
       "family": "aspiration",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["character-progression"],
       "rules": [],
       "prerequisites": [
         {
@@ -1502,7 +1502,7 @@ export const GamesTheSimsQuests = defineQuests([
       "family": "programming",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["current-save"],
+      "activities": ["current-save", "abilities"],
       "rules": [],
       "prerequisites": [
         {
@@ -2287,7 +2287,7 @@ export const GamesTheSimsQuests = defineQuests([
       "family": "skill-milestone",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["current-save"],
+      "activities": ["current-save", "character-progression"],
       "rules": [],
       "prerequisites": [
         {
@@ -2518,7 +2518,7 @@ export const GamesTheSimsQuests = defineQuests([
       "family": "career-task",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["character-progression"],
       "rules": [],
       "prerequisites": [
         {
@@ -2616,7 +2616,7 @@ export const GamesTheSimsQuests = defineQuests([
       "family": "satisfaction-reward",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["current-save"],
+      "activities": ["current-save", "character-progression"],
       "rules": [],
       "prerequisites": [
         {

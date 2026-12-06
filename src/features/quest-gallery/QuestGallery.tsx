@@ -55,6 +55,7 @@ import {
 import { SELECTION_HANDOFF_EASE } from "../../shared/motion/transitions";
 import { playSound } from "../../lib/sound";
 import { useQuestStore } from "../../stores/useQuestStore";
+import { focusScopeStart } from "../../shared/hooks/useFocusTrap";
 import {
   DESKTOP_VIEWPORT_QUERY,
   useMediaQuery,
@@ -175,6 +176,8 @@ export function QuestGallery({
   }));
   const viewport = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
+  const [detailsContainer, setDetailsContainer] = useState<HTMLDivElement | null>(null);
+  const detailsTrigger = useRef<HTMLElement | null>(null);
 
   const drag = useRef<{
     id: number;
@@ -622,6 +625,19 @@ export function QuestGallery({
       className={styles.gallery}
       data-selecting={selectedId !== null || undefined}
       inert={!isPresent || returning || selectedId !== null}
+      onKeyDown={(event) => {
+        if (!desktop || !focusedId || event.key !== "Escape" || event.defaultPrevented) return;
+        const target = event.target;
+        if (!(target instanceof Element) || !event.currentTarget.contains(target)) return;
+        event.preventDefault();
+        if (target.closest("[data-gallery-details]")) {
+          event.currentTarget.querySelector<HTMLElement>(
+            '[data-gallery-card][data-focused] [role="button"]',
+          )?.focus({ preventScroll: true });
+        }
+        setFocusedId(null);
+        resetDismissOffset();
+      }}
       style={{
         "--gallery-card-width": `${cardWidth}px`,
         "--gallery-close-space": `${CLOSE_BUTTON_SPACE}px`,
@@ -703,6 +719,7 @@ export function QuestGallery({
         </div>
       </header>
       <BottomCloseButton
+        data-initial-focus
         label={t("ui.gallery.close")}
         onClick={() => {
           setFocusedId(null);
@@ -720,7 +737,6 @@ export function QuestGallery({
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ")
             suppressClick.current = false;
-          if (event.key === "Escape") setFocusedId(null);
           if (
             !focusedId &&
             ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
@@ -929,7 +945,8 @@ export function QuestGallery({
           )}
         </AnimatePresence>
       )}
-      {!desktop && isPresent && (
+      <div ref={setDetailsContainer} />
+      {!desktop && isPresent && detailsContainer && (
         <Drawer.Root
           open={isPresent && selectedId === null && Boolean(focusedQuest)}
           onOpenChange={(open) => {
@@ -947,12 +964,28 @@ export function QuestGallery({
           snapToSequentialPoint
           shouldScaleBackground={false}
         >
-          <Drawer.Portal>
+          <Drawer.Portal container={detailsContainer}>
             <Drawer.Content
               className={styles.mobileInfo}
               data-gallery-details
               inert={returning || !isPresent || selectedId !== null}
               aria-describedby="gallery-info-description"
+              onOpenAutoFocus={(event) => {
+                if (!(event.target instanceof HTMLElement) || event.target.closest("[inert]")) return;
+                const trigger = document.activeElement;
+                detailsTrigger.current = trigger instanceof HTMLElement
+                  && trigger.matches(":focus-visible") && trigger.closest("[data-gallery-card]")
+                  ? trigger : null;
+                if (!detailsTrigger.current) return;
+                focusScopeStart(event.target);
+              }}
+              onCloseAutoFocus={(event) => {
+                const trigger = detailsTrigger.current;
+                detailsTrigger.current = null;
+                if (document.activeElement !== document.body || !trigger?.isConnected) return;
+                event.preventDefault();
+                trigger.focus({ preventScroll: true });
+              }}
             >
               <Drawer.Handle />
               <Drawer.Title className={visuallyHiddenClassName}>

@@ -36,7 +36,8 @@ export function LibrarySetup({
   themeChoice: ThemeChoice;
 }) {
   const { t, i18n } = useTranslation();
-  const [personal, setPersonal] = useState(false);
+  const [setupStep, setSetupStep] = useState<"welcome" | "library" | "returned">("welcome");
+  const personal = setupStep === "library";
   const [welcomeEntered, setWelcomeEntered] = useState(reduceMotion);
   const [informationOpen, setInformationOpen] = useState(false);
   const informationTriggerRef = useRef<HTMLButtonElement>(null);
@@ -86,7 +87,7 @@ export function LibrarySetup({
       aria-label={t("ui.library.personalTitle")}
     >
       <AnimatePresence mode="wait">
-        <LibraryStep key={personal ? "library" : "welcome"}>
+        <LibraryStep key={personal ? "library" : "welcome"} focusOnEnter={setupStep !== "welcome"}>
           {personal ? (
             <LibraryCollectionEditor
               title={t("ui.library.overviewIntro")}
@@ -103,7 +104,7 @@ export function LibrarySetup({
                     size="large"
                     variant="ghost"
                     // iconLeft={<ChevronLeftIcon />}
-                    onClick={() => setPersonal(false)}
+                    onClick={() => setSetupStep("returned")}
                   >
                     {t("ui.library.cancel")}
                   </SolidButton>
@@ -189,9 +190,10 @@ export function LibrarySetup({
               </motion.p>
               <motion.div className={styles.start} variants={welcomeItem}>
                 <SolidButton
+                  data-main-focus
                   size="large"
                   variant="shimmer"
-                  onClick={() => setPersonal(true)}
+                  onClick={() => setSetupStep("library")}
                 >
                   {t("ui.library.createLibrary")}
                 </SolidButton>
@@ -203,7 +205,7 @@ export function LibrarySetup({
                   {t("ui.library.browseMoodsAndGames")}
                 </SolidButton>
                 <SolidButton
-                  iconLeft={<ShuffleIcon weight="bold" />}
+                  iconLeft={<ShuffleIcon aria-hidden="true" weight="fill" />}
                   size="small"
                   variant="shimmerBlue"
                   onClick={() => {

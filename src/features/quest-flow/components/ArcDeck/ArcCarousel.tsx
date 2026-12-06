@@ -6,8 +6,11 @@ import {
 } from "motion/react";
 import {
   useEffect,
+  useId,
   useRef,
   useState,
+  type FocusEvent,
+  type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type CSSProperties,
   type ReactNode,
@@ -87,11 +90,13 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
   onSelect,
 }: ArcCarouselProps<Item>) {
   const { t } = useTranslation();
+  const keyboardHelpId = useId();
   const initialIndex = Math.max(
     0,
     items.findIndex((item) => item.id === initialItemId),
   );
   const [activeIndex, setActiveIndex] = useState(initialIndex);
+  const [keyboardIndex, setKeyboardIndex] = useState<number | null>(null);
   const activeIndexRef = useRef(initialIndex);
   const [selectedId, setSelectedId] = useState<Item["id"] | null>(null);
   const position = useMotionValue(initialIndex);
@@ -104,11 +109,11 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
   const revealTimeoutRef = useRef<number | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const { mode } = usePlayLayout();
-  const richEffectsAvailable = useMediaQuery(
+  const richEffects = useMediaQuery(
     `${DESKTOP_VIEWPORT_QUERY} and (hover: hover) and (pointer: fine)`,
   );
-  const safariPerformanceMode = isSafariBrowser();
-  const richEffects = richEffectsAvailable && !safariPerformanceMode;
+  const flatDesktop = richEffects && isSafariBrowser();
+  const carouselDepth = richEffects && !flatDesktop;
   const [revealCards, setRevealCards] = useState(
     reduceMotion || !initialItemId,
   );
@@ -121,6 +126,7 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
     targetRef.current = initialIndex;
     activeIndexRef.current = initialIndex;
     setActiveIndex(initialIndex);
+    setKeyboardIndex(null);
     setSelectedId(null);
     setRevealCards(reduceMotion || !initialItemId);
     if (revealTimeoutRef.current !== null) {
@@ -168,13 +174,12 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
     if (!selectedId) playSound("moodStep");
   });
 
-  function moveTo(next: number, focus = false) {
+  function moveTo(next: number) {
     if (!layerPresent || selectedId || items.length < 2) return;
     animationRef.current?.stop();
     targetRef.current = next;
     if (reduceMotion) {
       position.set(next);
-      if (focus) focusCenterCard();
       return;
     }
     animationRef.current = animate(position, next, {
@@ -186,28 +191,55 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
       restSpeed: 0.002,
       onComplete: () => {
         animationRef.current = null;
-        if (focus) focusCenterCard();
       },
     });
   }
 
-  function centerIndex(index: number, focus = false) {
+  function centerIndex(index: number) {
     const current = Math.round(targetRef.current);
     const currentIndex = modulo(current, items.length);
     const distance = loopDistance(index - currentIndex, items.length);
-    moveTo(current + distance, focus);
+    moveTo(current + distance);
   }
 
-  function focusCenterCard() {
-    window.requestAnimationFrame(() => {
-      deckRef.current
-        ?.querySelector<HTMLButtonElement>("[data-center] button")
-        ?.focus({ preventScroll: true });
-    });
+  function centerFocusedCard(index: number) {
+    if (!layerPresent || selectedId || dragRef.current) return;
+    if (wheelTimeoutRef.current !== null) {
+      window.clearTimeout(wheelTimeoutRef.current);
+      wheelTimeoutRef.current = null;
+    }
+    setKeyboardIndex(index);
+    const alreadyCentered = modulo(targetRef.current, items.length) === index
+      && (animationRef.current !== null || position.get() === targetRef.current);
+    if (!alreadyCentered) centerIndex(index);
+  }
+
+  function handleCardFocus(index: number, event: FocusEvent<HTMLButtonElement>) {
+    if (event.currentTarget.matches(":focus-visible")) centerFocusedCard(index);
+  }
+
+  function handleCardKeyDown(index: number, event: KeyboardEvent<HTMLButtonElement>) {
+    if (!layerPresent || selectedId || event.altKey || event.ctrlKey || event.metaKey) return;
+    let next: number;
+    switch (event.key) {
+      case "ArrowLeft": next = modulo(index - 1, items.length); break;
+      case "ArrowRight": next = modulo(index + 1, items.length); break;
+      case "Home": next = 0; break;
+      case "End": next = items.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    if (next === index) {
+      centerFocusedCard(index);
+      return;
+    }
+    centerFocusedCard(next);
+    deckRef.current
+      ?.querySelector<HTMLButtonElement>(`[data-arc-index="${next}"]`)
+      ?.focus({ preventScroll: true });
   }
 
   function handleWheel(event: WheelEvent<HTMLDivElement>) {
-    // event.preventDefault();
     if (selectedId || items.length < 2 || dragRef.current) return;
     const raw =
       Math.abs(event.deltaX) > Math.abs(event.deltaY)
@@ -216,6 +248,7 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
     const pixels = event.deltaMode === 1 ? raw * 16 : raw;
     const advance = clamp(pixels / (cardGap * 0.5), -1.25, 1.25);
     if (Math.abs(advance) < 0.01) return;
+    setKeyboardIndex(null);
     moveTo(targetRef.current + advance);
     if (wheelTimeoutRef.current !== null) {
       window.clearTimeout(wheelTimeoutRef.current);
@@ -229,7 +262,9 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
   function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     if (selectedId || items.length < 2 || event.button !== 0 || dragRef.current)
       return;
+    setKeyboardIndex(null);
     animationRef.current?.stop();
+    animationRef.current = null;
     if (wheelTimeoutRef.current !== null) {
       window.clearTimeout(wheelTimeoutRef.current);
       wheelTimeoutRef.current = null;
@@ -317,20 +352,30 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
       return;
     }
     if (!layerPresent || selectedId || selectionFrameRef.current !== null) return;
+    if (focusNext && keyboardIndex !== null) {
+      animationRef.current?.stop();
+      animationRef.current = null;
+      position.jump(targetRef.current);
+    }
     setSelectedId(itemId);
     playSound("cardSelect");
+    const source = document.activeElement;
+    function commitSelection() {
+      if (!onSelect(itemId)) {
+        setSelectedId(null);
+      } else if (focusNext) {
+        moveFocusToNextStep(source);
+      }
+    }
     if (reduceMotion) {
-      if (!onSelect(itemId)) setSelectedId(null);
+      commitSelection();
     } else {
       selectionFrameRef.current = window.requestAnimationFrame(() => {
         selectionFrameRef.current = window.requestAnimationFrame(() => {
           selectionFrameRef.current = null;
-          if (!onSelect(itemId)) setSelectedId(null);
+          commitSelection();
         });
       });
-    }
-    if (focusNext) {
-      moveFocusToNextStep(reduceMotion ? 0 : 620);
     }
   }
 
@@ -338,12 +383,13 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
     <div
       className={styles.arcDeck}
       data-card-shape={cardShape}
-      data-low-power={!richEffects || undefined}
+      data-flat-carousel={!carouselDepth || undefined}
       data-rich-effects={richEffects || undefined}
       ref={deckRef}
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
+      aria-describedby={keyboardHelpId}
       onWheel={handleWheel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -366,11 +412,15 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
             position={position}
             reduceMotion={reduceMotion}
             richEffects={richEffects}
-            tiltEffects={!reduceMotion}
+            carouselDepth={carouselDepth}
+            tiltEffects={!reduceMotion && !flatDesktop}
             revealCards={revealCards}
             returningFromQuests={returningFromQuests}
             selectedId={selectedId}
+            tabStop={index === (keyboardIndex ?? activeIndex)}
             onCenter={centerIndex}
+            onFocus={handleCardFocus}
+            onKeyDown={handleCardKeyDown}
             onSelect={select}
           />
         ))}
@@ -383,10 +433,12 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
         transition={{ duration: reduceMotion ? 0 : 0.18 }}
       >
         <MoodArrow />
-        <span>{t("ui.arc.dragOrScroll")}</span>
+        <span className={styles.pointerHelp}>{t("ui.arc.dragOrScroll")}</span>
+        <span className={styles.keyboardHelp}>{t("ui.arc.useArrowKeys")}</span>
         <MoodArrow right />
       </motion.div>
 
+      <VisuallyHidden id={keyboardHelpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
       <VisuallyHidden aria-live="polite">
         {items[activeIndex]
           ? t("ui.arc.status", {
@@ -421,10 +473,12 @@ function MoodArrow({ right = false }: { right?: boolean }) {
   );
 }
 
-function moveFocusToNextStep(delay: number) {
-  window.setTimeout(() => {
-    const destinations =
-      document.querySelectorAll<HTMLElement>("[data-flow-focus]");
-    destinations.item(destinations.length - 1)?.focus({ preventScroll: true });
-  }, delay);
+function moveFocusToNextStep(source: Element | null) {
+  window.requestAnimationFrame(() => {
+    if (document.activeElement !== source && document.activeElement !== document.body) return;
+    const destination = Array.from(document.querySelectorAll<HTMLButtonElement>(
+      "button[data-offer-id]:enabled",
+    )).find((card) => card.tabIndex >= 0 && !card.closest("[inert]"));
+    destination?.focus({ preventScroll: true });
+  });
 }

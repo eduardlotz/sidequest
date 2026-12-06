@@ -69,7 +69,7 @@ export const OverwhelmedQuests = defineQuests([
       "family": "replay-tutorial",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["tutorials"],
       "rules": [],
       "prerequisites": [
         {
@@ -214,6 +214,7 @@ export const OverwhelmedQuests = defineQuests([
       "family": "familiar-mode",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
+      "followUpQuestIds": ["low-energy-bot-round"],
       "activities": [],
       "rules": [],
       "prerequisites": [
@@ -882,6 +883,7 @@ export const OverwhelmedQuests = defineQuests([
       "family": "frequent-checkpoint-play",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
+      "followUpQuestIds": ["one-level-no-detours"],
       "activities": [],
       "rules": [],
       "prerequisites": [
@@ -1029,7 +1031,7 @@ export const OverwhelmedQuests = defineQuests([
       "family": "automatic-route-to-one-marker",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["traversal"],
       "rules": [],
       "prerequisites": [
         {

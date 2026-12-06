@@ -149,7 +149,7 @@ export function LibraryCollectionEditor({
     <div className={styles.collectionEditor}>
       <section className={styles.collectionSection}>
         <div className={styles.sectionHeader}>
-          <SectionHeading>
+          <SectionHeading data-main-focus={presentation === "page" || undefined} tabIndex={presentation === "page" ? -1 : undefined}>
             <InfoLabel
               label={t("ui.library.curatedHeading")}
               hint={t("ui.library.collectionHint")}

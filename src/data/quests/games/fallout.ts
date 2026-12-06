@@ -176,7 +176,7 @@ export const GamesFalloutQuests = defineQuests([
       "family": "public-event",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": ["co-op"] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["support"],
       "rules": [],
       "prerequisites": [
         {
@@ -1404,7 +1404,7 @@ export const GamesFalloutQuests = defineQuests([
       "family": "music-bonus",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["current-save"],
+      "activities": ["current-save", "rest-and-recovery"],
       "rules": [],
       "prerequisites": [
         {
@@ -1502,7 +1502,7 @@ export const GamesFalloutQuests = defineQuests([
       "family": "disease-recovery",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["rest-and-recovery"],
       "rules": [],
       "prerequisites": [
         {

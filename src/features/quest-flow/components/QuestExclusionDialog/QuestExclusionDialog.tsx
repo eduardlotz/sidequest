@@ -1,13 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { useRef } from "react";
+import { useRef, type RefObject } from "react";
 import { FullscreenDialog } from "../../../../shared/ui/FullscreenDialog/FullscreenDialog";
 import { SolidButton } from "../../../../shared/ui/SolidButton/SolidButton";
 import { DESKTOP_VIEWPORT_QUERY, useMediaQuery } from "../../../../shared/hooks/useMediaQuery";
 import styles from "./QuestExclusionDialog.module.css";
 
-export function QuestExclusionDialog({ questName, reduceMotion, onClose, onExclude }: {
+export function QuestExclusionDialog({ questName, reduceMotion, triggerRef, onClose, onExclude }: {
   questName: string | null;
   reduceMotion: boolean;
+  triggerRef: RefObject<HTMLButtonElement | null>;
   onClose: () => void;
   onExclude: () => void;
 }) {
@@ -20,6 +21,7 @@ export function QuestExclusionDialog({ questName, reduceMotion, onClose, onExclu
       open={questName !== null}
       label={t("ui.gallery.excludeTitle")}
       initialFocusRef={keepQuestRef}
+      triggerRef={triggerRef}
       closeLabel={t("ui.gallery.closeExclude")}
       reduceMotion={reduceMotion}
       closeOnOutsideClick

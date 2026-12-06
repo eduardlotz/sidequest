@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Drawer } from "vaul";
-import { FunnelIcon } from "@phosphor-icons/react";
+import { SlidersHorizontalIcon } from "@phosphor-icons/react";
 import { MOODS, type MoodId } from "../../data/moods";
 import { GAME_GENRES, GAME_GENRE_IDS, type GameGenreId } from "../../data/gameGenres";
 import { QUEST_TAGS, QUEST_TYPES, type QuestTagId, type QuestTypeId } from "../../data/questTraits";
@@ -94,7 +94,7 @@ export function QuestGalleryFilters({
             size="medium"
             type="button"
             variant="secondary"
-            iconLeft={<FunnelIcon weight="bold" />}
+            iconLeft={<SlidersHorizontalIcon aria-hidden="true" weight="fill" />}
             onClick={() => setDraft(filterDraft(view))}
           >
             {t("ui.gallery.filters")}

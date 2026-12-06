@@ -314,7 +314,7 @@ export const GamesMinecraftQuests = defineQuests([
       "family": "villager-cure",
       "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["abilities"],
       "rules": [],
       "prerequisites": [
         {

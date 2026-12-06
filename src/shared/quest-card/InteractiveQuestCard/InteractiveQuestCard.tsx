@@ -40,6 +40,8 @@ type Props = {
   controls?: ReactNode;
   className?: string;
   label: string;
+  describedBy?: string;
+  mainFocus?: boolean;
   reduceMotion: boolean;
   flipOnClick?: "single" | "triple" | false;
   press?: boolean;
@@ -63,6 +65,8 @@ export function InteractiveQuestCard({
   controls,
   className,
   label,
+  describedBy,
+  mainFocus,
   reduceMotion,
   flipOnClick = false,
   press = true,
@@ -320,10 +324,12 @@ export function InteractiveQuestCard({
       ref={hitAreaRef}
       className={[styles.hitArea, className].filter(Boolean).join(" ")}
       aria-label={label}
+      aria-describedby={describedBy}
       aria-pressed={pressed}
       aria-disabled={onActivate || onDoubleActivate ? disabled : undefined}
       data-sound-card
       data-flow-focus
+      data-main-focus={mainFocus || undefined}
       data-sound-skip={!hoverEnabled || disabled || undefined}
       data-flipping={cardFlipActive || undefined}
       data-floating={(floating && !reduceMotion) || undefined}

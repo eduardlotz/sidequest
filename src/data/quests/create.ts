@@ -1302,7 +1302,7 @@ export const CreateQuests = defineQuests([
       "family": "vehicle-look",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["vehicle-customization"],
       "rules": ["two-colors"],
       "prerequisites": [
         {
@@ -1869,7 +1869,7 @@ export const CreateQuests = defineQuests([
       "family": "banner",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["decorating"],
       "rules": ["two-colors"],
       "prerequisites": [
         {

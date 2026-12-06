@@ -24,6 +24,7 @@ export const ChallengeQuests = defineQuests([
       "family": "roguelike-resources",
       "cardMetadata": { "genreIds": ["roguelike"], "playStyleIds": [] },
       "finish": "open",
+      "followUpQuestIds": ["restless-first-route-run"],
       "activities": [],
       "rules": ["one-life"],
       "prerequisites": [
@@ -109,7 +110,7 @@ export const ChallengeQuests = defineQuests([
       "family": "improve-lap-time",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": ["time-trial"],
+      "activities": ["time-trial", "racing"],
       "rules": ["three-attempts"],
       "prerequisites": [
         {
@@ -251,7 +252,7 @@ export const ChallengeQuests = defineQuests([
       "family": "single-weapon",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["loadout"],
       "rules": ["one-weapon", "three-attempts"],
       "prerequisites": [],
       "contexts": [
@@ -1322,7 +1323,7 @@ export const ChallengeQuests = defineQuests([
       "family": "unseen-entry",
       "cardMetadata": { "genreIds": ["stealth", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["stealth"],
       "rules": ["no-detection", "three-attempts"],
       "prerequisites": [
         {
@@ -1462,7 +1463,7 @@ export const ChallengeQuests = defineQuests([
       "family": "first-drop",
       "cardMetadata": { "genreIds": ["roguelike"], "playStyleIds": [] },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["loadout"],
       "rules": ["one-weapon", "one-life"],
       "prerequisites": [
         {
@@ -1509,6 +1510,7 @@ export const ChallengeQuests = defineQuests([
       "family": "lead-defense",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
+      "followUpQuestIds": ["sports-answer-back"],
       "activities": [],
       "rules": ["three-attempts"],
       "prerequisites": [

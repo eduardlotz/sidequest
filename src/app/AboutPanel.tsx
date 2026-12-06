@@ -32,12 +32,14 @@ export function AboutPanel({ reduceMotion }: Props) {
             <li>{t("ui.about.step3")}</li>
           </ol>
           <p>{t("ui.about.questSourcesBody", { questCount, curatedGameCount })}</p>
+          <p>{t("ui.about.questFamiliesBody")}</p>
           <p>{t("ui.about.sessionBody")}</p>
         </section>
 
         <section className={styles.aboutSection}>
           <h3>{t("ui.about.collectionHeading")}</h3>
           <p>{t("ui.about.collectionBody")}</p>
+          <p>{t("ui.about.collectionFavorites")}</p>
         </section>
 
         <section className={styles.aboutSection}>

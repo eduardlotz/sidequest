@@ -6,10 +6,12 @@ import {
   type ReactElement,
   type ReactNode,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type RefObject,
 } from "react";
 import { Drawer } from "vaul";
 import { playSound } from "../../../lib/sound";
+import { cycleFocus, focusScopeStart } from "../../hooks/useFocusTrap";
 import {
   DESKTOP_VIEWPORT_QUERY,
   useMediaQuery,
@@ -23,6 +25,18 @@ function dismissPopoverFirst(event: KeyboardEvent) {
   if (!popover) return;
   event.preventDefault();
   popover.hidePopover();
+}
+
+function focusDrawerOnOpen(event: Event) {
+  if (event.defaultPrevented || !(event.target instanceof HTMLElement)) return;
+  event.preventDefault();
+  focusScopeStart(event.target);
+}
+
+function handleDrawerTab(event: ReactKeyboardEvent<HTMLDivElement>) {
+  if (event.key !== "Tab" || !(event.target instanceof Element)) return;
+  if (event.target.closest('[aria-modal="true"]') !== event.currentTarget) return;
+  cycleFocus(event.currentTarget, event);
 }
 
 type Props = {
@@ -104,11 +118,14 @@ export function ResponsiveDrawer({
             {...(!desktop && nestedOpen
               ? { "data-vaul-animate": "false" }
               : {})}
+            aria-modal="true"
+            onOpenAutoFocus={focusDrawerOnOpen}
+            onKeyDownCapture={handleDrawerTab}
             onEscapeKeyDown={dismissPopoverFirst}
             onCloseAutoFocus={(event) => {
               if (!triggerRef?.current?.isConnected) return;
               event.preventDefault();
-              triggerRef.current.focus();
+              triggerRef.current.focus({ preventScroll: true });
             }}
             className={styles.drawerContent}
             data-direction={desktop ? desktopDirection : "bottom"}
@@ -221,6 +238,9 @@ export function ResponsiveNestedDrawerContent({
     <Drawer.Portal>
       <Drawer.Overlay className={styles.drawerOverlay} style={layerStyle} />
       <Drawer.Content
+        aria-modal="true"
+        onOpenAutoFocus={focusDrawerOnOpen}
+        onKeyDownCapture={handleDrawerTab}
         onEscapeKeyDown={dismissPopoverFirst}
         onCloseAutoFocus={onCloseAutoFocus}
         className={styles.drawerContent}

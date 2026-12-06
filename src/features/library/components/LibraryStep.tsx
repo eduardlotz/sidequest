@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useRef, type ReactNode } from "react";
-export function LibraryStep({ children }: { children: ReactNode }) {
+export function LibraryStep({ children, focusOnEnter = true }: { children: ReactNode; focusOnEnter?: boolean }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   return (
@@ -14,10 +14,12 @@ export function LibraryStep({ children }: { children: ReactNode }) {
       transition={{ duration: reduced ? 0 : 0.22, ease: "easeOut" }}
       onAnimationComplete={(definition) => {
         if (
+          focusOnEnter &&
           typeof definition === "object" &&
           "opacity" in definition &&
           definition.opacity === 1 &&
-          !ref.current?.contains(document.activeElement)
+          !ref.current?.closest('[aria-modal="true"]') &&
+          document.activeElement === document.body
         )
           ref.current?.focus({ preventScroll: true });
       }}

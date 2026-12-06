@@ -75,7 +75,7 @@ export const ConnectQuests = defineQuests([
       "family": "controller-sharing",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["local-play"] },
       "finish": "open",
-      "activities": [],
+      "activities": ["shared-controller"],
       "rules": [],
       "prerequisites": [
         {
@@ -305,7 +305,7 @@ export const ConnectQuests = defineQuests([
       "family": "controller-sharing",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["local-play"] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["shared-controller"],
       "rules": [],
       "prerequisites": [
         {
@@ -354,7 +354,7 @@ export const ConnectQuests = defineQuests([
       "family": "familiar-team",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
       "finish": "open",
-      "activities": [],
+      "activities": ["support"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -394,7 +394,7 @@ export const ConnectQuests = defineQuests([
       "family": "controller-sharing",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["local-play"] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["shared-controller"],
       "rules": [],
       "prerequisites": [
         {
@@ -442,6 +442,7 @@ export const ConnectQuests = defineQuests([
       "family": "old-local-rivalry",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["local-play"] },
       "finish": "open",
+      "followUpQuestIds": ["connect-local-rematch"],
       "activities": [],
       "rules": [],
       "prerequisites": [
@@ -631,7 +632,7 @@ export const ConnectQuests = defineQuests([
       "family": "regular-team",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
       "finish": "open",
-      "activities": [],
+      "activities": ["support"],
       "rules": ["full-match"],
       "prerequisites": [
         {
@@ -996,7 +997,7 @@ export const ConnectQuests = defineQuests([
       "family": "shared-role-swap",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["support"],
       "rules": [],
       "prerequisites": [
         {
