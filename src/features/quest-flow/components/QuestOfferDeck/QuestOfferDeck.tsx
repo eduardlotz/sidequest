@@ -634,6 +634,7 @@ function QuestOfferCard({
                   </motion.span>
                 )}
                 <QuestCard
+                  preserveTextLayout
                   rarity={item.rarity}
                   repeatability={item.repeatability}
                   bestTimeMs={personalBest}

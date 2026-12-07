@@ -34,9 +34,11 @@ function focusDrawerOnOpen(event: Event) {
 }
 
 function handleDrawerTab(event: ReactKeyboardEvent<HTMLDivElement>) {
-  if (event.key !== "Tab" || !(event.target instanceof Element)) return;
+  if (event.defaultPrevented || event.key !== "Tab" || !(event.target instanceof Element)) return;
   if (event.target.closest('[aria-modal="true"]') !== event.currentTarget) return;
   cycleFocus(event.currentTarget, event);
+  // Radix also wraps Tab at the edges during bubbling.
+  if (event.defaultPrevented) event.stopPropagation();
 }
 
 type Props = {

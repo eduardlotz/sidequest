@@ -3,7 +3,15 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import styles from "./QuestCard/QuestCard.module.css";
 
-const HEART_PARTICLES = [[-8, -7, -24], [-3, -11, 16], [5, -10, -12], [9, -3, 30], [6, 6, -18], [-7, 5, 22]] as const;
+// Travel relative to the particle's size so the burst scales with the face.
+const HEART_PARTICLES = [
+  [-320, -280, -24],
+  [-120, -440, 16],
+  [200, -400, -12],
+  [360, -120, 30],
+  [240, 240, -18],
+  [-280, 200, 22],
+] as const;
 
 export function QuestFavoriteSticker({ favorite, particles = false }: { favorite: boolean; particles?: boolean }) {
   const { t } = useTranslation();
@@ -28,7 +36,13 @@ export function QuestFavoriteSticker({ favorite, particles = false }: { favorite
                   className={styles.favoriteParticle}
                   key={index}
                   initial={{ x: 0, y: 0, scale: 0, opacity: 0 }}
-                  animate={{ x: `${x}cqw`, y: `${y}cqw`, rotate, scale: [0, 1, 0.65], opacity: [0, 1, 0] }}
+                  animate={{
+                    x: `${x}%`,
+                    y: `${y}%`,
+                    rotate,
+                    scale: [0, 1, 0.65],
+                    opacity: [0, 1, 0],
+                  }}
                   transition={{ duration: 0.5, delay: index * 0.025, ease: "easeOut" }}
                 >
                   <HeartIcon weight="fill" />
