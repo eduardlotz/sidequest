@@ -1054,6 +1054,7 @@ export function ActiveQuestCard({
               }
             >
               <QuestCard
+                preserveTextLayout
                 rarity={quest.rarity}
                 foilReveal={animateReveal && revealFinished && !completed}
                 repeatability={quest.repeatability}

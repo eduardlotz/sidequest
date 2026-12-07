@@ -37,6 +37,7 @@ type Props = {
   suggestedDurationMinutes: number;
   maximumDurationMinutes?: number;
   showWordmarkLogo?: boolean;
+  preserveTextLayout?: boolean;
 };
 
 export function QuestCard({
@@ -62,6 +63,7 @@ export function QuestCard({
   suggestedDurationMinutes,
   maximumDurationMinutes,
   showWordmarkLogo = true,
+  preserveTextLayout = false,
 }: Props) {
   const special = !unknown && rarity === "special";
   return (
@@ -109,6 +111,7 @@ export function QuestCard({
         suggestedDurationMinutes={suggestedDurationMinutes}
         maximumDurationMinutes={maximumDurationMinutes}
         showWordmarkLogo={showWordmarkLogo}
+        preserveTextLayout={preserveTextLayout}
       />
       {children}
     </motion.span>

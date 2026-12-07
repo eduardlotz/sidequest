@@ -9,7 +9,7 @@ import {
   SunIcon,
 } from "@phosphor-icons/react";
 import { InfoLabel } from "../../../../shared/ui/InfoLabel/InfoLabel";
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { SettingToggle } from "../../../../shared/ui/SettingToggle/SettingToggle";
 import { useTranslation } from "react-i18next";
 import styles from "./ProfileDrawer.module.css";
@@ -57,7 +57,6 @@ export function ProfileDrawer({
     : null;
   const [soundEnabled, setSoundEnabled] = useState(readSoundEnabled);
   const sectionId = useId();
-  const libraryTitleRef = useRef<HTMLHeadingElement>(null);
 
   function changeSound(enabled: boolean) {
     setSoundEnabled(enabled);
@@ -77,17 +76,6 @@ export function ProfileDrawer({
         </span>
       }
     >
-      <a
-        className={styles.libraryJump}
-        href="#profile-library-title"
-        onClick={(event) => {
-          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-          event.preventDefault();
-          libraryTitleRef.current?.focus();
-        }}
-      >
-        {t("ui.profile.skipToLibrary")}
-      </a>
       <section className={styles.profileSection} aria-labelledby={`${sectionId}-settings`}>
         <VisuallyHidden as="h3" id={`${sectionId}-settings`}>{t("ui.profile.settings")}</VisuallyHidden>
         <div className={styles.profileSettingRow}>
@@ -184,7 +172,7 @@ export function ProfileDrawer({
         className={styles.profileLibrary}
         aria-labelledby="profile-library-title"
       >
-        <h3 ref={libraryTitleRef} id="profile-library-title" tabIndex={-1}>{t("ui.library.title")}</h3>
+        <h3 id="profile-library-title">{t("ui.library.title")}</h3>
         <LibraryCollectionEditor presentation="drawer" />
       </section>
     </ProfilePanel>

@@ -3,7 +3,7 @@
   min-width: 0;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.4cqw 2cqw;
+  gap: calc(1.4 * var(--quest-card-face-unit)) calc(2 * var(--quest-card-face-unit));
   font-size: calc(0.75 * var(--quest-card-type-unit));
   font-weight: 650;
   line-height: 1.2;
@@ -12,7 +12,7 @@
 .mode {
   display: inline-flex;
   align-items: center;
-  padding: 1cqw 2.2cqw;
+  padding: var(--quest-card-face-unit) calc(2.2 * var(--quest-card-face-unit));
   border-radius: 999px;
   background: rgb(246 246 250 / 0.1);
   color: #e3e3e8;

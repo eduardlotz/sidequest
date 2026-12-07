@@ -11,6 +11,7 @@
 .questCardSurface {
   -webkit-user-select: none;
   user-select: none;
+  --quest-card-rim-units: 1.1;
   --tilt-x: 0deg;
   --tilt-y: 0deg;
   position: relative;
@@ -18,7 +19,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 1.1cqw solid var(--accent);
+  border: calc(var(--quest-card-rim-units) * 1cqw) solid var(--accent);
   border-radius: 10cqw;
   background: var(--color-card);
   box-shadow:
@@ -55,10 +56,10 @@
   right: 0;
   z-index: 8;
   display: block;
-  width: 11.8cqw;
-  height: 11.8cqw;
+  width: 100%;
+  height: 100%;
   color: #e52b2b;
-  filter: drop-shadow(0 1cqw 0.8cqw rgb(0 0 0 / 0.28));
+  filter: drop-shadow(0 var(--quest-card-face-unit) calc(0.8 * var(--quest-card-face-unit)) rgb(0 0 0 / 0.28));
   pointer-events: none;
   backface-visibility: hidden;
   rotate: 12deg;
@@ -85,9 +86,9 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 2.5cqw;
-  height: 2.5cqw;
-  margin: -1.25cqw 0 0 -1.25cqw;
+  width: calc(2.5 * var(--quest-card-face-unit));
+  height: calc(2.5 * var(--quest-card-face-unit));
+  margin: calc(-1.25 * var(--quest-card-face-unit)) 0 0 calc(-1.25 * var(--quest-card-face-unit));
 }
 
 .favoriteParticle svg {
@@ -133,13 +134,14 @@
 }
 
 .specialCard {
+  --quest-card-rim-units: 1.42;
   --foil-violet: #cf94ff;
   --foil-cyan: #7ef5ff;
   --foil-gold: #ffe0a2;
   --foil-focus: 0;
   --foil-pointer-light: clamp(0, var(--shine-opacity, 0), 0.34);
   --foil-light: max(var(--foil-focus), var(--foil-pointer-light));
-  border-width: max(2px, 1.42cqw);
+  border-width: max(2px, calc(var(--quest-card-rim-units) * 1cqw));
   border-color: transparent;
   background:
     linear-gradient(var(--color-card), var(--color-card)) padding-box,
@@ -353,29 +355,29 @@
   min-width: 0;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 4cqw;
+  gap: calc(4 * var(--quest-card-face-unit));
 }
 
 .questCardIdentity {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 1.2cqw;
+  gap: calc(1.2 * var(--quest-card-face-unit));
 }
 
 .questCardMoodLine {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.6cqw 2.1cqw;
+  gap: calc(0.6 * var(--quest-card-face-unit)) calc(2.1 * var(--quest-card-face-unit));
 }
 
 .questCardSpecial {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.65cqw;
+  gap: calc(0.65 * var(--quest-card-face-unit));
   color: #e9d8fa;
-  font-size: 3cqw;
+  font-size: calc(3 * var(--quest-card-face-unit));
   font-weight: 720;
   line-height: 1.05;
   white-space: nowrap;
@@ -387,7 +389,7 @@
 
 .questCardMood {
   color: var(--accent);
-  font-size: 3.8cqw;
+  font-size: calc(3.8 * var(--quest-card-face-unit));
   font-weight: 720;
   letter-spacing: -0.035em;
   line-height: 1.05;
@@ -406,7 +408,7 @@
 }
 
 .questCardGame {
-  --game-card-visual-size: 6.5cqw;
+  --game-card-visual-size: calc(6.5 * var(--quest-card-face-unit));
   --game-card-visual-radius: calc(0.375 * var(--quest-card-type-unit));
   display: inline-flex;
   min-width: 0;
@@ -414,7 +416,7 @@
   color: #d8d8df;
   font-size: calc(0.68 * var(--quest-card-type-unit));
   font-weight: 700;
-  gap: 1.6cqw;
+  gap: calc(1.6 * var(--quest-card-face-unit));
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
@@ -441,8 +443,8 @@
   position: absolute;
   top: 50%;
   right: 0;
-  width: 11.8cqw;
-  height: 11.8cqw;
+  width: calc(11.8 * var(--quest-card-face-unit));
+  height: calc(11.8 * var(--quest-card-face-unit));
   translate: 0 -50%;
 }
 
@@ -451,27 +453,40 @@
   z-index: 2;
   display: block;
   height: calc(0.0625 * var(--quest-card-type-unit));
-  margin-top: 3.5cqw;
+  margin-top: calc(3.5 * var(--quest-card-face-unit));
   background: rgb(246 246 250 / 0.25);
 }
 
 .questCardFrontContent {
+  --quest-card-face-unit: 1cqw;
   position: absolute;
   inset: 0;
   z-index: 2;
   display: block;
-  padding: 7.5cqw;
+  padding: calc(7.5 * var(--quest-card-face-unit));
   color: #f8f8fb;
   opacity: var(--quest-card-content-opacity, 1);
   text-align: left;
   transition: opacity 180ms ease;
 }
 
+.stableFrontContent {
+  /* The 340px design width gives both ends of the FLIP identical line breaks. */
+  --quest-card-face-unit: 3.4px;
+  --quest-card-type-unit: 16px;
+  inset: 0 auto auto 0;
+  width: calc((100 - 2 * var(--quest-card-rim-units)) * var(--quest-card-face-unit));
+  transform: scale(var(--quest-card-face-scale, 1));
+  transform-origin: top left;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 .questCardFrontCopy {
   display: flex;
-  margin-top: 6cqw;
+  margin-top: calc(6 * var(--quest-card-face-unit));
   flex-direction: column;
-  gap: 2.5cqw;
+  gap: calc(2.5 * var(--quest-card-face-unit));
 }
 
 .questCardFrontName {
@@ -507,14 +522,14 @@
 .questCardDetails {
   display: var(--quest-card-details-display, flex);
   flex-direction: column;
-  margin-top: 1cqw;
-  gap: 2cqw;
+  margin-top: var(--quest-card-face-unit);
+  gap: calc(2 * var(--quest-card-face-unit));
 }
 
 .questCardDetailsRow {
   display: flex;
   align-items: center;
-  gap: 2cqw;
+  gap: calc(2 * var(--quest-card-face-unit));
 }
 
 .questCardDetailsRow:empty {
@@ -546,7 +561,7 @@
 
 .oneTimeBadge {
   color: var(--color-muted);
-  font-size: max(9px, 2.8cqw);
+  font-size: max(9px, calc(2.8 * var(--quest-card-face-unit)));
   font-weight: 700;
   letter-spacing: 0.025em;
   white-space: nowrap;

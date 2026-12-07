@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { QuestTypeId } from "../../../data/questTraits";
 import styles from "../QuestCard/QuestCard.module.css";
@@ -27,6 +28,7 @@ type Props = {
   suggestedDurationMinutes: number;
   maximumDurationMinutes?: number;
   showWordmarkLogo?: boolean;
+  preserveTextLayout?: boolean;
 };
 
 export function QuestCardFront({
@@ -47,12 +49,43 @@ export function QuestCardFront({
   suggestedDurationMinutes,
   maximumDurationMinutes,
   showWordmarkLogo = true,
+  preserveTextLayout = false,
 }: Props) {
   const { t } = useTranslation();
+  const contentRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const content = contentRef.current;
+    const surface = content?.parentElement;
+    if (!preserveTextLayout || !content || !surface) return;
+
+    const layoutWidth = parseFloat(getComputedStyle(content).width);
+    const syncScale = (innerWidth: number) => {
+      if (innerWidth > 0) {
+        content.style.setProperty("--quest-card-face-scale", String(innerWidth / layoutWidth));
+      }
+    };
+
+    // Measure the layout box before the FLIP and tilt transforms are applied.
+    const { width, borderLeftWidth, borderRightWidth } = getComputedStyle(surface);
+    syncScale(parseFloat(width) - parseFloat(borderLeftWidth) - parseFloat(borderRightWidth));
+
+    const observer = new ResizeObserver(([entry]) => syncScale(entry.contentRect.width));
+    observer.observe(surface);
+    return () => {
+      observer.disconnect();
+      content.style.removeProperty("--quest-card-face-scale");
+    };
+  }, [preserveTextLayout, special]);
 
   return (
     <>
-      <span className={styles.questCardFrontContent}>
+      <span
+        ref={contentRef}
+        className={preserveTextLayout
+          ? `${styles.questCardFrontContent} ${styles.stableFrontContent}`
+          : styles.questCardFrontContent}
+      >
         {unknown ? (
           <>
             <span className={styles.questCardMood}>

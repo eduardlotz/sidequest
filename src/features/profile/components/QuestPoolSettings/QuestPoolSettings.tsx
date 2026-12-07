@@ -21,8 +21,8 @@ import { exactLibraryGames } from "../../../../domain/quest/rules";
 import { normalizeLanguage } from "../../../../localization/i18n";
 import { localizeMood } from "../../../../localization/catalog";
 import { SettingToggle } from "../../../../shared/ui/SettingToggle/SettingToggle";
-import { SelectionRow } from "../../../../shared/ui/SelectionRow/SelectionRow";
 import { FilterAccordion } from "../../../../shared/ui/FilterAccordion/FilterAccordion";
+import { FilterChoiceGroup } from "../../../../shared/ui/FilterChoiceGroup/FilterChoiceGroup";
 import { GameGenreIcon } from "../../../../shared/ui/Icons/GameGenreIcon";
 import { GameVisual } from "../../../../shared/ui/GameVisual/GameVisual";
 import { SolidButton } from "../../../../shared/ui/SolidButton/SolidButton";
@@ -158,23 +158,27 @@ export function QuestPoolSettings() {
               onChange={(checked) => change(group, checked ? [...options] : [])} />
           </div>
         )}
-        <div className={styles.choices}>
-          {options.map((id) => (
-            <SelectionRow key={id} selected={selected.includes(id)} icon={optionIcon(group, id)} outline
-              onClick={() => {
-                if (group === "originIds") {
-                  const originIds = POOL_OPTIONS.originIds.filter((option) =>
-                    option === id ? !selected.includes(option) : selected.includes(option));
-                  save(preferences, { originIds });
-                } else {
-                  change(group, selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id]);
-                }
-              }}>
-              {optionLabel(group, id)}
-              {group === "typeIds" && <small>{t(`ui.pool.typeDescription.${id}`)}</small>}
-            </SelectionRow>
-          ))}
-        </div>
+        <FilterChoiceGroup
+          label={title}
+          className={styles.choices}
+          mode="checkbox"
+          choices={options.map((id) => ({
+            id,
+            label: optionLabel(group, id),
+            selected: selected.includes(id),
+            icon: optionIcon(group, id),
+            description: group === "typeIds" ? t(`ui.pool.typeDescription.${id}`) : undefined,
+          }))}
+          onChange={(id) => {
+            if (group === "originIds") {
+              const originIds = POOL_OPTIONS.originIds.filter((option) =>
+                option === id ? !selected.includes(option) : selected.includes(option));
+              save(preferences, { originIds });
+            } else {
+              change(group, selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id]);
+            }
+          }}
+        />
       </FilterAccordion>
     );
   }
@@ -205,17 +209,18 @@ export function QuestPoolSettings() {
                       <SolidButton variant="soft" disabled={checkedMoodIds.length <= 1}
                         onClick={() => setMoodIds([lastCheckedMood])}>{t("ui.pool.keepLastMood")}</SolidButton>
                     </div>
-                    <div className={styles.choices}>
-                      {moodOptions.map(({ id }) => {
-                        const selected = checkedMoodIds.includes(id);
-                        return (
-                          <SelectionRow key={id} selected={selected} disabled={selected && checkedMoodIds.length === 1}
-                            outline onClick={() => toggleMood(id)}>
-                            {localizeMood(id, language)?.title}
-                          </SelectionRow>
-                        );
-                      })}
-                    </div>
+                    <FilterChoiceGroup
+                      label={t("ui.task.mood")}
+                      className={styles.choices}
+                      mode="checkbox"
+                      choices={moodOptions.map(({ id }) => ({
+                        id,
+                        label: localizeMood(id, language)?.title ?? id,
+                        selected: checkedMoodIds.includes(id),
+                        disabled: checkedMoodIds.length === 1 && checkedMoodIds[0] === id,
+                      }))}
+                      onChange={toggleMood}
+                    />
                   </FilterAccordion>
                 </div>
               </section>
@@ -230,12 +235,21 @@ export function QuestPoolSettings() {
                     <SolidButton variant="soft" disabled={Array.isArray(gameFilter) && !gameFilter.length}
                       onClick={() => setGameFilter([])}>{t("ui.pool.excludeAllGames")}</SolidButton>
                   </div>
-                  <div className={styles.choices}>
-                    {availableGames.map((entry) => (
-                      <SelectionRow key={entry.installmentId ?? entry.id} selected={selectedGames.includes(entry)} outline
-                        icon={<GameVisual game={entry} />} onClick={() => toggleGame(entry)}>{entry.name}</SelectionRow>
-                    ))}
-                  </div>
+                  <FilterChoiceGroup
+                    label={t("ui.pool.games")}
+                    className={styles.choices}
+                    mode="checkbox"
+                    choices={availableGames.map((entry) => ({
+                      id: entry.installmentId ?? entry.id,
+                      label: entry.name,
+                      selected: selectedGames.includes(entry),
+                      icon: <GameVisual game={entry} />,
+                    }))}
+                    onChange={(id) => {
+                      const entry = availableGames.find((game) => (game.installmentId ?? game.id) === id);
+                      if (entry) toggleGame(entry);
+                    }}
+                  />
                 </FilterAccordion>
                 {CONTENT_GROUPS.map(filterGroup)}
               </div>

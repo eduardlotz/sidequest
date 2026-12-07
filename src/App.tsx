@@ -66,11 +66,10 @@ export function App() {
                 : "moods"
       }
     >
-      <InteractiveDotBackground />
-
       <a className={styles.skipLink} href="#main-content" onClick={skipToContent}>
         {t("ui.nav.skipToContent")}
       </a>
+      <InteractiveDotBackground />
 
       <AppHeader
         coinReward={coinBalanceAnimation.reward}

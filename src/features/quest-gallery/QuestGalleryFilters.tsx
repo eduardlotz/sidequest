@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Drawer } from "vaul";
 import { SlidersHorizontalIcon } from "@phosphor-icons/react";
-import { MOODS, type MoodId } from "../../data/moods";
+import { MOODS } from "../../data/moods";
 import { GAME_GENRES, GAME_GENRE_IDS, type GameGenreId } from "../../data/gameGenres";
 import { QUEST_TAGS, QUEST_TYPES, type QuestTagId, type QuestTypeId } from "../../data/questTraits";
 import {
@@ -16,6 +16,7 @@ import { normalizeLanguage } from "../../localization/i18n";
 import { LibraryDrawerFrame } from "../library/components/LibraryDrawerFrame/LibraryDrawerFrame";
 import { LibraryStep } from "../library/components/LibraryStep";
 import { FlowFrame } from "../../shared/ui/FlowFrame/FlowFrame";
+import { FilterChoiceGroup } from "../../shared/ui/FilterChoiceGroup/FilterChoiceGroup";
 import { InfoLabel } from "../../shared/ui/InfoLabel/InfoLabel";
 import {
   ResponsiveDrawer,
@@ -27,6 +28,7 @@ import styles from "./QuestGalleryFilters.module.css";
 
 export type GalleryGameOption = { id: string; name: string };
 
+const MOOD_IDS = MOODS.map((mood) => mood.id);
 const TAG_IDS = Object.keys(QUEST_TAGS) as QuestTagId[];
 const TYPE_IDS = Object.keys(QUEST_TYPES) as QuestTypeId[];
 const STATUS_FILTERS: readonly GalleryFilter[] = [
@@ -127,164 +129,101 @@ export function QuestGalleryFilters({
               }
             >
               <div className={styles.groups}>
-              <FilterGroup title={t("ui.pool.questSource")}>
-                {(["all", "curated", "flexible"] as const).map((questSource) => (
-                  <FilterChoice
-                    key={questSource}
-                    active={draft.questSource === questSource}
-                    label={t(`ui.pool.${questSource}`)}
-                    onClick={() => setDraft((current) => ({ ...current, questSource }))}
-                  />
-                ))}
-              </FilterGroup>
-              <FilterGroup title={t("ui.gallery.statusFilter")}>
-                {STATUS_FILTERS.map((filter) => (
-                  <FilterChoice
-                    key={filter}
-                    active={draft.filter === filter}
-                    label={t(`ui.gallery.${filter}`)}
-                    onClick={() => setDraft((current) => ({ ...current, filter }))}
-                  />
-                ))}
-              </FilterGroup>
-
-              <FilterGroup title={t("ui.gallery.rarityFilter")}>
-                {(["all", "standard", "special"] as const).map((rarity) => (
-                  <FilterChoice
-                    key={rarity}
-                    active={draft.rarity === rarity}
-                    label={t(`ui.gallery.${rarity}`)}
-                    onClick={() => setDraft((current) => ({ ...current, rarity }))}
-                  />
-                ))}
-              </FilterGroup>
-
-              <FilterGroup title={t("ui.gallery.moodFilter")}>
-                {MOODS.map((mood) => {
-                  const localized = localizeMood(mood.id, language);
-                  return (
-                    <FilterChoice
-                      key={mood.id}
-                      active={draft.moodIds.includes(mood.id)}
-                      label={localized?.title ?? mood.id}
-                      onClick={() =>
-                        setDraft((current) => ({
-                          ...current,
-                          moodIds: toggle(current.moodIds, mood.id),
-                        }))
+                <FilterGroup
+                  title={t("ui.pool.questSource")}
+                  ids={["all", "curated", "flexible"] as const}
+                  getLabel={(id) => t(`ui.pool.${id}`)}
+                  isSelected={(id) => draft.questSource === id}
+                  onChange={(questSource) => setDraft((current) => ({ ...current, questSource }))}
+                  radio
+                />
+                <FilterGroup
+                  title={t("ui.gallery.statusFilter")}
+                  ids={STATUS_FILTERS}
+                  getLabel={(id) => t(`ui.gallery.${id}`)}
+                  isSelected={(id) => draft.filter === id}
+                  onChange={(filter) => setDraft((current) => ({ ...current, filter }))}
+                  radio
+                />
+                <FilterGroup
+                  title={t("ui.gallery.rarityFilter")}
+                  ids={["all", "standard", "special"] as const}
+                  getLabel={(id) => t(`ui.gallery.${id}`)}
+                  isSelected={(id) => draft.rarity === id}
+                  onChange={(rarity) => setDraft((current) => ({ ...current, rarity }))}
+                  radio
+                />
+                <FilterGroup
+                  title={t("ui.gallery.moodFilter")}
+                  ids={MOOD_IDS}
+                  getLabel={(id) => localizeMood(id, language)?.title ?? id}
+                  isSelected={(id) => draft.moodIds.includes(id)}
+                  onChange={(id) =>
+                    setDraft((current) => ({ ...current, moodIds: toggle(current.moodIds, id) }))
+                  }
+                />
+                <FilterGroup
+                  title={t("ui.gallery.genreFilter")}
+                  ids={GAME_GENRE_IDS}
+                  getLabel={(id) => GAME_GENRES[id].title[language]}
+                  isSelected={(id) => draft.genreIds.includes(id)}
+                  onChange={(id) =>
+                    setDraft((current) => ({ ...current, genreIds: toggle(current.genreIds, id) }))
+                  }
+                />
+                <FilterGroup
+                  title={t("ui.gallery.connectionModeFilter")}
+                  ids={QUEST_CONNECTION_MODE_IDS}
+                  getLabel={(id) => QUEST_CONNECTION_MODES[id][language]}
+                  isSelected={(id) => draft.connectionModeIds.includes(id)}
+                  onChange={(id) =>
+                    setDraft((current) => ({ ...current, connectionModeIds: toggle(current.connectionModeIds, id) }))
+                  }
+                />
+                <FilterGroup
+                  title={t("ui.gallery.playStyleFilter")}
+                  ids={QUEST_PLAY_STYLE_IDS}
+                  getLabel={(id) => QUEST_PLAY_STYLES[id][language]}
+                  isSelected={(id) => draft.playStyleIds.includes(id)}
+                  onChange={(id) =>
+                    setDraft((current) => ({ ...current, playStyleIds: toggle(current.playStyleIds, id) }))
+                  }
+                />
+                <FilterGroup
+                  title={t("ui.gallery.typeFilter")}
+                  ids={TYPE_IDS}
+                  getLabel={(id) => QUEST_TYPES[id].title[language]}
+                  isSelected={(id) => draft.typeIds.includes(id)}
+                  onChange={(id) =>
+                    setDraft((current) => ({ ...current, typeIds: toggle(current.typeIds, id) }))
+                  }
+                />
+                {games.length > 0 && (
+                  <section className={styles.group}>
+                    <InfoLabel label={t("ui.gallery.gameFilter")} />
+                    <FilterChoiceGroup
+                      label={t("ui.gallery.gameFilter")}
+                      className={styles.choices}
+                      mode="toggle"
+                      choices={[
+                        { id: "", label: t("ui.gallery.anyGameFilter"), selected: draft.gameId === null },
+                        ...games.map((game) => ({ id: game.id, label: game.name, selected: draft.gameId === game.id })),
+                      ]}
+                      onChange={(id) =>
+                        setDraft((current) => ({ ...current, gameId: !id || current.gameId === id ? null : id }))
                       }
                     />
-                  );
-                })}
-              </FilterGroup>
-
-              <FilterGroup title={t("ui.gallery.genreFilter")}>
-                {GAME_GENRE_IDS.map((genreId) => (
-                  <FilterChoice
-                    key={genreId}
-                    active={draft.genreIds.includes(genreId)}
-                    label={GAME_GENRES[genreId].title[language]}
-                    onClick={() =>
-                      setDraft((current) => ({
-                        ...current,
-                        genreIds: toggle(current.genreIds, genreId),
-                      }))
-                    }
-                  />
-                ))}
-              </FilterGroup>
-
-              <FilterGroup title={t("ui.gallery.connectionModeFilter")}>
-                {QUEST_CONNECTION_MODE_IDS.map((modeId) => (
-                  <FilterChoice
-                    key={modeId}
-                    active={draft.connectionModeIds.includes(modeId)}
-                    label={QUEST_CONNECTION_MODES[modeId][language]}
-                    onClick={() =>
-                      setDraft((current) => ({
-                        ...current,
-                        connectionModeIds: toggle(current.connectionModeIds, modeId),
-                      }))
-                    }
-                  />
-                ))}
-              </FilterGroup>
-
-              <FilterGroup title={t("ui.gallery.playStyleFilter")}>
-                {QUEST_PLAY_STYLE_IDS.map((styleId) => (
-                  <FilterChoice
-                    key={styleId}
-                    active={draft.playStyleIds.includes(styleId)}
-                    label={QUEST_PLAY_STYLES[styleId][language]}
-                    onClick={() =>
-                      setDraft((current) => ({
-                        ...current,
-                        playStyleIds: toggle(
-                          current.playStyleIds,
-                          styleId,
-                        ),
-                      }))
-                    }
-                  />
-                ))}
-              </FilterGroup>
-
-              <FilterGroup title={t("ui.gallery.typeFilter")}>
-                {TYPE_IDS.map((typeId) => (
-                  <FilterChoice
-                    key={typeId}
-                    active={draft.typeIds.includes(typeId)}
-                    label={QUEST_TYPES[typeId].title[language]}
-                    onClick={() =>
-                      setDraft((current) => ({
-                        ...current,
-                        typeIds: toggle(current.typeIds, typeId),
-                      }))
-                    }
-                  />
-                ))}
-              </FilterGroup>
-
-              {games.length > 0 ? (
-                <FilterGroup title={t("ui.gallery.gameFilter")}>
-                  <FilterChoice
-                    active={draft.gameId === null}
-                    label={t("ui.gallery.anyGameFilter")}
-                    onClick={() =>
-                      setDraft((current) => ({ ...current, gameId: null }))
-                    }
-                  />
-                  {games.map((game) => (
-                    <FilterChoice
-                      key={game.id}
-                      active={draft.gameId === game.id}
-                      label={game.name}
-                      onClick={() =>
-                        setDraft((current) => ({
-                          ...current,
-                          gameId: current.gameId === game.id ? null : game.id,
-                        }))
-                      }
-                    />
-                  ))}
-                </FilterGroup>
-              ) : null}
-
-              <FilterGroup title={t("ui.gallery.tagFilter")}>
-                {TAG_IDS.map((tagId) => (
-                  <FilterChoice
-                    key={tagId}
-                    active={draft.tagIds.includes(tagId)}
-                    label={QUEST_TAGS[tagId][language]}
-                    onClick={() =>
-                      setDraft((current) => ({
-                        ...current,
-                        tagIds: toggle(current.tagIds, tagId),
-                      }))
-                    }
-                  />
-                ))}
-              </FilterGroup>
+                  </section>
+                )}
+                <FilterGroup
+                  title={t("ui.gallery.tagFilter")}
+                  ids={TAG_IDS}
+                  getLabel={(id) => QUEST_TAGS[id][language]}
+                  isSelected={(id) => draft.tagIds.includes(id)}
+                  onChange={(id) =>
+                    setDraft((current) => ({ ...current, tagIds: toggle(current.tagIds, id) }))
+                  }
+                />
               </div>
             </FlowFrame>
           </LibraryStep>
@@ -316,39 +255,31 @@ function toggle<T>(values: readonly T[], value: T): T[] {
     : [...values, value];
 }
 
-function FilterGroup({
-  children,
+function FilterGroup<Id extends string>({
   title,
+  ids,
+  getLabel,
+  isSelected,
+  onChange,
+  radio = false,
 }: {
-  children: ReactNode;
   title: string;
+  ids: readonly Id[];
+  getLabel: (id: Id) => string;
+  isSelected: (id: Id) => boolean;
+  onChange: (id: Id) => void;
+  radio?: boolean;
 }) {
   return (
-    <section className={styles.group} aria-label={title}>
+    <section className={styles.group}>
       <InfoLabel label={title} />
-      <div className={styles.choices}>{children}</div>
+      <FilterChoiceGroup
+        label={title}
+        className={styles.choices}
+        mode={radio ? "radio" : "toggle"}
+        choices={ids.map((id) => ({ id, label: getLabel(id), selected: isSelected(id) }))}
+        onChange={onChange}
+      />
     </section>
-  );
-}
-
-function FilterChoice({
-  active,
-  label,
-  onClick,
-}: {
-  active: boolean;
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <SolidButton
-      size="medium"
-      type="button"
-      variant={active ? "primary" : "soft"}
-      aria-pressed={active}
-      onClick={onClick}
-    >
-      {label}
-    </SolidButton>
   );
 }
