@@ -76,7 +76,7 @@ export function QuestHistoryDrawer({
                   </div>
                   {completion.coin && <div>
                     <dt>{t(`ui.session.coins.${completion.coin}`)}</dt>
-                    <dd><QuestCoin variant={completion.coin} rarity={quest?.rarity ?? "standard"} /></dd>
+                    <dd><QuestCoin variant={completion.coin} /></dd>
                   </div>}
                 </dl>
               </li>

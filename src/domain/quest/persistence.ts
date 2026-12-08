@@ -88,7 +88,11 @@ function archivedGame(value: unknown): GameReference | null {
   };
 }
 
-function coin(value: unknown): QuestCoinVariant | undefined {
+function coin(value: unknown, questId: string, snapshot?: CompletedSession["snapshot"]): QuestCoinVariant | undefined {
+  // Retain every earned coin when migrating the three old colorways.
+  if (value === "quest" || value === "discovery" || value === "timed") {
+    return questCoinVariant(QUEST_CORES_BY_ID[questId] ?? snapshot?.definition ?? historicalQuest(questId)?.definition);
+  }
   return QUEST_COIN_VARIANTS.find((variant) => variant === value);
 }
 
@@ -141,19 +145,20 @@ function completion(value: unknown): CompletedSession | null {
     && count(value.durationMs, -1) >= 0
     && count(value.completedAt, -1) >= 0)) return null;
   const game = archivedGame(value.game);
+  const snapshot = sanitizeSnapshot(value.snapshot, value.questId, game) ?? historicalQuest(value.questId, game);
   return {
     id: value.id,
     moodId: value.moodId,
     questId: value.questId,
     game,
     durationMs: value.durationMs as number,
-    coin: coin(value.coin),
+    coin: coin(value.coin, value.questId, snapshot),
     completedAt: value.completedAt as number,
-    snapshot: sanitizeSnapshot(value.snapshot, value.questId, game) ?? historicalQuest(value.questId, game),
+    snapshot,
   };
 }
 
-function progress(value: unknown): QuestProgress | null {
+function progress(value: unknown, questId: string): QuestProgress | null {
   if (!record(value)) return null;
   const lastCompletion = completion(value.lastCompletion);
   return {
@@ -161,7 +166,7 @@ function progress(value: unknown): QuestProgress | null {
     seenAt: count(value.seenAt),
     favorite: value.favorite === true,
     totalPlayedMs: count(value.totalPlayedMs),
-    coin: coin(value.coin),
+    coin: coin(value.coin, questId, lastCompletion?.snapshot),
     longestSessionMs: count(value.longestSessionMs),
     bestTimeMs: nullableCount(value.bestTimeMs),
     lastCompletion,
@@ -224,7 +229,7 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
   const questProgressById: PersistedQuestState["questProgressById"] = {};
   if (record(value.questProgressById)) {
     for (const [id, saved] of Object.entries(value.questProgressById)) {
-      const normalized = progress(saved);
+      const normalized = progress(saved, id);
       if (normalized) questProgressById[id] = normalized;
     }
   }
@@ -243,7 +248,7 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
     if (!total) continue;
     const finished = records.get(id) ?? null;
     const saved = questProgressById[id];
-    const variant = saved?.coin ?? questCoinVariant(QUEST_CORES_BY_ID[id] ?? finished?.snapshot?.definition ?? historicalQuest(id)?.definition);
+    const variant = saved?.coin ?? finished?.coin ?? questCoinVariant(QUEST_CORES_BY_ID[id] ?? finished?.snapshot?.definition ?? historicalQuest(id)?.definition);
     questProgressById[id] = saved ? { ...saved, coin: variant } : {
       coin: variant, favorite: false, seenOffer: null, seenAt: finished?.completedAt ?? 0,
       totalPlayedMs: finished?.durationMs ?? 0, longestSessionMs: finished?.durationMs ?? 0,

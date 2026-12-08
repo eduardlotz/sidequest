@@ -1,16 +1,14 @@
 import type { CSSProperties } from "react";
-import discoveryCoinReverse from "../../../assets/quest-coin-reverse-discovery.webp";
-import timedCoinReverse from "../../../assets/quest-coin-reverse-timed.webp";
-import questCoinReverse from "../../../assets/quest-coin-reverse.webp";
-import type { QuestRarity } from "../../../data/questRarity";
+import goldCoinReverse from "../../../assets/quest-coin-reverse.webp";
+import specialCoinFront from "../../../assets/quest-coin-special-front.png";
+import specialCoinReverse from "../../../assets/quest-coin-special-reverse.png";
 import type { QuestCoinVariant } from "../../../domain/quest/model";
 import { CoinIcon } from "../../ui/Icons/Icons";
 import styles from "./QuestCoin.module.css";
 
 const reverseArtwork = {
-  quest: questCoinReverse,
-  discovery: discoveryCoinReverse,
-  timed: timedCoinReverse,
+  gold: goldCoinReverse,
+  special: specialCoinReverse,
 } satisfies Record<QuestCoinVariant, string>;
 const rimAngles = Array.from({ length: 32 }, (_, index) => `${index * 360 / 32}deg`);
 
@@ -28,15 +26,15 @@ export function preloadQuestCoinReverse(variant: QuestCoinVariant) {
   });
 }
 
-export function QuestCoin({ variant, rarity = "standard", depth = false, showRim = depth, faceImage }: {
-  variant: QuestCoinVariant;
-  rarity?: QuestRarity;
+export function QuestCoin({ variant = "gold", depth = false, showRim = depth, faceImage }: {
+  variant?: QuestCoinVariant;
   depth?: boolean;
   showRim?: boolean;
   faceImage?: string;
 }) {
+  const special = variant === "special" && !faceImage;
   return (
-    <span className={styles.coin} data-variant={variant} data-rarity={rarity === "special" && !faceImage ? rarity : undefined} data-depth={depth || undefined} aria-hidden="true">
+    <span className={styles.coin} data-variant={special ? "special" : "gold"} data-depth={depth || undefined} aria-hidden="true">
       {depth && <>
         {showRim && <span className={styles.rim}>
           {rimAngles.map((angle) => (
@@ -48,7 +46,9 @@ export function QuestCoin({ variant, rarity = "standard", depth = false, showRim
         </span>
       </>}
       <span className={styles.front} data-illustrated={faceImage ? true : undefined}>
-        {faceImage ? <img src={faceImage} alt="" draggable={false} /> : <CoinIcon />}
+        {faceImage || special
+          ? <img src={faceImage ?? specialCoinFront} alt="" draggable={false} />
+          : <CoinIcon />}
       </span>
     </span>
   );

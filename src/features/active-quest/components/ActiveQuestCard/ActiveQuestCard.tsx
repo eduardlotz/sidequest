@@ -531,7 +531,7 @@ export function ActiveQuestCard({
       });
     }
     const variant = completion.coin;
-    const reward = variant ? { variant, rarity: quest.rarity } : undefined;
+    const reward = variant ? { variant } : undefined;
     if (reward) {
       setCompletionCoin({ variant: reward.variant, flight: null });
       onCoinCelebrationStart();
@@ -575,7 +575,7 @@ export function ActiveQuestCard({
     const from = rewardCoinRef.current?.getBoundingClientRect();
     const to = document.querySelector<HTMLElement>("[data-profile-coin-target]")?.getBoundingClientRect();
     if (!from?.width || !to?.width) {
-      finishCelebration({ variant, rarity: quest.rarity, impact: { xVelocity: 0, yVelocity: 0 } });
+      finishCelebration({ variant, impact: { xVelocity: 0, yVelocity: 0 } });
       return;
     }
     setCompletionCoin({ variant, flight: { from, to } });
@@ -893,7 +893,6 @@ export function ActiveQuestCard({
         <FlyingCoin
           {...completionCoin.flight}
           variant={completionCoin.variant}
-          rarity={quest.rarity}
           isMobileViewport={isMobileViewport}
           onComplete={finishCelebration}
         />
@@ -1028,7 +1027,7 @@ export function ActiveQuestCard({
                           }}
                           onAnimationComplete={() => launchRewardCoin(completionCoin.variant)}
                         >
-                          <QuestCoin variant={completionCoin.variant} rarity={quest.rarity} />
+                          <QuestCoin variant={completionCoin.variant} />
                         </motion.span>
                       )}
                       {!completionCoin && (

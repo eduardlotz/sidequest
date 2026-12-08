@@ -173,7 +173,6 @@ export function AppHeader({
                           <motion.span
                             className={`${styles.profileReward} ${coinStyles.rewardPalette}`}
                             data-coin-variant={coinReward.variant}
-                            data-rarity={coinReward.rarity}
                             initial={false}
                             exit={{ opacity: 0 }}
                             transition={{ duration: reduceMotion ? 0 : PROFILE_ICON_FADE_SECONDS }}
@@ -189,7 +188,7 @@ export function AppHeader({
                                 scale: { duration: 0.48 },
                               }}
                             >
-                              <QuestCoin variant={coinReward.variant} rarity={coinReward.rarity} depth={animateCoinImpact} />
+                              <QuestCoin variant={coinReward.variant} depth={animateCoinImpact} />
                             </motion.span>
                             {!reduceMotion && <span className={styles.coinTriggerFlash} />}
                           </motion.span>

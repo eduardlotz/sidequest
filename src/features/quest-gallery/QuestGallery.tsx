@@ -113,6 +113,7 @@ const RENDER_CHUNK_SIZE = 3;
 const RENDER_OVERSCAN = 2;
 const CARD_ASPECT_RATIO = 0.7;
 const CLOSE_BUTTON_SPACE = 84;
+const COIN_TURN_MS = 480;
 
 type FilterReset = { sequence: number };
 
@@ -158,7 +159,6 @@ export function QuestGallery({
     })),
   );
   const { filter, query, focusedId } = view;
-  const [coinTurn, setCoinTurn] = useState({ reverse: false, turning: false });
   const setFocusedId = useCallback(
     (update: SetStateAction<string | null>) =>
       onViewChange((view) => ({
@@ -548,7 +548,6 @@ export function QuestGallery({
 
   useEffect(() => {
     if (focusedId) setSnapPoint(INFO_DEFAULT_SNAP_POINT);
-    setCoinTurn({ reverse: false, turning: false });
   }, [focusedId]);
 
   useEffect(() => {
@@ -614,12 +613,7 @@ export function QuestGallery({
       quest={focusedQuest}
       progress={focusedProgress}
       count={counts[focusedQuest.id] ?? 0}
-      coinTurn={coinTurn}
-      onCoinFlip={() => setCoinTurn((current) => current.turning ? current : {
-        reverse: !current.reverse,
-        turning: !reduceMotion,
-      })}
-      onCoinFlipEnd={() => setCoinTurn((current) => ({ ...current, turning: false }))}
+      reduceMotion={reduceMotion}
       active={Boolean(currentSession)}
       blacklisted={blacklistedQuestIds.includes(focusedQuest.id)}
       offerAvailable={Boolean(focusedOffer)}
@@ -1310,7 +1304,7 @@ function GalleryCard({
                   {completed && progress?.coin && (
                     <span className={styles.collectibleCoin} role="img"
                       aria-label={t(`ui.session.coins.${progress.coin}`)} title={t(`ui.session.coins.${progress.coin}`)}>
-                      <QuestCoin variant={progress.coin} rarity={quest.rarity} />
+                      <QuestCoin variant={progress.coin} />
                     </span>
                   )}
                   {blacklisted && (
@@ -1332,9 +1326,7 @@ function QuestInfo({
   quest,
   progress,
   count,
-  coinTurn,
-  onCoinFlip,
-  onCoinFlipEnd,
+  reduceMotion,
   active,
   blacklisted,
   offerAvailable,
@@ -1345,9 +1337,7 @@ function QuestInfo({
   quest: Quest;
   progress?: QuestProgress;
   count: number;
-  coinTurn: { reverse: boolean; turning: boolean };
-  onCoinFlip: () => void;
-  onCoinFlipEnd: () => void;
+  reduceMotion: boolean;
   active: boolean;
   blacklisted: boolean;
   offerAvailable: boolean;
@@ -1361,12 +1351,25 @@ function QuestInfo({
   const definition = QUEST_CORES_BY_ID[quest.id] ?? quest;
   const once = definition.repeatability === "one-time";
   const completed = count > 0;
-  const coin = progress?.coin ?? questCoinVariant(progress ? definition : undefined);
+  const coin = progress?.coin ?? questCoinVariant(definition);
   const placeholderIllustration = progress ? unfinishedIllustration : unknownIllustration;
+
+  const [coinTurn, setCoinTurn] = useState({ reverse: false, turning: false });
+  const turning = coinTurn.turning && !reduceMotion;
 
   useEffect(() => {
     if (completed) preloadQuestCoinReverse(coin);
   }, [coin, completed]);
+
+  useEffect(() => {
+    if (!coinTurn.turning) return;
+    // A rapid double press can settle before the browser starts a transition.
+    const timeout = window.setTimeout(
+      () => setCoinTurn((current) => ({ ...current, turning: false })),
+      reduceMotion ? 0 : COIN_TURN_MS + 60,
+    );
+    return () => window.clearTimeout(timeout);
+  }, [coinTurn, reduceMotion]);
   const time = (ms: number) => {
     const minutes = Math.floor(ms / 60_000);
     return minutes >= 60
@@ -1451,22 +1454,28 @@ function QuestInfo({
               className={`${styles.trophyCoin} ${styles.trophyFlip}`}
               aria-label={t("ui.gallery.flipCoin", { coin: t(`ui.session.coins.${coin}`) })}
               aria-pressed={coinTurn.reverse}
-              onClick={onCoinFlip}
+              data-vaul-no-drag
+              onClick={() => setCoinTurn((current) => ({
+                reverse: !current.reverse,
+                turning: !reduceMotion,
+              }))}
             >
               <span
                 className={styles.trophyTurn}
                 data-reverse={coinTurn.reverse || undefined}
-                data-turning={coinTurn.turning || undefined}
-                onAnimationEnd={(event) => {
-                  if (event.target === event.currentTarget) onCoinFlipEnd();
+                style={{ transitionDuration: reduceMotion ? "0ms" : `${COIN_TURN_MS}ms` }}
+                onTransitionEnd={(event) => {
+                  if (event.target === event.currentTarget && event.propertyName === "transform") {
+                    setCoinTurn((current) => ({ ...current, turning: false }));
+                  }
                 }}
               >
-                <QuestCoin variant={coin} rarity={quest.rarity} depth showRim={coinTurn.turning} />
+                <QuestCoin variant={coin} depth showRim={turning} />
               </span>
             </button>
           ) : (
             <span className={styles.trophyCoin} data-unearned>
-              <QuestCoin variant={coin} faceImage={placeholderIllustration} />
+              <QuestCoin faceImage={placeholderIllustration} />
             </span>
           )}
         </div>

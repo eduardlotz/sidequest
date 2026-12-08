@@ -110,7 +110,7 @@ export const englishUi = {
     closeHint: "Close quest info",
     community: "Community source",
     communitySource: "Community source · may contain spoilers",
-    coins: { quest: "Quest coin", discovery: "Discovery coin", timed: "Timed quest coin" },
+    coins: { gold: "Gold coin", special: "Special foil coin" },
   },
   offers: {
     deckLabel: "Choose a quest card",
@@ -318,7 +318,7 @@ export const germanUi = {
     closeHint: "Quest-Info schließen",
     community: "Quelle aus der Community",
     communitySource: "Quelle aus der Community · kann Spoiler enthalten",
-    coins: { quest: "Quest-Münze", discovery: "Entdeckermünze", timed: "Zeitquest-Münze" },
+    coins: { gold: "Goldmünze", special: "Special-Holo-Münze" },
   },
   offers: {
     deckLabel: "Wähle eine Quest-Karte",
