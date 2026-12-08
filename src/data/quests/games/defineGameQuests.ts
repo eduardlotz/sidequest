@@ -9,6 +9,7 @@ type Entry = Pick<AuthoredQuestDefinition, "id" | "type" | "moodIds" | "repeatab
   title: Bilingual;
   objective: Bilingual;
   hint?: Bilingual;
+  hints?: readonly [Bilingual, Bilingual?, Bilingual?];
   area: string;
   tags: readonly QuestTagId[];
   activities?: readonly QuestActivityId[];
@@ -49,8 +50,16 @@ export function defineGameQuests(
     universal: false,
     curated: { gameId, installmentIds: installmentId ? [installmentId] : [] },
     translations: {
-      en: { name: entry.title[0], objective: entry.objective[0], gameObjective: entry.objective[0], hint: entry.hint?.[0] },
-      de: { name: entry.title[1], objective: entry.objective[1], gameObjective: entry.objective[1], hint: entry.hint?.[1] },
+      en: {
+        name: entry.title[0], objective: entry.objective[0], gameObjective: entry.objective[0],
+        hint: entry.hint?.[0],
+        hints: entry.hints?.flatMap((step) => step ? [step[0]] : []),
+      },
+      de: {
+        name: entry.title[1], objective: entry.objective[1], gameObjective: entry.objective[1],
+        hint: entry.hint?.[1],
+        hints: entry.hints?.flatMap((step) => step ? [step[1]] : []),
+      },
     },
     experience: {
       family: `${prefix}-${entry.id}`,

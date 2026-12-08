@@ -25,6 +25,7 @@ import {
 import {
   questTimeLimitMs,
 } from "../../../../domain/quest/rules";
+import { questCoinVariant } from "../../../../domain/quest/progress";
 import { useQuestStore } from "../../../../stores/useQuestStore";
 import { InfoText } from "../../../../shared/ui/InfoText/InfoText";
 import { getMoodAccentStyle } from "../../../../data/questColors";
@@ -52,7 +53,7 @@ import {
 import { QuestCard } from "../../../../shared/quest-card/QuestCard/QuestCard";
 import { plainObjectiveText } from "../../../../shared/quest-card/QuestObjectiveText/QuestObjectiveText";
 import { VisuallyHidden } from "../../../../shared/ui/VisuallyHidden/VisuallyHidden";
-import { QuestCoin } from "../../../../shared/quest-card/QuestCoin/QuestCoin";
+import { preloadQuestCoinReverse, QuestCoin } from "../../../../shared/quest-card/QuestCoin/QuestCoin";
 import coinStyles from "../../../../shared/quest-card/QuestCoin/QuestCoin.module.css";
 import { useCardSpringDrag } from "../../../../shared/quest-card/useCardSpringDrag";
 import cardStyles from "../../../../shared/quest-card/QuestCard/QuestCard.module.css";
@@ -75,7 +76,7 @@ import {
 } from "../PhysicsRope/PhysicsRope";
 import styles from "./ActiveQuestCard.module.css";
 import { usePlayLayout } from "../../../quest-flow/usePlayLayout";
-import { SELECTION_HANDOFF_EASE } from "../../../../shared/motion/transitions";
+import { QUICK_FADE_DURATION, SELECTION_HANDOFF_EASE } from "../../../../shared/motion/transitions";
 import {
   appendTrailPoint,
   constrainTimerOffset,
@@ -198,6 +199,11 @@ export function ActiveQuestCard({
     initiallyReady ? "ready" : initiallyPaused ? "paused" : "running",
   );
   const { isCompact: isMobileViewport } = usePlayLayout();
+  const rewardVariant = questCoinVariant(quest);
+
+  useEffect(() => {
+    if (!reduceMotion) preloadQuestCoinReverse(rewardVariant);
+  }, [reduceMotion, rewardVariant]);
 
   const [cardHoverArmed, setCardHoverArmed] = useState(false);
   const [ropeMode, setRopeMode] = useState<RopeMode>(
@@ -210,6 +216,8 @@ export function ActiveQuestCard({
     readyEntranceDropRef.current,
   );
   const [timerDragging, setTimerDragging] = useState(false);
+  const [revealedHints, setRevealedHints] = useState(0);
+  useEffect(() => setRevealedHints(0), [layoutSessionId]);
   const [timerEntranceSettling, setTimerEntranceSettling] = useState(
     readyEntranceDropRef.current,
   );
@@ -1020,7 +1028,7 @@ export function ActiveQuestCard({
                           }}
                           onAnimationComplete={() => launchRewardCoin(completionCoin.variant)}
                         >
-                          <QuestCoin variant={completionCoin.variant} />
+                          <QuestCoin variant={completionCoin.variant} rarity={quest.rarity} />
                         </motion.span>
                       )}
                       {!completionCoin && (
@@ -1341,13 +1349,22 @@ export function ActiveQuestCard({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: reduceMotion ? 0 : -3 }}
                   transition={{
-                    duration: reduceMotion ? 0 : 0.16,
+                    duration: reduceMotion ? 0 : QUICK_FADE_DURATION,
                     ease: "easeOut",
                   }}
                 >
-                  {(quest.hint || quest.sourceUrl) && (
-                    <QuestHint hint={quest.hint} sourceUrl={quest.sourceUrl} reduceMotion={reduceMotion} />
-                  )}
+                  {(quest.hint || quest.hints?.length || quest.sourceUrl) ? (
+                    <QuestHint
+                      key={layoutSessionId}
+                      compact={isMobileViewport}
+                      reduceMotion={reduceMotion}
+                      hint={quest.hint}
+                      hints={quest.hints}
+                      sourceUrl={quest.sourceUrl}
+                      revealed={revealedHints}
+                      onReveal={setRevealedHints}
+                    />
+                  ) : null}
                   <AnimatePresence initial={false} mode="popLayout">
                     <motion.div
                       className={styles.timerInstructions}
@@ -1355,7 +1372,7 @@ export function ActiveQuestCard({
                       initial={reduceMotion ? false : { opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: reduceMotion ? 0 : -3 }}
-                      transition={{ duration: reduceMotion ? 0 : 0.16, ease: "easeOut" }}
+                      transition={{ duration: reduceMotion ? 0 : QUICK_FADE_DURATION, ease: "easeOut" }}
                     >
                       {!countdownExpired && (
                         <span>

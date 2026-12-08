@@ -131,7 +131,7 @@ export function FlyingCoin({ from, to, variant, rarity, isMobileViewport, onComp
             },
           }}
         >
-          <QuestCoin variant={variant} depth />
+          <QuestCoin variant={variant} rarity={rarity} depth />
         </motion.span>
       </motion.span>
     </div>,

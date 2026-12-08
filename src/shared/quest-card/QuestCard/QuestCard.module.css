@@ -293,11 +293,11 @@
 
 .cardBrand {
   position: absolute;
-  right: -10%;
-  bottom: -7%;
+  right: -13%;
+  bottom: -10%;
   z-index: 1;
   display: block;
-  width: 80cqw;
+  width: 88cqw;
   opacity: var(--quest-card-brand-opacity, 0.42);
   pointer-events: none;
   mix-blend-mode: overlay;

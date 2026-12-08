@@ -613,7 +613,3 @@
     transition: none;
   }
 }
-
-.timerHint:has([data-hint-open]) {
-  z-index: 13;
-}

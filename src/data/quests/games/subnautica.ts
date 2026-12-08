@@ -23,7 +23,11 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
       "Swim out from Lifepod 5 with your Scanner. **Scan one plant, creature, or piece of debris you haven't logged in the shallows yet.** Return to the pod after the scan.",
       "Schwimm mit dem Scanner von Rettungskapsel 5 los. **Scann im Flachwasser eine Pflanze, ein Tier oder ein Trümmerteil, das dir noch fehlt.** Kehr danach zur Kapsel zurück.",
     ],
-    hint: ["Check the rocks and plants by the pod before you head for a wreck.", "Schau dir erst die Felsen und Pflanzen bei der Kapsel an, bevor du zu einem Wrack schwimmst."],
+    hints: [
+      ["Check the rocks and plants by the pod before you head for a wreck.", "Schau dir erst die Felsen und Pflanzen bei der Kapsel an, bevor du zu einem Wrack schwimmst."],
+      ["Already scanned everything nearby? Swim to a different patch of shallows and try a plant you'd normally pass.", "Schon alles in der Nähe gescannt? Schwimm zu einer anderen Stelle im Flachwasser und probier’s mit einer Pflanze, an der du sonst vorbeischwimmst."],
+      ["Try a piece of debris on the seabed. You don’t need to go inside a wreck.", "Probier’s mit einem Trümmerteil auf dem Meeresboden. Du musst dafür nicht in ein Wrack rein."],
+    ],
   },
   {
     id: "shallows-cook", area: "safe-shallows", type: "objective",

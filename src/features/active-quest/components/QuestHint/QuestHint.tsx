@@ -1,100 +1,159 @@
-import { FloatingFocusManager, useClick, useDismiss, useFloating, useInteractions } from "@floating-ui/react";
-import { ArrowUpRightIcon, LightbulbIcon, XIcon } from "@phosphor-icons/react";
-import { motion } from "motion/react";
-import { useId, useRef, useState } from "react";
+import {
+  autoUpdate,
+  flip,
+  FloatingFocusManager,
+  FloatingOverlay,
+  FloatingPortal,
+  offset,
+  shift,
+  size,
+  useClick,
+  useDismiss,
+  useFloating,
+  useInteractions,
+  useTransitionStyles,
+} from "@floating-ui/react";
+import { ArrowUpRightIcon, LightbulbIcon } from "@phosphor-icons/react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { QUICK_FADE_DURATION } from "../../../../shared/motion/transitions";
 import styles from "./QuestHint.module.css";
 
 type Props = {
-  hint?: string;
-  sourceUrl?: string;
+  compact: boolean;
   reduceMotion: boolean;
+  hint?: string;
+  hints?: readonly string[];
+  sourceUrl?: string;
+  revealed: number;
+  onReveal: (count: number) => void;
 };
 
-const surfaceSpring = { type: "spring", stiffness: 420, damping: 34, mass: 0.8 } as const;
-
-export function QuestHint({ hint, sourceUrl, reduceMotion }: Props) {
+export function QuestHint({ compact, reduceMotion, hint, hints, sourceUrl, revealed, onReveal }: Props) {
   const { t } = useTranslation();
   const id = useId();
+  const steps = (Array.isArray(hints) ? hints : [hint])
+    .filter((step): step is string => typeof step === "string" && Boolean(step.trim()))
+    .slice(0, 3);
   const [open, setOpen] = useState(false);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const { refs, context } = useFloating({ open, onOpenChange: setOpen });
+  const listRef = useRef<HTMLDivElement>(null);
+  const focusLastRef = useRef(false);
+  const hasNext = revealed < steps.length;
+  const title = t(steps.length ? "ui.session.hintTitle" : "ui.session.community");
+  const { refs, context, floatingStyles } = useFloating({
+    open,
+    onOpenChange(next) {
+      if (next && steps.length && revealed === 0) onReveal(1);
+      setOpen(next);
+    },
+    placement: "top",
+    strategy: "fixed",
+    whileElementsMounted: compact ? undefined : autoUpdate,
+    middleware: compact ? [] : [
+      offset(8),
+      flip({ padding: 14 }),
+      shift({ padding: 14 }),
+      size({
+        padding: 14,
+        apply({ availableHeight, elements }) {
+          elements.floating.style.setProperty("--hint-available-height", `${availableHeight}px`);
+        },
+      }),
+    ],
+  });
   const click = useClick(context);
   const dismiss = useDismiss(context, { outsidePressEvent: "click" });
+  const { isMounted, styles: fadeStyles } = useTransitionStyles(context, {
+    duration: reduceMotion ? 0 : QUICK_FADE_DURATION * 1000,
+    common: { transitionTimingFunction: "ease-out" },
+  });
   const { getReferenceProps, getFloatingProps } = useInteractions([click, dismiss]);
-  const title = t(hint ? "ui.session.hintTitle" : "ui.session.community");
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list || !open) return;
+    const latest = list.querySelector<HTMLLIElement>("li:last-child");
+    if (latest) list.scrollTop = latest.offsetTop;
+    if (focusLastRef.current) {
+      focusLastRef.current = false;
+      list.focus({ preventScroll: true });
+    }
+  }, [open, revealed]);
+
+  if (!steps.length && !sourceUrl) return null;
+
+  const panel = (
+    <FloatingFocusManager
+      context={context}
+      disabled={!open}
+      initialFocus={listRef}
+      modal={compact}
+      visuallyHiddenDismiss={t("ui.session.closeHint")}
+    >
+      <section
+        ref={refs.setFloating}
+        id={id}
+        role="dialog"
+        aria-modal={compact || undefined}
+        aria-label={title}
+        inert={!open}
+        className={styles.panel}
+        data-compact={compact || undefined}
+        style={compact ? undefined : { ...floatingStyles, ...fadeStyles }}
+        {...getFloatingProps()}
+      >
+        <div ref={listRef} className={styles.clues} tabIndex={0} role="region" aria-label={title}>
+          {steps.length > 0 && (
+            <ol className={styles.list} data-single={steps.length === 1 || undefined} aria-live="polite">
+              {steps.slice(0, revealed).map((step, index) => <li key={index}>{step}</li>)}
+            </ol>
+          )}
+          {sourceUrl && <a className={styles.source} href={sourceUrl} target="_blank" rel="noreferrer">
+            {t("ui.session.communitySource")}
+            <ArrowUpRightIcon weight="bold" aria-hidden="true" />
+          </a>}
+        </div>
+        {hasNext && (
+          <button className={styles.next} type="button" onClick={(event) => {
+            if (revealed + 1 === steps.length) {
+              focusLastRef.current = event.currentTarget === document.activeElement;
+            }
+            onReveal(Math.min(revealed + 1, steps.length));
+          }}>
+            {t("ui.session.nextHint")}
+          </button>
+        )}
+      </section>
+    </FloatingFocusManager>
+  );
 
   return (
-    <div className={styles.slot} data-hint-open={open || undefined}>
-      <div className={styles.anchor}>
-        <motion.div
-          className={styles.surface}
-          data-open={open || undefined}
-          layout={!reduceMotion}
-          initial={false}
-          animate={{ borderRadius: open ? 18 : 16 }}
-          transition={reduceMotion ? { duration: 0 } : {
-            layout: surfaceSpring,
-            borderRadius: { duration: 0.22, ease: "easeOut" },
-          }}
-        >
-          <motion.button
-            ref={refs.setReference}
-            className={styles.trigger}
-            type="button"
-            hidden={open}
-            initial={false}
-            animate={{ opacity: open ? 0 : 1 }}
-            transition={{ duration: reduceMotion ? 0 : 0.15, delay: reduceMotion || open ? 0 : 0.06 }}
-            {...getReferenceProps({
-              "aria-expanded": open,
-              "aria-controls": open ? id : undefined,
-              "aria-haspopup": "dialog",
-            })}
+    <div className={styles.slot}>
+      <button
+        ref={refs.setReference}
+        className={styles.trigger}
+        type="button"
+        {...getReferenceProps({
+          "aria-haspopup": "dialog",
+          "aria-expanded": open,
+          "aria-controls": open ? id : undefined,
+        })}
+      >
+        <LightbulbIcon weight="bold" aria-hidden="true" />
+        {t(steps.length ? "ui.session.hint" : "ui.session.community")}
+      </button>
+      {(reduceMotion ? open : isMounted) && <FloatingPortal>
+        {compact ? (
+          <FloatingOverlay
+            className={styles.overlay}
+            lockScroll={open}
+            inert={!open}
+            style={fadeStyles}
           >
-            <LightbulbIcon weight="bold" aria-hidden="true" />
-            {t(hint ? "ui.session.hint" : "ui.session.community")}
-          </motion.button>
-          {open && (
-            <FloatingFocusManager context={context} initialFocus={closeRef} modal={false}>
-              <motion.div
-                ref={refs.setFloating}
-                id={id}
-                className={styles.dialog}
-                role="dialog"
-                aria-labelledby={`${id}-title`}
-                layout={reduceMotion ? false : "position"}
-                initial={reduceMotion ? false : { opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
-                {...getFloatingProps()}
-              >
-                <header className={styles.header}>
-                  <strong id={`${id}-title`}>{title}</strong>
-                  <button
-                    ref={closeRef}
-                    className={styles.close}
-                    type="button"
-                    aria-label={t("ui.session.closeHint")}
-                    onClick={() => setOpen(false)}
-                  >
-                    <XIcon weight="bold" aria-hidden="true" />
-                  </button>
-                </header>
-                <div className={styles.body}>
-                  {hint && <p>{hint}</p>}
-                  {sourceUrl && (
-                    <a href={sourceUrl} target="_blank" rel="noreferrer">
-                      {t("ui.session.communitySource")}
-                      <ArrowUpRightIcon weight="bold" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </motion.div>
-            </FloatingFocusManager>
-          )}
-        </motion.div>
-      </div>
+            {panel}
+          </FloatingOverlay>
+        ) : panel}
+      </FloatingPortal>}
     </div>
   );
 }

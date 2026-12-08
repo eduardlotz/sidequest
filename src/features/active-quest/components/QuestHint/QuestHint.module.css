@@ -1,121 +1,139 @@
 .slot {
-  position: relative;
-  width: min(100%, 20rem);
-  min-height: 32px;
-  margin-bottom: 6px;
-}
-
-.anchor {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.surface {
-  overflow: hidden;
-  background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: var(--control-shadow);
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 20rem);
+  margin-block-end: 6px;
   pointer-events: auto;
 }
 
-.surface[data-open] {
-  width: 100%;
-  box-shadow: var(--control-shadow), var(--raised-shadow);
-}
-
 .trigger,
-.close {
+.next {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-block-size: 32px;
+  gap: 6px;
+  padding: 0 11px;
+  border-radius: 10px;
   border: 0;
-  background: transparent;
   color: inherit;
+  background: transparent;
   cursor: pointer;
   touch-action: manipulation;
-}
-
-.trigger {
-  min-height: 32px;
-  gap: 6px;
-  padding: 0 12px;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
-.trigger[hidden] {
-  display: none;
+.trigger {
+  color: var(--color-text);
 }
 
-.trigger:hover,
-.close:hover {
+.trigger:hover {
   background: var(--color-wash);
 }
 
-.trigger:focus-visible {
-  outline-offset: -2px;
-}
-
 .trigger svg,
-.close svg,
-.body a svg {
-  width: 15px;
-  height: 15px;
+.source svg {
+  inline-size: 15px;
+  block-size: 15px;
   flex: none;
 }
 
-.trigger svg {
-  color: var(--color-muted);
+.overlay {
+  z-index: 300;
+  display: grid;
+  place-items: end center;
+  box-sizing: border-box;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  background: rgb(0 0 0 / 0.46);
 }
 
-.dialog {
-  display: grid;
+.panel {
+  position: fixed;
+  z-index: 301;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: stretch;
+  inline-size: min(20rem, calc(100vw - 28px));
+  max-block-size: min(22rem, var(--hint-available-height, 64dvh));
   gap: 6px;
-  padding: 10px 12px 12px;
-  font-size: 0.875rem;
-  line-height: 1.45;
+  padding: 12px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 14px;
+  background: #17171b;
+  color: #f7f7fa;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.28);
   text-align: start;
 }
 
-.header {
-  display: flex;
-  min-height: 28px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.panel[data-compact] {
+  position: relative;
+  inline-size: min(100%, 25rem);
+  max-block-size: min(27rem, 70dvh);
+  padding: 14px;
+  border-radius: 18px;
 }
 
-.close {
-  width: 28px;
-  height: 28px;
+.next:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.next {
   flex: none;
-  padding: 0;
-  border-radius: 50%;
+  align-self: flex-start;
+  background: rgb(255 255 255 / 0.075);
 }
 
-.body {
-  display: grid;
-  max-height: min(9rem, 26svh);
-  gap: 8px;
-  overflow-y: auto;
+.clues {
+  composes: small from "../../../../shared/ui/Copy.module.css";
+  position: relative;
+  min-block-size: 0;
+  overflow: auto;
   overscroll-behavior: contain;
   touch-action: pan-y;
-  font-weight: 500;
+  scrollbar-width: thin;
+  user-select: text;
+  padding: 2px;
+  overflow-wrap: anywhere;
 }
 
-.body p {
+.clues:focus-visible {
+  outline-offset: -2px;
+}
+
+.list {
   margin: 0;
+  padding-inline-start: 1.35em;
 }
 
-.body a {
+.list li + li {
+  margin-block-start: 8px;
+}
+
+.list[data-single] {
+  list-style: none;
+  padding: 0;
+}
+
+.source {
   display: inline-flex;
-  width: fit-content;
   align-items: center;
   gap: 4px;
-  color: inherit;
-  font-weight: 700;
+  margin-block-start: 8px;
+  color: #ceced9;
   text-underline-offset: 3px;
+  font-weight: 650;
+}
+
+@media (pointer: coarse) {
+  .trigger,
+  .next {
+    min-block-size: 44px;
+  }
+}
+
+.overlay[inert],
+.panel[inert] {
+  pointer-events: none;
 }

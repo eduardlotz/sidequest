@@ -285,6 +285,33 @@
   font-size: 88px;
   filter: drop-shadow(0 4px 6px rgb(34 23 10 / 0.2));
 }
+.trophyFlip {
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  filter: none;
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+.trophyTurn {
+  display: inline-flex;
+  transform-style: preserve-3d;
+}
+.trophyTurn[data-reverse] {
+  transform: rotateY(180deg);
+}
+.trophyTurn[data-turning] {
+  animation: trophyHalfTurn 620ms cubic-bezier(0.42, 0, 0.3, 1) both;
+}
+.trophyTurn[data-turning]:not([data-reverse]) {
+  animation-direction: reverse;
+}
+@keyframes trophyHalfTurn {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(180deg); }
+}
 .trophyCoin[data-unearned] {
   filter: none;
 }
