@@ -4,19 +4,7 @@
   --reward-accent: #ff9a5c;
 }
 
-.rewardPalette[data-coin-variant="discovery"] {
-  --reward-light: #d7ffe9;
-  --reward-main: #6ae2b8;
-  --reward-accent: #75ebff;
-}
-
-.rewardPalette[data-coin-variant="timed"] {
-  --reward-light: #f3e5ff;
-  --reward-main: #ceaafc;
-  --reward-accent: #a7b3ff;
-}
-
-.rewardPalette[data-rarity="special"] {
+.rewardPalette[data-coin-variant="special"] {
   --reward-light: #ffe0a2;
   --reward-main: #cf94ff;
   --reward-accent: #7ef5ff;
@@ -26,8 +14,6 @@
   --metal-light: #f0ff9b;
   --metal-mid: #d3ec69;
   --metal-dark: #75872a;
-  --stamp: #596e13;
-  --coin-tint: 0deg;
   --depth: 0.075em;
   position: relative;
   display: inline-block;
@@ -36,22 +22,6 @@
   block-size: 1em;
   vertical-align: middle;
   transform-style: preserve-3d;
-}
-
-.coin[data-variant="discovery"] {
-  --metal-light: #d7ffe9;
-  --metal-mid: #6ae2b8;
-  --metal-dark: #287c68;
-  --stamp: #175e50;
-  --coin-tint: 78deg;
-}
-
-.coin[data-variant="timed"] {
-  --metal-light: #f3e5ff;
-  --metal-mid: #ceaafc;
-  --metal-dark: #7856a8;
-  --stamp: #56358b;
-  --coin-tint: 214deg;
 }
 
 .front,
@@ -72,7 +42,6 @@
 .front:not([data-illustrated]) img {
   width: 100%;
   height: 100%;
-  filter: hue-rotate(var(--coin-tint));
 }
 
 .front[data-illustrated] {
@@ -96,23 +65,19 @@
 }
 
 .back {
-  background:
-    linear-gradient(132deg, transparent 38%, rgb(255 255 255 / 0.32) 48%, transparent 57%),
-    radial-gradient(circle at 32% 22%, var(--metal-light), var(--metal-mid) 64%, var(--metal-dark) 140%);
-  box-shadow:
-    inset 0 0 0 0.045em var(--metal-dark),
-    inset 0 0 0 0.092em var(--metal-light),
-    inset 0 -0.07em 0.11em var(--metal-dark),
-    0 0.035em 0.09em rgb(57 33 11 / 0.34);
-  color: var(--stamp);
+  box-shadow: 0 0.035em 0.09em rgb(57 33 11 / 0.34);
   backface-visibility: hidden;
   transform: rotateY(180deg) translateZ(var(--depth));
 }
 
-.back svg {
-  width: 48%;
-  height: 48%;
-  filter: drop-shadow(0 0.022em 0 var(--metal-light));
+.backArtwork {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  /* The 165-unit coin is centered in the original 200-unit export. */
+  inline-size: 121.2121%;
+  block-size: auto;
+  max-inline-size: none;
+  transform: translate(-50%, -50%);
 }
 
 .coin[data-depth] .front {
@@ -124,15 +89,45 @@
 }
 
 .rimSegment {
+  --rim-edge: color-mix(in srgb, var(--metal-dark) 78%, var(--metal-mid));
   position: absolute;
   top: 50%;
   left: 50%;
   width: 0.102em;
   height: calc(var(--depth) * 2);
-  background: linear-gradient(90deg, var(--metal-dark), var(--metal-mid) 42%, var(--metal-dark));
+  background: linear-gradient(90deg, var(--rim-edge), var(--metal-mid) 42%, var(--rim-edge));
   box-shadow:
     inset 0 0.02em var(--metal-light),
-    inset 0 -0.02em var(--metal-dark);
+    inset 0 -0.02em var(--rim-edge);
   backface-visibility: hidden;
   transform: translate(-50%, -50%) rotateZ(var(--rim-angle)) translateY(-0.49em) rotateX(90deg);
+}
+
+/* Both faces have baked foil so turning them needs no live filters or blending. */
+.coin[data-variant="special"] {
+  --metal-light: #f3f6fc;
+  --metal-mid: #c1ccdb;
+  --metal-dark: #818fa2;
+}
+
+.coin[data-variant="special"] .back {
+  box-shadow: 0 0.035em 0.09em rgb(53 66 84 / 0.24);
+}
+
+.coin[data-variant="special"] .rimSegment {
+  /* The rim follows the face: warm top, rose shoulders, cool lower edge. */
+  --rim-band: calc((1 - cos(var(--rim-angle))) * 50%);
+  --rim-reflection: color-mix(
+    in oklab,
+    color-mix(in oklab, #ded9c8, #e5b6d5 var(--rim-band)),
+    #84cdd8 clamp(0%, (var(--rim-band) - 48%) * 1.8, 100%)
+  );
+  background: linear-gradient(
+    90deg,
+    var(--rim-edge),
+    var(--metal-light) 19%,
+    color-mix(in srgb, var(--metal-mid) 62%, var(--rim-reflection)) 44%,
+    var(--metal-mid) 75%,
+    var(--rim-edge)
+  );
 }

@@ -173,7 +173,6 @@ export function AppHeader({
                           <motion.span
                             className={`${styles.profileReward} ${coinStyles.rewardPalette}`}
                             data-coin-variant={coinReward.variant}
-                            data-rarity={coinReward.rarity}
                             initial={false}
                             exit={{ opacity: 0 }}
                             transition={{ duration: reduceMotion ? 0 : PROFILE_ICON_FADE_SECONDS }}

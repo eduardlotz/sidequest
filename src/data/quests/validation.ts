@@ -73,6 +73,10 @@ export function validateQuest(quest: AuthoredQuestDefinition) {
   for (const language of ["en", "de"] as const) {
     const copy = quest.translations[language];
     if (!copy?.name.trim() || !copy.objective.trim()) fail(`missing ${language} copy`);
+    if (copy.hints && (copy.hint || copy.hints.length === 0 || copy.hints.length > 3
+      || copy.hints.some((hint) => !hint.trim()))) fail("use one to three nonempty hint steps instead of a single hint");
+    const otherCopy = quest.translations[language === "en" ? "de" : "en"];
+    if ((copy.hints?.length ?? 0) !== (otherCopy.hints?.length ?? 0)) fail("hint steps must match in both languages");
     if (Boolean(copy.gameObjective) !== Boolean(quest.translations[language === "en" ? "de" : "en"].gameObjective)) fail("bound wording missing in one language");
     if (copy.gameObjective && !quest.curated && !copy.gameObjective.includes("{{game}}")) fail("flexible bound wording needs the game placeholder");
   }

@@ -63,6 +63,7 @@ export type QuestTranslation = {
   objective: string;
   gameObjective?: string;
   hint?: string;
+  hints?: readonly string[];
 };
 
 export type CuratedQuestDetails = {
@@ -98,6 +99,7 @@ export type MoodQuestDefinition = {
   repeatability?: QuestRepeatability;
   sourceUrl?: string;
   hint?: string;
+  hints?: readonly string[];
   moodIds: readonly MoodId[];
   type: QuestTypeId;
   tags: readonly QuestTagId[];

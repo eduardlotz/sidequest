@@ -95,7 +95,7 @@ export type GameSelection = {
   installmentId: string | null;
 };
 
-export const QUEST_COIN_VARIANTS = ["quest", "discovery", "timed"] as const;
+export const QUEST_COIN_VARIANTS = ["gold", "special"] as const;
 export type QuestCoinVariant = (typeof QUEST_COIN_VARIANTS)[number];
 
 export type PlaySession = {

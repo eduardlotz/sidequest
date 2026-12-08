@@ -34,9 +34,8 @@ export function progressAfterCompletion(
 }
 
 
-export function questCoinVariant(quest: Pick<NonNullable<CompletedSession["snapshot"]>["definition"], "type" | "repeatability"> | undefined) {
-  if (quest?.repeatability === "one-time") return "discovery";
-  return quest?.type === "countdown" || quest?.type === "speedrun" ? "timed" : "quest";
+export function questCoinVariant(quest: Pick<NonNullable<CompletedSession["snapshot"]>["definition"], "rarity"> | undefined) {
+  return quest?.rarity === "special" ? "special" : "gold";
 }
 
 export function questWasCompleted(state: Pick<QuestState, "stats" | "questProgressById">, id: string) {

@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { createPortal } from "react-dom";
-import type { QuestRarity } from "../../../../data/questRarity";
 import type { QuestCoinVariant } from "../../../../domain/quest/model";
 import { QuestCoin } from "../../../../shared/quest-card/QuestCoin/QuestCoin";
 import coinStyles from "../../../../shared/quest-card/QuestCoin/QuestCoin.module.css";
@@ -9,13 +8,11 @@ import styles from "./FlyingCoin.module.css";
 export type CoinFlightPath = { from: DOMRectReadOnly; to: DOMRectReadOnly };
 export type CoinReward = {
   variant: QuestCoinVariant;
-  rarity: QuestRarity;
   impact?: { xVelocity: number; yVelocity: number };
 };
 
 type Props = CoinFlightPath & {
   variant: QuestCoinVariant;
-  rarity: QuestRarity;
   isMobileViewport: boolean;
   onComplete: (reward: CoinReward) => void;
 };
@@ -26,7 +23,7 @@ const PATH_SEGMENTS = 24;
 const flightTimes = Array.from({ length: PATH_SEGMENTS + 1 }, (_, index) => index / PATH_SEGMENTS);
 const sparks = [14, 58, 103, 148, 213, 268, 317];
 
-export function FlyingCoin({ from, to, variant, rarity, isMobileViewport, onComplete }: Props) {
+export function FlyingCoin({ from, to, variant, isMobileViewport, onComplete }: Props) {
   const start = { x: from.left + from.width / 2, y: from.top + from.height / 2 };
   const end = { x: to.left + to.width / 2, y: to.top + to.height / 2 };
   const dx = end.x - start.x;
@@ -57,7 +54,6 @@ export function FlyingCoin({ from, to, variant, rarity, isMobileViewport, onComp
       className={`${styles.destination} ${coinStyles.rewardPalette}`}
       style={{ left: end.x, top: end.y, fontSize: FLIGHT_COIN_SIZE }}
       data-coin-variant={variant}
-      data-rarity={rarity}
       aria-hidden="true"
     >
       <div className={styles.launch} style={{ left: -dx, top: -dy }}>
@@ -106,7 +102,6 @@ export function FlyingCoin({ from, to, variant, rarity, isMobileViewport, onComp
         }}
         onAnimationComplete={() => onComplete({
           variant,
-          rarity,
           impact: {
             xVelocity: (dx - approach.x) * landingSpeed,
             yVelocity: (dy - approach.y) * landingSpeed,
