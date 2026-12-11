@@ -14,6 +14,7 @@ export type QuestAccentStyle = CSSProperties & {
 type MoodCardStyle = CSSProperties & {
   "--mood-card-accent": string;
   "--mood-card-title": string;
+  "--mood-card-light-surface": string;
 };
 
 export const QUEST_ACCENT_BY_MOOD: Record<MoodId, QuestAccent> = {
@@ -31,25 +32,27 @@ export const QUEST_ACCENT_BY_MOOD: Record<MoodId, QuestAccent> = {
   "low-energy": { color: "#9BA7C9", rgb: "155 167 201" },
 };
 
-const MOOD_CARD_TITLE_BY_MOOD: Record<MoodId, string> = {
-  relax: "#cce7d5",
-  explore: "#f0cb72",
-  progress: "#c8e0f3",
-  create: "#f3c5e3",
-  challenge: "#f2c2c7",
-  connect: "#dae9ae",
-  nostalgic: "#dcc8e9",
-  overwhelmed: "#f0cbb4",
-  restless: "#eee0ae",
-  focused: "#cbd6ef",
-  curious: "#c2e9e1",
-  "low-energy": "#d0d5e4",
+const MOOD_CARD_COLORS: Record<MoodId, { title: string; lightSurface: string }> = {
+  relax: { title: "#cce7d5", lightSurface: "#15271f" },
+  explore: { title: "#f0cb72", lightSurface: "#291f0e" },
+  progress: { title: "#c8e0f3", lightSurface: "#101d2b" },
+  create: { title: "#f3c5e3", lightSurface: "#2c1527" },
+  challenge: { title: "#f2c2c7", lightSurface: "#2b1317" },
+  connect: { title: "#dae9ae", lightSurface: "#1d260f" },
+  nostalgic: { title: "#dcc8e9", lightSurface: "#21152d" },
+  overwhelmed: { title: "#f0cbb4", lightSurface: "#2d1b12" },
+  restless: { title: "#eee0ae", lightSurface: "#2b230f" },
+  focused: { title: "#cbd6ef", lightSurface: "#161a2e" },
+  curious: { title: "#c2e9e1", lightSurface: "#102724" },
+  "low-energy": { title: "#d0d5e4", lightSurface: "#191c28" },
 };
 
 export function getMoodCardStyle(moodId: MoodId): MoodCardStyle {
+  const { title, lightSurface } = MOOD_CARD_COLORS[moodId];
   return {
     "--mood-card-accent": QUEST_ACCENT_BY_MOOD[moodId].color,
-    "--mood-card-title": MOOD_CARD_TITLE_BY_MOOD[moodId],
+    "--mood-card-title": title,
+    "--mood-card-light-surface": lightSurface,
   };
 }
 

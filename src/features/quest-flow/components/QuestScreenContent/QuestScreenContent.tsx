@@ -4,7 +4,7 @@ import {
   motion,
   useMotionValue,
 } from "motion/react";
-import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { gamesMatchingSessionFilter, isSurpriseHand } from "../../../../domain/quest/playSession";
 import {
@@ -166,7 +166,6 @@ export function QuestScreenContent({
     generation: number;
     outgoingOffers?: readonly QuestOfferItem[];
   }>({ generation: 0 });
-  const shuffleTimer = useRef<number | null>(null);
   const dealing = shuffle.outgoingOffers !== undefined;
   const shortHand = offeredQuests.length > 0 && offeredQuests.length < QUEST_OFFER_COUNT;
   const [pointedOffer, setPointedOffer] = useState<string>();
@@ -296,7 +295,6 @@ export function QuestScreenContent({
       if (handoffFrameRef.current !== null) {
         window.cancelAnimationFrame(handoffFrameRef.current);
       }
-      if (shuffleTimer.current !== null) window.clearTimeout(shuffleTimer.current);
     },
     [],
   );
@@ -311,16 +309,21 @@ export function QuestScreenContent({
       generation: generation + 1,
       outgoingOffers: offeredQuests,
     }));
-    // The last reel normally finishes the shuffle. A timeout also covers an interrupted deck.
-    shuffleTimer.current = window.setTimeout(finishShuffle, QUEST_SHUFFLE_DURATION_MS + 150);
   }
 
-  function finishShuffle() {
-    if (shuffleTimer.current === null) return;
-    window.clearTimeout(shuffleTimer.current);
-    shuffleTimer.current = null;
+  const finishShuffle = useCallback(() => {
     setShuffle(({ generation }) => ({ generation }));
-  }
+  }, []);
+
+  useEffect(() => {
+    if (!dealing) return;
+    // Let the shuffle complete if the animation is interrupted or disabled.
+    const timer = window.setTimeout(
+      finishShuffle,
+      reduceMotion ? 0 : QUEST_SHUFFLE_DURATION_MS + 80,
+    );
+    return () => window.clearTimeout(timer);
+  }, [dealing, finishShuffle, reduceMotion]);
 
   function skipQuest(preference?: QuestSkipPreference) {
     if (isReturning || dealing) return;
