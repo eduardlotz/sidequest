@@ -21,19 +21,6 @@
   justify-content: center;
 }
 
-.hand[data-deal-phase="outgoing"] {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  --reel-start-angle: 0deg;
-  --reel-end-angle: -100deg;
-}
-
-.hand[data-deal-phase="incoming"] {
-  --reel-start-angle: 100deg;
-  --reel-end-angle: 0deg;
-}
-
 .previewCardSlot {
   --accent: #31ff6c;
   --accent-rgb: 49 255 108;
@@ -252,7 +239,91 @@
   transition: none;
 }
 
+.previewCardSlot[data-shuffling] .previewCardHitArea {
+  animation: shuffleCardBounce var(--shuffle-card-duration) var(--shuffle-delay) both;
+}
+
+.previewCardSlot[data-shuffling] .previewCardTilt {
+  perspective: 1000px;
+}
+
+.previewCardSurface[data-shuffle-face] {
+  backface-visibility: hidden;
+}
+
+.previewCardSurface[data-shuffle-face="outgoing"] {
+  animation: shuffleFlipOut 132ms cubic-bezier(0.4, 0, 0.75, 0.55) var(--shuffle-delay) both;
+}
+
+.previewCardSurface[data-shuffle-face="incoming"] {
+  animation: shuffleFlipIn 126ms cubic-bezier(0.2, 0.64, 0.28, 1) both;
+}
+
+.shuffleParticles {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shuffleParticle {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 35%;
+  background: var(--accent);
+  animation: shuffleCardParticle 146ms cubic-bezier(0.16, 0.63, 0.42, 1)
+    calc(var(--shuffle-delay) + var(--shuffle-card-duration) * 0.65) both;
+}
+
+.shuffleParticle[data-edge="top"] { bottom: calc(100% + 2px); }
+.shuffleParticle[data-edge="bottom"] { top: calc(100% + 2px); }
+
+@keyframes shuffleCardBounce {
+  0% {
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.18, 0.72, 0.3, 1);
+  }
+  31% {
+    scale: 1.1;
+    animation-timing-function: cubic-bezier(0.58, 0, 0.8, 0.62);
+  }
+  65% {
+    scale: 0.985;
+    animation-timing-function: cubic-bezier(0.18, 0.65, 0.32, 1);
+  }
+  81% { scale: 1.014; }
+  100% { scale: 1; }
+}
+
+@keyframes shuffleFlipOut {
+  from { rotate: y 0deg; }
+  to { rotate: y 90deg; }
+}
+
+@keyframes shuffleFlipIn {
+  from { rotate: y -90deg; }
+  to { rotate: y 0deg; }
+}
+
+@keyframes shuffleCardParticle {
+  0% { opacity: 0; transform: scale(0.5); }
+  20% { opacity: 0.85; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--particle-x), var(--particle-y)) scale(0.35);
+  }
+}
+
 @media (--reduced-motion) {
+  .previewCardSlot[data-shuffling] .previewCardHitArea,
+  .previewCardSurface[data-shuffle-face] {
+    animation: none;
+  }
+
+  .shuffleParticles {
+    display: none;
+  }
+
   .questSelectionCard,
   .previewCardSlot,
   .previewCardTilt {
@@ -262,82 +333,4 @@
   .previewCardHitArea:hover .questSelectionCard {
     scale: 1;
   }
-}
-
-.hand:not([data-deal-phase="idle"]) .previewCardPresence {
-  --reel-radius: calc(var(--quest-card-height) * 0.54);
-  backface-visibility: hidden;
-  animation-duration: var(--reel-duration);
-  animation-timing-function: cubic-bezier(0.52, 0, 0.22, 1), linear;
-  animation-delay: var(--reel-delay);
-  animation-fill-mode: both;
-}
-
-.hand[data-deal-phase="outgoing"] .previewCardPresence {
-  animation-name: rollReel, fadeReelOut;
-}
-
-.hand[data-deal-phase="incoming"] .previewCardPresence {
-  animation-name: rollReel, fadeReelIn, settleReelIn;
-}
-
-.dealShimmer {
-  position: absolute;
-  z-index: 8;
-  inset: -10% auto -10% 0;
-  width: 76%;
-  pointer-events: none;
-  background: linear-gradient(98deg,
-    transparent 12%, rgb(183 238 255 / 0.13) 32%, rgb(255 255 255 / 0.47) 48%,
-    rgb(255 255 255 / 0.75) 51%, rgb(249 214 255 / 0.16) 58%, transparent 76%);
-  mix-blend-mode: screen;
-  opacity: 0;
-  animation: sweepDealShimmer 375ms cubic-bezier(0.27, 0.65, 0.36, 1) calc(var(--reel-delay) + 210ms) both;
-}
-
-@keyframes rollReel {
-  /* Move the pivot back, so the rotation also carries the card along the reel. */
-  from {
-    transform: perspective(1400px) translateZ(calc(-1 * var(--reel-radius)))
-      rotateX(var(--reel-start-angle)) translateZ(var(--reel-radius));
-  }
-  to {
-    transform: perspective(1400px) translateZ(calc(-1 * var(--reel-radius)))
-      rotateX(var(--reel-end-angle)) translateZ(var(--reel-radius));
-  }
-}
-
-@keyframes fadeReelOut {
-  0%, 9% { opacity: 1; }
-  45%, 100% { opacity: 0; }
-}
-
-@keyframes fadeReelIn {
-  0%, 23% { opacity: 0; }
-  65%, 100% { opacity: 1; }
-}
-
-@keyframes settleReelIn {
-  0%, 60% {
-    translate: 0 0;
-    animation-timing-function: cubic-bezier(0.34, 0, 0.4, 1);
-  }
-  78% {
-    translate: 0 clamp(5px, calc(var(--quest-card-height) * 0.018), 8px);
-    animation-timing-function: cubic-bezier(0.42, 0, 0.25, 1);
-  }
-  100% { translate: 0 0; }
-}
-
-@keyframes sweepDealShimmer {
-  0% { opacity: 0; transform: translateX(-119%) skewX(-17deg); }
-  27% { opacity: 0.58; }
-  55% { opacity: 0.92; }
-  100% { opacity: 0; transform: translateX(190%) skewX(-17deg); }
-}
-
-@media (--reduced-motion) {
-  .hand[data-deal-phase="outgoing"] { visibility: hidden; }
-  .hand:not([data-deal-phase="idle"]) .previewCardPresence,
-  .dealShimmer { animation: none; }
 }

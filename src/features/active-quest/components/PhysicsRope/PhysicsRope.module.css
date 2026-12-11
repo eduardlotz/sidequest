@@ -18,7 +18,7 @@
 
 .ropePath {
   fill: none;
-  stroke: #ff2f36;
+  stroke: var(--rope-stroke, #ff2f36);
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 180ms ease;

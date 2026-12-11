@@ -165,9 +165,6 @@
   --mood-card-border-width: 4px;
   --mood-card-border: var(--mood-card-accent, var(--color-card-muted));
   --mood-card-muted-accent: color-mix(in srgb, var(--mood-card-border) 58%, var(--color-card-muted));
-  --mood-surface-base: var(--color-card);
-  --mood-surface-highlight: 11%;
-  --mood-surface-glow: 8%;
   --mood-outline-gap: 6px;
   --mood-outline-width: 5px;
   --mood-outline-opacity: 0.62;
@@ -176,15 +173,15 @@
   --selection-card-background:
     radial-gradient(
       ellipse 78% 72% at 4% 2%,
-      color-mix(in srgb, var(--mood-card-border) var(--mood-surface-highlight), transparent),
+      color-mix(in srgb, var(--mood-card-border) 11%, transparent),
       transparent 80%
     ),
     radial-gradient(
       ellipse 65% 58% at 100% 92%,
-      color-mix(in srgb, var(--mood-card-muted-accent) var(--mood-surface-glow), transparent),
+      color-mix(in srgb, var(--mood-card-muted-accent) 8%, transparent),
       transparent 80%
     ),
-    var(--mood-surface-base);
+    var(--color-card);
   --selection-card-content-overflow: visible;
   --selection-card-overflow: visible;
   --selection-card-radius: var(--mood-card-radius);
@@ -195,9 +192,19 @@
 }
 
 :global(:root[data-theme="light"]) .moodSelectionCardBody {
-  --mood-surface-base: #131318;
-  --mood-surface-highlight: 18%;
-  --mood-surface-glow: 14%;
+  --selection-card-border: rgb(
+    182 191 183 / calc(0.24 * var(--mood-light-strength))
+  );
+  --selection-card-background:
+    linear-gradient(
+      165deg,
+      rgb(255 255 255 / calc(0.17 * var(--mood-light-strength))),
+      rgb(255 255 255 / calc(0.08 * var(--mood-light-strength))) 42%,
+      rgb(0 0 0 / 0.04) 72%,
+      rgb(0 0 0 / 0.18)
+    ),
+    var(--mood-card-light-surface);
+  --selection-card-shadow: none;
 }
 
 :global(:root[data-theme="dark"]) .moodSelectionCardBody {

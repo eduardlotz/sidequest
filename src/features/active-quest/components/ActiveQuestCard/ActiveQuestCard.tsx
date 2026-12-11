@@ -510,6 +510,18 @@ export function ActiveQuestCard({
     );
   }
 
+  function cutRopeFromKeyboard() {
+    const points = ropePointsRef.current;
+    if (points.length < 2) return;
+    const middle = Math.floor(points.length / 2);
+
+    beginExit("cutting", {
+      curveT: middle / (points.length - 1),
+      point: points[middle],
+      swipeX: 0,
+    });
+  }
+
   function completeQuest() {
     if (exitStartedRef.current || phase !== "paused" || readElapsed() >= timeLimitMs) return;
 
@@ -1103,6 +1115,7 @@ export function ActiveQuestCard({
       <motion.div
         className={styles.timerRig}
         ref={rigRef}
+        inert={exiting || !revealFinished || cardFocus.focused}
         animate={{
           opacity: completed || !revealFinished ? 0 : 1,
           y: "0%",
@@ -1204,23 +1217,7 @@ export function ActiveQuestCard({
           onKeyDown={(event) => {
             if (event.key === "Delete") {
               event.preventDefault();
-              const points = ropePointsRef.current;
-              const middle = Math.floor(points.length / 2);
-              if (middle > 0 && middle + 1 < points.length) {
-                const { x, y } = points[middle];
-                const before = points[middle - 1];
-                const after = points[middle + 1];
-                const dx = after.x - before.x;
-                const dy = after.y - before.y;
-                const length = Math.hypot(dx, dy) || 1;
-                const normal = { x: -dy * 16 / length, y: dx * 16 / length };
-                const cut = segmentCutsRope(
-                  { x: x - normal.x, y: y - normal.y },
-                  { x: x + normal.x, y: y + normal.y },
-                  points,
-                );
-                if (cut) beginExit("cutting", cut);
-              }
+              cutRopeFromKeyboard();
               return;
             }
             if (event.key !== "Enter" && event.key !== " ") return;
@@ -1267,6 +1264,14 @@ export function ActiveQuestCard({
               )}
           </AnimatePresence>
         </motion.div>
+
+        <SolidButton
+          className={styles.ropeCancel}
+          variant="secondary"
+          onClick={cutRopeFromKeyboard}
+        >
+          {t("ui.timer.cancelQuest")}
+        </SolidButton>
 
         <div className={styles.timerActionArea}>
           <AnimatePresence>

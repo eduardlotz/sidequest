@@ -25,7 +25,6 @@ import { useQuestCardDrag } from "./useQuestCardDrag";
 import { useQuestStore } from "../../../../stores/useQuestStore";
 
 export type QuestOfferItem = Quest & { offerId: string; sessionAlternative?: true; changeOfPace: boolean };
-type QuestDealPhase = "idle" | "outgoing" | "incoming";
 type QuestEntryMotion = "bottom" | "shared" | "return";
 
 type Props = {
@@ -49,7 +48,9 @@ type Props = {
 type CardProps = {
   entryMotion: QuestEntryMotion;
   item: QuestOfferItem;
-  dealPhase: QuestDealPhase;
+  outgoingItem?: QuestOfferItem;
+  dealing: boolean;
+  shuffling: boolean;
   index: number;
   isTopCard: boolean;
   mainFocus: boolean;
@@ -72,14 +73,29 @@ type CardProps = {
 
 const CARD_ROTATIONS = [-9, 0, 9];
 const CARD_FADE_EASE = SELECTION_HANDOFF_EASE;
-const REEL_DURATION_MS = 600;
-const REEL_STAGGER_MS = 56;
+const SHUFFLE_CARD_DURATION_MS = 430;
+const SHUFFLE_STAGGER_MS = 64;
 export const QUEST_SHUFFLE_DURATION_MS =
-  REEL_DURATION_MS + (QUEST_OFFER_COUNT - 1) * REEL_STAGGER_MS;
+  SHUFFLE_CARD_DURATION_MS + SHUFFLE_STAGGER_MS * (QUEST_OFFER_COUNT - 1);
 export const QUEST_CARD_PRESENCE_DURATION = 0.42;
+
+const SHUFFLE_PARTICLES = [
+  { edge: "top", x: 24, dx: -14, dy: -20, size: 2 },
+  { edge: "top", x: 42, dx: -6, dy: -27, size: 3 },
+  { edge: "top", x: 59, dx: 7, dy: -19, size: 2 },
+  { edge: "top", x: 75, dx: 15, dy: -23, size: 3 },
+  { edge: "bottom", x: 27, dx: -14, dy: 17, size: 3 },
+  { edge: "bottom", x: 45, dx: -7, dy: 24, size: 2 },
+  { edge: "bottom", x: 57, dx: 4, dy: 27, size: 3 },
+  { edge: "bottom", x: 74, dx: 15, dy: 18, size: 2 },
+];
 
 export function questHandLayoutSessionId(sessionId: string, generation: number) {
   return `${sessionId}-hand-${generation}`;
+}
+
+function displayIndexForCard(index: number, handSize: number) {
+  return handSize === 1 ? 1 : handSize === 2 ? index * 2 : index;
 }
 
 const CARD_REST_POSE = {
@@ -251,30 +267,34 @@ export function QuestOfferDeck({
     }
   }
 
-  function renderHand(
-    handItems: readonly QuestOfferItem[],
-    generation: number,
-    dealPhase: QuestDealPhase,
-    frontIndex: number,
-  ) {
-    const handSize = handItems.length;
-    const handLayoutSessionId = questHandLayoutSessionId(layoutSessionId, generation);
+  function renderHand() {
+    const handSize = items.length;
+    const frontIndex = dealing ? 0 : activeCardIndex;
+    const handLayoutSessionId = questHandLayoutSessionId(layoutSessionId, shuffleGeneration);
     return (
       <div
         className={`${styles.hand} ${layoutStyles.questHand}`}
-        data-deal-phase={dealPhase}
         data-short-hand={handSize < QUEST_OFFER_COUNT || undefined}
-        data-direction-labels={handItems.some((item) => item.changeOfPace) || undefined}
+        data-direction-labels={items.some((item) => item.changeOfPace) || undefined}
         inert={dealing}
-        key={generation}
+        key={shuffleGeneration}
       >
-        {handItems.map((item, index) => {
-          const displayIndex =
-            handSize === 1 ? 1 : handSize === 2 ? index * 2 : index;
+        {items.map((item, index) => {
+          const displayIndex = displayIndexForCard(index, handSize);
           const stackOffset = (index - frontIndex + handSize) % handSize;
           const stackPosition =
             stackOffset === 0 ? "front" : stackOffset === 1 ? "middle" : "back";
-          const reelIndex = isCompact ? stackOffset : index;
+          const shuffling = dealing && !reduceMotion;
+          const shuffleIndex = isCompact ? stackOffset : index;
+          const outgoingItem = shuffling && outgoingItems
+            ? isCompact
+              ? stackOffset < outgoingItems.length
+                ? outgoingItems[(previousActiveCardIndex.current + stackOffset) % outgoingItems.length]
+                : undefined
+              : outgoingItems.find((_, oldIndex) =>
+                  displayIndexForCard(oldIndex, outgoingItems.length) === displayIndex,
+                )
+            : undefined;
           return (
             <motion.div
               className={`${cardStyles.questCardFrame} ${styles.previewCardSlot}`}
@@ -286,19 +306,20 @@ export function QuestOfferDeck({
                     : "center"
               }
               data-stack-position={stackPosition}
+              data-shuffling={shuffling || undefined}
               data-swipe-exiting={(!dealing && swipingIds.has(item.offerId)) || undefined}
               data-swipe-returning={
                 (!dealing && returningSwipeIds.has(item.offerId)) || undefined
               }
-              style={dealing
-                ? { "--reel-delay": `${reelIndex * REEL_STAGGER_MS}ms` } as CSSProperties
-                : undefined}
               key={item.offerId}
+              style={shuffling ? { "--shuffle-delay": `${shuffleIndex * SHUFFLE_STAGGER_MS}ms` } as CSSProperties : undefined}
             >
               <QuestOfferCard
                 entryMotion={entryMotion}
                 item={item}
-                dealPhase={dealPhase}
+                outgoingItem={outgoingItem}
+                dealing={dealing}
+                shuffling={shuffling}
                 index={displayIndex}
                 isTopCard={stackOffset === 0}
                 mainFocus={isCompact ? stackOffset === 0 : index === 0}
@@ -318,9 +339,7 @@ export function QuestOfferDeck({
                   if (!isCompact && !dealing) setActiveCardIndex(index);
                 }}
                 onSelect={selectCard}
-                onShuffleComplete={dealPhase === "incoming" && reelIndex === handSize - 1
-                  ? onShuffleComplete
-                  : undefined}
+                onShuffleComplete={shuffling && shuffleIndex === handSize - 1 ? onShuffleComplete : undefined}
                 onSwipeComplete={(questId) =>
                   setReturningSwipeIds((ids) => {
                     const next = new Set(ids);
@@ -356,20 +375,9 @@ export function QuestOfferDeck({
       aria-describedby={items.length > 1 ? keyboardHelpId : undefined}
       aria-busy={dealing || undefined}
       ref={deckRef}
-      style={{ "--reel-duration": `${REEL_DURATION_MS}ms` } as CSSProperties}
+      style={dealing ? { "--shuffle-card-duration": `${SHUFFLE_CARD_DURATION_MS}ms` } as CSSProperties : undefined}
     >
-      {outgoingItems && renderHand(
-        outgoingItems,
-        shuffleGeneration - 1,
-        "outgoing",
-        previousActiveCardIndex.current,
-      )}
-      {renderHand(
-        items,
-        shuffleGeneration,
-        dealing ? "incoming" : "idle",
-        dealing ? 0 : activeCardIndex,
-      )}
+      {renderHand()}
       <VisuallyHidden id={keyboardHelpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
 
       <VisuallyHidden aria-live="polite">
@@ -395,7 +403,9 @@ export function QuestOfferDeck({
 function QuestOfferCard({
   entryMotion,
   item,
-  dealPhase,
+  outgoingItem,
+  dealing,
+  shuffling,
   index,
   isTopCard,
   mainFocus,
@@ -416,11 +426,13 @@ function QuestOfferCard({
   onShuffleComplete,
 }: CardProps) {
   const { t } = useTranslation();
+  const [shuffled, setShuffled] = useState(false);
+  const shownItem = shuffling && !shuffled ? outgoingItem ?? item : item;
   const personalBest = useQuestStore(
-    (state) => state.questProgressById[item.id]?.bestTimeMs,
+    (state) => state.questProgressById[shownItem.id]?.bestTimeMs,
   );
   const favorite = useQuestStore(
-    (state) => state.questProgressById[item.id]?.favorite ?? false,
+    (state) => state.questProgressById[shownItem.id]?.favorite ?? false,
   );
   const { isCompact } = usePlayLayout();
   const drag = useQuestCardDrag({
@@ -445,8 +457,8 @@ function QuestOfferCard({
   });
 
   useEffect(() => {
-    if (selectionStarted || dealPhase !== "idle") resetTilt();
-  }, [dealPhase, resetTilt, selectionStarted]);
+    if (selectionStarted || dealing) resetTilt();
+  }, [dealing, resetTilt, selectionStarted]);
 
   const hiddenSiblingPose = siblingExitPose(
     index,
@@ -480,11 +492,8 @@ function QuestOfferCard({
       <motion.div
         className={styles.previewCardPresence}
         data-exiting={exitingSibling || undefined}
-        onAnimationEnd={onShuffleComplete ? (event) => {
-          if (event.target === event.currentTarget) onShuffleComplete();
-        } : undefined}
         initial={
-          reduceMotion || returnPose || dealPhase === "incoming"
+          reduceMotion || returnPose || dealing
             ? false
             : CARD_ENTER_POSE
         }
@@ -518,16 +527,19 @@ function QuestOfferCard({
       >
         <button
           className={styles.previewCardHitArea}
-          data-main-focus={(mainFocus && !returning && !returningToMoods && dealPhase === "idle") || undefined}
+          data-main-focus={(mainFocus && !returning && !returningToMoods && !dealing) || undefined}
           data-sound-card
           data-quest-id={item.id}
           data-offer-id={item.offerId}
           data-selected={selected || undefined}
           data-returning={(returning && returnPose !== undefined) || undefined}
           type="button"
-          disabled={returning || dealPhase !== "idle"}
+          disabled={returning || dealing}
           tabIndex={isTopCard ? 0 : -1}
-          style={getMoodAccentStyle(item.mood.id)}
+          style={getMoodAccentStyle(shownItem.mood.id)}
+          onAnimationEnd={onShuffleComplete ? (event) => {
+            if (event.target === event.currentTarget) onShuffleComplete();
+          } : undefined}
           onFocus={onFocus}
           onClick={() => {
             if (suppressClickRef.current || (isCompact && !isTopCard)) return;
@@ -581,7 +593,7 @@ function QuestOfferCard({
                 isTopCard &&
                 !selectionStarted &&
                 !returning &&
-                dealPhase === "idle"
+                !dealing
               }
               dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
               dragElastic={1}
@@ -607,6 +619,10 @@ function QuestOfferCard({
             >
               <motion.span
                 className={styles.previewCardSurface}
+                data-shuffle-face={shuffling ? (shuffled ? "incoming" : "outgoing") : undefined}
+                onAnimationEnd={shuffling && !shuffled ? (event) => {
+                  if (event.target === event.currentTarget) setShuffled(true);
+                } : undefined}
                 initial={
                   reduceMotion || !returnPose ? false : returnPose.surface
                 }
@@ -619,7 +635,7 @@ function QuestOfferCard({
                       : CARD_DISPLAY_TRANSITION.scale
                 }
               >
-                {item.changeOfPace && (
+                {shownItem.changeOfPace && (
                   <motion.span
                     className={styles.directionLabel}
                     aria-hidden="true"
@@ -635,23 +651,38 @@ function QuestOfferCard({
                 )}
                 <QuestCard
                   preserveTextLayout
-                  rarity={item.rarity}
-                  repeatability={item.repeatability}
+                  rarity={shownItem.rarity}
+                  repeatability={shownItem.repeatability}
                   bestTimeMs={personalBest}
                   favorite={favorite}
                   className={styles.questSelectionCard}
-                  experience={item.experience}
-                  type={item.type}
-                  game={item.game}
-                  minimumDurationMinutes={item.minimumDurationMinutes}
-                  moodTitle={item.mood.title}
-                  name={item.name}
-                  objective={item.objective}
-                  suggestedDurationMinutes={item.suggestedDurationMinutes}
-                  maximumDurationMinutes={item.maximumDurationMinutes}
-                >
-                  {dealPhase === "incoming" && <span className={styles.dealShimmer} aria-hidden="true" />}
-                </QuestCard>
+                  experience={shownItem.experience}
+                  type={shownItem.type}
+                  game={shownItem.game}
+                  minimumDurationMinutes={shownItem.minimumDurationMinutes}
+                  moodTitle={shownItem.mood.title}
+                  name={shownItem.name}
+                  objective={shownItem.objective}
+                  suggestedDurationMinutes={shownItem.suggestedDurationMinutes}
+                  maximumDurationMinutes={shownItem.maximumDurationMinutes}
+                />
+                {shuffling && (
+                  <span className={styles.shuffleParticles} aria-hidden="true">
+                    {SHUFFLE_PARTICLES.map(({ edge, x, dx, dy, size }) => (
+                      <span
+                        key={x}
+                        className={styles.shuffleParticle}
+                        data-edge={edge}
+                        style={{
+                          left: `${x}%`,
+                          width: `${size}px`,
+                          "--particle-x": `${dx}px`,
+                          "--particle-y": `${dy}px`,
+                        } as CSSProperties}
+                      />
+                    ))}
+                  </span>
+                )}
               </motion.span>
             </motion.span>
           </motion.span>

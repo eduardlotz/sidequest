@@ -146,6 +146,25 @@
   outline-offset: 5px;
 }
 
+.ropeCancel {
+  position: absolute;
+  top: clamp(29px, 7%, 60px);
+  left: 50%;
+  z-index: 8;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+.ropeCancel:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.timerRig:has(.ropeCancel:focus-visible) {
+  --rope-stroke: var(--color-focus);
+}
+
 .timerCapsule {
   position: relative;
   display: flex;
