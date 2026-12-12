@@ -2,6 +2,7 @@
   --arc-track-top: var(--mood-arc-track-top);
   --arc-card-height: calc(var(--mood-card-width) * 0.75);
   --arc-controls-gap: 46px;
+  --arc-controls-height: 35px;
   position: relative;
   width: 100%;
   height: calc(
@@ -20,6 +21,48 @@
 
 .arcDeck:active {
   cursor: grabbing;
+}
+
+.arcDeck[data-card-shape="landscape"] {
+  --mood-desktop-track-top: clamp(
+    54px,
+    calc(var(--app-height) - 681px),
+    calc(var(--mood-arc-track-top) - 16px)
+  );
+  --mood-desktop-controls-gap: clamp(22px, calc(var(--app-height) - 732px), 28px);
+}
+
+@media (--mobile) and (min-width: 541px) and (min-height: 600px) {
+  .arcDeck[data-card-shape="landscape"] {
+    --arc-track-top: max(
+      var(--mood-desktop-track-top),
+      calc(var(--mood-arc-track-top) - (100cqw - 540px) / 5)
+    );
+    --arc-controls-gap: max(
+      var(--mood-desktop-controls-gap),
+      calc(46px - (100cqw - 540px) / 10)
+    );
+  }
+}
+
+@media (min-width: 821px) and (min-height: 600px) {
+  .arcDeck[data-card-shape="landscape"] {
+    --arc-track-top: var(--mood-desktop-track-top);
+    --arc-controls-gap: var(--mood-desktop-controls-gap);
+    /* Reserve space for the surprise button and the mood/game switch. */
+    --mood-picker-footer-space: calc(
+      var(--quest-controls-bottom) + var(--quest-control-height) +
+        var(--quest-controls-gap) + 33px + 13px
+    );
+    --mood-card-width: min(
+      clamp(440px, calc(23cqw + 244px), 512px),
+      calc(
+        (var(--app-height) - var(--mood-screen-top) - var(--mood-header-height) -
+          var(--arc-track-top) + 42px - var(--arc-controls-gap) -
+          var(--arc-controls-height) - var(--mood-picker-footer-space)) * 4 / 3
+      )
+    );
+  }
 }
 
 .arcDeck[data-flat-carousel] {
@@ -136,15 +179,19 @@
   position: absolute;
   display: block;
   border-radius: var(--mood-card-radius);
-  box-shadow: 0 6px 14px -7px rgb(8 14 10 / 0.2);
+  box-shadow: 0 9px 22px -8px rgb(8 14 10 / 0.38);
   inset: 0;
   pointer-events: none;
   transform-style: flat;
-  transition: box-shadow 260ms cubic-bezier(0.22, 0.8, 0.24, 1);
   will-change: auto;
 }
 
-.arcCardSlot[data-center] .moodCardTiltSurface {
+:where(.arcDeck[data-card-shape="portrait"]) .moodCardTiltSurface {
+  box-shadow: 0 6px 14px -7px rgb(8 14 10 / 0.2);
+  transition: box-shadow 260ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:where(.arcDeck[data-card-shape="portrait"]) .arcCardSlot[data-center] .moodCardTiltSurface {
   box-shadow: 0 10px 22px -7px rgb(8 14 10 / 0.28);
 }
 
@@ -212,7 +259,7 @@
   --mood-light-strength: 0.45;
 }
 
-.moodSelectionCardBody::before {
+:where(.arcDeck[data-card-shape="portrait"]) .moodSelectionCardBody::before {
   position: absolute;
   z-index: 4;
   padding: 0;
@@ -238,7 +285,7 @@
     transform 280ms cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-.arcCardSlot[data-center] .moodSelectionCardBody::before {
+:where(.arcDeck[data-card-shape="portrait"]) .arcCardSlot[data-center] .moodSelectionCardBody::before {
   opacity: var(--mood-outline-opacity);
   transform: scale(1);
 }
@@ -265,7 +312,7 @@
   mask-composite: exclude;
 }
 
-.arcCardHitArea:focus-visible .moodSelectionCardBody::before {
+:where(.arcDeck[data-card-shape="portrait"]) .arcCardHitArea:focus-visible .moodSelectionCardBody::before {
   padding: 0;
   border: var(--mood-outline-width) solid var(--color-focus);
   background: none;
@@ -275,7 +322,7 @@
   transform: scale(1);
 }
 
-.moodSelectionCardBody::after {
+:where(.arcDeck[data-card-shape="portrait"]) .moodSelectionCardBody::after {
   position: absolute;
   z-index: 3;
   border-radius: inherit;
@@ -284,6 +331,55 @@
   content: "";
   inset: calc(0px - var(--mood-card-border-width));
   pointer-events: none;
+}
+
+.arcDeck[data-card-shape="landscape"] .moodSelectionCardBody {
+  --mood-card-border-width: 0px;
+  --selection-card-shadow:
+    inset 0 2px 3px rgb(255 255 255 / calc(0.38 * var(--mood-light-strength))),
+    inset 0 -4px 5px rgb(0 0 0 / 0.42);
+}
+
+.arcDeck[data-card-shape="landscape"] .moodSelectionCardContent {
+  inset: 4px;
+}
+
+:where(.arcDeck[data-card-shape="landscape"]) .moodSelectionCardBody::before {
+  position: absolute;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow: 0 4px 13px 1px
+    color-mix(in srgb, var(--mood-card-border) 27%, rgb(8 14 10 / 0.32));
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+:where(.arcDeck[data-card-shape="landscape"]) .arcCardSlot[data-center] .moodSelectionCardBody::before {
+  opacity: 1;
+}
+
+:where(.arcDeck[data-card-shape="landscape"]) .arcCardHitArea:focus-visible .moodSelectionCardBody::before {
+  outline: var(--mood-outline-width) solid var(--color-focus);
+  outline-offset: var(--mood-outline-gap);
+  opacity: 1;
+}
+
+@media (--hover) and (min-width: 821px) {
+  :where(.arcDeck[data-card-shape="landscape"]) .moodSelectionCardBody::before {
+    box-shadow: 0 5px 25px 3px
+      color-mix(in srgb, var(--mood-card-border) 29%, rgb(8 14 10 / 0.36));
+  }
+
+  .arcDeck[data-card-shape="landscape"] .moodSelectionCardBody {
+    --selection-card-shadow:
+      inset 0 1px 2px rgb(255 255 255 / calc(0.46 * var(--mood-light-strength))),
+      inset 4px 6px 12px -2px rgb(235 244 237 / calc(0.32 * var(--mood-light-strength))),
+      inset -2px -3px 7px rgb(0 0 0 / 0.52),
+      inset 0 -18px 26px -12px rgb(0 0 0 / 0.55);
+  }
 }
 
 .arcCardSlot[data-shaded] .moodSelectionCardBody::after {
@@ -301,11 +397,6 @@
     inset 0 32px 34px -20px
       rgb(234 243 237 / calc(0.16 * var(--mood-light-strength))),
     inset 0 -30px 28px -12px rgb(0 0 0 / 0.28);
-}
-
-.moodCardFilterDefinitions {
-  position: absolute;
-  pointer-events: none;
 }
 
 .moodSelectionCardContent {
@@ -332,6 +423,7 @@
   height: auto;
   flex-direction: column;
   pointer-events: none;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.28);
 }
 
 .arcCardTitle {
@@ -357,9 +449,18 @@
   text-wrap: balance;
 }
 
-.arcDeck[data-flat-carousel][data-rich-effects]
-  :is(.arcCardTitle, .arcCardDescription) {
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+@media (min-width: 821px) {
+  .arcCardTitle {
+    text-shadow:
+      0 -0.65px 0 rgb(255 255 255 / 0.26),
+      0 1.5px 2px rgb(3 9 6 / 0.52);
+  }
+
+  .arcCardDescription {
+    text-shadow:
+      0 -0.5px 0 rgb(255 255 255 / 0.14),
+      0 1px 1px rgb(3 9 6 / 0.48);
+  }
 }
 
 .moodIllustrationLayer {
@@ -373,19 +474,7 @@
   will-change: auto;
 }
 
-.arcCardSlot[data-shaded] .moodSelectionCardContent,
-.arcCardSlot[data-shaded] .moodCardVisual,
-.arcCardSlot[data-shaded] .moodIllustrationLayer {
-  transform-style: preserve-3d;
-}
-
-.arcCardSlot:not([data-shaded])
-  :is(
-    .moodSelectionCardBody,
-    .moodSelectionCardContent,
-    .moodCardVisual,
-    .moodIllustrationLayer
-  ) {
+.arcCardSlot:not([data-shaded]) .moodSelectionCardBody {
   transform-style: flat;
 }
 
@@ -433,7 +522,7 @@
 .moodArrow {
   display: block;
   width: 59px;
-  height: 35px;
+  height: var(--arc-controls-height);
 }
 
 .moodArrow[data-right] {
@@ -441,7 +530,7 @@
 }
 
 @media (--hover) {
-  .arcCardSlot[data-tilt-effects]
+  :where(.arcDeck[data-card-shape="portrait"]) .arcCardSlot[data-tilt-effects]
     .arcCardHitArea:hover
     .moodCardTiltSurface {
     box-shadow:

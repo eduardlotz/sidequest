@@ -1,5 +1,4 @@
 import { motion } from "motion/react";
-import { useId } from "react";
 import type { MoodId } from "../../../../data/moods";
 import { getMoodCardStyle } from "../../../../data/questColors";
 import { moodCardLayoutId } from "../../../../lib/cardMotion";
@@ -7,7 +6,6 @@ import { MoodIllustration } from "../MoodIllustration/MoodIllustration";
 import { SelectionCardBody } from "../SelectionCard/SelectionCard";
 import { ArcCarousel, type ArcCarouselProps } from "./ArcCarousel";
 import type { ArcCardBodyProps } from "./ArcCard";
-import { MoodCardFilters } from "./MoodCardFilters";
 import styles from "./ArcDeck.module.css";
 
 export type ArcDeckItem = { id: MoodId; title: string; subtitle: string };
@@ -20,13 +18,10 @@ export function ArcDeck(props: Props) {
 }
 
 function MoodCardBody({
-  item, layoutSessionId, reduceMotion, textBevel, centeredTiltEffects,
+  item, layoutSessionId, reduceMotion, centeredTiltEffects,
   contentVisible, contentOpacity, illustrationX, illustrationY,
 }: ArcCardBodyProps<ArcDeckItem>) {
-  const shadingId = useId().replace(/:/g, "");
-  const textFilterId = `${shadingId}-mood-text`;
-  return <>
-    {textBevel && <MoodCardFilters textFilterId={textFilterId} />}
+  return (
     <SelectionCardBody
       className={styles.moodSelectionCardBody}
       contentKey={`mood-${item.id}`}
@@ -42,31 +37,8 @@ function MoodCardBody({
         }}
       >
         <span className={styles.arcCardContent}>
-          <strong
-            className={styles.arcCardTitle}
-            style={
-              textBevel
-                ? {
-                    filter: `url("#${textFilterId}")`,
-                  }
-                : undefined
-            }
-          >
-            {item.title}
-          </strong>
-
-          <span
-            className={styles.arcCardDescription}
-            style={
-              textBevel
-                ? {
-                    filter: `url("#${textFilterId}")`,
-                  }
-                : undefined
-            }
-          >
-            {item.subtitle}
-          </span>
+          <strong className={styles.arcCardTitle}>{item.title}</strong>
+          <span className={styles.arcCardDescription}>{item.subtitle}</span>
         </span>
 
         <motion.span
@@ -87,5 +59,5 @@ function MoodCardBody({
         </motion.span>
       </motion.span>
     </SelectionCardBody>
-  </>;
+  );
 }

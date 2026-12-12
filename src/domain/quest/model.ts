@@ -113,7 +113,6 @@ export type PlaySession = {
   consecutiveSkips: number;
 };
 
-export type QuestSkipPreference = "easier" | "different";
 
 export type QuestStats = {
   completedQuestCount: number;
@@ -175,8 +174,7 @@ export type QuestActions = {
   selectMood: (moodId: MoodId) => boolean;
   editMood: () => boolean;
   refreshLibraryOffers: () => void;
-  shuffleOffers: () => boolean;
-  dealNewCards: (offerId?: string, preference?: QuestSkipPreference) => boolean;
+  shuffleOffers: (preference?: "different") => boolean;
   startRandomSession: () => boolean;
   setSessionGame: (gameId: string, installmentId?: string) => boolean;
   endPlaySession: () => boolean;

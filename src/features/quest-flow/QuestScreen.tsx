@@ -71,7 +71,6 @@ export function QuestScreen({
     resumeQuest,
     selectMood,
     selectedMoodId,
-    dealNewCards,
     shuffleOffers,
     startQuest,
   } = useQuestStore(
@@ -98,7 +97,6 @@ export function QuestScreen({
       resumeQuest: state.resumeQuest,
       selectMood: state.selectMood,
       selectedMoodId: state.selectedMoodId,
-      dealNewCards: state.dealNewCards,
       shuffleOffers: state.shuffleOffers,
       startQuest: state.startQuest,
     })),
@@ -194,7 +192,6 @@ export function QuestScreen({
         onRevealQuest={revealQuest}
         onRepeatQuest={repeatQuest}
         onReturnToSelection={returnCurrentSessionToSelection}
-        onNewCards={dealNewCards}
         onShuffle={shuffleOffers}
         onDiscard={discardCurrentSession}
         onRequestBan={(trigger) => {

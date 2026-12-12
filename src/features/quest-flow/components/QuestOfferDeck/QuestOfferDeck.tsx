@@ -39,7 +39,6 @@ type Props = {
   returnPose?: CardReturnPose;
   returning: boolean;
   returningToMoods: boolean;
-  onPointedOffer: (id: string | undefined) => void;
   onSelectionStart: (previewRotation: number) => void;
   onSelect: (questId: string) => boolean;
   onShuffleComplete: () => void;
@@ -155,7 +154,6 @@ export function QuestOfferDeck({
   returnPose,
   returning,
   returningToMoods,
-  onPointedOffer,
   onSelectionStart,
   onSelect,
   onShuffleComplete,
@@ -183,8 +181,6 @@ export function QuestOfferDeck({
   const { isCompact } = usePlayLayout();
   const dealing = outgoingItems !== undefined;
   const previousActiveCardIndex = useRef(activeCardIndex);
-  const pointedOffer = dealing ? undefined : items[activeCardIndex]?.offerId;
-  useEffect(() => onPointedOffer(pointedOffer), [pointedOffer, onPointedOffer]);
   const markQuestsSeen = useQuestStore((state) => state.markQuestsSeen);
 
   useEffect(() => {

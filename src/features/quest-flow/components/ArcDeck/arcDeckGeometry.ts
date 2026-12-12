@@ -1,15 +1,46 @@
+import type { PlayLayoutMode } from "../../playLayoutContext";
+import { clamp } from "./arcDeckMath";
+
 export type ArcCardShape = "landscape" | "portrait";
 
-// Spacing affects both the rendered arc and pointer/wheel travel per card.
-export const ARC_GEOMETRY = {
-  landscape: {
-    compact: { radiusX: 650, radiusY: 1000, angle: 26, cardGap: 330 },
-    paired: { radiusX: 1050, radiusY: 1000, angle: 28, cardGap: 520 },
-    wide: { radiusX: 1050, radiusY: 1000, angle: 28, cardGap: 520 },
-  },
-  portrait: {
-    compact: { radiusX: 880, radiusY: 1000, angle: 20, cardGap: 300 },
-    paired: { radiusX: 1023.3, radiusY: 1000, angle: 20, cardGap: 350 },
-    wide: { radiusX: 994, radiusY: 1000, angle: 20, cardGap: 340 },
-  },
-} as const;
+export type ArcGeometry = {
+  radiusX: number;
+  radiusY: number;
+  angle: number;
+  cardGap: number;
+  sideTilt: number;
+};
+
+const GAME_ARCS: Record<PlayLayoutMode, ArcGeometry> = {
+  compact: { radiusX: 880, radiusY: 1000, angle: 20, cardGap: 300, sideTilt: 35 },
+  paired: { radiusX: 1023.3, radiusY: 1000, angle: 20, cardGap: 350, sideTilt: 35 },
+  wide: { radiusX: 994, radiusY: 1000, angle: 20, cardGap: 340, sideTilt: 35 },
+};
+
+const COMPACT_MOOD_WIDTH = 680;
+const FLAT_MOOD_MAX_WIDTH = 820;
+const WIDE_MOOD_WIDTH = 1100;
+
+export function moodArcProgress(width: number) {
+  return clamp((width - COMPACT_MOOD_WIDTH) / (WIDE_MOOD_WIDTH - COMPACT_MOOD_WIDTH), 0, 1);
+}
+
+const flatMoodProgress = moodArcProgress(FLAT_MOOD_MAX_WIDTH);
+
+export function getArcGeometry(
+  shape: ArcCardShape,
+  mode: PlayLayoutMode,
+  moodProgress: number,
+): ArcGeometry {
+  if (shape === "portrait") return GAME_ARCS[mode];
+
+  const tiltProgress = clamp((moodProgress - flatMoodProgress) / (1 - flatMoodProgress), 0, 1);
+  // Keep the drag and wheel distance in step with the spacing of the cards.
+  return {
+    radiusX: 650 + 400 * moodProgress,
+    radiusY: 1000,
+    angle: 26 + 2 * moodProgress,
+    cardGap: 330 + 190 * moodProgress,
+    sideTilt: 35 * tiltProgress,
+  };
+}
