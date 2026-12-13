@@ -14,7 +14,7 @@ import {
 } from "../../../../data/moods";
 import { localizeMood } from "../../../../localization/catalog";
 import { normalizeLanguage } from "../../../../localization/i18n";
-import type { CompletedSession, GameSelection, PlaySession, Quest, QuestSession, QuestSkipPreference } from "../../../../domain/quest/model";
+import type { CompletedSession, GameSelection, PlaySession, Quest, QuestSession } from "../../../../domain/quest/model";
 import { QUEST_OFFER_COUNT } from "../../../../domain/quest/model";
 import type { LibraryGame } from "../../../../domain/library/model";
 import { ActiveQuestCard } from "../../../active-quest/components/ActiveQuestCard/ActiveQuestCard";
@@ -89,8 +89,7 @@ type Props = {
   onRevealQuest: (offerId: string) => boolean;
   onRepeatQuest: (questId: string) => boolean;
   onReturnToSelection: () => boolean;
-  onShuffle: () => boolean;
-  onNewCards: (offerId?: string, preference?: QuestSkipPreference) => boolean;
+  onShuffle: (preference?: "different") => boolean;
   onDiscard: () => boolean;
   onCancelViaRope: () => boolean;
   onRequestBan: (trigger: HTMLButtonElement) => void;
@@ -127,7 +126,6 @@ export function QuestScreenContent({
   onRevealQuest,
   onRepeatQuest,
   onReturnToSelection,
-  onNewCards,
   onShuffle,
   onDiscard,
   onCancelViaRope,
@@ -168,7 +166,6 @@ export function QuestScreenContent({
   }>({ generation: 0 });
   const dealing = shuffle.outgoingOffers !== undefined;
   const shortHand = offeredQuests.length > 0 && offeredQuests.length < QUEST_OFFER_COUNT;
-  const [pointedOffer, setPointedOffer] = useState<string>();
   const gameFilter = playSession?.gameFilter;
   const selectedGame = gameFilter === undefined
     ? questGamesForSelection(playSession ? playSession.game : gameSelection, libraryGames)[0]
@@ -299,8 +296,8 @@ export function QuestScreenContent({
     [],
   );
 
-  function shuffleQuests() {
-    if (dealing || isReturning || !onShuffle()) return;
+  function shuffleQuests(preference?: "different") {
+    if (dealing || isReturning || !onShuffle(preference)) return;
     setReturnTransition(null);
     playSound("newCards");
     if (reduceMotion) return;
@@ -324,14 +321,6 @@ export function QuestScreenContent({
     );
     return () => window.clearTimeout(timer);
   }, [dealing, finishShuffle, reduceMotion]);
-
-  function skipQuest(preference?: QuestSkipPreference) {
-    if (isReturning || dealing) return;
-    if (onNewCards(pointedOffer, preference)) {
-      setReturnTransition(null);
-      playSound("newCards");
-    }
-  }
 
   function completeActiveQuest() {
     if (!liveQuest || !liveSession) return null;
@@ -682,7 +671,6 @@ export function QuestScreenContent({
                           returnPose={selectionReturn?.pose}
                           returning={isReturning}
                           returningToMoods={editingSelection}
-                          onPointedOffer={setPointedOffer}
                           onSelectionStart={(rotation) =>
                             prepareSelection(rotation, "selection")
                           }
@@ -723,10 +711,7 @@ export function QuestScreenContent({
                           )}
                           {showSkipSuggestions && (
                             <div className={styles.questControlRow}>
-                              <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => skipQuest("easier")}>
-                                {t("ui.session.easier")}
-                              </SolidButton>
-                              <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => skipQuest("different")}>
+                              <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => shuffleQuests("different")}>
                                 {t("ui.session.different")}
                               </SolidButton>
                             </div>
@@ -736,7 +721,7 @@ export function QuestScreenContent({
                               size="medium"
                               variant="primary"
                               iconLeft={<ShuffleIcon aria-hidden="true" weight="bold" />}
-                              onClick={shuffleQuests}
+                              onClick={() => shuffleQuests()}
                               disabled={!offeredQuests.length || isReturning || dealing}
                             >
                               {t("ui.session.shuffle")}

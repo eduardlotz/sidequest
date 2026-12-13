@@ -39,6 +39,7 @@ export function useTiltEffect({
   press,
   reduceMotion,
 }: Options) {
+  const trackGlare = maxGlare > 0;
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
   const scale = useMotionValue(1);
@@ -71,14 +72,15 @@ export function useTiltEffect({
         rotateX.set(0);
         rotateY.set(0);
         scale.set(1);
-        updateGlare(cardRef.current, REST_ANGLE, 0);
+        if (trackGlare) updateGlare(cardRef.current, REST_ANGLE, 0);
         return;
       }
       scheduleFrame();
     },
-    [reduceMotion, rotateX, rotateY, scale],
+    [reduceMotion, rotateX, rotateY, scale, trackGlare],
   );
 
+  const resetCurrentTilt = useCallback(() => resetTilt(cardRef.current), [resetTilt]);
   const frozenRef = useRef(false);
 
   const freezeTilt = useCallback(() => {
@@ -125,8 +127,8 @@ export function useTiltEffect({
     rotateX.set(0);
     rotateY.set(0);
     scale.set(1);
-    updateGlare(cardRef.current, REST_ANGLE, 0);
-  }, [reduceMotion, rotateX, rotateY, scale]);
+    if (trackGlare) updateGlare(cardRef.current, REST_ANGLE, 0);
+  }, [reduceMotion, rotateX, rotateY, scale, trackGlare]);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -173,30 +175,31 @@ export function useTiltEffect({
     const rect = card.getBoundingClientRect();
     const percentageX = clamp01((event.clientX - rect.left) / rect.width);
     const percentageY = clamp01((event.clientY - rect.top) / rect.height);
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    // Foil follows the visible plane, including fan rotation, scale and perspective.
-    // Keep the card tilt itself anchored to its stable hit area.
-    const foilPointer = readFoilPointer(card, {
-      x: event.clientX,
-      y: event.clientY,
-    });
-    const shineX = clamp01(foilPointer?.x ?? percentageX);
-    const shineY = clamp01(foilPointer?.y ?? percentageY);
-
     cardRef.current = card;
-    card.style.setProperty("--shine-x", `${shineX * 100}%`);
-    card.style.setProperty("--shine-y", `${shineY * 100}%`);
-    targetRef.current = {
-      angle:
-        Math.atan2(event.clientX - centerX, -(event.clientY - centerY)) *
-        (180 / Math.PI),
-      // The foil's moving gradients supply its light response on both axes.
-      glareOpacity: foilPointer ? maxGlare / 2 : percentageY * maxGlare,
+    const target: TiltState = {
+      angle: REST_ANGLE,
+      glareOpacity: 0,
       rotateX: tilt / 2 - percentageY * tilt,
       rotateY: percentageX * tilt - tilt / 2,
       scale: nextScale,
     };
+
+    if (trackGlare) {
+      const { clientX, clientY } = event;
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      // Foil follows the transformed face while tilt follows the hit area.
+      const foilPointer = readFoilPointer(card, { x: clientX, y: clientY });
+      const shineX = clamp01(foilPointer?.x ?? percentageX);
+      const shineY = clamp01(foilPointer?.y ?? percentageY);
+      card.style.setProperty("--shine-x", `${shineX * 100}%`);
+      card.style.setProperty("--shine-y", `${shineY * 100}%`);
+      target.angle =
+        Math.atan2(clientX - centerX, -(clientY - centerY)) * (180 / Math.PI);
+      target.glareOpacity = foilPointer ? maxGlare / 2 : percentageY * maxGlare;
+    }
+
+    targetRef.current = target;
     return true;
   }
 
@@ -221,22 +224,21 @@ export function useTiltEffect({
     current.rotateX += (target.rotateX - current.rotateX) * blend;
     current.rotateY += (target.rotateY - current.rotateY) * blend;
     current.scale += (target.scale - current.scale) * blend;
-    current.glareOpacity +=
-      (target.glareOpacity - current.glareOpacity) * blend;
+    current.glareOpacity += (target.glareOpacity - current.glareOpacity) * blend;
     current.angle += shortestAngleDelta(current.angle, target.angle) * blend;
     lastFrameAtRef.current = now;
 
     rotateX.set(current.rotateX);
     rotateY.set(current.rotateY);
     scale.set(current.scale);
-    updateGlare(cardRef.current, current.angle, current.glareOpacity);
+    if (trackGlare) updateGlare(cardRef.current, current.angle, current.glareOpacity);
 
     if (isSettled(current, target)) {
       currentRef.current = { ...target };
       rotateX.set(target.rotateX);
       rotateY.set(target.rotateY);
       scale.set(target.scale);
-      updateGlare(cardRef.current, target.angle, target.glareOpacity);
+      if (trackGlare) updateGlare(cardRef.current, target.angle, target.glareOpacity);
       lastFrameAtRef.current = 0;
       return;
     }
@@ -300,7 +302,7 @@ export function useTiltEffect({
     handlePointerLeave,
     handlePointerMove,
     handlePointerUp,
-    resetTilt: () => resetTilt(cardRef.current),
+    resetTilt: resetCurrentTilt,
     freezeTilt,
     unfreezeTilt,
     rotateX,

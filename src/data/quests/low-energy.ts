@@ -932,13 +932,13 @@ export const LowEnergyQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "Hello, Cat",
+        "name": "Psst psst psst",
         "objective": "Think of a **game where you’ve already met a nearby cat you can pet**. Go over to it and **pet it once**.",
         "gameObjective": "Go to a nearby cat you've already met in **{{game}}** and **pet it once**.",
         "hint": "Start at a home or hub where you've seen the cat before."
       },
       "de": {
-        "name": "Hallo, Katze",
+        "name": "Psst psst psst",
         "objective": "Denk an ein **Spiel, in dem du eine Katze in der Nähe kennst, die sich streicheln lässt**. Geh zu ihr und **streichle sie einmal**.",
         "gameObjective": "Geh in **{{game}}** zu einer Katze in der Nähe, die du schon kennst, und **streichle sie einmal**.",
         "hint": "Schau zuerst bei einem Zuhause oder im Hub nach, wo du die Katze schon mal gesehen hast."

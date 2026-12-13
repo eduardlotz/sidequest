@@ -26,11 +26,6 @@
     var(--quest-controls-bottom) + 2 * var(--quest-control-height) +
       var(--quest-controls-gap) + var(--quest-suggestion-space) + 1rem
   );
-  --quest-card-available-height: calc(
-    var(--app-height) - var(--quest-screen-top) -
-      var(--quest-group-padding-top) - var(--quest-screen-bottom) -
-      var(--quest-deck-overhang)
-  );
   position: relative;
   container-type: inline-size;
 }
@@ -39,9 +34,14 @@
   --quest-suggestion-space: calc(28px + var(--quest-controls-gap));
 }
 
-.deckWrap,
 .activeWrap,
+.questSelectionScreen,
 .questHand {
+  --quest-card-available-height: calc(
+    var(--app-height) - var(--quest-screen-top) -
+      var(--quest-group-padding-top) - var(--quest-screen-bottom) -
+      var(--quest-deck-overhang)
+  );
   --quest-card-width: min(
     var(--quest-card-inline-size),
     calc(
@@ -276,6 +276,10 @@
 
 @media (--mobile) {
   .selectionScreen {
+    --mood-card-inline-size: min(
+      88cqw,
+      clamp(420px, calc(420px + (100cqw - 680px) / 7), 440px)
+    );
     --mood-screen-top-inline: 78px;
     --mood-header-height-inline: 86px;
     --mood-arc-track-top: clamp(
@@ -296,6 +300,15 @@
   --quest-group-padding-top: clamp(
     40px,
     calc(var(--app-height) * 0.1257 - 35.6px),
+    70px
+  );
+}
+
+.screen[data-play-layout="compact"] .questSelectionScreen {
+  --quest-card-inline-size: min(93cqw, 390px);
+  --quest-group-padding-top: clamp(
+    28px,
+    calc(var(--app-height) * 0.17 - 76px),
     70px
   );
 }

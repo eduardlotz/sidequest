@@ -3,17 +3,15 @@ import { useEffect, type CSSProperties, type FocusEvent, type KeyboardEvent, typ
 import { useTranslation } from "react-i18next";
 import { useTiltEffect } from "../../../../hooks/useTiltEffect";
 import { SELECTION_HANDOFF_EASE } from "../../../../shared/motion/transitions";
-import { usePlayLayout } from "../../usePlayLayout";
 import styles from "./ArcDeck.module.css";
 import type { ArcCarouselItem } from "./ArcCarousel";
 import { loopDistance } from "./arcDeckMath";
-import { ARC_GEOMETRY, type ArcCardShape } from "./arcDeckGeometry";
+import type { ArcCardShape, ArcGeometry } from "./arcDeckGeometry";
 
 export type ArcCardBodyProps<Item extends ArcCarouselItem> = {
   item: Item;
   layoutSessionId: number | string;
   reduceMotion: boolean;
-  textBevel: boolean;
   centeredTiltEffects: boolean;
   contentVisible: boolean;
   contentOpacity: MotionValue<number>;
@@ -22,6 +20,7 @@ export type ArcCardBodyProps<Item extends ArcCarouselItem> = {
 };
 
 type Props<Item extends ArcCarouselItem> = {
+  arc: ArcGeometry;
   cardShape: ArcCardShape;
   cardStyle?: CSSProperties;
   renderBody: (props: ArcCardBodyProps<Item>) => ReactNode;
@@ -103,6 +102,7 @@ function getOutsidePose(distance: number, radiusX: number) {
 }
 
 export function ArcCard<Item extends ArcCarouselItem>({
+  arc,
   cardShape,
   cardStyle,
   renderBody,
@@ -127,8 +127,6 @@ export function ArcCard<Item extends ArcCarouselItem>({
   onSelect,
 }: Props<Item>) {
   const { t } = useTranslation();
-  const { mode } = usePlayLayout();
-
 
   /*
    * Continuous arc position.
@@ -139,8 +137,6 @@ export function ArcCard<Item extends ArcCarouselItem>({
   const distance = useTransform(position, (latest) =>
     loopDistance(index - latest, itemCount),
   );
-
-  const arc = ARC_GEOMETRY[cardShape][mode];
 
   const angle = useTransform(distance, (value) => value * arc.angle);
 
@@ -158,7 +154,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
 
   // Actual 3D carousel rotation.
   // Left cards turn right, right cards turn left.
-  const rotateYOuter = useTransform(distance, (value) => -value * 35);
+  const rotateYOuter = useTransform(distance, (value) => -value * arc.sideTilt);
 
   // Push cards farther away from the viewer as they leave the center.
   const z = useTransform(distance, (value) => -Math.abs(value) * 15);
@@ -224,6 +220,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
     rotateX,
     rotateY,
   } = useTiltEffect({
+    maxGlare: 0,
     maxTilt: 14,
     press: {
       maxTilt: 30,
@@ -246,7 +243,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
     <motion.div
       className={styles.arcCardSlot}
       data-center={center || undefined}
-      data-shaded={richEffects || undefined}
+      data-shaded={(cardShape === "portrait" && richEffects) || undefined}
       data-tilt-effects={centeredTiltEffects || undefined}
       data-visible={visible || undefined}
       style={{
@@ -281,9 +278,12 @@ export function ArcCard<Item extends ArcCarouselItem>({
                 x: 0,
                 y: 0,
                 filter:
-                  !carouselDepth || reduceMotion || returningFromQuests
-                    ? "none"
-                    : "blur(0px)",
+                  cardShape === "portrait" &&
+                  carouselDepth &&
+                  !reduceMotion &&
+                  !returningFromQuests
+                    ? "blur(0px)"
+                    : "none",
               }
         }
         transition={
@@ -381,7 +381,7 @@ export function ArcCard<Item extends ArcCarouselItem>({
             transition={TILT_TRANSITION}
           >
             {renderBody({
-              item, layoutSessionId, reduceMotion, textBevel: carouselDepth, centeredTiltEffects,
+              item, layoutSessionId, reduceMotion, centeredTiltEffects,
               contentVisible: !foregroundExiting || primaryExit,
               contentOpacity, illustrationX, illustrationY,
             })}

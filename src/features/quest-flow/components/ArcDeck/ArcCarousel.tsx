@@ -7,6 +7,7 @@ import {
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type FocusEvent,
@@ -27,7 +28,7 @@ import { usePlayLayout } from "../../usePlayLayout";
 import styles from "./ArcDeck.module.css";
 import { ArcCard, type ArcCardBodyProps } from "./ArcCard";
 import { clamp, loopDistance, modulo } from "./arcDeckMath";
-import { ARC_GEOMETRY, type ArcCardShape } from "./arcDeckGeometry";
+import { getArcGeometry, moodArcProgress, type ArcCardShape } from "./arcDeckGeometry";
 
 export type ArcCarouselItem = {
   id: string;
@@ -109,16 +110,31 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
   const revealTimeoutRef = useRef<number | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const { mode } = usePlayLayout();
+  const [moodProgress, setMoodProgress] = useState(0);
   const richEffects = useMediaQuery(
     `${DESKTOP_VIEWPORT_QUERY} and (hover: hover) and (pointer: fine)`,
   );
   const flatDesktop = richEffects && isSafariBrowser();
   const carouselDepth = richEffects && !flatDesktop;
+  const tiltEffects = !reduceMotion && (carouselDepth || (cardShape === "portrait" && !flatDesktop));
   const [revealCards, setRevealCards] = useState(
     reduceMotion || !initialItemId,
   );
   const itemKey = items.map((item) => item.id).join("|");
-  const { cardGap } = ARC_GEOMETRY[cardShape][mode];
+  const arc = getArcGeometry(cardShape, mode, moodProgress);
+  const { cardGap } = arc;
+
+  useLayoutEffect(() => {
+    const deck = deckRef.current;
+    if (!deck || cardShape === "portrait") return;
+
+    setMoodProgress(moodArcProgress(deck.clientWidth));
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) setMoodProgress(moodArcProgress(entry.contentRect.width));
+    });
+    observer.observe(deck);
+    return () => observer.disconnect();
+  }, [cardShape]);
 
   useEffect(() => {
     animationRef.current?.stop();
@@ -399,6 +415,7 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
       <div className={styles.arcDeckTrack}>
         {items.map((item, index) => (
           <ArcCard
+            arc={arc}
             cardShape={cardShape}
             cardStyle={cardStyle?.(item)}
             renderBody={renderCardBody}
@@ -413,7 +430,7 @@ export function ArcCarousel<Item extends ArcCarouselItem>({
             reduceMotion={reduceMotion}
             richEffects={richEffects}
             carouselDepth={carouselDepth}
-            tiltEffects={!reduceMotion && !flatDesktop}
+            tiltEffects={tiltEffects}
             revealCards={revealCards}
             returningFromQuests={returningFromQuests}
             selectedId={selectedId}

@@ -419,7 +419,7 @@ function createQuestState(
           : {}),
       });
     },
-    shuffleOffers: () => {
+    shuffleOffers: (preference) => {
       const state = get();
       const moodId = state.selectedMoodId;
       if (state.currentSession || !state.offeredQuests.length) return false;
@@ -429,7 +429,7 @@ function createQuestState(
       let playSession = state.playSession;
       let offeredQuests: QuestOffer[];
       if (playSession) {
-        const next = shuffleSessionDeck(state, playSession, games, options.random);
+        const next = shuffleSessionDeck(state, playSession, games, options.random, preference);
         playSession = next.playSession;
         offeredQuests = next.offeredQuests;
       } else if (moodId) {
@@ -454,33 +454,6 @@ function createQuestState(
         ...(!playSession && moodId
           ? { offerSetsByMoodId: { ...state.offerSetsByMoodId, [moodId]: offeredQuests } }
           : {}),
-      });
-      return true;
-    },
-    dealNewCards: (offerId, preference) => {
-      const state = get();
-      const index = offerId ? state.offeredQuests.findIndex((offer) => offer.id === offerId) : 0;
-      const offer = state.offeredQuests[index >= 0 ? index : 0];
-      if (state.currentSession || !offer) return false;
-      if (state.playSession) {
-        const playSession = advancePlaySession(state.playSession, offer, "skip");
-        const keep = state.offeredQuests.filter((item) => item.id !== offer.id);
-        const replacements = sessionDeck(state, playSession, options.getLibraryGames(), options.random, {
-          keep, avoid: new Set([offer.questId]), skipPreference: preference,
-          ...(preference ? { previousOffer: offer } : {}),
-        });
-        const nextIndex = replacements.findIndex((entry) => !entry.sessionAlternative && !keep.some((kept) => sameSessionOffer(kept, entry)));
-        if (nextIndex >= 0 && !offer.sessionAlternative) {
-          const [replacement] = replacements.splice(nextIndex, 1);
-          replacements.splice(preference ? 0 : Math.max(0, index), 0, replacement);
-        }
-        set({ playSession, offeredQuests: replacements });
-        return true;
-      }
-      const skipped = [...new Set([...(state.skippedOffersByMoodId[offer.moodId] ?? []), offer.questId])];
-      set({
-        ...rotateSessionOffer(state, offer, options.getLibraryGames(), options.random, moodExclusions(state, offer.moodId)),
-        skippedOffersByMoodId: { ...state.skippedOffersByMoodId, [offer.moodId]: skipped },
       });
       return true;
     },
