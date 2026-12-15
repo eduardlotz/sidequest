@@ -378,7 +378,6 @@ export function QuestScreenContent({
   return (
     <PlayLayout
       className={styles.screen}
-      data-skip-suggestions={showSkipSuggestions || undefined}
       data-active-handoff={
         showActive && !reduceMotion
           ? activeHandoffStarted
@@ -548,42 +547,44 @@ export function QuestScreenContent({
                           </motion.p>
                         )}
                         <div className={styles.questDeckGroup}>
-                          {offeredQuests.length || dealing ? <QuestOfferDeck
-                            items={offeredQuests}
-                            quickScan={surpriseHand}
-                            shuffleGeneration={shuffle.generation}
-                            outgoingItems={shuffle.outgoingOffers}
-                            entryMotion={questEntryMotion}
-                            layoutSessionId={questLayoutSessionId}
-                            reduceMotion={reduceMotion}
-                            returningQuestId={
-                              selectionReturn?.offerId ??
-                              (returnedFromActive
-                                ? lastActiveQuestIdRef.current
-                                : undefined)
-                            }
-                            returnPose={selectionReturn?.pose}
-                            returning={isReturning}
-                            returningToMoods={editingSelection || !present}
-                            onSelectionStart={(rotation) =>
-                              prepareSelection(rotation, "selection")
-                            }
-                            onSelect={(questId) =>
-                              revealSelection(questId, "selection")
-                            }
-                            onShuffleComplete={finishShuffle}
-                          /> : (
-                            <motion.div {...controlFade(reduceMotion)} className={styles.emptyQuestDeck}>
-                              <img
-                                className={styles.emptyQuestIllustration}
-                                src={unknownIllustration}
-                                alt=""
-                              />
-                              <p data-main-focus tabIndex={-1} className={emptyQuestMessage === "ui.task.noMatchingQuestsBody" ? styles.emptyQuestFilterMessage : undefined}>
-                                {t(emptyQuestMessage)}
-                              </p>
-                            </motion.div>
-                          )}
+                          <div className={styles.questDeckArea}>
+                            {offeredQuests.length || dealing ? <QuestOfferDeck
+                              items={offeredQuests}
+                              quickScan={surpriseHand}
+                              shuffleGeneration={shuffle.generation}
+                              outgoingItems={shuffle.outgoingOffers}
+                              entryMotion={questEntryMotion}
+                              layoutSessionId={questLayoutSessionId}
+                              reduceMotion={reduceMotion}
+                              returningQuestId={
+                                selectionReturn?.offerId ??
+                                (returnedFromActive
+                                  ? lastActiveQuestIdRef.current
+                                  : undefined)
+                              }
+                              returnPose={selectionReturn?.pose}
+                              returning={isReturning}
+                              returningToMoods={editingSelection || !present}
+                              onSelectionStart={(rotation) =>
+                                prepareSelection(rotation, "selection")
+                              }
+                              onSelect={(questId) =>
+                                revealSelection(questId, "selection")
+                              }
+                              onShuffleComplete={finishShuffle}
+                            /> : (
+                              <motion.div {...controlFade(reduceMotion)} className={styles.emptyQuestDeck}>
+                                <img
+                                  className={styles.emptyQuestIllustration}
+                                  src={unknownIllustration}
+                                  alt=""
+                                />
+                                <p data-main-focus tabIndex={-1} className={emptyQuestMessage === "ui.task.noMatchingQuestsBody" ? styles.emptyQuestFilterMessage : undefined}>
+                                  {t(emptyQuestMessage)}
+                                </p>
+                              </motion.div>
+                            )}
+                          </div>
 
                           <motion.div
                             className={styles.questControls}
@@ -602,13 +603,6 @@ export function QuestScreenContent({
                                 <InfoIcon aria-hidden="true" />
                                 {t("ui.session.fewMatches", { count: offeredQuests.length })}
                               </p>
-                            )}
-                            {showSkipSuggestions && (
-                              <div className={styles.questControlRow}>
-                                <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => shuffleQuests("different")}>
-                                  {t("ui.session.different")}
-                                </SolidButton>
-                              </div>
                             )}
                             <div className={styles.questControlRow}>
                               <SolidButton
@@ -647,9 +641,16 @@ export function QuestScreenContent({
                                 <QuestPoolSettings />
                               </ResponsiveDrawer>
                             </div>
-                            <button className={styles.quietAction} type="button" onClick={onBack} disabled={dealing}>
-                              {t(surpriseHand ? "ui.session.backToPicker" : playSession ? "ui.session.end" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
-                            </button>
+                            <div className={styles.questControlRow}>
+                              {showSkipSuggestions && (
+                                <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => shuffleQuests("different")}>
+                                  {t("ui.session.different")}
+                                </SolidButton>
+                              )}
+                              <button className={styles.quietAction} type="button" onClick={onBack} disabled={dealing}>
+                                {t(surpriseHand ? "ui.session.backToPicker" : playSession ? "ui.session.end" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
+                              </button>
+                            </div>
                           </motion.div>
                         </div>
                       </>

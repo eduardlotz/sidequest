@@ -21,17 +21,12 @@
   --quest-controls-bottom: 40px;
   --quest-controls-gap: 8px;
   --quest-control-height: 36px;
-  --quest-suggestion-space: 0px;
   --quest-screen-bottom: calc(
     var(--quest-controls-bottom) + 2 * var(--quest-control-height) +
-      var(--quest-controls-gap) + var(--quest-suggestion-space) + 1rem
+      var(--quest-controls-gap) + 1rem
   );
   position: relative;
   container-type: inline-size;
-}
-
-.screen[data-skip-suggestions="true"] {
-  --quest-suggestion-space: calc(28px + var(--quest-controls-gap));
 }
 
 .activeWrap,
@@ -187,7 +182,7 @@
   --quest-deck-height: calc(
     var(--quest-card-height) + var(--quest-deck-overhang)
   );
-  /* Keep the deck clear of both control rows and the optional skip suggestions. */
+  /* Leave room for both action rows on wide layouts. */
   display: grid;
   min-height: var(--app-height);
   grid-template-rows: minmax(0, 1fr);
@@ -203,6 +198,10 @@
   align-self: flex-start;
   grid-template-rows: var(--quest-deck-height);
   padding-top: var(--quest-group-padding-top);
+}
+
+.questDeckArea {
+  display: contents;
 }
 
 .questControls,
@@ -360,7 +359,8 @@
 }
 
 .screen[data-play-layout="compact"] .questSelectionScreen {
-  --quest-card-inline-size: min(93cqw, 390px);
+  /* Leave room for the corners of the two rotated cards behind the front. */
+  --quest-card-inline-size: min(calc(100cqw - 54px), 390px);
   --quest-group-padding-top: clamp(
     28px,
     calc(var(--app-height) * 0.17 - 76px),
@@ -435,4 +435,54 @@
 }
 .screen .deckWrap .guidedQuestScreen {
   --quest-group-padding-top: calc(var(--quest-control-height) + 22px);
+}
+
+
+/* Let the actual mobile footer, including a short-hand notice, set the deck's space. */
+.screen[data-play-layout="compact"] .questSelectionScreen {
+  align-items: stretch;
+  padding-bottom: max(14px, calc(env(safe-area-inset-bottom) + 6px));
+}
+
+.screen[data-play-layout="compact"] .guidedQuestScreen {
+  --quest-group-padding-top: calc(var(--quest-control-height) + 8px);
+}
+
+.screen[data-play-layout="compact"] .questDeckGroup {
+  align-self: stretch;
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: 8px;
+}
+
+.screen[data-play-layout="compact"] .questDeckArea {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  container-type: size;
+  --quest-deck-height: 100%;
+}
+
+.screen[data-play-layout="compact"] .questHand {
+  --quest-card-available-height: calc(100cqh - var(--quest-deck-overhang));
+  --quest-notice-space: 0px;
+  height: calc(var(--quest-card-height) + var(--quest-deck-overhang));
+}
+
+.screen[data-play-layout="compact"] .questHand[data-direction-labels] {
+  --quest-label-space: 36px;
+  translate: 0 calc(var(--quest-label-space) / 2);
+}
+
+.screen[data-play-layout="compact"] .questControls {
+  position: relative;
+  inset: auto;
+  gap: 4px;
+}
+
+.screen[data-play-layout="compact"] .questControls .questControlRow > button {
+  --button-inline-padding: 16px;
+}
+
+.screen[data-play-layout="compact"] .questControls .quietAction {
+  padding-inline: 12px;
 }
