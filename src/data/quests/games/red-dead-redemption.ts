@@ -26,6 +26,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "camp-coffee",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -36,55 +37,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
           "en": "Story mode; coffee; camp access",
           "de": "Storymodus; Kaffee; Lagerzugang",
           "chips": {"en": ["Story mode", "Coffee"], "de": ["Storymodus", "Kaffee"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-bring-them-in",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": [],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Bring Them In",
-        "objective": "Take a bounty in **Red Dead Redemption story mode**. **Lasso the target and bring them in alive without Dead Eye**. Do not shoot the target.",
-        "gameObjective": "Take a bounty in **Red Dead Redemption story mode**. **Lasso the target and bring them in alive without Dead Eye**. Do not shoot the target."
-      },
-      "de": {
-        "name": "Lebend abliefern",
-        "objective": "Nimm im **Storymodus von Red Dead Redemption** einen Kopfgeldauftrag an. **Fang die gesuchte Person mit dem Lasso und liefer sie lebend ab.** Benutz kein Dead Eye und schieß nicht auf sie.",
-        "gameObjective": "Nimm im **Storymodus von Red Dead Redemption** einen Kopfgeldauftrag an. **Fang die gesuchte Person mit dem Lasso und liefer sie lebend ab.** Benutz kein Dead Eye und schieß nicht auf sie."
-      }
-    },
-    "experience": {
-      "family": "live-bounty",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["bounty-hunting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Verfügbarer Steckbrief und Lasso",
-          "en": "Available bounty and lasso",
-          "chips": {"en": ["Bounty", "Lasso"], "de": ["Steckbrief", "Lasso"]},
           "critical": true
         }
       ],
@@ -124,6 +76,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "liar-dice",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -166,6 +119,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "horse-taming",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -176,55 +130,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
           "en": "Lasso; accessible wild horse",
           "de": "Lasso; erreichbares Wildpferd",
           "chips": {"en": ["Lasso", "Wild horse"], "de": ["Lasso", "Wildpferd"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-pearsons-delivery",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["hunting"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Perfect Rabbit",
-        "objective": "Hunt a **three-star rabbit in Red Dead Redemption 2 story mode** with the Varmint Rifle. Keep the carcass intact and **donate it to Pearson in perfect condition**.",
-        "gameObjective": "Hunt a **three-star rabbit in Red Dead Redemption 2 story mode** with the Varmint Rifle. Keep the carcass intact and **donate it to Pearson in perfect condition**."
-      },
-      "de": {
-        "name": "Perfektes Kaninchen",
-        "objective": "Jage in **Red Dead Redemption 2 im Storymodus** mit dem Varmint-Gewehr ein Drei-Sterne-Kaninchen. Lass den Kadaver ganz und **spende ihn Pearson in perfektem Zustand**.",
-        "gameObjective": "Jage in **Red Dead Redemption 2 im Storymodus** mit dem Varmint-Gewehr ein Drei-Sterne-Kaninchen. Lass den Kadaver ganz und **spende ihn Pearson in perfektem Zustand**."
-      }
-    },
-    "experience": {
-      "family": "camp-supply",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["hunting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Pearson verfügbar, Varmint-Gewehr und Drei-Sterne-Kaninchen im Jagdgebiet",
-          "en": "Pearson available, Varmint Rifle and a three-star rabbit in the hunting area",
-          "chips": {"en": ["Pearson", "Varmint Rifle"], "de": ["Pearson", "Varmint-Gewehr"]},
           "critical": true
         }
       ],
@@ -264,6 +169,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "animal-study",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -313,6 +219,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "fishing",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -363,6 +270,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "nightwatch",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -412,6 +320,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "horsebreaking",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -461,6 +370,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "horseshoes",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -503,6 +413,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "blackjack",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -552,61 +463,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "finger-fillet",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["rhythm"],
       "rules": ["three-attempts"],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-arm-wrestle",
-    "moodIds": ["restless", "challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Elbow on the Table",
-        "objective": "At an unlocked arm-wrestling table in **Red Dead Redemption story mode**, **win one contest**, letting your strength recover when the opponent pushes. Stop after success or three contests.",
-        "gameObjective": "At an unlocked arm-wrestling table in **Red Dead Redemption story mode**, **win one contest**, letting your strength recover when the opponent pushes. Stop after success or three contests."
-      },
-      "de": {
-        "name": "Ellbogen auf den Tisch",
-        "objective": "Versuch im **Storymodus von Red Dead Redemption** an einem freigeschalteten Tisch, **ein Armdrücken zu gewinnen**. Lass deine Kraft zurückkommen, wenn der Gegner drückt. Hör nach dem Erfolg oder drei Partien auf.",
-        "gameObjective": "Versuch im **Storymodus von Red Dead Redemption** an einem freigeschalteten Tisch, **ein Armdrücken zu gewinnen**. Lass deine Kraft zurückkommen, wenn der Gegner drückt. Hör nach dem Erfolg oder drei Partien auf."
-      }
-    },
-    "experience": {
-      "family": "arm-wrestling",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["arm-wrestling"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Arm-wrestling table unlocked",
-          "de": "Armdrücken freigeschaltet",
-          "chips": {"en": ["Arm-wrestling table"], "de": ["Armdrücken"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -643,6 +506,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "cinema",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -653,154 +517,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
           "en": "Open cinema; ticket money",
           "de": "Offenes Kino; Eintrittsgeld",
           "chips": {"en": ["Cinema"], "de": ["Kino"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-survivalist-herbs",
-    "moodIds": ["progress", "explore"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Feverfew for the Trail",
-        "objective": "If Survivalist rank one is unfinished in **Red Dead Redemption story mode**, search Hennigan’s Stead and Cholla Springs. **Collect the six Wild Feverfew required for that rank**.",
-        "gameObjective": "If Survivalist rank one is unfinished in **Red Dead Redemption story mode**, search Hennigan’s Stead and Cholla Springs. **Collect the six Wild Feverfew required for that rank**."
-      },
-      "de": {
-        "name": "Mutterkraut am Weg",
-        "objective": "Such im **Storymodus von Red Dead Redemption** bei offener erster Überlebenskünstler-Stufe in Hennigan’s Stead und Cholla Springs. **Sammle die sechs dafür benötigten Mutterkrautpflanzen**.",
-        "gameObjective": "Such im **Storymodus von Red Dead Redemption** bei offener erster Überlebenskünstler-Stufe in Hennigan’s Stead und Cholla Springs. **Sammle die sechs dafür benötigten Mutterkrautpflanzen**."
-      }
-    },
-    "experience": {
-      "family": "herb-collection",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Survivalist rank one unfinished",
-          "de": "Erste Überlebenskünstler-Stufe offen",
-          "chips": {"en": ["Survivalist challenge"], "de": ["Überlebenskünstler"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-outfit-scrap",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Missing Scrap",
-        "objective": "Track an unfinished outfit with a currently accessible task in **Red Dead Redemption story mode**. **Finish that task and earn its missing scrap**.",
-        "gameObjective": "Track an unfinished outfit with a currently accessible task in **Red Dead Redemption story mode**. **Finish that task and earn its missing scrap**."
-      },
-      "de": {
-        "name": "Ein fehlendes Stück",
-        "objective": "Markier im **Storymodus von Red Dead Redemption** ein Outfit, das dir noch fehlt und für das du schon eine Aufgabe erledigen kannst. **Spiel die Aufgabe und hol dir das fehlende Stoffstück.**",
-        "gameObjective": "Markier im **Storymodus von Red Dead Redemption** ein Outfit, das dir noch fehlt und für das du schon eine Aufgabe erledigen kannst. **Spiel die Aufgabe und hol dir das fehlende Stoffstück.**"
-      }
-    },
-    "experience": {
-      "family": "outfit-piece",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Accessible unfinished outfit scrap task",
-          "de": "Erreichbare offene Outfit-Aufgabe",
-          "chips": {"en": ["Outfit scrap task"], "de": ["Outfit-Aufgabe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-bandana-comparison",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Hidden Reputation",
-        "objective": "With a bandana owned in **Red Dead Redemption story mode**, note your honor and fame, wear it, and commit one small crime. **Compare both values afterward**, then remove it outside the search area.",
-        "gameObjective": "With a bandana owned in **Red Dead Redemption story mode**, note your honor and fame, wear it, and commit one small crime. **Compare both values afterward**, then remove it outside the search area."
-      },
-      "de": {
-        "name": "Verdeckter Ruf",
-        "objective": "Notiere im **Storymodus von Red Dead Redemption** mit eigenem Halstuch Ehre und Ruhm. Zieh es an und begehe ein kleines Verbrechen. **Vergleiche danach beide Werte** und leg es außerhalb der Suchzone ab.",
-        "gameObjective": "Notiere im **Storymodus von Red Dead Redemption** mit eigenem Halstuch Ehre und Ruhm. Zieh es an und begehe ein kleines Verbrechen. **Vergleiche danach beide Werte** und leg es außerhalb der Suchzone ab."
-      }
-    },
-    "experience": {
-      "family": "bandana",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "attempt",
-      "followUpQuestIds": ["red-dead-redemption-rdr1-pardon-letter"],
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned bandana",
-          "de": "Eigenes Halstuch",
-          "chips": {"en": ["Bandana"], "de": ["Halstuch"]},
           "critical": true
         }
       ],
@@ -840,6 +556,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "stagecoach",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -882,6 +599,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "train-journey",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -924,6 +642,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-railway",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -947,104 +666,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-railroad-rifle",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["one-weapon"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Winchester at the Fort",
-        "objective": "With Fort Mercer’s hideout available in **Red Dead Redemption story mode**, take a repeater and **clear the hideout without another weapon or Dead Eye**. One attempt, ending on success or death.",
-        "gameObjective": "With Fort Mercer’s hideout available in **Red Dead Redemption story mode**, take a repeater and **clear the hideout without another weapon or Dead Eye**. One attempt, ending on success or death."
-      },
-      "de": {
-        "name": "Winchester am Fort",
-        "objective": "Wenn das Bandenversteck in Fort Mercer im **Storymodus von Red Dead Redemption** verfügbar ist, nimm ein Repetiergewehr mit. **Versuch, das Versteck nur mit dem Gewehr und ohne Dead Eye zu räumen.** Du hast einen Versuch. Hör auf, wenn du es geschafft hast oder stirbst.",
-        "gameObjective": "Wenn das Bandenversteck in Fort Mercer im **Storymodus von Red Dead Redemption** verfügbar ist, nimm ein Repetiergewehr mit. **Versuch, das Versteck nur mit dem Gewehr und ohne Dead Eye zu räumen.** Du hast einen Versuch. Hör auf, wenn du es geschafft hast oder stirbst."
-      }
-    },
-    "experience": {
-      "family": "railroad-fight",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["outpost-capture"],
-      "rules": ["one-weapon"],
-      "prerequisites": [
-        {
-          "en": "Fort Mercer hideout; repeater",
-          "de": "Fort-Mercer-Versteck; Repetiergewehr",
-          "chips": {"en": ["Fort Mercer hideout", "Repeater"], "de": ["Fort-Mercer-Versteck", "Repetiergewehr"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-cemetery-fire",
-    "moodIds": ["focused", "restless"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Burn the Coffins",
-        "objective": "With the Undead Nightmare expansion in **Red Dead Redemption** and cemetery clearing unlocked, choose an uncleansed accessible cemetery. **Burn its marked coffins and defeat the undead until the cemetery is cleansed**.",
-        "gameObjective": "With the Undead Nightmare expansion in **Red Dead Redemption** and cemetery clearing unlocked, choose an uncleansed accessible cemetery. **Burn its marked coffins and defeat the undead until the cemetery is cleansed**."
-      },
-      "de": {
-        "name": "Die Särge verbrennen",
-        "objective": "Wähle in **Red Dead Redemption mit der Erweiterung Undead Nightmare** bei freigeschalteter Friedhofsreinigung einen erreichbaren unreinen Friedhof. **Verbrenne die markierten Särge und besiege die Untoten, bis der Friedhof gereinigt ist**.",
-        "gameObjective": "Wähle in **Red Dead Redemption mit der Erweiterung Undead Nightmare** bei freigeschalteter Friedhofsreinigung einen erreichbaren unreinen Friedhof. **Verbrenne die markierten Särge und besiege die Untoten, bis der Friedhof gereinigt ist**."
-      }
-    },
-    "gameGenreIds": ["adventure", "shooter", "horror"],
-    "experience": {
-      "family": "cemetery-defense",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Undead Nightmare; cemetery clearing unlocked",
-          "de": "Undead Nightmare; Friedhofsreinigung frei",
-          "chips": {"en": ["Undead Nightmare", "Cemetery clearing"], "de": ["Undead Nightmare", "Friedhofsreinigung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    }
   },
   {
     "id": "red-dead-redemption-rdr1-camp-night",
@@ -1071,110 +692,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "camping",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
       "activities": ["rest-and-recovery"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-manual-aim-replay",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["replay", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Your Own Aim",
-        "objective": "In **Red Dead Redemption story mode**, replay a short completed shootout mission with Expert targeting. **Finish without Dead Eye**, or stop after three attempts. Restore your usual targeting afterward.",
-        "gameObjective": "In **Red Dead Redemption story mode**, replay a short completed shootout mission with Expert targeting. **Finish without Dead Eye**, or stop after three attempts. Restore your usual targeting afterward."
-      },
-      "de": {
-        "name": "Selbst zielen",
-        "objective": "Wiederhole im **Storymodus von Red Dead Redemption** eine kurze abgeschlossene Schießerei-Mission mit Experten-Zielmodus. **Schaff sie ohne Dead Eye** oder hör nach drei Versuchen auf. Stell danach deinen normalen Zielmodus wieder ein.",
-        "gameObjective": "Wiederhole im **Storymodus von Red Dead Redemption** eine kurze abgeschlossene Schießerei-Mission mit Experten-Zielmodus. **Schaff sie ohne Dead Eye** oder hör nach drei Versuchen auf. Stell danach deinen normalen Zielmodus wieder ein."
-      }
-    },
-    "experience": {
-      "family": "manual-aim",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["aiming-practice"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Completed replayable shootout mission",
-          "de": "Abgeschlossene wiederholbare Schießerei",
-          "chips": {"en": ["Replayable shootout"], "de": ["Schießerei wiederholbar"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-pardon-letter",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["current-save"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Clear the Record",
-        "objective": "If John has a bounty and a pardon letter in **Red Dead Redemption story mode**, go to a telegraph office. **Use the letter to clear that bounty** instead of paying cash.",
-        "gameObjective": "If John has a bounty and a pardon letter in **Red Dead Redemption story mode**, go to a telegraph office. **Use the letter to clear that bounty** instead of paying cash."
-      },
-      "de": {
-        "name": "Die Akte bereinigen",
-        "objective": "Geh im **Storymodus von Red Dead Redemption** mit Kopfgeld und Begnadigungsbrief zum Telegrafenamt. **Lass das Kopfgeld mit dem Brief streichen**, statt bar zu zahlen.",
-        "gameObjective": "Geh im **Storymodus von Red Dead Redemption** mit Kopfgeld und Begnadigungsbrief zum Telegrafenamt. **Lass das Kopfgeld mit dem Brief streichen**, statt bar zu zahlen."
-      }
-    },
-    "experience": {
-      "family": "pardon",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": [],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Existing bounty; pardon letter",
-          "de": "Aktuelles Kopfgeld; Begnadigungsbrief",
-          "chips": {"en": ["Bounty", "Pardon letter"], "de": ["Kopfgeld", "Begnadigungsbrief"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -1211,6 +735,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-ranch",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -1261,6 +786,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     },
     "gameGenreIds": ["adventure", "shooter", "horror"],
     "experience": {
+      "intent": "experience",
       "family": "undead-town",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1283,48 +809,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
         }
       ]
     }
-  },
-  {
-    "id": "red-dead-redemption-rdr2-dominoes-draw",
-    "moodIds": ["curious", "focused"],
-    "type": "objective",
-    "tags": ["one-round"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Read the Pips",
-        "objective": "At a Draw dominoes table in **Red Dead Redemption 2 story mode**, **finish one round**, checking both open ends before you place a tile. No win is required.",
-        "gameObjective": "At a Draw dominoes table in **Red Dead Redemption 2 story mode**, **finish one round**, checking both open ends before you place a tile. No win is required."
-      },
-      "de": {
-        "name": "Augen auf die Steine",
-        "objective": "Spiel im **Storymodus von Red Dead Redemption 2** an einem Tisch mit Zieh-Domino **eine Runde zu Ende**. Prüfe vor jedem Stein die beiden offenen Enden. Gewinnen musst du nicht.",
-        "gameObjective": "Spiel im **Storymodus von Red Dead Redemption 2** an einem Tisch mit Zieh-Domino **eine Runde zu Ende**. Prüfe vor jedem Stein die beiden offenen Enden. Gewinnen musst du nicht."
-      }
-    },
-    "experience": {
-      "family": "dominoes",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["tabletop-games"],
-      "rules": ["one-round"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
   },
   {
     "id": "red-dead-redemption-rdr2-blackjack-break",
@@ -1351,53 +835,12 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "blackjack",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
       "activities": ["cards"],
       "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-fillet-unhurried",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Knife and Knuckles",
-        "objective": "At a Five Finger Fillet table in **Red Dead Redemption 2 story mode**, **beat the first opponent without stabbing your hand**. Stop after success or three attempts.",
-        "gameObjective": "At a Five Finger Fillet table in **Red Dead Redemption 2 story mode**, **beat the first opponent without stabbing your hand**. Stop after success or three attempts."
-      },
-      "de": {
-        "name": "Messer und Knöchel",
-        "objective": "Versuch im **Storymodus von Red Dead Redemption 2** beim Messerfinger-Spiel, **den ersten Gegner ohne Stich in die Hand zu schlagen**. Hör nach dem Erfolg oder drei Versuchen auf.",
-        "gameObjective": "Versuch im **Storymodus von Red Dead Redemption 2** beim Messerfinger-Spiel, **den ersten Gegner ohne Stich in die Hand zu schlagen**. Hör nach dem Erfolg oder drei Versuchen auf."
-      }
-    },
-    "experience": {
-      "family": "finger-fillet",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["rhythm"],
-      "rules": ["three-attempts"],
       "prerequisites": [],
       "contexts": [
         {
@@ -1435,6 +878,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "bath",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1484,6 +928,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "theatre",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -1494,55 +939,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
           "en": "Saint Denis accessible; ticket money",
           "de": "Saint Denis erreichbar; Eintrittsgeld",
           "chips": {"en": ["Saint Denis"], "de": ["Saint Denis"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-trinket-already-owned",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Use That Trophy",
-        "objective": "With a legendary-animal crafting part already owned in **Red Dead Redemption 2 story mode**, visit a fence. **Craft one available trinket** and read the bonus it adds.",
-        "gameObjective": "With a legendary-animal crafting part already owned in **Red Dead Redemption 2 story mode**, visit a fence. **Craft one available trinket** and read the bonus it adds."
-      },
-      "de": {
-        "name": "Die Trophäe nutzen",
-        "objective": "Besuche im **Storymodus von Red Dead Redemption 2** mit einem bereits vorhandenen Teil eines legendären Tiers einen Hehler. **Lass daraus ein verfügbares Amulett herstellen** und lies seinen Bonus.",
-        "gameObjective": "Besuche im **Storymodus von Red Dead Redemption 2** mit einem bereits vorhandenen Teil eines legendären Tiers einen Hehler. **Lass daraus ein verfügbares Amulett herstellen** und lies seinen Bonus."
-      }
-    },
-    "experience": {
-      "family": "trinket",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned legendary-animal crafting part",
-          "de": "Vorhandenes legendäres Tiermaterial",
-          "chips": {"en": ["Legendary pelt"], "de": ["Legendäres Fell"]},
           "critical": true
         }
       ],
@@ -1582,6 +978,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "camp-decoration",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1631,6 +1028,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "camp-request",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1641,104 +1039,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
           "en": "Active camp request; item owned",
           "de": "Offene Lagerbitte; Gegenstand vorhanden",
           "chips": {"en": ["Camp request", "Item"], "de": ["Lagerbitte", "Gegenstand"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-satchel-from-pelts",
-    "moodIds": ["progress", "focused"],
-    "type": "creation",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "More Room for Arthur",
-        "objective": "With Pearson’s leatherworking tools unlocked in **Red Dead Redemption 2 story mode**, choose a satchel whose pelts and other conditions are already met. **Have Pearson craft it and equip it**.",
-        "gameObjective": "With Pearson’s leatherworking tools unlocked in **Red Dead Redemption 2 story mode**, choose a satchel whose pelts and other conditions are already met. **Have Pearson craft it and equip it**."
-      },
-      "de": {
-        "name": "Mehr Platz für Arthur",
-        "objective": "Wähle im **Storymodus von Red Dead Redemption 2** mit freigeschaltetem Lederwerkzeug bei Pearson eine Tasche, für die alle Felle und Voraussetzungen vorhanden sind. **Lass sie herstellen und rüste sie aus**.",
-        "gameObjective": "Wähle im **Storymodus von Red Dead Redemption 2** mit freigeschaltetem Lederwerkzeug bei Pearson eine Tasche, für die alle Felle und Voraussetzungen vorhanden sind. **Lass sie herstellen und rüste sie aus**."
-      }
-    },
-    "experience": {
-      "family": "satchel",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Leatherworking unlocked; pelts and conditions met",
-          "de": "Lederwerkzeug frei; Felle und Bedingungen erfüllt",
-          "chips": {"en": ["Leatherworking", "Pelts"], "de": ["Lederwerkzeug", "Felle"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-gunsmith-personal",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["loadout"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Your Own Repeater",
-        "objective": "Take an owned repeater to a gunsmith in **Red Dead Redemption 2 story mode**. Choose its metal, wood, or engraving, then **leave with the customized weapon equipped**.",
-        "gameObjective": "Take an owned repeater to a gunsmith in **Red Dead Redemption 2 story mode**. Choose its metal, wood, or engraving, then **leave with the customized weapon equipped**."
-      },
-      "de": {
-        "name": "Dein Repetiergewehr",
-        "objective": "Bring im **Storymodus von Red Dead Redemption 2** ein Repetiergewehr, das dir gehört, zum Büchsenmacher. Such dir Metall, Holz oder eine Gravur aus. **Rüste das angepasste Gewehr aus und verlass damit den Laden.**",
-        "gameObjective": "Bring im **Storymodus von Red Dead Redemption 2** ein Repetiergewehr, das dir gehört, zum Büchsenmacher. Such dir Metall, Holz oder eine Gravur aus. **Rüste das angepasste Gewehr aus und verlass damit den Laden.**"
-      }
-    },
-    "experience": {
-      "family": "gun-customization",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned repeater; customization funds",
-          "de": "Eigenes Repetiergewehr; Geld für Anpassung",
-          "chips": {"en": ["Repeater"], "de": ["Repetiergewehr"]},
           "critical": true
         }
       ],
@@ -1778,6 +1078,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "canoe",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -1827,6 +1128,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "meal",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1876,6 +1178,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "horse-outfits",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1886,55 +1189,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
           "en": "Wardrobe; owned winter clothing; horse",
           "de": "Kleiderschrank; Winterkleidung; Pferd",
           "chips": {"en": ["Wardrobe", "Winter clothing"], "de": ["Kleiderschrank", "Winterkleidung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-beechers-milk",
-    "moodIds": ["relax", "progress"],
-    "type": "objective",
-    "tags": ["animals"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Morning Milk",
-        "objective": "Once ranch chores are unlocked at Beecher's Hope in the **Red Dead Redemption 2** story epilogue, **finish milking the cow**. Leave the other chores for another day.",
-        "gameObjective": "Once ranch chores are unlocked at Beecher's Hope in the **Red Dead Redemption 2** story epilogue, **finish milking the cow**. Leave the other chores for another day."
-      },
-      "de": {
-        "name": "Milch am Morgen",
-        "objective": "Sobald die Rancharbeiten in Beecher’s Hope im **Story-Epilog von Red Dead Redemption 2** freigeschaltet sind, **melk die Kuh fertig**. Den Rest kannst du ein anderes Mal machen.",
-        "gameObjective": "Sobald die Rancharbeiten in Beecher’s Hope im **Story-Epilog von Red Dead Redemption 2** freigeschaltet sind, **melk die Kuh fertig**. Den Rest kannst du ein anderes Mal machen."
-      }
-    },
-    "experience": {
-      "family": "milk",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["animals"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Epilogue; Beecher’s Hope chores unlocked",
-          "de": "Epilog; Rancharbeiten freigeschaltet",
-          "chips": {"en": ["Epilogue", "Beecher’s Hope chores"], "de": ["Epilog", "Rancharbeiten"]},
           "critical": true
         }
       ],
@@ -1974,6 +1228,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "camp-story",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -2023,6 +1278,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "train-journey",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -2065,61 +1321,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "herb-search",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["collectibles"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-dreamcatcher-tree",
-    "moodIds": ["explore", "focused"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Above the Branches",
-        "objective": "With an uncollected dreamcatcher location accessible in **Red Dead Redemption 2 story mode**, inspect the nearby trees instead of the ground. **Find and inspect one hanging dreamcatcher**.",
-        "gameObjective": "With an uncollected dreamcatcher location accessible in **Red Dead Redemption 2 story mode**, inspect the nearby trees instead of the ground. **Find and inspect one hanging dreamcatcher**."
-      },
-      "de": {
-        "name": "Zum Baum hochschauen",
-        "objective": "Such im **Storymodus von Red Dead Redemption 2** an einem erreichbaren, noch offenen Traumfängerort in den Bäumen statt am Boden. **Finde und untersuche einen hängenden Traumfänger**.",
-        "gameObjective": "Such im **Storymodus von Red Dead Redemption 2** an einem erreichbaren, noch offenen Traumfängerort in den Bäumen statt am Boden. **Finde und untersuche einen hängenden Traumfänger**."
-      }
-    },
-    "experience": {
-      "family": "dreamcatcher",
-      "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Reachable uncollected dreamcatcher",
-          "de": "Erreichbarer offener Traumfänger",
-          "chips": {"en": ["Dreamcatcher"], "de": ["Traumfänger"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -2156,6 +1364,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "dead-eye",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "attempt",
@@ -2205,6 +1414,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "familiar-camp",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
       "finish": "open",
@@ -2228,48 +1438,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "shooter"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-dead-eye-disarm",
-    "moodIds": ["challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Shoot the Gun",
-        "objective": "Use Dead Eye in a duel or armed encounter and **disarm someone with a shot to their weapon**. Stop after three encounters.",
-        "gameObjective": "Use Dead Eye in a duel or armed encounter and **disarm someone with a shot to their weapon**. Stop after three encounters."
-      },
-      "de": {
-        "name": "Auf die Waffe zielen",
-        "objective": "Nutze Dead Eye im Duell oder Kampf und **entwaffne jemanden mit einem Schuss auf die Waffe**. Höre nach drei Begegnungen auf.",
-        "gameObjective": "Nutze Dead Eye im Duell oder Kampf und **entwaffne jemanden mit einem Schuss auf die Waffe**. Höre nach drei Begegnungen auf."
-      }
-    },
-    "experience": {
-      "family": "disarm",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": ["three-attempts"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "narrative"]
   },
   {
     "id": "red-dead-redemption-rdr1-treasure-sketch",
@@ -2297,6 +1465,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "treasure-clue",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2346,6 +1515,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "stranger-quest",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2395,159 +1565,13 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "poker",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["cards"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "narrative"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-hideout-horse",
-    "moodIds": ["challenge"],
-    "type": "challenge",
-    "tags": ["one-life"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Keep the Horse Safe",
-        "objective": "You have one attempt. **Keep your horse out of gunfire while you clear an available gang hideout, then return to the same horse.**",
-        "gameObjective": "You have one attempt. **Keep your horse out of gunfire while you clear an available gang hideout, then return to the same horse.**"
-      },
-      "de": {
-        "name": "Das Pferd bleibt heil",
-        "objective": "Du hast einen Versuch. **Halt dein Pferd aus dem Schussfeld, während du ein verfügbares Bandenversteck räumst, und kehr danach zu demselben Pferd zurück.**",
-        "gameObjective": "Du hast einen Versuch. **Halt dein Pferd aus dem Schussfeld, während du ein verfügbares Bandenversteck räumst, und kehr danach zu demselben Pferd zurück.**"
-      }
-    },
-    "experience": {
-      "family": "gang-hideout",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["outpost-capture"],
-      "rules": ["one-life"],
-      "prerequisites": [
-        {
-          "en": "Available hideout; horse",
-          "de": "Verfügbares Versteck; Pferd",
-          "chips": {"en": ["Hideout", "Horse"], "de": ["Versteck", "Pferd"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "narrative"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-honor-choice",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Different Reputation",
-        "objective": "At the next optional encounter that offers mercy or force, **choose the option unlike your usual one and watch its honor consequence**.",
-        "gameObjective": "At the next optional encounter that offers mercy or force, **choose the option unlike your usual one and watch its honor consequence**."
-      },
-      "de": {
-        "name": "Ein anderer Ruf",
-        "objective": "Wähle bei der nächsten freiwilligen Begegnung **anders als sonst zwischen Gnade und Gewalt** und beobachte die Folge für deine Ehre.",
-        "gameObjective": "Wähle bei der nächsten freiwilligen Begegnung **anders als sonst zwischen Gnade und Gewalt** und beobachte die Folge für deine Ehre."
-      }
-    },
-    "experience": {
-      "family": "honor-choice",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Erreichbare freiwillige Begegnung mit einer Entscheidung zwischen Gnade und Gewalt",
-          "en": "Reachable optional encounter with a choice between mercy and force",
-          "chips": {"en": ["Mercy or force"], "de": ["Gnade oder Gewalt"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "narrative"]
-  },
-  {
-    "id": "red-dead-redemption-rdr1-hunting-journal",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["hunting"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-1"]
-    },
-    "translations": {
-      "en": {
-        "name": "Advance One Challenge",
-        "objective": "Open the hunting challenge list and **complete exactly one outstanding stage using its stated animal or method**.",
-        "gameObjective": "Open the hunting challenge list and **complete exactly one outstanding stage using its stated animal or method**."
-      },
-      "de": {
-        "name": "Eine Jagdstufe weiter",
-        "objective": "Öffne die Jagdherausforderungen und **erledige eine offene Stufe mit dem dort genannten Tier oder Vorgehen**.",
-        "gameObjective": "Öffne die Jagdherausforderungen und **erledige eine offene Stufe mit dem dort genannten Tier oder Vorgehen**."
-      }
-    },
-    "experience": {
-      "family": "hunting-journal",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["hunting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Reachable unfinished hunting stage",
-          "de": "Erreichbare offene Jagdstufe",
-          "chips": {"en": ["Hunting challenge"], "de": ["Jagdaufgabe"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -2585,6 +1609,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-journal",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2634,6 +1659,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "camp-chore",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2644,146 +1670,6 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
           "en": "Gang camp; available chore",
           "de": "Bandenlager; verfügbare Arbeit",
           "chips": {"en": ["Gang camp", "Chore"], "de": ["Bandenlager", "Arbeit"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "narrative"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-scent-track",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["hunting"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Read the Trail",
-        "objective": "Use Eagle Eye to follow an animal's trail and **study it before deciding whether to hunt or let it go**.",
-        "gameObjective": "Use Eagle Eye to follow an animal's trail and **study it before deciding whether to hunt or let it go**."
-      },
-      "de": {
-        "name": "Die Spur lesen",
-        "objective": "Verfolge mit Adlerauge eine Tierspur und **untersuche das Tier, bevor du entscheidest, ob du jagst oder es laufen lässt**.",
-        "gameObjective": "Verfolge mit Adlerauge eine Tierspur und **untersuche das Tier, bevor du entscheidest, ob du jagst oder es laufen lässt**."
-      }
-    },
-    "experience": {
-      "family": "animal-tracking",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["hunting"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "narrative"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-mask-escape",
-    "moodIds": ["challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Masked Getaway",
-        "objective": "With a mask on, rob one coach and **lose the pursuit without shooting at a lawman**. Stop after three attempts.",
-        "gameObjective": "With a mask on, rob one coach and **lose the pursuit without shooting at a lawman**. Stop after three attempts."
-      },
-      "de": {
-        "name": "Flucht mit Maske",
-        "objective": "Überfalle maskiert eine Kutsche und **entkomme, ohne auf einen Gesetzeshüter zu schießen**. Nach drei Versuchen ist Schluss.",
-        "gameObjective": "Überfalle maskiert eine Kutsche und **entkomme, ohne auf einen Gesetzeshüter zu schießen**. Nach drei Versuchen ist Schluss."
-      }
-    },
-    "experience": {
-      "family": "mask-escape",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": [],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Owned mask; reachable coach",
-          "de": "Eigene Maske; erreichbare Kutsche",
-          "chips": {"en": ["Mask", "Coach"], "de": ["Maske", "Kutsche"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "narrative"]
-  },
-  {
-    "id": "red-dead-redemption-rdr2-horse-bond",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["animals"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "red-dead-redemption",
-      "installmentIds": ["rdr-2"]
-    },
-    "translations": {
-      "en": {
-        "name": "Earn Your Horse's Trust",
-        "objective": "With a horse close to its next bonding level, **raise that level through riding and care**.",
-        "gameObjective": "With a horse close to its next bonding level, **raise that level through riding and care**."
-      },
-      "de": {
-        "name": "Vertrauen fürs Pferd",
-        "objective": "**Erhöhe durch Reiten und Pflege die Bindung zu einem Pferd**, das kurz vor der nächsten Bindungsstufe steht.",
-        "gameObjective": "**Erhöhe durch Reiten und Pflege die Bindung zu einem Pferd**, das kurz vor der nächsten Bindungsstufe steht."
-      }
-    },
-    "experience": {
-      "family": "horse-bond",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["animals"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Horse close to next bonding level",
-          "de": "Pferd kurz vor der nächsten Bindungsstufe",
-          "chips": {"en": ["Horse bonding"], "de": ["Pferdebindung"]},
           "critical": true
         }
       ],
@@ -2823,6 +1709,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "horse-ride",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "open",
@@ -2872,6 +1759,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "legendary-hunt-and-trade",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2896,5 +1784,51 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     },
     "gameGenreIds": ["adventure", "narrative"],
     "rarity": "special"
-  }
+  },
+  {
+    "id": "red-dead-redemption-weekend",
+    "moodIds": ["relax", "explore"],
+    "type": "inspiration",
+    "tags": ["exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 30,
+    "universal": false,
+    "curated": {
+      "gameId": "red-dead-redemption",
+      "installmentIds": ["rdr-2"]
+    },
+    "translations": {
+      "en": {
+        "name": "Weekend Trip",
+        "objective": "Pack food for yourself and your horse. **Ride out of camp for two nights** and make a different stretch of wilderness your home each evening.",
+        "gameObjective": "Pack food for yourself and your horse. **Ride out of camp for two nights** and make a different stretch of wilderness your home each evening."
+      },
+      "de": {
+        "name": "Ein Wochenende zu Pferd",
+        "objective": "Pack Proviant für dich und dein Pferd ein. **Reite für zwei Nächte los** und schlag dein Lager jeden Abend an einem anderen Ort in der Wildnis auf.",
+        "gameObjective": "Pack Proviant für dich und dein Pferd ein. **Reite für zwei Nächte los** und schlag dein Lager jeden Abend an einem anderen Ort in der Wildnis auf."
+      }
+    },
+    "experience": {
+      "family": "red-dead-redemption-weekend",
+      "cardMetadata": {
+        "genreIds": ["adventure", "shooter"],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["adventure", "shooter"]
+  },
 ]);

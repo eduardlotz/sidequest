@@ -101,7 +101,6 @@ export function App() {
                 galleryOpen={galleryOpen}
                 galleryTriggerRef={galleryTriggerRef}
                 onGalleryOpenChange={setGalleryOpen}
-                onOpenLibrary={() => profileTriggerRef.current?.click()}
                 optionsDrawerContainer={questPoolContainer}
                 reduceMotion={reduceMotion}
                 onCoinCelebrationStart={coinBalanceAnimation.start}

@@ -2,57 +2,6 @@ import { defineQuests } from "../defineQuests";
 
 export const GamesEaSportsFcQuests = defineQuests([
   {
-    "id": "ea-sports-fc-fc25-kickoff-build",
-    "moodIds": ["focused"],
-    "type": "experiment",
-    "tags": ["vs-bots"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Pass Through Midfield",
-        "objective": "Start **FC 25 Kick Off** against the CPU. **Build an attack with at least three passes before shooting** and see whether the extra pass opens space.",
-        "gameObjective": "Start **FC 25 Kick Off** against the CPU. **Build an attack with at least three passes before shooting** and see whether the extra pass opens space."
-      },
-      "de": {
-        "name": "Durchs Mittelfeld spielen",
-        "objective": "Starte in **FC 25 Anstoß** gegen die CPU. **Spiel einen Angriff mit mindestens drei Pässen, bevor du schießt**. Schau, ob der zusätzliche Pass Raum öffnet.",
-        "gameObjective": "Starte in **FC 25 Anstoß** gegen die CPU. **Spiel einen Angriff mit mindestens drei Pässen, bevor du schießt**. Schau, ob der zusätzliche Pass Raum öffnet."
-      }
-    },
-    "experience": {
-      "family": "pass-build",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "followUpQuestIds": ["ea-sports-fc-fc25-precision-through"],
-      "activities": ["passing"],
-      "rules": ["vs-bots"],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
     "id": "ea-sports-fc-fc25-career-fixture",
     "moodIds": ["progress", "nostalgic"],
     "type": "objective",
@@ -77,6 +26,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "career-fixture",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -127,105 +77,13 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "cross-finish",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["passing", "sports-finishing"],
       "rules": ["three-attempts"],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-save-a-shape",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["loadout"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Set Your Shape",
-        "objective": "In **FC 25 Kick Off** Team Management, change your starting formation. **Save the team sheet and play an attack with it** to see the new shape on the pitch.",
-        "gameObjective": "In **FC 25 Kick Off** Team Management, change your starting formation. **Save the team sheet and play an attack with it** to see the new shape on the pitch."
-      },
-      "de": {
-        "name": "Deine Formation",
-        "objective": "Ändere in der Teamverwaltung von **FC 25 Anstoß** deine Startformation. **Speichere den Spielplan und spiel damit einen Angriff**, um die neue Aufteilung auf dem Platz zu sehen.",
-        "gameObjective": "Ändere in der Teamverwaltung von **FC 25 Anstoß** deine Startformation. **Speichere den Spielplan und spiel damit einen Angriff**, um die neue Aufteilung auf dem Platz zu sehen."
-      }
-    },
-    "experience": {
-      "family": "formation",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-authentic-match",
-    "moodIds": ["relax", "focused"],
-    "type": "objective",
-    "tags": ["vs-bots", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Play the Authentic Game",
-        "objective": "Set **EA SPORTS FC 26 Kick Off** to the Authentic gameplay preset and play against the CPU. **Finish the full match** and notice how the slower tempo shapes your attacks.",
-        "gameObjective": "Set **EA SPORTS FC 26 Kick Off** to the Authentic gameplay preset and play against the CPU. **Finish the full match** and notice how the slower tempo shapes your attacks."
-      },
-      "de": {
-        "name": "Authentisch spielen",
-        "objective": "Stell im Anstoß-Modus von **EA SPORTS FC 26** den Spielstil auf „Authentisch“ und spiel gegen die CPU. **Spiel die Partie bis zum Abpfiff** und schau, was sich durch das langsamere Tempo im Angriff ändert.",
-        "gameObjective": "Stell im Anstoß-Modus von **EA SPORTS FC 26** den Spielstil auf „Authentisch“ und spiel gegen die CPU. **Spiel die Partie bis zum Abpfiff** und schau, was sich durch das langsamere Tempo im Angriff ändert."
-      }
-    },
-    "experience": {
-      "family": "authentic-match",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["difficulty-settings"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -263,6 +121,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "preset-comparison",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -290,56 +149,6 @@ export const GamesEaSportsFcQuests = defineQuests([
     "rarity": "special"
   },
   {
-    "id": "ea-sports-fc-fc26-corner-routine",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["vs-bots", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Use a Corner Routine",
-        "objective": "In **FC 26 Kick Off against the CPU**, plan to take corners short. **Try passing back into the attacking area from a short corner and finish the match**. If no corner occurs, the completed match still counts.",
-        "gameObjective": "In **FC 26 Kick Off against the CPU**, plan to take corners short. **Try passing back into the attacking area from a short corner and finish the match**. If no corner occurs, the completed match still counts."
-      },
-      "de": {
-        "name": "Eine Ecke einstudieren",
-        "objective": "Plane in **FC 26 Anstoß gegen die CPU** kurze Ecken. **Probier nach einer kurzen Ecke den Pass zurück in den Angriffsbereich und beende das Match**. Gibt es keine Ecke, zählt das beendete Match trotzdem.",
-        "gameObjective": "Plane in **FC 26 Anstoß gegen die CPU** kurze Ecken. **Probier nach einer kurzen Ecke den Pass zurück in den Angriffsbereich und beende das Match**. Gibt es keine Ecke, zählt das beendete Match trotzdem."
-      }
-    },
-    "experience": {
-      "family": "corner-routine",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["passing", "set-pieces"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Kick Off against the CPU",
-          "de": "Anstoß gegen die CPU",
-          "chips": {"en": ["Kick Off"], "de": ["Anstoß"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
     "id": "ea-sports-fc-fc27-grounds-tour",
     "moodIds": ["explore", "restless"],
     "type": "inspiration",
@@ -364,6 +173,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "grounds-roaming",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
@@ -414,6 +224,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "rivalry-fixture",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -464,6 +275,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "standing-defense",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -507,6 +319,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "scouting",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -517,56 +330,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "en": "Manager Career scout instructions available",
           "de": "Scout-Anweisungen in Managerkarriere verfügbar",
           "chips": {"en": ["Manager Career", "Scout instructions"], "de": ["Managerkarriere", "Scout-Anweisungen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Manager Career"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-academy-role-growth",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Grow into the Role",
-        "objective": "In **FC 25 Manager Career**, **assign an existing academy player a Development Plan for the Role you want them to learn**. Save the plan; a rating increase can come later.",
-        "gameObjective": "In **FC 25 Manager Career**, **assign an existing academy player a Development Plan for the Role you want them to learn**. Save the plan; a rating increase can come later."
-      },
-      "de": {
-        "name": "In eine Rolle hineinwachsen",
-        "objective": "Such dir in der FC-25-Managerkarriere einen Spieler aus deiner Jugend aus. **Weis ihm einen Entwicklungsplan für die Rolle zu, die er lernen soll, und speicher den Plan.** Seine Wertung muss heute noch nicht steigen.",
-        "gameObjective": "Such dir in der FC-25-Managerkarriere einen Spieler aus deiner Jugend aus. **Weis ihm einen Entwicklungsplan für die Rolle zu, die er lernen soll, und speicher den Plan.** Seine Wertung muss heute noch nicht steigen."
-      }
-    },
-    "experience": {
-      "family": "academy-plan",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Existing academy player",
-          "de": "Vorhandener Nachwuchsspieler",
-          "chips": {"en": ["Academy player"], "de": ["Nachwuchsspieler"]},
           "critical": true
         }
       ],
@@ -608,6 +371,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "wind-passing",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
@@ -658,6 +422,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "womens-career",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -701,6 +466,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "live-start",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
@@ -711,106 +477,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "en": "Live Start Points currently available",
           "de": "Live Start Points aktuell verfügbar",
           "chips": {"en": ["Live Start Points"], "de": ["Live Start Points"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-morale-match",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["story", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Watch the Morale",
-        "objective": "In **FC 25 Manager Career**, check a starter’s morale before an available press conference. Answer without automatically praising everyone, **play the next match**, and compare that player’s morale afterward.",
-        "gameObjective": "In **FC 25 Manager Career**, check a starter’s morale before an available press conference. Answer without automatically praising everyone, **play the next match**, and compare that player’s morale afterward."
-      },
-      "de": {
-        "name": "Auf die Moral schauen",
-        "objective": "Prüf in der **FC-25-Managerkarriere** vor einer verfügbaren Pressekonferenz die Moral eines Stammspielers. Lobe nicht automatisch alle, **spiel das nächste Match** und vergleiche danach seine Moral.",
-        "gameObjective": "Prüf in der **FC-25-Managerkarriere** vor einer verfügbaren Pressekonferenz die Moral eines Stammspielers. Lobe nicht automatisch alle, **spiel das nächste Match** und vergleiche danach seine Moral."
-      }
-    },
-    "experience": {
-      "family": "morale",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["story"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Career save with available press conference",
-          "de": "Karrierespielstand mit verfügbarer Pressekonferenz",
-          "chips": {"en": ["Press conference"], "de": ["Pressekonferenz"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-wingback-lane",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["vs-bots"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Watch the Wing-Back",
-        "objective": "In **FC 25 Kick Off** against the CPU, assign a supported Wingback Role and focus to a full-back. **Try an attack down their flank and watch their forward run**, comparing it with your usual full-back.",
-        "gameObjective": "In **FC 25 Kick Off** against the CPU, assign a supported Wingback Role and focus to a full-back. **Try an attack down their flank and watch their forward run**, comparing it with your usual full-back."
-      },
-      "de": {
-        "name": "Den Wingback beobachten",
-        "objective": "Gib in **FC 25 Anstoß** gegen die CPU einem Außenverteidiger die Wingback-Rolle mit verfügbarem Fokus. **Probier einen Angriff über seine Seite und achte auf seinen Vorstoß**. Vergleiche den Laufweg mit deinem üblichen Außenverteidiger.",
-        "gameObjective": "Gib in **FC 25 Anstoß** gegen die CPU einem Außenverteidiger die Wingback-Rolle mit verfügbarem Fokus. **Probier einen Angriff über seine Seite und achte auf seinen Vorstoß**. Vergleiche den Laufweg mit deinem üblichen Außenverteidiger."
-      }
-    },
-    "experience": {
-      "family": "wingback",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["loadout"],
-      "rules": ["vs-bots"],
-      "prerequisites": [
-        {
-          "en": "Full-back supporting Wingback Role",
-          "de": "Außenverteidiger mit Wingback-Rolle",
-          "chips": {"en": ["Wingback Role"], "de": ["Wingback-Rolle"]},
           "critical": true
         }
       ],
@@ -851,6 +517,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "false-nine",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -864,49 +531,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "critical": true
         }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-tactic-shortcut",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Switch without the Pause",
-        "objective": "Create two **FC 25 Kick Off tactics** with different defensive line heights. Against the CPU, use the in-match tactical switch after half-time and **finish the match with both tactics tried**.",
-        "gameObjective": "Create two **FC 25 Kick Off tactics** with different defensive line heights. Against the CPU, use the in-match tactical switch after half-time and **finish the match with both tactics tried**."
-      },
-      "de": {
-        "name": "Wechsel ohne Pause",
-        "objective": "Leg für **FC 25 Anstoß** zwei Taktiken fest, bei denen die Abwehr unterschiedlich hoch steht. Starte gegen die CPU mit der ersten Taktik und wechsel nach der Halbzeit direkt im Spiel zur zweiten. **Spiel das Match mit beiden Taktiken bis zum Abpfiff.**",
-        "gameObjective": "Leg für **FC 25 Anstoß** zwei Taktiken fest, bei denen die Abwehr unterschiedlich hoch steht. Starte gegen die CPU mit der ersten Taktik und wechsel nach der Halbzeit direkt im Spiel zur zweiten. **Spiel das Match mit beiden Taktiken bis zum Abpfiff.**"
-      }
-    },
-    "experience": {
-      "family": "tactics-switch",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["loadout"],
-      "rules": ["full-match"],
-      "prerequisites": [],
       "contexts": [
         {
           "connection": "offline",
@@ -944,6 +568,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "tactic-creation",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -962,106 +587,6 @@ export const GamesEaSportsFcQuests = defineQuests([
     },
     "gameGenreIds": ["sports"],
     "rarity": "special"
-  },
-  {
-    "id": "ea-sports-fc-fc25-rush-third-line",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["vs-bots"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "The Dotted Line",
-        "objective": "In **FC 25 Kick Off Rush** against the CPU, **try a pass to a teammate crossing the attacking-third offside line**. See when the pass is still legal; an offside call counts as a try.",
-        "gameObjective": "In **FC 25 Kick Off Rush** against the CPU, **try a pass to a teammate crossing the attacking-third offside line**. See when the pass is still legal; an offside call counts as a try."
-      },
-      "de": {
-        "name": "An der Linie warten",
-        "objective": "Starte in **FC 25 Anstoß-Rush** gegen die CPU. **Probier einen Pass zu einem Mitspieler, der gerade die Abseitslinie im Angriffsdrittel überquert**. Schau, wann der Pass noch erlaubt ist; ein Abseitspfiff zählt als Versuch.",
-        "gameObjective": "Starte in **FC 25 Anstoß-Rush** gegen die CPU. **Probier einen Pass zu einem Mitspieler, der gerade die Abseitslinie im Angriffsdrittel überquert**. Schau, wann der Pass noch erlaubt ist; ein Abseitspfiff zählt als Versuch."
-      }
-    },
-    "experience": {
-      "family": "rush-offside",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["passing"],
-      "rules": ["vs-bots"],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-rush-width",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["vs-bots"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Use the Whole Pitch",
-        "objective": "In **FC 25 Kick Off Rush** against the CPU, **switch an attack from one flank to the other before shooting**. Compare the space with a straight run upfield.",
-        "gameObjective": "In **FC 25 Kick Off Rush** against the CPU, **switch an attack from one flank to the other before shooting**. Compare the space with a straight run upfield."
-      },
-      "de": {
-        "name": "Das ganze Feld nutzen",
-        "objective": "Starte in **FC 25 Anstoß-Rush** gegen die CPU. **Verlager einen Angriff von einer Seite des Felds zur anderen, bevor du schießt**. Vergleiche den freien Raum mit einem geraden Vorstoß.",
-        "gameObjective": "Starte in **FC 25 Anstoß-Rush** gegen die CPU. **Verlager einen Angriff von einer Seite des Felds zur anderen, bevor du schießt**. Vergleiche den freien Raum mit einem geraden Vorstoß."
-      }
-    },
-    "experience": {
-      "family": "rush-width",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["passing"],
-      "rules": ["vs-bots"],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
   },
   {
     "id": "ea-sports-fc-fc25-rush-duo-role",
@@ -1088,6 +613,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "shared-rush",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op", "local-play"] },
       "finish": "outcome",
@@ -1114,185 +640,6 @@ export const GamesEaSportsFcQuests = defineQuests([
     "gameGenreIds": ["sports"]
   },
   {
-    "id": "ea-sports-fc-fc25-manager-opponent-preview",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["story", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Read Their Shape",
-        "objective": "Before your next **FC 25 Manager Career fixture**, read the opposition’s tactical preview. Choose a side of the pitch to attack based on that setup and **play the full fixture with that route in mind**.",
-        "gameObjective": "Before your next **FC 25 Manager Career fixture**, read the opposition’s tactical preview. Choose a side of the pitch to attack based on that setup and **play the full fixture with that route in mind**."
-      },
-      "de": {
-        "name": "Ihre Formation lesen",
-        "objective": "Lies vor dem nächsten **FC-25-Managerkarrierematch** die Taktikvorschau des Gegners. Wähl danach eine Seite für deine Angriffe und **spiel das ganze Match mit diesem Weg im Kopf**.",
-        "gameObjective": "Lies vor dem nächsten **FC-25-Managerkarrierematch** die Taktikvorschau des Gegners. Wähl danach eine Seite für deine Angriffe und **spiel das ganze Match mit diesem Weg im Kopf**."
-      }
-    },
-    "experience": {
-      "family": "opponent-preview",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": ["full-match"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-precision-through",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Slip It through",
-        "objective": "In **FC 25 Kick Off** against the CPU, **score after a precision through ball splits the defence**. Finish after the goal or three attacks using that pass.",
-        "gameObjective": "In **FC 25 Kick Off** against the CPU, **score after a precision through ball splits the defence**. Finish after the goal or three attacks using that pass."
-      },
-      "de": {
-        "name": "Durch die Lücke",
-        "objective": "**Triff in FC 25 Anstoß gegen die CPU nach einem präzisen Steilpass durch die Abwehr**. Hör nach dem Tor oder drei Angriffen mit diesem Pass auf.",
-        "gameObjective": "**Triff in FC 25 Anstoß gegen die CPU nach einem präzisen Steilpass durch die Abwehr**. Hör nach dem Tor oder drei Angriffen mit diesem Pass auf."
-      }
-    },
-    "experience": {
-      "family": "through-ball",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["passing"],
-      "rules": ["three-attempts"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-player-skill-point",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["abilities", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Spend It on Passing",
-        "objective": "In an **existing FC 25 Player Career with an unspent skill point**, improve a passing attribute. **Complete the next match while looking for passes that use it**, without needing an assist.",
-        "gameObjective": "In an **existing FC 25 Player Career with an unspent skill point**, improve a passing attribute. **Complete the next match while looking for passes that use it**, without needing an assist."
-      },
-      "de": {
-        "name": "Auf dem Platz ausgeben",
-        "objective": "Steck in deiner **FC-25-Spielerkarriere** einen freien Skillpunkt in einen Passwert. **Spiel das nächste Match zu Ende und such Gelegenheiten für die Pässe, die dir jetzt leichter fallen.** Du brauchst keine Torvorlage.",
-        "gameObjective": "Steck in deiner **FC-25-Spielerkarriere** einen freien Skillpunkt in einen Passwert. **Spiel das nächste Match zu Ende und such Gelegenheiten für die Pässe, die dir jetzt leichter fallen.** Du brauchst keine Torvorlage."
-      }
-    },
-    "experience": {
-      "family": "passing-development",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Player Career; unspent skill point",
-          "de": "Spielerkarriere; freier Skillpunkt",
-          "chips": {"en": ["Player Career", "Skill point"], "de": ["Spielerkarriere", "Skillpunkt"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-jockey-clean-sheet",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["full-match", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Hold the Channel",
-        "objective": "In **FC 25 Kick Off against the CPU**, use jockeying to defend and avoid slide tackles. **Finish a match without conceding**, or stop after three full matches.",
-        "gameObjective": "In **FC 25 Kick Off against the CPU**, use jockeying to defend and avoid slide tackles. **Finish a match without conceding**, or stop after three full matches."
-      },
-      "de": {
-        "name": "Den Weg zustellen",
-        "objective": "Verteidige in **FC 25 Anstoß gegen die CPU** mit Jockeying und ohne Grätschen. **Beende ein Match ohne Gegentor** oder hör nach drei ganzen Matches auf.",
-        "gameObjective": "Verteidige in **FC 25 Anstoß gegen die CPU** mit Jockeying und ohne Grätschen. **Beende ein Match ohne Gegentor** oder hör nach drei ganzen Matches auf."
-      }
-    },
-    "experience": {
-      "family": "defensive-shape",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["sports-defense"],
-      "rules": ["full-match", "three-attempts"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
     "id": "ea-sports-fc-fc25-local-rival-clubs",
     "moodIds": ["connect", "nostalgic"],
     "type": "inspiration",
@@ -1307,20 +654,21 @@ export const GamesEaSportsFcQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your Old Derby",
-        "objective": "Play FC 25 local Kick Off with someone you used to play football games with. Pick the clubs you always chose against each other and **let that old derby return with the current squads**.",
-        "gameObjective": "Play FC 25 local Kick Off with someone you used to play football games with. Pick the clubs you always chose against each other and **let that old derby return with the current squads**."
+        "objective": "Start a local Kick Off match in FC 25 with someone you used to play football games with. **Pick your old clubs** and see how the rivalry feels with today’s squads.",
+        "gameObjective": "Start a local Kick Off match in FC 25 with someone you used to play football games with. **Pick your old clubs** and see how the rivalry feels with today’s squads."
       },
       "de": {
         "name": "Euer altes Derby",
-        "objective": "Spiel FC 25 Anstoß vor Ort mit jemandem, mit dem du früher Fußballspiele gespielt hast. Wählt die Vereine, die immer gegeneinander antraten, und **lasst euer altes Derby mit den heutigen Teams wiederkommen**.",
-        "gameObjective": "Spiel FC 25 Anstoß vor Ort mit jemandem, mit dem du früher Fußballspiele gespielt hast. Wählt die Vereine, die immer gegeneinander antraten, und **lasst euer altes Derby mit den heutigen Teams wiederkommen**."
+        "objective": "Wähl in FC 25 den lokalen Anstoßmodus mit jemandem, mit dem du früher Fußballspiele gespielt hast. **Wählt eure Vereine von damals** und tragt euer altes Derby mit den heutigen Kadern aus.",
+        "gameObjective": "Wähl in FC 25 den lokalen Anstoßmodus mit jemandem, mit dem du früher Fußballspiele gespielt hast. **Wählt eure Vereine von damals** und tragt euer altes Derby mit den heutigen Kadern aus."
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-derby",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["local-play"] },
       "finish": "open",
-      "activities": [],
+      "activities": ["rivalries", "match-play"],
       "rules": [],
       "prerequisites": [
         {
@@ -1341,99 +689,6 @@ export const GamesEaSportsFcQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-coach-role-test",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["story", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Coach the Role",
-        "objective": "In **FC 25 Manager Career with room and budget for a coach**, hire one who fits your tactical vision and a Role in your starting eleven. **Play the next match with that Role assigned**.",
-        "gameObjective": "In **FC 25 Manager Career with room and budget for a coach**, hire one who fits your tactical vision and a Role in your starting eleven. **Play the next match with that Role assigned**."
-      },
-      "de": {
-        "name": "Der Coach zur Rolle",
-        "objective": "Wenn du in der **FC-25-Managerkarriere** einen freien Trainerplatz und das Budget dafür hast, hol jemanden, der zu deiner Taktik und einer Rolle in der Startelf passt. **Vergib diese Rolle und spiel das nächste Match damit.**",
-        "gameObjective": "Wenn du in der **FC-25-Managerkarriere** einen freien Trainerplatz und das Budget dafür hast, hol jemanden, der zu deiner Taktik und einer Rolle in der Startelf passt. **Vergib diese Rolle und spiel das nächste Match damit.**"
-      }
-    },
-    "experience": {
-      "family": "coach-role",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Coach space and budget in Manager Career",
-          "de": "Coach-Platz und Budget in Managerkarriere",
-          "chips": {"en": ["Manager Career", "Coach budget"], "de": ["Managerkarriere", "Coach-Budget"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-realistic-evening",
-    "moodIds": ["relax"],
-    "type": "inspiration",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Let the Match Breathe",
-        "objective": "In your **FC 25** Career, pick the Simulation preset and a difficulty that feels right. Pass the ball around with the squad you know and wait for openings to come up.",
-        "gameObjective": "In your **FC 25** Career, pick the Simulation preset and a difficulty that feels right. Pass the ball around with the squad you know and wait for openings to come up."
-      },
-      "de": {
-        "name": "Das Match laufen lassen",
-        "objective": "Stell in deiner **FC-25-Karriere** das Gameplay auf Simulation und wähl eine Schwierigkeit, die dir liegt. Lass mit deinem vertrauten Team den Ball laufen und warte, bis sich Räume auftun.",
-        "gameObjective": "Stell in deiner **FC-25-Karriere** das Gameplay auf Simulation und wähl eine Schwierigkeit, die dir liegt. Lass mit deinem vertrauten Team den Ball laufen und warte, bis sich Räume auftun."
-      }
-    },
-    "experience": {
-      "family": "simulation-match",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
   },
   {
     "id": "ea-sports-fc-fc26-event-response-fixture",
@@ -1460,6 +715,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "event-response",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1510,6 +766,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "manager-comparison",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1530,56 +787,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "participation": "co-op",
           "formation": "team",
           "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-simulation-signing",
-    "moodIds": ["focused", "progress"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Scout by the Numbers",
-        "objective": "With Deeper Simulation enabled in **FC 26 Manager Career**, use simulated-league statistics to select a reachable transfer target. **Add that player to your shortlist**.",
-        "gameObjective": "With Deeper Simulation enabled in **FC 26 Manager Career**, use simulated-league statistics to select a reachable transfer target. **Add that player to your shortlist**."
-      },
-      "de": {
-        "name": "Nach Zahlen scouten",
-        "objective": "Wähle in der **FC-26-Managerkarriere mit aktivierter tieferer Simulation** anhand von Ligastatistiken einen erreichbaren Transferkandidaten. **Setz ihn auf deine Liste**.",
-        "gameObjective": "Wähle in der **FC-26-Managerkarriere mit aktivierter tieferer Simulation** anhand von Ligastatistiken einen erreichbaren Transferkandidaten. **Setz ihn auf deine Liste**."
-      }
-    },
-    "experience": {
-      "family": "shortlist",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Deeper Simulation enabled",
-          "de": "Tiefere Simulation aktiviert",
-          "chips": {"en": ["Deeper Simulation"], "de": ["Tiefere Simulation"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Manager Career"
         }
       ]
     },
@@ -1610,6 +817,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-icon",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "open",
@@ -1630,56 +838,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "participation": "co-op",
           "formation": "team",
           "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-shortlist-job-style",
-    "moodIds": ["curious"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Where Your Tactic Fits",
-        "objective": "In **FC 26 Manager Career**, find an available Manager Market job that fits your Tactical Vision. **Submit an application for it**.",
-        "gameObjective": "In **FC 26 Manager Career**, find an available Manager Market job that fits your Tactical Vision. **Submit an application for it**."
-      },
-      "de": {
-        "name": "Wo deine Taktik passt",
-        "objective": "Schau in der **FC-26-Managerkarriere** auf den Trainermarkt und such einen verfügbaren Job, der zu deiner Taktik passt. **Bewirb dich auf diesen Job**.",
-        "gameObjective": "Schau in der **FC-26-Managerkarriere** auf den Trainermarkt und such einen verfügbaren Job, der zu deiner Taktik passt. **Bewirb dich auf diesen Job**."
-      }
-    },
-    "experience": {
-      "family": "job-market",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Trainermarkt mit passendem Job und verfügbarer Bewerbung",
-          "en": "Manager Market with suitable job and application available",
-          "chips": {"en": ["Manager Market"], "de": ["Trainermarkt"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Manager Career"
         }
       ]
     },
@@ -1711,6 +869,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "embargo-fixture",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1724,149 +883,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "critical": true
         }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-womens-league-phase",
-    "moodIds": ["focused", "create"],
-    "type": "creation",
-    "tags": ["full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Your League Phase",
-        "objective": "In **FC 26 Tournaments**, set up the Women’s Champions League with its 18-team League Phase. **Save your tournament and play its opening match**, using a women’s club you want to follow.",
-        "gameObjective": "In **FC 26 Tournaments**, set up the Women’s Champions League with its 18-team League Phase. **Save your tournament and play its opening match**, using a women’s club you want to follow."
-      },
-      "de": {
-        "name": "Deine Ligaphase",
-        "objective": "Leg in **FC 26 Turniere** die Women’s Champions League mit ihrer Ligaphase für 18 Teams an. **Speichere dein Turnier und spiel sein Auftaktmatch**, mit einem Frauenverein, dem du folgen möchtest.",
-        "gameObjective": "Leg in **FC 26 Turniere** die Women’s Champions League mit ihrer Ligaphase für 18 Teams an. **Speichere dein Turnier und spiel sein Auftaktmatch**, mit einem Frauenverein, dem du folgen möchtest."
-      }
-    },
-    "experience": {
-      "family": "tournament-build",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": [],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Women’s Champions League tournament available",
-          "de": "Women’s-Champions-League-Turnier verfügbar",
-          "chips": {"en": ["Women's UCL"], "de": ["Frauen-Champions-League"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-archetype-attribute",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["abilities", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Another Archetype Job",
-        "objective": "In **FC 26 Player Career with Archetype points available**, put them into a skill outside your usual strength, such as passing for a scorer. **Play a complete match looking for that new job**, without requiring a stat increase.",
-        "gameObjective": "In **FC 26 Player Career with Archetype points available**, put them into a skill outside your usual strength, such as passing for a scorer. **Play a complete match looking for that new job**, without requiring a stat increase."
-      },
-      "de": {
-        "name": "Eine andere Archetyp-Aufgabe",
-        "objective": "Steck in der **FC-26-Spielerkarriere mit verfügbaren Archetyp-Punkten** Punkte außerhalb deiner üblichen Stärke hinein, etwa in Pässe als Torjäger. **Spiel ein vollständiges Match mit dieser neuen Aufgabe im Blick**, ohne geforderten Statistikzuwachs.",
-        "gameObjective": "Steck in der **FC-26-Spielerkarriere mit verfügbaren Archetyp-Punkten** Punkte außerhalb deiner üblichen Stärke hinein, etwa in Pässe als Torjäger. **Spiel ein vollständiges Match mit dieser neuen Aufgabe im Blick**, ohne geforderten Statistikzuwachs."
-      }
-    },
-    "experience": {
-      "family": "archetype-test",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Player Career with Archetype points",
-          "de": "Spielerkarriere mit Archetyp-Punkten",
-          "chips": {"en": ["Archetype points"], "de": ["Archetyp-Punkte"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-sub-fatigue",
-    "moodIds": ["focused", "progress"],
-    "type": "objective",
-    "tags": ["full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Use the Fresh Legs",
-        "objective": "In **FC 26 Manager Career on Authentic gameplay**, replace your most fatigued outfield starter with a fit substitute during the second half. **Finish the match and check the substitute’s match rating**.",
-        "gameObjective": "In **FC 26 Manager Career on Authentic gameplay**, replace your most fatigued outfield starter with a fit substitute during the second half. **Finish the match and check the substitute’s match rating**."
-      },
-      "de": {
-        "name": "Frische Beine nutzen",
-        "objective": "Spiel in der **FC-26-Managerkarriere** mit dem authentischen Spielstil. Wechsel in der zweiten Halbzeit den müdesten Feldspieler deiner Startelf gegen einen fitten Spieler aus. **Spiel bis zum Abpfiff und schau dir die Note des Einwechselspielers an.**",
-        "gameObjective": "Spiel in der **FC-26-Managerkarriere** mit dem authentischen Spielstil. Wechsel in der zweiten Halbzeit den müdesten Feldspieler deiner Startelf gegen einen fitten Spieler aus. **Spiel bis zum Abpfiff und schau dir die Note des Einwechselspielers an.**"
-      }
-    },
-    "experience": {
-      "family": "substitution",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": ["full-match"],
-      "prerequisites": [],
       "contexts": [
         {
           "connection": "offline",
@@ -1904,6 +920,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "wind-crosses",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1914,57 +931,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "en": "Authentic gameplay; windy weather available",
           "de": "Authentischer Spielstil; windiges Wetter verfügbar",
           "chips": {"en": ["Authentic gameplay", "Windy weather"], "de": ["Authentischer Spielstil", "Windiges Wetter"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-close-control-turn",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["vs-bots"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Turn before the Sprint",
-        "objective": "In **FC 26 Kick Off** against the CPU, **try a close-control turn with a winger before sprinting into space**. Compare it with a run where you sprint immediately.",
-        "gameObjective": "In **FC 26 Kick Off** against the CPU, **try a close-control turn with a winger before sprinting into space**. Compare it with a run where you sprint immediately."
-      },
-      "de": {
-        "name": "Erst drehen, dann sprinten",
-        "objective": "Probier in **FC 26 Anstoß** gegen die CPU mit einem Flügelspieler **eine enge Drehung vor dem Sprint in den freien Raum**. Vergleich sie mit einem Vorstoß, bei dem du sofort sprintest.",
-        "gameObjective": "Probier in **FC 26 Anstoß** gegen die CPU mit einem Flügelspieler **eine enge Drehung vor dem Sprint in den freien Raum**. Vergleich sie mit einem Vorstoß, bei dem du sofort sprintest."
-      }
-    },
-    "experience": {
-      "family": "close-control",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "followUpQuestIds": ["ea-sports-fc-fc26-shield-and-release"],
-      "activities": ["ball-control"],
-      "rules": ["vs-bots"],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
           "critical": true
         }
       ],
@@ -2005,6 +971,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "keeper-style",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -2018,49 +985,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "critical": true
         }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-shield-and-release",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Hold, Then Release",
-        "objective": "In **FC 26 Kick Off** against the CPU, **score after shielding with your striker and laying the ball off to a teammate**. Finish after the goal or three attacks using that sequence.",
-        "gameObjective": "In **FC 26 Kick Off** against the CPU, **score after shielding with your striker and laying the ball off to a teammate**. Finish after the goal or three attacks using that sequence."
-      },
-      "de": {
-        "name": "Halten und ablegen",
-        "objective": "Schirm in **FC 26 Anstoß gegen die CPU** mit deinem Stürmer den Ball ab und leg ihn einem Mitspieler auf. **Versuch, nach dieser Kombination ein Tor zu schießen.** Hör nach dem Treffer oder nach drei Angriffen mit diesem Ablauf auf.",
-        "gameObjective": "Schirm in **FC 26 Anstoß gegen die CPU** mit deinem Stürmer den Ball ab und leg ihn einem Mitspieler auf. **Versuch, nach dieser Kombination ein Tor zu schießen.** Hör nach dem Treffer oder nach drei Angriffen mit diesem Ablauf auf."
-      }
-    },
-    "experience": {
-      "family": "shield-release",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["ball-control", "passing"],
-      "rules": ["three-attempts"],
-      "prerequisites": [],
       "contexts": [
         {
           "connection": "offline",
@@ -2098,6 +1022,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "clubs-roles",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
       "finish": "outcome",
@@ -2118,156 +1043,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "participation": "co-op",
           "formation": "team",
           "mode": "Clubs"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-rush-pass-signal",
-    "moodIds": ["connect"],
-    "type": "objective",
-    "tags": ["support", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Call the Pass",
-        "objective": "Play **FC 26 Clubs Rush with a friend** and agree on a call for passing into space. Use it when a run opens and **finish the match together**, whether the pass connects or not.",
-        "gameObjective": "Play **FC 26 Clubs Rush with a friend** and agree on a call for passing into space. Use it when a run opens and **finish the match together**, whether the pass connects or not."
-      },
-      "de": {
-        "name": "Den Pass ansagen",
-        "objective": "Spiel **FC 26 Clubs Rush mit einem Freund** und vereinbart einen Ruf für den Pass in den freien Raum. Nutzt ihn bei einer freien Laufbahn und **beendet das Match zusammen**, auch wenn der Pass nicht ankommt.",
-        "gameObjective": "Spiel **FC 26 Clubs Rush mit einem Freund** und vereinbart einen Ruf für den Pass in den freien Raum. Nutzt ihn bei einer freien Laufbahn und **beendet das Match zusammen**, auch wenn der Pass nicht ankommt."
-      }
-    },
-    "experience": {
-      "family": "shared-rush",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
-      "finish": "outcome",
-      "activities": ["support", "passing"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Friend in Clubs Rush",
-          "de": "Freund in Clubs Rush",
-          "chips": {"en": ["Clubs Rush"], "de": ["Clubs Rush"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Clubs"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-evolve-owned-keeper",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["cards", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Your Keeper’s Evolution",
-        "objective": "With an **available FC 26 Ultimate Team goalkeeper Evolution and an eligible owned keeper**, activate it. **Play one full match in its required mode with that keeper**, without spending on a new item.",
-        "gameObjective": "With an **available FC 26 Ultimate Team goalkeeper Evolution and an eligible owned keeper**, activate it. **Play one full match in its required mode with that keeper**, without spending on a new item."
-      },
-      "de": {
-        "name": "Die Evolution deines Keepers",
-        "objective": "Aktivier in **FC 26 Ultimate Team eine verfügbare Torwart-Evolution mit einem passenden vorhandenen Keeper**. **Spiel mit ihm ein ganzes Match im geforderten Modus**, ohne ein neues Item zu kaufen.",
-        "gameObjective": "Aktivier in **FC 26 Ultimate Team eine verfügbare Torwart-Evolution mit einem passenden vorhandenen Keeper**. **Spiel mit ihm ein ganzes Match im geforderten Modus**, ohne ein neues Item zu kaufen."
-      }
-    },
-    "experience": {
-      "family": "keeper-evolution",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["cards"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Available keeper Evolution; eligible owned keeper",
-          "de": "Verfügbare Torwart-Evolution; passender eigener Keeper",
-          "chips": {"en": ["Keeper Evolution"], "de": ["Torwart-Evolution"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Ultimate Team"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-squad-battle-roles",
-    "moodIds": ["focused", "create"],
-    "type": "creation",
-    "tags": ["cards", "vs-bots"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Roles for the Squad",
-        "objective": "In **FC 26 Ultimate Team**, build and save a squad from owned items with familiar Roles for your midfield. **Complete one Squad Battles match with that squad**, keeping the difficulty comfortable.",
-        "gameObjective": "In **FC 26 Ultimate Team**, build and save a squad from owned items with familiar Roles for your midfield. **Complete one Squad Battles match with that squad**, keeping the difficulty comfortable."
-      },
-      "de": {
-        "name": "Rollen für dein Team",
-        "objective": "Bau und speichere in **FC 26 Ultimate Team** aus vorhandenen Items ein Team mit vertrauten Rollen fürs Mittelfeld. **Beende damit ein Squad-Battles-Match** auf angenehmer Schwierigkeit.",
-        "gameObjective": "Bau und speichere in **FC 26 Ultimate Team** aus vorhandenen Items ein Team mit vertrauten Rollen fürs Mittelfeld. **Beende damit ein Squad-Battles-Match** auf angenehmer Schwierigkeit."
-      }
-    },
-    "experience": {
-      "family": "squad-building",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["cards"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned Ultimate Team items",
-          "de": "Eigene Ultimate-Team-Items",
-          "chips": {"en": ["Ultimate Team items"], "de": ["Ultimate-Team-Items"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Ultimate Team"
         }
       ]
     },
@@ -2298,6 +1073,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "gauntlet",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
@@ -2318,49 +1094,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "participation": "co-op",
           "formation": "team",
           "mode": "Ultimate Team"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-authentic-sliders",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["loadout", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Your Authentic Pace",
-        "objective": "In **FC 26**, start custom gameplay sliders from the Authentic values and change one setting that affects passing. **Save them and play a complete CPU Kick Off match**, then decide whether to keep the change.",
-        "gameObjective": "In **FC 26**, start custom gameplay sliders from the Authentic values and change one setting that affects passing. **Save them and play a complete CPU Kick Off match**, then decide whether to keep the change."
-      },
-      "de": {
-        "name": "Dein authentisches Tempo",
-        "objective": "Nimm in **FC 26** die authentischen Werte als Basis eigener Spielregler und ändere einen Wert fürs Passspiel. **Speichere sie und spiel ein ganzes Anstoßmatch gegen die CPU**. Entscheide danach, ob du die Änderung behältst.",
-        "gameObjective": "Nimm in **FC 26** die authentischen Werte als Basis eigener Spielregler und ändere einen Wert fürs Passspiel. **Speichere sie und spiel ein ganzes Anstoßmatch gegen die CPU**. Entscheide danach, ob du die Änderung behältst."
-      }
-    },
-    "experience": {
-      "family": "slider-creation",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": ["full-match"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
         }
       ]
     },
@@ -2391,6 +1124,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-home",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "open",
@@ -2441,6 +1175,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "bocce",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -2461,56 +1196,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "participation": "solo",
           "formation": "none",
           "mode": "The Grounds"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-keepaway-one-touch",
-    "moodIds": ["connect"],
-    "type": "objective",
-    "tags": ["support", "full-match"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Keep It Moving",
-        "objective": "With a friend in **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, play Team Keepaway. Try returning a pass first-time and **complete the match together**, even if intercepted.",
-        "gameObjective": "With a friend in **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, play Team Keepaway. Try returning a pass first-time and **complete the match together**, even if intercepted."
-      },
-      "de": {
-        "name": "Den Ball laufen lassen",
-        "objective": "Spiel mit einem Freund in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Team Keepaway. Probier einen direkten Rückpass und **beendet das Match zusammen**, auch bei einem abgefangenen Pass.",
-        "gameObjective": "Spiel mit einem Freund in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Team Keepaway. Probier einen direkten Rückpass und **beendet das Match zusammen**, auch bei einem abgefangenen Pass."
-      }
-    },
-    "experience": {
-      "family": "team-keepaway",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
-      "finish": "outcome",
-      "activities": ["support", "passing"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "PS5, Xbox Series, PC or Switch 2; online access",
-          "de": "PS5, Xbox Series, PC oder Switch 2; Onlinezugang",
-          "chips": {"en": ["The Grounds"], "de": ["The Grounds"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "The Grounds / Clubs activity as stated"
         }
       ]
     },
@@ -2541,162 +1226,12 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "ball-race",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["racing"],
       "rules": [],
-      "prerequisites": [
-        {
-          "en": "PS5, Xbox Series, PC or Switch 2; online access",
-          "de": "PS5, Xbox Series, PC oder Switch 2; Onlinezugang",
-          "chips": {"en": ["The Grounds"], "de": ["The Grounds"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "The Grounds"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-bucket-lob",
-    "rarity": "special",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["new-approach", "full-match"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Above the Back Line",
-        "objective": "Play **Bucket Ball in FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. Instead of shooting straight away, wait until a defender closes the direct lane. **Try a precision lob over them toward the hoop and finish the match.** A basket is a bonus.",
-        "gameObjective": "Play **Bucket Ball in FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. Instead of shooting straight away, wait until a defender closes the direct lane. **Try a precision lob over them toward the hoop and finish the match.** A basket is a bonus."
-      },
-      "de": {
-        "name": "Über die Abwehr hinweg",
-        "objective": "Spiel **Bucket Ball in FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2**. Warte, bis dir ein Verteidiger den direkten Weg zustellt, statt sofort abzuschließen. **Probier einen gezielten Lupfer über ihn zum Korb und spiel das Match zu Ende.** Ein Treffer ist Bonus.",
-        "gameObjective": "Spiel **Bucket Ball in FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2**. Warte, bis dir ein Verteidiger den direkten Weg zustellt, statt sofort abzuschließen. **Probier einen gezielten Lupfer über ihn zum Korb und spiel das Match zu Ende.** Ein Treffer ist Bonus."
-      }
-    },
-    "experience": {
-      "family": "bucketball",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
-      "finish": "attempt",
-      "activities": ["sports-finishing"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "PS5, Xbox Series, PC or Switch 2; online access",
-          "de": "PS5, Xbox Series, PC oder Switch 2; Onlinezugang",
-          "chips": {"en": ["The Grounds"], "de": ["The Grounds"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "The Grounds / Clubs activity as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-balloon-bank",
-    "moodIds": ["challenge", "restless"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Pop from Cover",
-        "objective": "Play Balloon Ball in **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. **Try to pop an opponent’s balloon with a shot from beside an obstacle.** Finish each game and stop after the first one where it works or after three games.",
-        "gameObjective": "Play Balloon Ball in **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**. **Try to pop an opponent’s balloon with a shot from beside an obstacle.** Finish each game and stop after the first one where it works or after three games."
-      },
-      "de": {
-        "name": "Ein Ballon weniger",
-        "objective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Balloon Ball. **Stell dich neben ein Hindernis und versuch, von dort einen gegnerischen Ballon abzuschießen.** Spiel bis zum Ergebnis. Hör nach dem ersten Spiel auf, in dem das klappt, spätestens nach drei Spielen.",
-        "gameObjective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Balloon Ball. **Stell dich neben ein Hindernis und versuch, von dort einen gegnerischen Ballon abzuschießen.** Spiel bis zum Ergebnis. Hör nach dem ersten Spiel auf, in dem das klappt, spätestens nach drei Spielen."
-      }
-    },
-    "experience": {
-      "family": "balloonball",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["sports-finishing"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "PS5, Xbox Series, PC or Switch 2; online access",
-          "de": "PS5, Xbox Series, PC oder Switch 2; Onlinezugang",
-          "chips": {"en": ["The Grounds"], "de": ["The Grounds"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "The Grounds"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-goal-control-switch",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["full-match"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Turn Their Goal",
-        "objective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, play Goal Control. Look for an opponent-owned goal to take over and **finish all rounds**, whether your shot changed its colour or not.",
-        "gameObjective": "In **FC 27 The Grounds on PS5, Xbox Series, PC, or Switch 2**, play Goal Control. Look for an opponent-owned goal to take over and **finish all rounds**, whether your shot changed its colour or not."
-      },
-      "de": {
-        "name": "Ihr Tor übernehmen",
-        "objective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Goal Control. Such ein gegnerisches Tor zum Übernehmen und **beende alle Runden**, auch wenn dein Schuss die Farbe nicht ändert.",
-        "gameObjective": "Spiel in **FC 27 The Grounds auf PS5, Xbox Series, PC oder Switch 2** Goal Control. Such ein gegnerisches Tor zum Übernehmen und **beende alle Runden**, auch wenn dein Schuss die Farbe nicht ändert."
-      }
-    },
-    "experience": {
-      "family": "goal-control",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["sports-finishing"],
-      "rules": ["full-match"],
       "prerequisites": [
         {
           "en": "PS5, Xbox Series, PC or Switch 2; online access",
@@ -2742,6 +1277,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "world-target",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2792,6 +1328,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "shared-scenario",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
       "finish": "outcome",
@@ -2842,6 +1379,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "small-sided-football",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
       "finish": "attempt",
@@ -2892,6 +1430,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "outfit",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2924,118 +1463,6 @@ export const GamesEaSportsFcQuests = defineQuests([
     "gameGenreIds": ["sports"]
   },
   {
-    "id": "ea-sports-fc-fc27-archetype-small-tweak",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["abilities", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Move One Attribute",
-        "objective": "In **FC 27 Clubs on PS5, Xbox Series, PC, or Switch 2**, use the free Archetype adjustment to move one attribute allocation toward passing. **Finish a Rush match with the change** and compare your passes.",
-        "gameObjective": "In **FC 27 Clubs on PS5, Xbox Series, PC, or Switch 2**, use the free Archetype adjustment to move one attribute allocation toward passing. **Finish a Rush match with the change** and compare your passes."
-      },
-      "de": {
-        "name": "Einen Wert verschieben",
-        "objective": "Nutz in **FC 27 Clubs auf PS5, Xbox Series, PC oder Switch 2** die kostenlose Archetyp-Anpassung. Schicht Punkte bei einem Wert zugunsten des Passspiels um. **Spiel damit ein Rush-Match zu Ende** und vergleich deine Pässe.",
-        "gameObjective": "Nutz in **FC 27 Clubs auf PS5, Xbox Series, PC oder Switch 2** die kostenlose Archetyp-Anpassung. Schicht Punkte bei einem Wert zugunsten des Passspiels um. **Spiel damit ein Rush-Match zu Ende** und vergleich deine Pässe."
-      }
-    },
-    "experience": {
-      "family": "archetype-test",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "PS5, Xbox Series, PC or Switch 2; online access",
-          "de": "PS5, Xbox Series, PC oder Switch 2; Onlinezugang",
-          "chips": {"en": ["The Grounds"], "de": ["The Grounds"]},
-          "critical": true
-        },
-        {
-          "en": "Free Archetype adjustment available",
-          "de": "Kostenlose Archetyp-Anpassung verfügbar",
-          "chips": {"en": ["Archetype adjustment"], "de": ["Archetyp-Anpassung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "The Grounds / Clubs activity as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-owned-amp-test",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["abilities", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Try Your Amp",
-        "objective": "With an **owned Amp in FC 27 Clubs on PS5, Xbox Series, PC, or Switch 2**, read its effect and equip it. **Play a Stadium or in-world Rush match where it applies**, looking for that effect without buying another.",
-        "gameObjective": "With an **owned Amp in FC 27 Clubs on PS5, Xbox Series, PC, or Switch 2**, read its effect and equip it. **Play a Stadium or in-world Rush match where it applies**, looking for that effect without buying another."
-      },
-      "de": {
-        "name": "Den vorhandenen Amp nutzen",
-        "objective": "Lies die Wirkung eines **vorhandenen Amps in FC 27 Clubs auf PS5, Xbox Series, PC oder Switch 2** und rüste ihn aus. **Spiel ein Stadion- oder In-World-Rush-Match, in dem er wirkt**, ohne einen weiteren zu kaufen.",
-        "gameObjective": "Lies die Wirkung eines **vorhandenen Amps in FC 27 Clubs auf PS5, Xbox Series, PC oder Switch 2** und rüste ihn aus. **Spiel ein Stadion- oder In-World-Rush-Match, in dem er wirkt**, ohne einen weiteren zu kaufen."
-      }
-    },
-    "experience": {
-      "family": "amp-test",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["co-op"] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "PS5, Xbox Series, PC or Switch 2; online access",
-          "de": "PS5, Xbox Series, PC oder Switch 2; Onlinezugang",
-          "chips": {"en": ["The Grounds"], "de": ["The Grounds"]},
-          "critical": true
-        },
-        {
-          "en": "Owned Amp; match where its effect applies",
-          "de": "Eigener Amp; Match mit passender Wirkung",
-          "chips": {"en": ["Amp"], "de": ["Amp"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "The Grounds / Clubs activity as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
     "id": "ea-sports-fc-fc27-create-recovery-scenario",
     "moodIds": ["create", "focused"],
     "type": "creation",
@@ -3060,6 +1487,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "scenario-creation",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -3111,6 +1539,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "reserve-match",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
@@ -3121,106 +1550,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "en": "Manager Career Practice Arena available",
           "de": "Trainingsarena in Managerkarriere verfügbar",
           "chips": {"en": ["Career Practice Arena"], "de": ["Karriere-Trainingsarena"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Career or Kick Off as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-future-transfer-plan",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["trading"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Spread the Fee",
-        "objective": "In **FC 27 Manager Career with a transfer negotiation already open**, propose installments instead of paying the whole fee now. **Submit one proposal and inspect its future costs**, whether accepted or rejected.",
-        "gameObjective": "In **FC 27 Manager Career with a transfer negotiation already open**, propose installments instead of paying the whole fee now. **Submit one proposal and inspect its future costs**, whether accepted or rejected."
-      },
-      "de": {
-        "name": "Die Ablöse verteilen",
-        "objective": "Biete in der **FC-27-Managerkarriere mit bereits offener Transferverhandlung** Raten statt der vollen sofortigen Ablöse an. **Reich einen Vorschlag ein und prüf seine späteren Kosten**, auch bei Ablehnung.",
-        "gameObjective": "Biete in der **FC-27-Managerkarriere mit bereits offener Transferverhandlung** Raten statt der vollen sofortigen Ablöse an. **Reich einen Vorschlag ein und prüf seine späteren Kosten**, auch bei Ablehnung."
-      }
-    },
-    "experience": {
-      "family": "transfer-proposal",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Open transfer negotiation",
-          "de": "Offene Transferverhandlung",
-          "chips": {"en": ["Transfer negotiation"], "de": ["Transferverhandlung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Manager Career"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-contract-role-fixture",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["story", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Keep the Squad Promise",
-        "objective": "In **FC 27 Manager Career**, read an existing player’s contract squad role and select one whose promised playing time you can honour. **Start that player in the next fixture and complete the match**.",
-        "gameObjective": "In **FC 27 Manager Career**, read an existing player’s contract squad role and select one whose promised playing time you can honour. **Start that player in the next fixture and complete the match**."
-      },
-      "de": {
-        "name": "Das Kaderversprechen halten",
-        "objective": "Lies in der **FC-27-Managerkarriere** die vertragliche Kaderrolle eines vorhandenen Spielers und wähl jemanden, dessen Spielzeitversprechen du erfüllen kannst. **Lass ihn im nächsten Match starten und spiel es zu Ende**.",
-        "gameObjective": "Lies in der **FC-27-Managerkarriere** die vertragliche Kaderrolle eines vorhandenen Spielers und wähl jemanden, dessen Spielzeitversprechen du erfüllen kannst. **Lass ihn im nächsten Match starten und spiel es zu Ende**."
-      }
-    },
-    "experience": {
-      "family": "contract-fixture",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Existing contract role with achievable playing-time promise",
-          "de": "Vorhandene Vertragsrolle mit erfüllbarem Spielzeitversprechen",
-          "chips": {"en": ["Contract role", "Playing-time promise"], "de": ["Vertragsrolle", "Spielzeitversprechen"]},
           "critical": true
         }
       ],
@@ -3261,6 +1590,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "shortlist",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
       "finish": "attempt",
@@ -3271,56 +1601,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "en": "Prior season recorded in Deeper Simulation",
           "de": "Vorsaison in tieferer Simulation erfasst",
           "chips": {"en": ["Prior season"], "de": ["Vorsaison"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Manager Career"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "simulation"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-renewal-budget",
-    "moodIds": ["overwhelmed", "progress"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "The Next Contract",
-        "objective": "In **FC 27 Manager Career Contracts & Clauses**, choose an expiring deal in your current squad. **Make a renewal offer within your wage budget**.",
-        "gameObjective": "In **FC 27 Manager Career Contracts & Clauses**, choose an expiring deal in your current squad. **Make a renewal offer within your wage budget**."
-      },
-      "de": {
-        "name": "Der nächste Vertrag",
-        "objective": "Such in **Verträgen und Klauseln der FC-27-Managerkarriere** einen auslaufenden Vertrag im aktuellen Kader. **Mach ein Verlängerungsangebot innerhalb deines Gehaltsbudgets**.",
-        "gameObjective": "Such in **Verträgen und Klauseln der FC-27-Managerkarriere** einen auslaufenden Vertrag im aktuellen Kader. **Mach ein Verlängerungsangebot innerhalb deines Gehaltsbudgets**."
-      }
-    },
-    "experience": {
-      "family": "contract-renewal",
-      "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Expiring contract; wage budget available",
-          "de": "Auslaufender Vertrag; Gehaltsbudget verfügbar",
-          "chips": {"en": ["Expiring contract", "Wage budget"], "de": ["Auslaufender Vertrag", "Gehaltsbudget"]},
           "critical": true
         }
       ],
@@ -3361,6 +1641,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-hunter",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
@@ -3411,6 +1692,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "park-roaming",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
@@ -3454,62 +1736,13 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "rush-overlap",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["support"],
       "rules": ["full-match"],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Kick Off / Career as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-role-plus",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["loadout"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "Use a Role+",
-        "objective": "In FC IQ, assign one player a Role+ they possess and **watch their movement in one Kick-Off match**.",
-        "gameObjective": "In FC IQ, assign one player a Role+ they possess and **watch their movement in one Kick-Off match**."
-      },
-      "de": {
-        "name": "Eine Role+ nutzen",
-        "objective": "Gib einem Spieler in FC IQ **eine vorhandene Role+ und beobachte seine Laufwege in einem Anstoßmatch**.",
-        "gameObjective": "Gib einem Spieler in FC IQ **eine vorhandene Role+ und beobachte seine Laufwege in einem Anstoßmatch**."
-      }
-    },
-    "experience": {
-      "family": "player-role",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Player with the assigned Role+",
-          "de": "Spieler mit passender Role+",
-          "chips": {"en": ["Role+"], "de": ["Role+"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -3547,6 +1780,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "youth-tournament",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -3597,6 +1831,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "penalty-shootout",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -3647,6 +1882,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "player-origin",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -3660,49 +1896,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "critical": true
         }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Kick Off / Career as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc25-set-piece-plan",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-25"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Corner Plan",
-        "objective": "In **FC 25 Kick Off against the CPU**, plan to take corners short. **Try passing back into the attacking area from a short corner and finish the match**. If no corner occurs, the completed match still counts.",
-        "gameObjective": "In **FC 25 Kick Off against the CPU**, plan to take corners short. **Try passing back into the attacking area from a short corner and finish the match**. If no corner occurs, the completed match still counts."
-      },
-      "de": {
-        "name": "Plan für eine Ecke",
-        "objective": "Plane in **FC 25 Anstoß gegen die CPU** kurze Ecken. **Probier nach einer kurzen Ecke den Pass zurück in den Angriffsbereich und beende das Match**. Gibt es keine Ecke, zählt das beendete Match trotzdem.",
-        "gameObjective": "Plane in **FC 25 Anstoß gegen die CPU** kurze Ecken. **Probier nach einer kurzen Ecke den Pass zurück in den Angriffsbereich und beende das Match**. Gibt es keine Ecke, zählt das beendete Match trotzdem."
-      }
-    },
-    "experience": {
-      "family": "short-corner",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["passing", "set-pieces"],
-      "rules": ["full-match"],
-      "prerequisites": [],
       "contexts": [
         {
           "connection": "offline",
@@ -3740,6 +1933,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "live-scenario",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -3760,157 +1954,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "participation": "co-op",
           "formation": "team",
           "mode": "Kick Off / Career as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-archetype-test",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Play the Archetype",
-        "objective": "In Player Career, choose an Archetype perk and **use its effect during one complete match**.",
-        "gameObjective": "In Player Career, choose an Archetype perk and **use its effect during one complete match**."
-      },
-      "de": {
-        "name": "Archetyp im Spiel",
-        "objective": "Wähle in der Spielerkarriere einen Archetypen-Perk und **nutze seine Wirkung in einem vollständigen Match**.",
-        "gameObjective": "Wähle in der Spielerkarriere einen Archetypen-Perk und **nutze seine Wirkung in einem vollständigen Match**."
-      }
-    },
-    "experience": {
-      "family": "archetype-perk",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Unlocked Archetype perk",
-          "de": "Freigeschalteter Archetypen-Perk",
-          "chips": {"en": ["Archetype perk"], "de": ["Archetypen-Perk"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Kick Off / Career as stated"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-keeper-rebound",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Follow the Rebound",
-        "objective": "In an **FC 26 Ultimate Team Rivals match**, **look for a rebound after your shot and follow it with another attacker**. Play through the final whistle, even if no rebound falls your way.",
-        "gameObjective": "In an **FC 26 Ultimate Team Rivals match**, **look for a rebound after your shot and follow it with another attacker**. Play through the final whistle, even if no rebound falls your way."
-      },
-      "de": {
-        "name": "Dem Abpraller folgen",
-        "objective": "**Achte in einem FC-26-Ultimate-Team-Rivals-Match nach deinem Schuss auf einen Abpraller und geh mit einem anderen Angreifer nach**. Spiel bis zum Schlusspfiff, auch wenn kein Abpraller zu dir fällt.",
-        "gameObjective": "**Achte in einem FC-26-Ultimate-Team-Rivals-Match nach deinem Schuss auf einen Abpraller und geh mit einem anderen Angreifer nach**. Spiel bis zum Schlusspfiff, auch wenn kein Abpraller zu dir fällt."
-      }
-    },
-    "experience": {
-      "family": "rebound",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["sports-finishing"],
-      "rules": ["full-match"],
-      "prerequisites": [
-        {
-          "en": "Ultimate Team Rivals access; owned squad",
-          "de": "Ultimate-Team-Rivals-Zugang; eigenes Team",
-          "chips": {"en": ["Ultimate Team Rivals"], "de": ["Ultimate Team Rivals"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Ultimate Team"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc26-fut-live-event",
-    "moodIds": ["challenge"],
-    "type": "challenge",
-    "tags": ["full-match", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-26"]
-    },
-    "translations": {
-      "en": {
-        "name": "Event Rules",
-        "objective": "Enter an available FUT Live Event and **finish one match under its special squad or play rules**. Stop after three entries.",
-        "gameObjective": "Enter an available FUT Live Event and **finish one match under its special squad or play rules**. Stop after three entries."
-      },
-      "de": {
-        "name": "Regeln eines Live-Events",
-        "objective": "**Spiel in einem verfügbaren FUT-Live-Event ein Match nach den Sonderregeln für Team oder Spiel bis zum Ende.** Hör nach einem abgeschlossenen Match oder nach drei Anläufen auf.",
-        "gameObjective": "**Spiel in einem verfügbaren FUT-Live-Event ein Match nach den Sonderregeln für Team oder Spiel bis zum Ende.** Hör nach einem abgeschlossenen Match oder nach drei Anläufen auf."
-      }
-    },
-    "experience": {
-      "family": "event-rules",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "followUpQuestIds": ["ea-sports-fc-fc26-keeper-rebound"],
-      "activities": [],
-      "rules": ["full-match", "three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Live Event available; eligible owned squad",
-          "de": "Live-Event verfügbar; passendes eigenes Team",
-          "chips": {"en": ["Live Event", "Squad"], "de": ["Live-Event", "Team"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Ultimate Team"
         }
       ]
     },
@@ -3941,6 +1984,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "youth-report",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -3991,6 +2035,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "tactical-switch",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -4034,6 +2079,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "street-duel",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -4054,156 +2100,6 @@ export const GamesEaSportsFcQuests = defineQuests([
           "participation": "solo",
           "formation": "none",
           "mode": "The Grounds"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-mentor-lesson",
-    "moodIds": ["curious"],
-    "type": "objective",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Mentor's Lesson",
-        "objective": "If a mentor activity is available in The Grounds, **finish one lesson and try its move in play**.",
-        "gameObjective": "If a mentor activity is available in The Grounds, **finish one lesson and try its move in play**."
-      },
-      "de": {
-        "name": "Eine Lektion vom Mentor",
-        "objective": "Wenn auf The Grounds eine Mentor-Aktivität offen ist, **schließe eine Lektion ab und nutze den Move im Spiel**.",
-        "gameObjective": "Wenn auf The Grounds eine Mentor-Aktivität offen ist, **schließe eine Lektion ab und nutze den Move im Spiel**."
-      }
-    },
-    "experience": {
-      "family": "mentor-lesson",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Available Grounds mentor activity",
-          "de": "Verfügbare Grounds-Mentor-Aktivität",
-          "chips": {"en": ["Grounds mentor activity"], "de": ["Grounds-Mentor-Aktivität"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "The Grounds"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-transfer-clause",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["trading"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Read the Clause",
-        "objective": "In Manager Career, **negotiate one transfer using a performance or buy-back clause, then inspect the final deal**.",
-        "gameObjective": "In Manager Career, **negotiate one transfer using a performance or buy-back clause, then inspect the final deal**."
-      },
-      "de": {
-        "name": "Die Klausel prüfen",
-        "objective": "Verhandle in der Managerkarriere **einen Transfer mit Leistungs- oder Rückkaufklausel und prüfe den fertigen Vertrag**.",
-        "gameObjective": "Verhandle in der Managerkarriere **einen Transfer mit Leistungs- oder Rückkaufklausel und prüfe den fertigen Vertrag**."
-      }
-    },
-    "experience": {
-      "family": "transfer-clause",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Transfer negotiation with the chosen clause available",
-          "de": "Transferverhandlung mit verfügbarer gewählter Klausel",
-          "chips": {"en": ["Contract clause"], "de": ["Vertragsklausel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Manager Career"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "ea-sports-fc-fc27-dynamic-overall",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "ea-sports-fc",
-      "installmentIds": ["fc-27"]
-    },
-    "translations": {
-      "en": {
-        "name": "Form Changes the Rating",
-        "objective": "In Manager Career, **compare one player's Dynamic OVR before and after a match in which you start them**.",
-        "gameObjective": "In Manager Career, **compare one player's Dynamic OVR before and after a match in which you start them**."
-      },
-      "de": {
-        "name": "Form ändert die Wertung",
-        "objective": "Vergleiche in der Managerkarriere **den dynamischen GES-Wert eines Spielers vor und nach einem Match, in dem er startet**.",
-        "gameObjective": "Vergleiche in der Managerkarriere **den dynamischen GES-Wert eines Spielers vor und nach einem Match, in dem er startet**."
-      }
-    },
-    "experience": {
-      "family": "dynamic-rating",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Player’s Dynamic OVR visible in Manager Career",
-          "de": "Dynamischer GES-Wert in Managerkarriere sichtbar",
-          "chips": {"en": ["Dynamic OVR"], "de": ["Dynamischer GES-Wert"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "Kick Off / Career as stated"
         }
       ]
     },
@@ -4234,6 +2130,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "gallery-display",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -4284,6 +2181,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "community-scenario",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -4310,12 +2208,106 @@ export const GamesEaSportsFcQuests = defineQuests([
     "gameGenreIds": ["sports"]
   },
   {
-    "id": "ea-sports-fc-fc27-dynamic-corner",
-    "moodIds": ["focused"],
+    "id": "ea-sports-fc-hometown",
+    "moodIds": ["nostalgic"],
     "type": "objective",
-    "tags": [],
-    "minimumDurationMinutes": 2,
+    "tags": ["full-match"],
+    "minimumDurationMinutes": 0,
     "suggestedDurationMinutes": 15,
+    "universal": false,
+    "curated": {
+      "gameId": "ea-sports-fc",
+      "installmentIds": ["fc-25"]
+    },
+    "translations": {
+      "en": {
+        "name": "Local Derby",
+        "objective": "In Kick Off, pick the club closest to where you grew up. **Play a home match against a local rival.**",
+        "gameObjective": "In Kick Off, pick the club closest to where you grew up. **Play a home match against a local rival.**"
+      },
+      "de": {
+        "name": "Heimderby",
+        "objective": "Wähle im Anstoßmodus den Verein, der deiner alten Heimat am nächsten liegt. **Spiel zu Hause gegen einen Rivalen aus der Gegend.**",
+        "gameObjective": "Wähle im Anstoßmodus den Verein, der deiner alten Heimat am nächsten liegt. **Spiel zu Hause gegen einen Rivalen aus der Gegend.**"
+      }
+    },
+    "experience": {
+      "family": "ea-sports-fc-hometown",
+      "cardMetadata": {
+        "genreIds": ["sports", "simulation"],
+        "playStyleIds": []
+      },
+      "finish": "outcome",
+      "activities": ["match-play"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "co-op",
+          "formation": "team",
+          "mode": "Career or Kick Off as stated"
+        }
+      ],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["sports", "simulation"]
+  },
+  {
+    "id": "ea-sports-fc-26-rival",
+    "moodIds": ["curious", "focused"],
+    "type": "inspiration",
+    "tags": ["new-approach"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "universal": false,
+    "curated": {
+      "gameId": "ea-sports-fc",
+      "installmentIds": ["fc-26"]
+    },
+    "translations": {
+      "en": {
+        "name": "The Other Side",
+        "objective": "In Kick Off, pick your favorite club as the opponent. **Play the first half as their biggest rival.** What gives your usual team trouble?",
+        "gameObjective": "In Kick Off, pick your favorite club as the opponent. **Play the first half as their biggest rival.** What gives your usual team trouble?"
+      },
+      "de": {
+        "name": "Seitenwechsel",
+        "objective": "Wähle im Anstoßmodus deinen Lieblingsverein als Gegner. **Spiel die erste Halbzeit mit seinem größten Rivalen.** Was bringt dein gewohntes Team in Bedrängnis?",
+        "gameObjective": "Wähle im Anstoßmodus deinen Lieblingsverein als Gegner. **Spiel die erste Halbzeit mit seinem größten Rivalen.** Was bringt dein gewohntes Team in Bedrängnis?"
+      }
+    },
+    "experience": {
+      "family": "ea-sports-fc-26-rival",
+      "cardMetadata": {
+        "genreIds": ["sports", "simulation"],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["match-play"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "co-op",
+          "formation": "team",
+          "mode": "Career or Kick Off as stated"
+        }
+      ],
+      "intent": "different-play"
+    },
+    "gameGenreIds": ["sports", "simulation"]
+  },
+  {
+    "id": "ea-sports-fc-27-cup",
+    "moodIds": ["curious"],
+    "type": "inspiration",
+    "tags": ["new-approach"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
     "universal": false,
     "curated": {
       "gameId": "ea-sports-fc",
@@ -4323,40 +2315,37 @@ export const GamesEaSportsFcQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "Move the Corner",
-        "objective": "In a Kick-Off match, **use a dynamic corner routine to reach a player you selected before the kick**.",
-        "gameObjective": "In a Kick-Off match, **use a dynamic corner routine to reach a player you selected before the kick**."
+        "name": "Cup Draw",
+        "objective": "In Kick Off, leave the opponent as suggested. **Play the first half with the first club you don’t recognize.** Who stands out?",
+        "gameObjective": "In Kick Off, leave the opponent as suggested. **Play the first half with the first club you don’t recognize.** Who stands out?"
       },
       "de": {
-        "name": "Die Ecke variieren",
-        "objective": "Wähl in einem Anstoßmatch vor einem Eckball einen Mitspieler aus. **Spiel ihn mit der dynamischen Eckballvariante an.**",
-        "gameObjective": "Wähl in einem Anstoßmatch vor einem Eckball einen Mitspieler aus. **Spiel ihn mit der dynamischen Eckballvariante an.**"
+        "name": "Pokallos",
+        "objective": "Lass im Anstoßmodus den vorgeschlagenen Gegner stehen. **Spiel die erste Halbzeit mit dem ersten Verein, den du nicht kennst.** Wer fällt dir auf?",
+        "gameObjective": "Lass im Anstoßmodus den vorgeschlagenen Gegner stehen. **Spiel die erste Halbzeit mit dem ersten Verein, den du nicht kennst.** Wer fällt dir auf?"
       }
     },
     "experience": {
-      "family": "dynamic-corner",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["passing", "set-pieces"],
+      "family": "ea-sports-fc-27-cup",
+      "cardMetadata": {
+        "genreIds": ["sports"],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["match-play"],
       "rules": [],
-      "prerequisites": [
-        {
-          "en": "Dynamic corners available in Kick Off",
-          "de": "Dynamische Ecken in Anstoß verfügbar",
-          "chips": {"en": ["Dynamic corners"], "de": ["Dynamische Ecken"]},
-          "critical": true
-        }
-      ],
+      "prerequisites": [],
       "contexts": [
         {
           "connection": "offline",
           "people": "alone",
           "participation": "co-op",
           "formation": "team",
-          "mode": "Kick Off / Career as stated"
+          "mode": "Career or Kick Off as stated"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["sports"]
-  }
+  },
 ]);

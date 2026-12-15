@@ -1,0 +1,123 @@
+.steps {
+  position: absolute;
+  z-index: 20;
+  inset: var(--quest-screen-top) 16px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--quest-controls-gap);
+  pointer-events: none;
+}
+
+.steps > * {
+  pointer-events: auto;
+}
+
+.stepLink {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 16rem;
+}
+
+.stepLink > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gameScreen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: stretch;
+  padding-top: var(--quest-screen-top);
+  padding-bottom: var(--quest-controls-bottom);
+  gap: clamp(8px, 2cqh, 16px);
+}
+
+.gameScreen .gameHeader {
+  width: min(100% - 32px, 420px);
+  min-height: 0;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gameScreen .gameHeader > h2 {
+  margin: 0;
+  translate: none;
+}
+
+.search {
+  display: flex;
+  width: 100%;
+}
+
+.gameResults {
+  display: grid;
+  width: min(100% - 24px, 428px);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.gameFooter {
+  position: relative;
+  z-index: 70;
+}
+
+.gameFooter,
+.bottomActions.bottomActions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gameFooter button,
+.bottomActions button {
+  min-height: var(--quest-control-height);
+}
+
+.noGames,
+.activityList {
+  margin: auto;
+  text-align: center;
+}
+
+.noGames {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.activityScreen {
+  padding-bottom: calc(var(--quest-controls-bottom) + var(--quest-control-height) + 16px);
+}
+
+.activityList {
+  display: grid;
+  width: min(100%, 464px);
+  min-height: 0;
+  justify-items: center;
+  gap: 12px;
+  overflow: auto;
+  padding: 8px 16px;
+  overscroll-behavior: contain;
+}
+
+.activities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--quest-controls-gap);
+}
+
+@media (max-height: 480px) {
+  :global([data-play-layout]:not([data-play-layout="compact"])) .choiceScreen {
+    --mood-header-height: 32px;
+  }
+
+  :global([data-play-layout]:not([data-play-layout="compact"])) .choiceScreen > header > h2 {
+    translate: none;
+  }
+}

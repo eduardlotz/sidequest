@@ -40,6 +40,7 @@ function normalizeSnapshotExperience(snapshot: QuestSnapshot, game?: GameReferen
 
   const live = QUESTS_BY_ID[definition.id];
   const experience = live?.experience ?? {
+    intent: "experience" as const,
     family: definition.id,
     finish: definition.type === "inspiration" ? "open" as const : "outcome" as const,
     activities: [],

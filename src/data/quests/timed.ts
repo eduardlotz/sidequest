@@ -26,6 +26,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["building", "decoration"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "shelter-building",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -81,6 +82,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["photo-mode"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "color-photography",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -112,61 +114,6 @@ export const TimedQuests = defineQuests([
     "gameGenreIds": ["adventure", "simulation", "sandbox"]
   },
   {
-    "id": "countdown-clean-inventory",
-    "moodIds": ["focused"],
-    "type": "countdown",
-    "tags": [],
-    "minimumDurationMinutes": 0,
-    "suggestedDurationMinutes": 3,
-    "maximumDurationMinutes": 3,
-    "universal": true,
-    "translations": {
-      "en": {
-        "name": "Clear the Clutter",
-        "objective": "Open a game with **inventory storage**. Put **ten unused items into storage** before three minutes are up. Stop the timer once the tenth item is stored.",
-        "gameObjective": "Open **{{game}}**. Put **ten unused items into storage** before three minutes are up. Stop the timer once the tenth item is stored."
-      },
-      "de": {
-        "name": "Platz schaffen",
-        "objective": "Such dir ein Spiel, in dem du Sachen aus deinem **Inventar einlagern kannst**. **Räum in drei Minuten zehn ungenutzte Sachen aus deinem Inventar ins Lager.** Stopp den Timer, sobald du die zehnte verstaut hast.",
-        "gameObjective": "**Räum in {{game}} in drei Minuten zehn ungenutzte Sachen aus deinem Inventar ins Lager.** Stopp den Timer, sobald du die zehnte verstaut hast."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["inventory-storage"]
-    },
-    "experience": {
-      "family": "inventory-storage",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["inventory-management"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Ten unused inventory items; reachable storage",
-          "de": "Zehn ungenutzte Gegenstände; erreichbares Lager",
-          "chips": {"en": ["Unused items", "Storage"], "de": ["Ungenutzte Gegenstände", "Lager"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "survival", "sandbox"]
-  },
-  {
     "id": "countdown-three-puzzles",
     "moodIds": ["challenge", "focused"],
     "type": "countdown",
@@ -191,6 +138,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["puzzles"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "puzzle-solving",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
       "finish": "outcome",
@@ -240,6 +188,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["fishing"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "fishing",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
       "finish": "outcome",
@@ -295,6 +244,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["advanced-traversal", "open-world"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "rooftop-traversal",
       "cardMetadata": { "genreIds": ["adventure", "platformer"], "playStyleIds": [] },
       "finish": "outcome",
@@ -350,6 +300,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["cooking"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "recipe-cooking",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -405,6 +356,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["stealth", "theft-or-loot"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "stealth-theft",
       "cardMetadata": { "genreIds": ["stealth"], "playStyleIds": [] },
       "finish": "outcome",
@@ -430,61 +382,6 @@ export const TimedQuests = defineQuests([
     "gameGenreIds": ["stealth"]
   },
   {
-    "id": "countdown-small-garden",
-    "moodIds": ["create", "focused"],
-    "type": "countdown",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 0,
-    "suggestedDurationMinutes": 5,
-    "maximumDurationMinutes": 5,
-    "universal": true,
-    "translations": {
-      "en": {
-        "name": "Garden Dash",
-        "objective": "Pick a game where you can **plant crops**. Prepare a small patch and **plant and water nine crops in five minutes**. Stop the timer after you water the ninth.",
-        "gameObjective": "Prepare a small patch in **{{game}}** and **plant and water nine crops in five minutes**. Stop the timer after you water the ninth."
-      },
-      "de": {
-        "name": "Garten-Sprint",
-        "objective": "Such dir ein **Farmspiel** und bereite ein kleines Beet vor. **Setz und gieß in fünf Minuten neun Pflanzen.** Stopp den Timer, sobald du die neunte gegossen hast.",
-        "gameObjective": "Bereite in **{{game}}** ein kleines Beet vor. **Setz und gieß in fünf Minuten neun Pflanzen.** Stopp den Timer, sobald du die neunte gegossen hast."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["grow-crops"]
-    },
-    "experience": {
-      "family": "crop-planting",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Nine seeds; soil tools; watering available",
-          "de": "Neun Samen; Bodenwerkzeug; Gießen möglich",
-          "chips": {"en": ["Nine seeds", "Soil tools"], "de": ["Neun Samen", "Bodenwerkzeug"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "cozy"]
-  },
-  {
     "id": "speedrun-first-level",
     "moodIds": ["challenge", "progress"],
     "type": "speedrun",
@@ -508,6 +405,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["platforming", "missions-or-levels", "replayable-encounters"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "platform-level",
       "cardMetadata": { "genreIds": ["platformer"], "playStyleIds": [] },
       "finish": "outcome",
@@ -556,6 +454,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["racing", "time-trials"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "race-lap",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
       "finish": "outcome",
@@ -587,150 +486,6 @@ export const TimedQuests = defineQuests([
     "gameGenreIds": ["racing"]
   },
   {
-    "id": "speedrun-village-loop",
-    "moodIds": ["restless", "focused"],
-    "type": "speedrun",
-    "tags": ["traversal", "no-fast-travel", "on-foot"],
-    "minimumDurationMinutes": 0,
-    "suggestedDurationMinutes": 10,
-    "universal": true,
-    "translations": {
-      "en": {
-        "name": "Town Circuit",
-        "objective": "Open an **open-world game**. Pick two landmarks in one town. Start at the first, **run to the second and back without fast travel**. Stop the timer when you get back. Keep this route for repeats.",
-        "gameObjective": "Open **{{game}}**. Pick two landmarks in one town. Start at the first, **run to the second and back without fast travel**. Stop the timer when you get back. Keep this route for repeats."
-      },
-      "de": {
-        "name": "Ortsrunde",
-        "objective": "Such dir in einem **Open-World-Spiel** zwei markante Orte in derselben Stadt aus. **Lauf vom ersten zum zweiten und wieder zurück, ohne Schnellreise.** Stopp den Timer, sobald du zurück bist. Nimm beim nächsten Versuch dieselbe Strecke.",
-        "gameObjective": "Such dir in **{{game}}** zwei markante Orte in derselben Stadt aus. **Lauf vom ersten zum zweiten und wieder zurück, ohne Schnellreise.** Stopp den Timer, sobald du zurück bist. Nimm beim nächsten Versuch dieselbe Strecke."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["open-world"]
-    },
-    "experience": {
-      "family": "landmark-running",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["traversal"],
-      "rules": ["no-fast-travel", "on-foot"],
-      "prerequisites": [
-        {
-          "en": "Two reachable town landmarks",
-          "de": "Zwei erreichbare Orte im selben Ort",
-          "chips": {"en": ["Town landmarks"], "de": ["Orte im selben Ort"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "cozy"]
-  },
-  {
-    "id": "speedrun-training-targets",
-    "moodIds": ["challenge", "focused"],
-    "type": "speedrun",
-    "tags": ["one-weapon"],
-    "minimumDurationMinutes": 0,
-    "suggestedDurationMinutes": 5,
-    "universal": true,
-    "translations": {
-      "en": {
-        "name": "Target Circuit",
-        "objective": "Pick a **shooter with a training range**, then choose one weapon and five fixed targets. **Hit each target once as fast as you can.** Stop the timer when you've hit all five. Use the same weapon and targets if you try again.",
-        "gameObjective": "At the training range in **{{game}}**, choose one weapon and five fixed targets. **Hit each target once as fast as you can.** Stop the timer when you've hit all five. Use the same weapon and targets if you try again."
-      },
-      "de": {
-        "name": "Zielparcours",
-        "objective": "Such dir einen **Shooter mit Schießstand** und wähl eine Waffe und fünf feste Ziele. **Triff jedes Ziel einmal, so schnell du kannst.** Stopp den Timer, sobald du alle fünf getroffen hast. Nimm beim nächsten Versuch dieselbe Waffe und dieselben Ziele.",
-        "gameObjective": "Wähl am Schießstand in **{{game}}** eine Waffe und fünf feste Ziele. **Triff jedes Ziel einmal, so schnell du kannst.** Stopp den Timer, sobald du alle fünf getroffen hast. Nimm beim nächsten Versuch dieselbe Waffe und dieselben Ziele."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["practice-ranges", "combat-loadouts"]
-    },
-    "experience": {
-      "family": "target-practice",
-      "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["aiming-practice"],
-      "rules": ["one-weapon"],
-      "prerequisites": [
-        {
-          "en": "Available range with five fixed targets",
-          "de": "Schießstand mit fünf festen Zielen verfügbar",
-          "chips": {"en": ["Practice range"], "de": ["Schießstand"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter"]
-  },
-  {
-    "id": "speedrun-known-puzzle",
-    "moodIds": ["focused", "challenge"],
-    "type": "speedrun",
-    "tags": ["puzzles", "no-hints"],
-    "minimumDurationMinutes": 0,
-    "suggestedDurationMinutes": 10,
-    "universal": true,
-    "translations": {
-      "en": {
-        "name": "Familiar Puzzle",
-        "objective": "Pick a puzzle level you know in a **game that lets you reset puzzles**. Reset it, start the timer, and **solve it without hints**. Stop the timer when you solve it. Use the same puzzle if you try again.",
-        "gameObjective": "Pick a familiar puzzle level you can reset in **{{game}}**. Reset it, start the timer, and **solve it without hints**. Stop the timer when you solve it. Use the same puzzle if you try again."
-      },
-      "de": {
-        "name": "Bekanntes Rätsel",
-        "objective": "Nimm ein bekanntes Level aus einem **Spiel, in dem du Rätsel zurücksetzen kannst**. Setz es zurück, starte den Timer und **lös es ohne Hinweise**. Stopp den Timer, sobald du das Rätsel gelöst hast. Nimm beim nächsten Versuch dasselbe Rätsel.",
-        "gameObjective": "Nimm in **{{game}}** ein bekanntes Rätsel, das du zurücksetzen kannst. Setz es zurück, starte den Timer und **lös es ohne Hinweise**. Stopp den Timer, sobald du das Rätsel gelöst hast. Nimm beim nächsten Versuch dasselbe Rätsel."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["puzzles", "replayable-encounters"]
-    },
-    "experience": {
-      "family": "puzzle-replay",
-      "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": ["no-hints"],
-      "prerequisites": [
-        {
-          "en": "Familiar resettable puzzle",
-          "de": "Bekanntes zurücksetzbares Rätsel",
-          "chips": {"en": ["Resettable puzzle"], "de": ["Zurücksetzbares Rätsel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["puzzle"]
-  },
-  {
     "id": "speedrun-boss-rematch",
     "moodIds": ["challenge", "focused"],
     "type": "speedrun",
@@ -754,6 +509,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["boss-fights", "replayable-encounters"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "boss-rematch",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -779,60 +535,6 @@ export const TimedQuests = defineQuests([
     "gameGenreIds": ["adventure", "rpg", "platformer", "roguelike", "shooter"]
   },
   {
-    "id": "speedrun-resource-stack",
-    "moodIds": ["progress", "restless"],
-    "type": "speedrun",
-    "tags": [],
-    "minimumDurationMinutes": 0,
-    "suggestedDurationMinutes": 10,
-    "universal": true,
-    "translations": {
-      "en": {
-        "name": "Ten to Gather",
-        "objective": "Pick a game where you can **gather resources** and choose a resource and a starting spot. **Gather ten of that resource without using anything from storage**. Stop the timer when you’ve gathered all ten. Start at the same spot if you try again.",
-        "gameObjective": "Choose a resource and a starting spot in **{{game}}**. **Gather ten of that resource without using anything from storage**. Stop the timer when you’ve gathered all ten. Start at the same spot if you try again."
-      },
-      "de": {
-        "name": "Zehn sammeln",
-        "objective": "Such dir ein Spiel, in dem du **Rohstoffe sammeln kannst**. Leg einen Rohstoff und einen Startpunkt fest. **Sammle zehn davon, ohne Vorräte anzutasten**, und stopp den Timer. Lauf beim nächsten Versuch am selben Ort los.",
-        "gameObjective": "Leg in **{{game}}** einen Rohstoff und einen Startpunkt fest. **Sammle zehn davon, ohne Vorräte anzutasten**, und stopp den Timer. Lauf beim nächsten Versuch am selben Ort los."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["material-gathering"]
-    },
-    "experience": {
-      "family": "resource-gathering",
-      "cardMetadata": { "genreIds": ["strategy", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["resource-gathering"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Gathering tool; known resource spot",
-          "de": "Sammelwerkzeug; bekannte Rohstoffstelle",
-          "chips": {"en": ["Gathering tool", "Resource spot"], "de": ["Sammelwerkzeug", "Rohstoffstelle"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["strategy", "survival"]
-  },
-  {
     "id": "speedrun-practice-course",
     "moodIds": ["restless", "challenge"],
     "type": "speedrun",
@@ -856,6 +558,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["time-trials", "advanced-traversal"]
     },
     "experience": {
+      "intent": "challenge",
       "family": "movement-course",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -880,52 +583,4 @@ export const TimedQuests = defineQuests([
     },
     "gameGenreIds": ["adventure"]
   },
-  {
-    "id": "speedrun-clear-room",
-    "moodIds": ["challenge", "focused"],
-    "type": "speedrun",
-    "tags": ["loadout"],
-    "minimumDurationMinutes": 0,
-    "suggestedDurationMinutes": 10,
-    "universal": true,
-    "translations": {
-      "en": {
-        "name": "Room Clear",
-        "objective": "Open a game with **replayable combat rooms**. Pick one room and a fixed loadout. **Defeat every enemy in the room**. Stop the timer after the last enemy. Keep the same room and loadout for repeats.",
-        "gameObjective": "Open **{{game}}**. Pick one room and a fixed loadout. **Defeat every enemy in the room**. Stop the timer after the last enemy. Keep the same room and loadout for repeats."
-      },
-      "de": {
-        "name": "Raum räumen",
-        "objective": "Such dir ein Spiel, in dem du **denselben Kampfraum noch mal spielen** kannst. Wähl einen Raum und leg dein Loadout fest. **Besieg alle Gegner im Raum** und stopp den Timer. Nimm beim nächsten Versuch denselben Raum und dasselbe Loadout.",
-        "gameObjective": "Wähl in **{{game}}** einen Kampfraum, den du wiederholen kannst, und leg dein Loadout fest. **Besieg alle Gegner im Raum** und stopp den Timer. Nimm beim nächsten Versuch denselben Raum und dasselbe Loadout."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-loadouts", "replayable-encounters"]
-    },
-    "experience": {
-      "family": "room-combat",
-      "cardMetadata": { "genreIds": ["shooter", "fighting"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Resettable combat room; fixed loadout",
-          "de": "Zurücksetzbarer Kampfraum; feste Ausrüstung",
-          "chips": {"en": ["Combat room", "Fixed loadout"], "de": ["Kampfraum", "Feste Ausrüstung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "fighting"]
-  }
 ]);

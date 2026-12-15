@@ -6,7 +6,7 @@ const keys = questSetup(["Free roam on Key Lento", "Freies Erkunden auf Key Lent
 export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"],
   { ...soloOffline, mode: "story" }, [
     {
-      id: "waterfront-drive", area: "vice-city-beach", type: "objective",
+      intent: "experience", id: "waterfront-drive", area: "vice-city-beach", type: "objective",
       title: ["Neon to Boardwalk", "Vom Neonlicht zur Promenade"],
       moodIds: ["relax", "overwhelmed", "explore"], tags: ["driving", "exploration"], minutes: 10,
       setup: viceCity, followUps: ["waterfront-view", "beach-side-street"],
@@ -16,7 +16,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "waterfront-view", area: "vice-city-beach", type: "objective",
+      intent: "experience", id: "waterfront-view", area: "vice-city-beach", type: "objective",
       title: ["A Sculpture by the Sea", "Eine Skulptur am Meer"],
       moodIds: ["relax", "low-energy", "explore"], tags: ["on-foot", "collectibles"], minutes: 5,
       setup: viceCity, followUps: ["beach-side-street", "beach-voice"],
@@ -26,7 +26,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "beach-side-street", area: "vice-city-beach", type: "inspiration",
+      intent: "experience", id: "beach-side-street", area: "vice-city-beach", type: "inspiration",
       title: ["One Street Back", "Eine Straße weiter"],
       moodIds: ["curious", "low-energy", "explore"], tags: ["on-foot", "exploration"], minutes: 5,
       setup: viceCity, followUps: ["beach-voice", "vice-city-echo"],
@@ -36,7 +36,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "beach-voice", area: "vice-city-beach", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "beach-voice", area: "vice-city-beach", type: "objective", repeatability: "one-time",
       title: ["A Voice by the Beach", "Eine Stimme am Strand"],
       moodIds: ["explore", "curious"], tags: ["on-foot", "exploration"], minutes: 10,
      setup: viceCity, followUps: ["beach-side-street"],
@@ -47,7 +47,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Try on foot with the radio off so you can hear ambient sounds.", "Geh zu Fuß und lass das Radio aus, damit du die Umgebung hörst."],
     },
     {
-      id: "vice-city-echo", area: "vice-city-beach", type: "experiment",
+      intent: "different-play", id: "vice-city-echo", area: "vice-city-beach", type: "experiment",
       title: ["Echoes of Vice City", "Eine Spur vom alten Vice City"],
       moodIds: ["curious", "explore"], tags: ["exploration", "replay"], minutes: 10,
      setup: viceCity, followUps: ["waterfront-view"],
@@ -58,7 +58,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["An architectural resemblance is enough. Community location matches are theories.", "Eine bauliche Ähnlichkeit reicht. Die Zuordnungen der Community sind Vermutungen."],
     },
     {
-      id: "keys-quiet-drive", area: "key-lento", type: "experiment",
+      intent: "different-play", id: "keys-quiet-drive", area: "key-lento", type: "experiment",
       title: ["Don't Miss the Sign", "Verpass das Schild nicht"],
       moodIds: ["curious", "explore"], tags: ["driving", "free-roam"], minutes: 5,
      setup: keys, followUps: ["keys-podcast-walk", "keys-shoreline"],
@@ -69,7 +69,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Look along the highway for a billboard that reads like a warning.", "Halt am Highway nach einer Werbetafel Ausschau, die wie eine Warnung klingt."],
     },
     {
-      id: "keys-podcast-walk", area: "key-lento", type: "inspiration",
+      intent: "experience", id: "keys-podcast-walk", area: "key-lento", type: "inspiration",
       title: ["A Jog With a Podcast", "Eine Runde mit Podcast"],
       moodIds: ["relax", "low-energy", "restless"], tags: ["on-foot", "traversal"], minutes: 5,
      setup: questSetup(["Key Lento and phone audio available", "Key Lento und Handy-Audio verfügbar"], ["Phone audio", "Handy-Audio"]),
@@ -81,7 +81,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Pick an episode already available and start walking while it plays.", "Nimm eine verfügbare Folge und lauf los, sobald sie spielt."],
     },
     {
-      id: "keys-shoreline", area: "key-lento", type: "objective",
+      intent: "experience", id: "keys-shoreline", area: "key-lento", type: "objective",
       title: ["Where the Road Meets the Tide", "Wo die Straße ins Wasser führt"],
       moodIds: ["relax", "overwhelmed", "explore"], tags: ["driving", "exploration"], minutes: 8,
       setup: keys, followUps: ["keys-podcast-walk", "keys-kayak-bend"],
@@ -91,7 +91,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "manifest-canyon-monument", area: "manifest-canyon", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "manifest-canyon-monument", area: "manifest-canyon", type: "objective", repeatability: "one-time",
       title: ["Something Off in Manifest Canyon", "Etwas stimmt nicht im Manifest Canyon"],
       moodIds: ["explore", "curious"], tags: ["exploration", "on-foot"], minutes: 15,
       setup: questSetup(["Access to Manifest Canyon", "Zugang zum Manifest Canyon"], ["Manifest Canyon", "Manifest Canyon"]),
@@ -103,7 +103,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Look below eye level on more than one side.", "Schau auf mehreren Seiten unterhalb der Augenhöhe nach."],
     },
     {
-      id: "manifest-canyon-view", area: "manifest-canyon", type: "inspiration",
+      intent: "experience", id: "manifest-canyon-view", area: "manifest-canyon", type: "inspiration",
       title: ["Leave the Car at the Canyon", "Zu Fuß am Canyon"],
       moodIds: ["relax", "low-energy", "explore"], tags: ["on-foot", "exploration"], minutes: 5,
       setup: questSetup(["Already near Manifest Canyon", "Bereits am Manifest Canyon"], ["Manifest Canyon", "Manifest Canyon"]),
@@ -113,7 +113,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "hyde-island-landing", area: "hyde-island", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "hyde-island-landing", area: "hyde-island", type: "objective", repeatability: "one-time",
       title: ["The Other Side of Hyde Island", "Die andere Seite von Hyde Island"],
       moodIds: ["explore", "curious"], tags: ["exploration", "traversal"], minutes: 15,
       setup: questSetup(["A boat and access to Hyde Island", "Boot und Zugang zu Hyde Island"], ["Boat", "Boot"]),
@@ -124,7 +124,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Use the in-game map to identify the island and approach an open stretch of shore.", "Such die Insel auf der Karte und steuere einen freien Uferabschnitt an."],
     },
     {
-      id: "one-rack-of-pool", area: "indoor-leisure", type: "challenge",
+      intent: "challenge", id: "one-rack-of-pool", area: "indoor-leisure", type: "challenge",
       title: ["One Rack of Pool", "Eine Runde Billard"],
       moodIds: ["challenge", "focused"], tags: ["one-round", "replay"], minutes: 10,
       activities: ["one-round", "replay", "precision-minigames"],
@@ -136,7 +136,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Choose a table already available in your current save.", "Nimm einen Tisch, der in deinem aktuellen Spielstand bereits verfügbar ist."],
     },
     {
-      id: "phone-to-map", area: "vice-city", type: "experiment",
+      intent: "different-play", id: "phone-to-map", area: "vice-city", type: "experiment",
       title: ["From Feed to Street", "Vom Feed auf die Straße"],
       moodIds: ["curious", "focused"], tags: ["exploration", "scouting"], minutes: 10,
       setup: questSetup(["An available post that reveals a map location", "Verfügbarer Post mit Kartenmarkierung"], ["In-game feed", "Feed im Spiel"]),
@@ -146,9 +146,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
       hint: ["Look for a post asking for help and see whether it adds a marker.", "Schau nach einem Post, in dem jemand um Hilfe bittet, und prüfe, ob er einen Ort markiert."],
     },
-    // Key Lento and the Keys
     {
-      id: "lento-dock-catch", area: "key-lento", type: "objective",
+      intent: "experience", id: "lento-dock-catch", area: "key-lento", type: "objective",
       title: ["A Bite Behind the House", "Ein Biss hinterm Haus"],
       moodIds: ["relax", "low-energy"], tags: ["fishing"], minutes: 5,
       setup: questSetup(["Jason; dock behind his house", "Als Jason am Steg hinter seinem Haus"]),
@@ -159,7 +158,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "dock-meditation", area: "key-lento", type: "objective",
+      intent: "experience", id: "dock-meditation", area: "key-lento", type: "objective",
       title: ["A Quiet Minute at Home", "Eine ruhige Minute zu Hause"],
       moodIds: ["low-energy", "relax", "overwhelmed"], tags: ["abilities", "free-roam"], minutes: 5,
       setup: questSetup(["Meditation prompt unlocked", "Meditation verfügbar"]),
@@ -170,7 +169,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "lento-focus-cast", area: "key-lento", type: "experiment",
+      intent: "different-play", id: "lento-focus-cast", area: "key-lento", type: "experiment",
       title: ["See Before You Cast", "Erst schauen, dann auswerfen"],
       moodIds: ["curious", "focused"], tags: ["fishing", "abilities"], minutes: 5,
       setup: questSetup(["Jason; rod and Focus", "Als Jason, Angel und Fokus"]),
@@ -181,7 +180,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "lento-lure-shop", area: "key-lento", type: "objective",
+      intent: "continue", id: "lento-lure-shop", area: "key-lento", type: "objective",
       title: ["Chuck’s Pick", "Chucks Köder"],
       moodIds: ["curious", "progress"], tags: ["fishing", "trading"], minutes: 10,
       setup: questSetup(["Chuck's shop; money", "Chucks Laden, Geld"], ["Chuck's shop; money", "Chucks Laden, Geld"]),
@@ -192,7 +191,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "cal-parrotfish", area: "key-lento", type: "challenge",
+      intent: "challenge", id: "cal-parrotfish", area: "key-lento", type: "challenge",
       title: ["Cal's Two-Pound Dare", "Cals Zwei-Pfund-Wette"],
       moodIds: ["challenge", "focused"], tags: ["fishing"], minutes: 15,
       setup: questSetup(["Cal's fishing challenge", "Cals Angelaufgabe"], ["Cal's fishing challenge", "Cals Angelaufgabe"]),
@@ -203,7 +202,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "keys-boat-radio", area: "leonida-keys", type: "inspiration",
+      intent: "experience", id: "keys-boat-radio", area: "leonida-keys", type: "inspiration",
       title: ["A Podcast on the Water", "Ein Podcast auf dem Wasser"],
       moodIds: ["relax", "low-energy"], tags: ["traversal", "exploration"], minutes: 10,
       setup: questSetup(["Available boat and phone audio", "Boot und Handy-Audio verfügbar"]),
@@ -214,7 +213,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "keys-kayak-bend", area: "leonida-keys", type: "objective",
+      intent: "experience", id: "keys-kayak-bend", area: "leonida-keys", type: "objective",
       title: ["Mangrove Shortcut", "Abkürzung durch die Mangroven"],
       moodIds: ["restless", "relax"], tags: ["traversal", "exploration"], minutes: 5,
       setup: questSetup(["Kayak at a Keys shore", "Kajak am Ufer der Keys"], ["Kayak at a Keys shore", "Kajak am Ufer der Keys"]),
@@ -225,7 +224,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "kenton-wreck-survey", area: "key-lento", type: "objective",
+      intent: "experience", id: "kenton-wreck-survey", area: "key-lento", type: "objective",
       title: ["Through the Hull", "Durch den Rumpf"],
       moodIds: ["explore", "curious"], tags: ["diving", "scouting"], minutes: 10,
       setup: questSetup(["Kenton dive site unlocked", "Tauchstelle von Kenton verfügbar"]),
@@ -236,7 +235,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "kenton-bring-one-back", area: "key-lento", type: "objective",
+      intent: "continue", id: "kenton-bring-one-back", area: "key-lento", type: "objective",
       title: ["Bring Kenton One Thing", "Eine Sache für Kenton"],
       moodIds: ["progress", "focused"], tags: ["diving", "trading"], minutes: 15,
       setup: questSetup(["Kenton tour available", "Kentons Tauchtour verfügbar"]),
@@ -247,7 +246,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "shoeless-island-piano", area: "shoeless-keys", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "shoeless-island-piano", area: "shoeless-keys", type: "objective", repeatability: "one-time",
       title: ["One Island Too Quiet", "Eine Insel zu still"],
       moodIds: ["explore", "curious"], tags: ["exploration", "photography"], minutes: 10,
       setup: questSetup(["Boat near Shoeless Keys", "Boot bei den Shoeless Keys"]),
@@ -261,9 +260,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
         "Fang bei den kleinen Mangroveninseln am westlichen Rand der Gruppe an.",
       ],
     },
-    // Everyday life, play and movement
     {
-      id: "lento-balcony-set", area: "key-lento", type: "objective",
+      intent: "continue", id: "lento-balcony-set", area: "key-lento", type: "objective",
       title: ["One Set Before Breakfast", "Ein Satz vorm Frühstück"],
       moodIds: ["low-energy", "progress"], tags: ["abilities"], minutes: 5,
       setup: questSetup(["Jason's home equipment", "Jasons Trainingsgerät zu Hause"]),
@@ -274,7 +272,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "lento-court", area: "key-lento", type: "experiment",
+      intent: "different-play", id: "lento-court", area: "key-lento", type: "experiment",
       title: ["One Hoop, Three Angles", "Ein Korb, drei Winkel"],
       moodIds: ["curious", "focused"], tags: ["abilities", "one-round"], minutes: 5,
       setup: questSetup(["Basketball and hoop", "Basketball und Korb"], ["Basketball and hoop", "Basketball und Korb"]),
@@ -285,7 +283,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "animal-approach", area: "leonida-routine", type: "experiment",
+      intent: "different-play", id: "animal-approach", area: "leonida-routine", type: "experiment",
       title: ["Let It Come to You", "Lass es zu dir kommen"],
       moodIds: ["curious", "focused"], tags: ["animals", "abilities"], minutes: 5,
       setup: questSetup(["Dog or cat in free roam", "Hund oder Katze in der freien Welt"]),
@@ -296,7 +294,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "pet-a-local", area: "leonida-routine", type: "objective",
+      intent: "experience", id: "pet-a-local", area: "leonida-routine", type: "objective",
       title: ["A Moment With a Local", "Einmal streicheln"],
       moodIds: ["relax", "low-energy"], tags: ["animals"], minutes: 5,
       setup: questSetup(["Dog or cat in free roam", "Hund oder Katze in der freien Welt"]),
@@ -306,7 +304,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "city-gym-set", area: "vice-city", type: "objective",
+      intent: "continue", id: "city-gym-set", area: "vice-city", type: "objective",
       title: ["One Good Gym Set", "Ein guter Satz im Studio"],
       moodIds: ["progress", "focused"], tags: ["abilities"], minutes: 10,
       setup: questSetup(["Gym access and workout window", "Fitnessstudio und Trainingsfenster"]),
@@ -317,7 +315,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "phone-duo-photo", area: "vice-city", type: "creation",
+      intent: "project", id: "phone-duo-photo", area: "vice-city", type: "creation",
       title: ["Both in Frame", "Beide im Bild"],
       moodIds: ["create", "relax"], tags: ["photography"], minutes: 5,
       setup: questSetup(["Jason and Lucia together", "Jason und Lucia zusammen"], ["Jason and Lucia together", "Jason und Lucia zusammen"]),
@@ -328,7 +326,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "hand-in-hand", area: "vice-city", type: "inspiration",
+      intent: "experience", id: "hand-in-hand", area: "vice-city", type: "inspiration",
       title: ["A Date on the Boardwalk", "Zu zweit auf der Promenade"],
       moodIds: ["relax", "low-energy"], tags: ["on-foot", "free-roam"], minutes: 5,
       activities: ["on-foot", "free-roam", "traversal"],
@@ -340,7 +338,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "food-court-stop", area: "vice-city", type: "objective",
+      intent: "experience", id: "food-court-stop", area: "vice-city", type: "objective",
       title: ["The Food Court Special", "Einmal die Spezialität"],
       moodIds: ["relax", "low-energy", "overwhelmed"], tags: ["trading", "on-foot"], minutes: 10,
       setup: questSetup(["Open food vendor", "Offener Imbiss"], ["Open food vendor", "Offener Imbiss"]),
@@ -351,7 +349,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "home-joysystem-first-go", area: "vice-city", type: "objective",
+      intent: "experience", id: "home-joysystem-first-go", area: "vice-city", type: "objective",
       title: ["A Game Inside the Game", "Ein Spiel im Spiel"],
       moodIds: ["low-energy", "nostalgic"], tags: ["one-round", "replay"], minutes: 5,
       activities: ["one-round", "replay", "arcade-games"],
@@ -363,7 +361,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "home-joysystem-clear", area: "vice-city", type: "challenge",
+      intent: "challenge", id: "home-joysystem-clear", area: "vice-city", type: "challenge",
       title: ["Tenebrae, First Clear", "Tenebrae: erster Sieg"],
       moodIds: ["challenge", "focused"], tags: ["one-round", "replay"], minutes: 10,
       activities: ["one-round", "replay", "arcade-games"],
@@ -374,7 +372,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "king-gator-first-hole", area: "indoor-leisure", type: "experiment",
+      intent: "different-play", id: "king-gator-first-hole", area: "indoor-leisure", type: "experiment",
       title: ["Off the Wall at King Gator", "Über Bande bei King Gator"],
       moodIds: ["curious", "focused"], tags: ["one-round", "abilities"], minutes: 5,
       setup: questSetup(["King Gator Adventure Golf", "King Gator Adventure Golf"]),
@@ -385,7 +383,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "king-gator-clean-round", area: "indoor-leisure", type: "challenge", rarity: "special",
+      intent: "challenge", id: "king-gator-clean-round", area: "indoor-leisure", type: "challenge", rarity: "special",
       title: ["Two Strokes at King Gator", "Mit zwei Schlägen bei King Gator"],
       moodIds: ["challenge", "focused"], tags: ["full-match", "one-round"], minutes: 15,
       activities: ["full-match", "one-round", "precision-minigames"],
@@ -397,7 +395,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "pool-position-practice", area: "indoor-leisure", type: "experiment",
+      intent: "different-play", id: "pool-position-practice", area: "indoor-leisure", type: "experiment",
       title: ["Where the Cue Ball Stops", "Wo die Weiße liegen bleibt"],
       moodIds: ["curious", "focused"], tags: ["one-round", "abilities"], minutes: 5,
       setup: questSetup(["Playable pool table", "Bespielbarer Billardtisch"]),
@@ -408,7 +406,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "court-three-in-a-row", area: "vice-city", type: "challenge",
+      intent: "challenge", id: "court-three-in-a-row", area: "vice-city", type: "challenge",
       title: ["Three From the Same Spot", "Drei von derselben Stelle"],
       moodIds: ["challenge", "restless"], tags: ["abilities", "one-round"], minutes: 10,
       setup: questSetup(["Basketball and hoop", "Basketball und Korb"], ["Basketball and hoop", "Basketball und Korb"]),
@@ -419,7 +417,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "gellhorn-local-cut", area: "port-gellhorn", type: "creation",
+      intent: "project", id: "gellhorn-local-cut", area: "port-gellhorn", type: "creation",
       title: ["A Raceway Regular", "Stammfahrer in Gellhorn"],
       moodIds: ["create", "relax"], tags: ["outfit", "photography"], minutes: 15,
       setup: questSetup(["Port Gellhorn barber", "Friseur in Port Gellhorn"], ["Port Gellhorn barber", "Friseur in Port Gellhorn"]),
@@ -430,7 +428,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "cassette-radio-stop", area: "leonida-routine", type: "inspiration",
+      intent: "experience", id: "cassette-radio-stop", area: "leonida-routine", type: "inspiration",
       title: ["Stay for the Song", "Bleib für den Song"],
       moodIds: ["relax", "nostalgic"], tags: ["free-roam", "driving"], minutes: 5,
       followUps: ["keys-quiet-drive"],
@@ -439,9 +437,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
         "Park irgendwo mit Aussicht, stell einen Sender ein, den du selten hörst, und **bleib für einen Song, der dir gefällt.** Fahr weiter, wenn du Lust hast.",
       ],
     },
-    // Races, skill challenges and road trips
     {
-      id: "salton-first-race", area: "vice-city", type: "challenge",
+      intent: "challenge", id: "salton-first-race", area: "vice-city", type: "challenge",
       title: ["Salton on a Budget", "Salton mit kleinem Budget"],
       moodIds: ["restless", "challenge"], tags: ["driving", "racing"], minutes: 15,
       setup: questSetup(["Street races unlocked", "Straßenrennen freigeschaltet"]),
@@ -452,7 +449,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "vice-city-car-detail", area: "vice-city", type: "creation", rarity: "special",
+      intent: "project", id: "vice-city-car-detail", area: "vice-city", type: "creation", rarity: "special",
       title: ["A Fake Dealership Ad", "Wie aus der Autoanzeige"],
       moodIds: ["create", "relax"], tags: ["driving", "photography"], minutes: 5,
       followUps: ["beach-side-street"],
@@ -462,7 +459,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "mud-club-trial", area: "north-kelly", type: "experiment",
+      intent: "different-play", id: "mud-club-trial", area: "north-kelly", type: "experiment",
       title: ["Learn the Mud Line", "Die Linie im Schlamm"],
       moodIds: ["curious", "focused"], tags: ["driving", "racing"], minutes: 10,
       setup: questSetup(["Thrillbilly Mud Club unlocked", "Thrillbilly Mud Club freigeschaltet"]),
@@ -473,7 +470,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "mud-club-hill-climb", area: "north-kelly", type: "challenge",
+      intent: "challenge", id: "mud-club-hill-climb", area: "north-kelly", type: "challenge",
       title: ["One Clean Hill Climb", "Ein sauberer Anstieg"],
       moodIds: ["challenge", "restless"], tags: ["racing", "time-trial"], minutes: 12,
       setup: questSetup(["Hill Climb Trial unlocked", "Hill Climb Trial freigeschaltet"]),
@@ -484,7 +481,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "kalaga-cycle-trial", area: "mount-kalaga", type: "challenge",
+      intent: "challenge", id: "kalaga-cycle-trial", area: "mount-kalaga", type: "challenge",
       title: ["Stay on the Pedals", "Bleib auf den Pedalen"],
       moodIds: ["challenge", "restless"], tags: ["racing", "traversal"], minutes: 12,
       setup: questSetup(["Kalaga Cycling Trial available", "Kalaga Cycling Trial verfügbar"]),
@@ -495,7 +492,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "bmx-one-run", area: "leonida-routine", type: "challenge",
+      intent: "challenge", id: "bmx-one-run", area: "leonida-routine", type: "challenge",
       title: ["Stick the Landing", "Sauber aufkommen"],
       moodIds: ["restless", "focused"], tags: ["traversal", "racing"], minutes: 10,
       setup: questSetup(["BMX Stunt Run available", "BMX Stunt Run verfügbar"], ["BMX Stunt Run available", "BMX Stunt Run verfügbar"]),
@@ -505,7 +502,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "gellhorn-raceway-intro", area: "port-gellhorn", type: "objective",
+      intent: "continue", id: "gellhorn-raceway-intro", area: "port-gellhorn", type: "objective",
       title: ["First Laps at Gellhorn", "Erste Runden in Gellhorn"],
       moodIds: ["progress", "restless"], tags: ["racing", "driving"], minutes: 10,
       setup: questSetup(["Raceway event available", "Rennen auf der Strecke verfügbar"]),
@@ -516,7 +513,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "gellhorn-dragway", area: "port-gellhorn", type: "experiment",
+      intent: "different-play", id: "gellhorn-dragway", area: "port-gellhorn", type: "experiment",
       title: ["One Better Launch", "Ein besserer Start"],
       moodIds: ["curious", "focused"], tags: ["racing", "time-trial"], minutes: 10,
       setup: questSetup(["Dragway Trial unlocked", "Dragway Trial freigeschaltet"]),
@@ -527,7 +524,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "ambrosia-derby", area: "ambrosia", type: "challenge",
+      intent: "challenge", id: "ambrosia-derby", area: "ambrosia", type: "challenge",
       title: ["Keep It Rolling", "Die Kiste muss rollen"],
       moodIds: ["challenge", "restless"], tags: ["driving", "racing"], minutes: 15,
       setup: questSetup(["Demolition race in Ambrosia", "Demolition-Rennen in Ambrosia"]),
@@ -538,7 +535,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "top-fun-drone", area: "vice-city", type: "experiment",
+      intent: "different-play", id: "top-fun-drone", area: "vice-city", type: "experiment",
       title: ["Turn Before the Gate", "Vor dem Tor eindrehen"],
       moodIds: ["curious", "focused"], tags: ["gadgets", "time-trial"], minutes: 10,
       setup: questSetup(["Top Fun Drones trial available", "Top Fun Drones verfügbar"]),
@@ -549,7 +546,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "last-route-no-marker", area: "vice-city", type: "challenge",
+      intent: "challenge", id: "last-route-no-marker", area: "vice-city", type: "challenge",
       title: ["Leave the Route Line Off", "Lass die Routenlinie aus"],
       moodIds: ["challenge", "focused"], tags: ["driving", "exploration"], minutes: 10,
       setup: questSetup(["Known route between two landmarks", "Bekannte Strecke zwischen zwei Orten"]),
@@ -560,7 +557,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "unplanned-stop", area: "vice-city", type: "inspiration",
+      intent: "experience", id: "unplanned-stop", area: "vice-city", type: "inspiration",
       title: ["A Detour Through Little Cuba", "Ein Umweg durch Little Cuba"],
       moodIds: ["explore", "overwhelmed"], tags: ["free-roam", "on-foot"], minutes: 10,
       activities: ["free-roam", "on-foot", "dialogue"],
@@ -570,9 +567,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
         "Starte am Wasser in Little Cuba und **folg den bemalten Ladenfronten ins Viertel**. Wenn du einen offenen Laden findest, in dem du jemanden ansprechen kannst, schau beim ersten rein und sieh, was sich ergibt.",
       ],
     },
-    // Free-roam scores and getaways
     {
-      id: "two-stop-score", area: "vice-city", type: "challenge",
+      intent: "challenge", id: "two-stop-score", area: "vice-city", type: "challenge",
       title: ["Two Stops, One Getaway", "Zwei Läden, eine Flucht"],
       moodIds: ["challenge", "focused", "restless"], tags: ["free-roam", "driving"], minutes: 20,
      setup: questSetup(["Two available Vice City stores", "Zwei verfügbare Läden in Vice City"]),
@@ -584,7 +580,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Two small stores count. Pick a pair you already know.", "Zwei kleine Läden zählen. Such dir zwei aus, die du schon kennst."],
     },
     {
-      id: "quiet-shop-score", area: "vice-city", type: "challenge",
+      intent: "challenge", id: "quiet-shop-score", area: "vice-city", type: "challenge",
       title: ["Keep It Quiet", "Bloß keinen Lärm"],
       moodIds: ["challenge", "focused"], tags: ["stealth", "no-detection"], minutes: 15,
      setup: questSetup(["Free-roam jewelry or pawn shop", "Juwelier oder Pfandladen im freien Spiel"]),
@@ -595,7 +591,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "boat-getaway", area: "vice-city-beach", type: "challenge",
+      intent: "challenge", id: "boat-getaway", area: "vice-city-beach", type: "challenge",
       title: ["Getaway by Water", "Flucht übers Wasser"],
       moodIds: ["challenge", "restless"], tags: ["free-roam", "traversal"], minutes: 15,
      setup: questSetup(["Available boat near a Vice City shop", "Boot in der Nähe eines Ladens in Vice City"]),
@@ -606,7 +602,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "trunk-change", area: "vice-city", type: "experiment",
+      intent: "different-play", id: "trunk-change", area: "vice-city", type: "experiment",
       title: ["The Trunk Wardrobe", "Kleiderschrank im Kofferraum"],
       moodIds: ["curious", "focused"], tags: ["outfit", "free-roam"], minutes: 10,
      setup: questSetup(["Personal car with a saved spare outfit", "Eigenes Auto mit gespeichertem Ersatzoutfit"]),
@@ -617,7 +613,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "snap-gun-practice", area: "vice-city", type: "experiment",
+      intent: "different-play", id: "snap-gun-practice", area: "vice-city", type: "experiment",
       title: ["Try the Other Door", "Probier die andere Tür"],
       moodIds: ["curious", "focused"], tags: ["stealth", "gadgets"], minutes: 10,
      setup: questSetup(["Snap gun and an eligible locked door", "Snap Gun und eine passende verschlossene Tür"]),
@@ -627,9 +623,8 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
         "Bring die Snap Gun zu einer verschlossenen Tür, die sich im Spiel knacken lässt. **Öffne sie mit dem Gadget und beobachte, wie das Spiel reagiert, wenn du reingehst.** Ob du etwas mitnimmst, spielt keine Rolle.",
       ],
     },
-    // Community reports and one-off discoveries
     {
-      id: "shoeless-message", area: "shoeless-keys", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "shoeless-message", area: "shoeless-keys", type: "objective", repeatability: "one-time",
       title: ["The Tide Brought Something In", "Die Flut hat etwas angespült"],
       moodIds: ["explore", "curious", "nostalgic"], tags: ["collectibles", "exploration"], minutes: 12,
      setup: questSetup(["Boat or jet ski in the Shoeless Keys", "Boot oder Jetski in den Shoeless Keys"]),
@@ -641,7 +636,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Look in the sand next to bright beach junk.", "Schau im Sand direkt neben auffälligem Strandgut nach."],
     },
     {
-      id: "raceway-back-bays", area: "port-gellhorn", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "raceway-back-bays", area: "port-gellhorn", type: "objective", repeatability: "one-time",
       title: ["Behind the Drag Strip", "Hinter der Dragstrecke"],
       moodIds: ["explore", "curious"], tags: ["exploration", "driving"], minutes: 12,
      setup: questSetup(["Gellhorn International Raceway reachable", "Gellhorn International Raceway erreichbar"]),
@@ -653,7 +648,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Look for a side door near the offices.", "Such bei den Büros nach einer Seitentür."],
     },
     {
-      id: "washington-waink-loop", area: "vice-city-beach", type: "objective",
+      intent: "continue", id: "washington-waink-loop", area: "vice-city-beach", type: "objective",
       title: ["The Washington Beach Sculpture Walk", "Skulpturenrunde in Washington Beach"],
       moodIds: ["explore", "progress"], tags: ["collectibles", "on-foot"], minutes: 15,
      setup: questSetup(["Free roam at Washington Beach", "Freies Erkunden in Washington Beach"]),
@@ -664,7 +659,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "corsair-rest-stop", area: "corsair-key", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "corsair-rest-stop", area: "corsair-key", type: "objective", repeatability: "one-time",
       title: ["Exit at Corsair Key", "Abfahrt Corsair Key"],
       moodIds: ["explore", "curious"], tags: ["exploration", "gadgets"], minutes: 10,
       setup: questSetup(["Corsair Key free roam", "Freies Erkunden auf Corsair Key"]),
@@ -678,7 +673,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "gullet-trail", area: "grassrivers", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "gullet-trail", area: "grassrivers", type: "objective", repeatability: "one-time",
       title: ["The Turnoff at Gullet Marsh", "Die Abzweigung am Gullet Marsh"],
       moodIds: ["explore", "curious"], tags: ["on-foot", "exploration"], minutes: 10,
       setup: questSetup(["Access to Gullet Marsh", "Zugang zum Gullet Marsh"], ["Access to Gullet Marsh", "Zugang zum Gullet Marsh"]),
@@ -689,7 +684,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "grassrivers-birdwatch", area: "grassrivers", type: "inspiration",
+      intent: "experience", id: "grassrivers-birdwatch", area: "grassrivers", type: "inspiration",
       title: ["Birdwatch From the Bank", "Vögel vom Ufer aus"],
       moodIds: ["relax", "explore"], tags: ["animals", "scouting"], minutes: 5,
       followUps: ["gullet-trail"],
@@ -699,7 +694,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "gellhorn-night-garages", area: "port-gellhorn", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "gellhorn-night-garages", area: "port-gellhorn", type: "objective", repeatability: "one-time",
       title: ["Someone’s Still Up", "Hier ist noch jemand wach"],
       moodIds: ["explore", "curious"], tags: ["exploration", "driving"], minutes: 10,
       setup: questSetup(["Late night in Port Gellhorn", "Späte Nacht in Port Gellhorn"]),
@@ -714,7 +709,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "gellhorn-fun-fair", area: "port-gellhorn", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "gellhorn-fun-fair", area: "port-gellhorn", type: "objective", repeatability: "one-time",
       title: ["What the Fair Left Behind", "Was vom Rummel übrig blieb"],
       moodIds: ["nostalgic", "explore"], tags: ["on-foot", "story"], minutes: 10,
       setup: questSetup(["Gellhorn Fun Fair reachable", "Gellhorn Fun Fair erreichbar"]),
@@ -729,7 +724,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "gellhorn-seaward-wreck", area: "port-gellhorn", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "gellhorn-seaward-wreck", area: "port-gellhorn", type: "objective", repeatability: "one-time",
       title: ["Below the Waterline", "Unter der Wasserlinie"],
       moodIds: ["explore", "focused"], tags: ["diving", "scouting"], minutes: 15,
       setup: questSetup(["Boat near Port Gellhorn", "Boot bei Port Gellhorn"]),
@@ -744,7 +739,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "kalaga-water-outlet", area: "mount-kalaga", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "kalaga-water-outlet", area: "mount-kalaga", type: "objective", repeatability: "one-time",
       title: ["Follow the Pipes", "Immer den Rohren nach"],
       moodIds: ["explore", "curious"], tags: ["on-foot", "exploration"], minutes: 10,
       setup: questSetup(["Mount Kalaga reachable", "Mount Kalaga erreichbar"], ["Mount Kalaga reachable", "Mount Kalaga erreichbar"]),
@@ -755,7 +750,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "kalaga-phone-box", area: "mount-kalaga", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "kalaga-phone-box", area: "mount-kalaga", type: "objective", repeatability: "one-time",
       title: ["The Last Call on Kalaga", "Der letzte Anruf am Kalaga"],
       moodIds: ["explore", "curious"], tags: ["exploration", "on-foot"], minutes: 10,
       setup: questSetup(["Northeast of Mount Kalaga park", "Nordosten des Mount-Kalaga-Parks"]),
@@ -766,7 +761,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "kalaga-fire-lookout", area: "mount-kalaga", type: "creation",
+      intent: "project", id: "kalaga-fire-lookout", area: "mount-kalaga", type: "creation",
       title: ["Frame a Fire Lookout", "Ein Feuerwachturm im Bild"],
       moodIds: ["create", "relax"], tags: ["photography", "on-foot"], minutes: 8,
       setup: questSetup(["Mount Kalaga fire lookout nearby", "Feuerwachturm am Mount Kalaga in der Nähe"]),
@@ -777,7 +772,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "kalaga-van-site", area: "mount-kalaga", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "kalaga-van-site", area: "mount-kalaga", type: "objective", repeatability: "one-time",
       title: ["The Campsite That Went Quiet", "Das verlassene Lager"],
       moodIds: ["explore", "curious"], tags: ["exploration", "scouting"], minutes: 12,
       setup: questSetup(["Mount Kalaga reachable", "Mount Kalaga erreichbar"]),
@@ -792,7 +787,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "east-watson-card", area: "grassrivers", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "east-watson-card", area: "grassrivers", type: "objective", repeatability: "one-time",
       title: ["Discarded in the Grassrivers", "Weggeworfen in den Grassrivers"],
       moodIds: ["explore", "curious"], tags: ["collectibles", "exploration"], minutes: 10,
       setup: questSetup(["Northwest Grassrivers reachable", "Nordwestliche Grassrivers erreichbar"]),
@@ -807,7 +802,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "vice-beach-apartment", area: "vice-city-beach", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "vice-beach-apartment", area: "vice-city-beach", type: "objective", repeatability: "one-time",
       title: ["Look Up in Ocean Beach", "Schau hoch in Ocean Beach"],
       moodIds: ["nostalgic", "explore"], tags: ["on-foot", "exploration"], minutes: 10,
       setup: questSetup(["Ocean Beach accessible", "Ocean Beach zugänglich"], ["Ocean Beach accessible", "Ocean Beach zugänglich"]),
@@ -822,7 +817,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "ambrosia-pizza", area: "ambrosia", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "ambrosia-pizza", area: "ambrosia", type: "objective", repeatability: "one-time",
       title: ["Look Up at Allied Crystal", "Schau hoch bei Allied Crystal"],
       moodIds: ["explore", "curious"], tags: ["exploration", "photography"], minutes: 10,
       setup: questSetup(["Allied Crystal area in Ambrosia", "Gegend um Allied Crystal in Ambrosia"]),
@@ -833,7 +828,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "badger-first-signal", area: "key-lento", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "badger-first-signal", area: "key-lento", type: "objective", repeatability: "one-time",
       title: ["A Signal From the Past", "Ein Signal aus der Vergangenheit"],
       moodIds: ["nostalgic", "curious"], tags: ["puzzles", "exploration"], minutes: 12,
       setup: questSetup(["Jason and access to the Badger tower", "Als Jason, Zugang zum Badger-Turm"], ["Jason", "Jason"]),
@@ -848,7 +843,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "lpl-first-clue", area: "key-lento", type: "objective", repeatability: "one-time",
+      intent: "experience", id: "lpl-first-clue", area: "key-lento", type: "objective", repeatability: "one-time",
       title: ["The Next Stop on the Signal", "Die nächste Station des Signals"],
       moodIds: ["explore", "focused"], tags: ["puzzles", "exploration"], minutes: 12,
       setup: questSetup(["Jason, Badger tower console activated", "Als Jason, Konsole im Badger-Turm aktiviert"]),
@@ -860,7 +855,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["If the controls stump you, try the button marked D.", "Falls du bei den Schaltern nicht weiterkommst, probier den Knopf mit dem D."],
     },
     {
-      id: "portal-final-visit", area: "leonida-routine", type: "objective", repeatability: "one-time",
+      intent: "continue", id: "portal-final-visit", area: "leonida-routine", type: "objective", repeatability: "one-time",
       title: ["The Last Stop After Dark", "Der letzte Halt nach Einbruch der Dunkelheit"],
       moodIds: ["nostalgic", "progress"], tags: ["puzzles", "exploration"], minutes: 15,
       setup: questSetup(["Reactor 2 message received", "Nachricht zu Reaktor 2 erhalten"]),
@@ -874,7 +869,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "stallion-glyph-study", area: "manifest-canyon", type: "experiment",
+      intent: "different-play", id: "stallion-glyph-study", area: "manifest-canyon", type: "experiment",
       title: ["Compare the Carvings", "Vergleich die Gravuren"],
       moodIds: ["curious", "focused"], tags: ["puzzles", "photography"], minutes: 10,
       setup: questSetup(["Already at the stallion monument", "Bereits am Hengst-Denkmal"]),
@@ -885,7 +880,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "capri-roadside-stop", area: "capri", type: "inspiration",
+      intent: "experience", id: "capri-roadside-stop", area: "capri", type: "inspiration",
       title: ["A Night Drive out of Capri", "Nachts raus aus Capri"],
       moodIds: ["relax", "explore"], tags: ["driving", "free-roam"], minutes: 10,
       setup: questSetup(["Capri road to Watson Bay", "Straße von Capri nach Watson Bay"]),
@@ -895,7 +890,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      id: "vice-city-pawn-card", area: "vice-city", type: "objective",
+      intent: "continue", id: "vice-city-pawn-card", area: "vice-city", type: "objective",
       title: ["A Card Across the Counter", "Eine Karte über die Ladentheke"],
       moodIds: ["progress", "curious"], tags: ["collectibles", "trading"], minutes: 10,
       setup: questSetup(["A spare collectible card", "Eine entbehrliche Sammelkarte"]),

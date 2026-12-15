@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Drawer } from "vaul";
-import { SlidersHorizontalIcon } from "@phosphor-icons/react";
+import { FilterButton } from "../../shared/ui/SearchControls/SearchControls";
 import { MOODS } from "../../data/moods";
 import { GAME_GENRES, GAME_GENRE_IDS, type GameGenreId } from "../../data/gameGenres";
 import { QUEST_TAGS, QUEST_TYPES, type QuestTagId, type QuestTypeId } from "../../data/questTraits";
@@ -91,19 +91,9 @@ export function QuestGalleryFilters({
         mobileContainer={mobileContainer}
         variant="profile"
         trigger={
-          <SolidButton
-            className={styles.trigger}
-            size="medium"
-            type="button"
-            variant="secondary"
-            iconLeft={<SlidersHorizontalIcon aria-hidden="true" weight="fill" />}
-            onClick={() => setDraft(filterDraft(view))}
-          >
+          <FilterButton count={activeCount} onClick={() => setDraft(filterDraft(view))}>
             {t("ui.gallery.filters")}
-            {activeCount > 0 ? (
-              <span className={styles.count}>{activeCount}</span>
-            ) : null}
-          </SolidButton>
+          </FilterButton>
         }
       >
         <LibraryDrawerFrame title={t("ui.gallery.filtersTitle")}>

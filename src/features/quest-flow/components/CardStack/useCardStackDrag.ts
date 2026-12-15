@@ -17,7 +17,7 @@ type Options = {
   onComplete: () => void;
 };
 
-export function useQuestCardDrag({
+export function useCardStackDrag({
   reduceMotion,
   onCycle,
   onExit,

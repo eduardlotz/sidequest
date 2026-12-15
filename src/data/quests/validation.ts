@@ -1,9 +1,9 @@
 import { GAME_CAPABILITY_IDS } from "../gameTypes";
 import { GAME_GENRE_IDS } from "../gameGenres";
 import { GAME_PLATFORMS } from "../gamePlatforms";
-import { QUEST_TYPES, QUEST_TAGS, SESSION_ACTIVITY_IDS, isQuestTypeAllowed } from "../questTraits";
+import { QUEST_TYPES, QUEST_TAGS, SESSION_ACTIVITY_IDS, isSessionActivity, isQuestTypeAllowed } from "../questTraits";
 import { QUEST_PEOPLE, QUEST_PARTICIPATION, QUEST_FORMATIONS, type QuestPlayContext } from "../questContexts";
-import { MOOD_IDS, type AuthoredQuestDefinition } from "../questTypes";
+import { QUEST_INTENTS, MOOD_IDS, type AuthoredQuestDefinition } from "../questTypes";
 import type { CapabilityRequirement } from "../gameCompatibility";
 
 export function validateContext(context: QuestPlayContext, identity: string) {
@@ -36,6 +36,7 @@ export function validateQuest(quest: AuthoredQuestDefinition) {
   if (quest.sourceUrl && !quest.sourceUrl.startsWith("https://")) fail("community sources require an HTTPS URL");
   const experience = quest.experience;
   if (!experience) throw new Error(`Quest ${quest.id}: missing authored experience/context`);
+  if (!QUEST_INTENTS.includes(experience.intent)) fail("missing or invalid editorial intent");
   if (!experience.cardMetadata) fail("missing card scan metadata");
   if (experience.cardMetadata) {
     const { genreIds, playStyleIds, platformIds = [] } = experience.cardMetadata;
@@ -56,6 +57,7 @@ export function validateQuest(quest: AuthoredQuestDefinition) {
     if (new Set(labels).size !== labels.length || labels.some(id => !Object.hasOwn(QUEST_TAGS, id))) fail("unknown or duplicate scan label");
   }
   const { activities } = experience;
+  if (!activities.some(isSessionActivity)) fail("missing playable session activity");
   if (new Set(activities).size !== activities.length
     || activities.some(id => !Object.hasOwn(QUEST_TAGS, id)
       && !(SESSION_ACTIVITY_IDS as readonly string[]).includes(id))) fail("unknown or duplicate session activity");

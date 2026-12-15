@@ -19,7 +19,8 @@ import styles from "./AppHeader.module.css";
 import { AboutPanel } from "./AboutPanel";
 import type { CoinReward } from "../features/active-quest/components/FlyingCoin/FlyingCoin";
 import type { ThemeChoice } from "../lib/theme";
-import { BookBookmarkIcon, InfoIcon, UserIcon } from "@phosphor-icons/react";
+import { loadLocalQuestEditor } from "../dev/localQuestEditor";
+import { TableIcon, BookBookmarkIcon, InfoIcon, UserIcon } from "@phosphor-icons/react";
 import { FullscreenDialog } from "../shared/ui/FullscreenDialog/FullscreenDialog";
 import { COIN_LANDING_SPIN_SECONDS } from "./hooks/useCoinBalanceAnimation";
 
@@ -116,6 +117,13 @@ export function AppHeader({
             >
               <span className={styles.navButtonLabel}>{t("ui.nav.about")}</span>
             </SolidButton>
+            {loadLocalQuestEditor && (
+              <SolidButton className={styles.navIconButton} iconLeft={<TableIcon weight="fill" />}
+                aria-label="Quest editor" title="Quest editor" size="medium" variant="navigation"
+                onClick={() => location.assign("?editor")}>
+                <span className={styles.navButtonLabel}>Editor</span>
+              </SolidButton>
+            )}
           </div>
         </motion.div>
 

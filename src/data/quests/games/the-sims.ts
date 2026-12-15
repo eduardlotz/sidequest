@@ -26,6 +26,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "wish",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -75,6 +76,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "public-lot",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -125,6 +127,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "intent": "project",
       "family": "style-matching",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
       "finish": "outcome",
@@ -147,55 +150,6 @@ export const GamesTheSimsQuests = defineQuests([
         }
       ]
     }
-  },
-  {
-    "id": "the-sims-sims-4-aspiration-step",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["current-save"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Aspiration Step",
-        "objective": "In **The Sims 4**, open your active Sim's aspiration and choose a listed goal you can do today with what is already available. **Complete that goal and watch it get checked off**. You do not need to finish the whole aspiration.",
-        "gameObjective": "In **The Sims 4**, open your active Sim's aspiration and choose a listed goal you can do today with what is already available. **Complete that goal and watch it get checked off**. You do not need to finish the whole aspiration."
-      },
-      "de": {
-        "name": "Ein Schritt zum Bestreben",
-        "objective": "Öffne in **Die Sims 4** das Bestreben deines aktiven Sims. Wähle ein angezeigtes Ziel, das du heute mit dem Vorhandenen erreichen kannst, und **spiele, bis es abgehakt ist**. Das ganze Bestreben muss nicht fertig werden.",
-        "gameObjective": "Öffne in **Die Sims 4** das Bestreben deines aktiven Sims. Wähle ein angezeigtes Ziel, das du heute mit dem Vorhandenen erreichen kannst, und **spiele, bis es abgehakt ist**. Das ganze Bestreben muss nicht fertig werden."
-      }
-    },
-    "experience": {
-      "family": "aspiration",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["character-progression"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Achievable aspiration goal",
-          "de": "Erreichbares Bestrebensziel",
-          "chips": {"en": ["Aspiration goal"], "de": ["Bestrebensziel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
   },
   {
     "id": "the-sims-sims-4-room-in-use",
@@ -223,6 +177,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "intent": "project",
       "family": "room-build",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
       "finish": "outcome",
@@ -245,55 +200,6 @@ export const GamesTheSimsQuests = defineQuests([
         }
       ]
     }
-  },
-  {
-    "id": "the-sims-sims-4-emotional-conversation",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["dialogue", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "Read the Mood",
-        "objective": "In **The Sims 4**, pick a Sim with an emotion-specific social interaction available. Talk to one acquaintance normally, then **use an interaction marked for your Sim's current emotion with that same person**. See how the conversation changes.",
-        "gameObjective": "In **The Sims 4**, pick a Sim with an emotion-specific social interaction available. Talk to one acquaintance normally, then **use an interaction marked for your Sim's current emotion with that same person**. See how the conversation changes."
-      },
-      "de": {
-        "name": "Der Stimmung folgen",
-        "objective": "Wähle in **Die Sims 4** einen Sim, der eine soziale Interaktion passend zu seiner aktuellen Stimmung nutzen kann. Sprich erst ganz normal mit einem Bekannten und **nutze dann bei derselben Person eine stimmungsabhängige Interaktion**. Schau, wie sich das Gespräch verändert.",
-        "gameObjective": "Wähle in **Die Sims 4** einen Sim, der eine soziale Interaktion passend zu seiner aktuellen Stimmung nutzen kann. Sprich erst ganz normal mit einem Bekannten und **nutze dann bei derselben Person eine stimmungsabhängige Interaktion**. Schau, wie sich das Gespräch verändert."
-      }
-    },
-    "experience": {
-      "family": "emotional-dialogue",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["dialogue"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Emotion-specific social interaction available",
-          "de": "Stimmungsabhängige soziale Interaktion verfügbar",
-          "chips": {"en": ["Emotional interaction"], "de": ["Stimmungsinteraktion"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
   },
   {
     "id": "the-sims-s3-favorite-meal",
@@ -320,6 +226,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "favorite-meal",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -369,6 +276,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "novel",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -420,6 +328,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "intent": "project",
       "family": "portrait",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
       "finish": "outcome",
@@ -468,6 +377,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "street-music",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "open",
@@ -478,104 +388,6 @@ export const GamesTheSimsQuests = defineQuests([
           "en": "Guitar; Play for Tips unlocked",
           "de": "Gitarre; Für-Trinkgeld-Spielen freigeschaltet",
           "chips": {"en": ["Guitar", "Play for Tips"], "de": ["Gitarre", "Für-Trinkgeld-Spielen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-chess-ranked-game",
-    "moodIds": ["focused", "curious"],
-    "type": "objective",
-    "tags": ["puzzles"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "The Next Chess Opponent",
-        "objective": "In **The Sims 3**, with a chess table and Ranked Chess Match available by phone, **invite the next opponent and play one full ranked game**. Any result counts.",
-        "gameObjective": "In **The Sims 3**, with a chess table and Ranked Chess Match available by phone, **invite the next opponent and play one full ranked game**. Any result counts."
-      },
-      "de": {
-        "name": "Der nächste Schachgegner",
-        "objective": "Wenn du in **Die Sims 3** einen Schachtisch hast und am Telefon ein Ranglistenspiel auswählen kannst, **lad deinen nächsten Gegner ein und spiel eine ganze Partie**. Das Ergebnis ist egal.",
-        "gameObjective": "Wenn du in **Die Sims 3** einen Schachtisch hast und am Telefon ein Ranglistenspiel auswählen kannst, **lad deinen nächsten Gegner ein und spiel eine ganze Partie**. Das Ergebnis ist egal."
-      }
-    },
-    "experience": {
-      "family": "chess",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Chess table; ranked match phone option",
-          "de": "Schachtisch; Telefonoption für Ranglistenspiel",
-          "chips": {"en": ["Chess table", "Ranked match"], "de": ["Schachtisch", "Ranglistenspiel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-fertilize-with-fish",
-    "moodIds": ["progress", "curious"],
-    "type": "objective",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Feed the Garden",
-        "objective": "In **The Sims 3**, with fertilizing unlocked, fish in inventory and three growing plants ready, **fertilize those plants with fish**. The harvest can wait.",
-        "gameObjective": "In **The Sims 3**, with fertilizing unlocked, fish in inventory and three growing plants ready, **fertilize those plants with fish**. The harvest can wait."
-      },
-      "de": {
-        "name": "Das Beet füttern",
-        "objective": "Wenn dein Sim in **Die Sims 3** schon düngen kann, nimm Fische aus seinem Inventar und **düng damit drei Pflanzen, die noch wachsen**. Die Ernte kann warten.",
-        "gameObjective": "Wenn dein Sim in **Die Sims 3** schon düngen kann, nimm Fische aus seinem Inventar und **düng damit drei Pflanzen, die noch wachsen**. Die Ernte kann warten."
-      }
-    },
-    "experience": {
-      "family": "fertilizing",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Fertilizing unlocked; fish and growing plants",
-          "de": "Düngen freigeschaltet; Fische und wachsende Pflanzen",
-          "chips": {"en": ["Fertilizing", "Fish"], "de": ["Düngen", "Fische"]},
           "critical": true
         }
       ],
@@ -615,6 +427,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "bait-test",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "attempt",
@@ -625,153 +438,6 @@ export const GamesTheSimsQuests = defineQuests([
           "en": "Bait fishing unlocked; journal-listed bait",
           "de": "Köderangeln freigeschaltet; Tagebuchköder",
           "chips": {"en": ["Bait fishing", "Journal-listed bait"], "de": ["Köderangeln", "Tagebuchköder"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-self-cleaning-upgrade",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Cleans Itself",
-        "objective": "In **The Sims 3**, with the Self-Cleaning upgrade available on an owned sink or toilet, **complete that upgrade and use the fixture once**. Start with the Handiness level already unlocked.",
-        "gameObjective": "In **The Sims 3**, with the Self-Cleaning upgrade available on an owned sink or toilet, **complete that upgrade and use the fixture once**. Start with the Handiness level already unlocked."
-      },
-      "de": {
-        "name": "Putzt sich selbst",
-        "objective": "Schau in **Die Sims 3**, ob dein Sim an seinem Waschbecken oder seiner Toilette die Selbstreinigung schon freigeschaltet hat. **Bau die Selbstreinigung ein und lass deinen Sim das Waschbecken oder die Toilette einmal benutzen.**",
-        "gameObjective": "Schau in **Die Sims 3**, ob dein Sim an seinem Waschbecken oder seiner Toilette die Selbstreinigung schon freigeschaltet hat. **Bau die Selbstreinigung ein und lass deinen Sim das Waschbecken oder die Toilette einmal benutzen.**"
-      }
-    },
-    "experience": {
-      "family": "fixture-upgrade",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Self-Cleaning upgrade unlocked; owned fixture",
-          "de": "Selbstreinigung freigeschaltet; eigenes Objekt",
-          "chips": {"en": ["Self-Cleaning upgrade", "Fixture"], "de": ["Selbstreinigung", "Objekt"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-metal-from-the-mail",
-    "moodIds": ["curious", "progress"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Send It to Smelt",
-        "objective": "In **The Sims 3**, **send a found metal for smelting** to refine it for your collection. Have the postage ready; the ingot will arrive in a later delivery.",
-        "gameObjective": "In **The Sims 3**, **send a found metal for smelting** to refine it for your collection. Have the postage ready; the ingot will arrive in a later delivery."
-      },
-      "de": {
-        "name": "Zum Schmelzen schicken",
-        "objective": "Halte in Die Sims 3 das Porto bereit und **schick ein gefundenes Metall zum Schmelzen ein**. Der Barren für deine Sammlung kommt später mit der Post.",
-        "gameObjective": "Halte in Die Sims 3 das Porto bereit und **schick ein gefundenes Metall zum Schmelzen ein**. Der Barren für deine Sammlung kommt später mit der Post."
-      }
-    },
-    "experience": {
-      "family": "smelting",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Unsmelted metal and postage",
-          "de": "Unverarbeitetes Metall und Versandgeld",
-          "chips": {"en": ["Unsmelted metal"], "de": ["Unverarbeitetes Metall"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-insect-science-donation",
-    "moodIds": ["progress", "explore"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Specimen for Science",
-        "objective": "In **The Sims 3**, **take an insect you already own to the town’s science facility and sell it to science**.",
-        "gameObjective": "In **The Sims 3**, **take an insect you already own to the town’s science facility and sell it to science**."
-      },
-      "de": {
-        "name": "Ein Fund für Forscher",
-        "objective": "**Bring in Die Sims 3 ein Insekt aus deinem Inventar zum Forschungsinstitut der Stadt und verkauf es dort.**",
-        "gameObjective": "**Bring in Die Sims 3 ein Insekt aus deinem Inventar zum Forschungsinstitut der Stadt und verkauf es dort.**"
-      }
-    },
-    "experience": {
-      "family": "insect-donation",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned insect; science facility in town",
-          "de": "Vorhandenes Insekt; Forschungseinrichtung",
-          "chips": {"en": ["Insect", "Science facility"], "de": ["Insekt", "Forschungseinrichtung"]},
           "critical": true
         }
       ],
@@ -811,6 +477,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "tomb-puzzle",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -860,6 +527,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "nectar",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -886,55 +554,6 @@ export const GamesTheSimsQuests = defineQuests([
     "rarity": "special"
   },
   {
-    "id": "the-sims-s3-clay-sculpture",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["decorating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Lump of Clay",
-        "objective": "In **The Sims 3**, with **Ambitions**, a Sculpting Station and the clay option available, **finish one clay sculpture and place it in the yard**. Keep whatever your Sim makes.",
-        "gameObjective": "In **The Sims 3**, with **Ambitions**, a Sculpting Station and the clay option available, **finish one clay sculpture and place it in the yard**. Keep whatever your Sim makes."
-      },
-      "de": {
-        "name": "Aus einem Klumpen Ton",
-        "objective": "**Die Sims 3**: **Stell mit Traumkarrieren, Bildhauerstation und verfügbarer Tonoption eine Tonskulptur fertig und stell sie in den Garten**. Behalte, was dein Sim macht.",
-        "gameObjective": "**Die Sims 3**: **Stell mit Traumkarrieren, Bildhauerstation und verfügbarer Tonoption eine Tonskulptur fertig und stell sie in den Garten**. Behalte, was dein Sim macht."
-      }
-    },
-    "gameGenreIds": ["simulation", "management"],
-    "experience": {
-      "family": "sculpture",
-      "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Ambitions; Sculpting Station with clay option",
-          "de": "Traumkarrieren; Bildhauerstation mit Tonoption",
-          "chips": {"en": ["Ambitions", "Sculpting Station"], "de": ["Traumkarrieren", "Bildhauerstation"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    }
-  },
-  {
     "id": "the-sims-s3-invented-toy",
     "moodIds": ["create", "focused"],
     "type": "creation",
@@ -959,6 +578,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "toy-build",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -969,55 +589,6 @@ export const GamesTheSimsQuests = defineQuests([
           "en": "Ambitions; toy recipe, bench and scrap",
           "de": "Traumkarrieren; Spielzeugrezept, Werkbank und Schrott",
           "chips": {"en": ["Ambitions", "Workbench"], "de": ["Traumkarrieren", "Werkbank"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-drink-and-mood",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["cooking"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Mix, Then Taste",
-        "objective": "In **The Sims 3**, with **Late Night**, a professional bar and an unlocked mood drink, **mix one serving and have your Sim drink it**. Compare the resulting moodlets with those before the drink.",
-        "gameObjective": "In **The Sims 3**, with **Late Night**, a professional bar and an unlocked mood drink, **mix one serving and have your Sim drink it**. Compare the resulting moodlets with those before the drink."
-      },
-      "de": {
-        "name": "Mixen und probieren",
-        "objective": "**Die Sims 3**: **Mixe mit Late Night, professioneller Bar und einem freigeschalteten Stimmungsdrink eine Portion und lass deinen Sim sie trinken**. Vergleiche seine Stimmungen vor und nach dem Drink.",
-        "gameObjective": "**Die Sims 3**: **Mixe mit Late Night, professioneller Bar und einem freigeschalteten Stimmungsdrink eine Portion und lass deinen Sim sie trinken**. Vergleiche seine Stimmungen vor und nach dem Drink."
-      }
-    },
-    "experience": {
-      "family": "mood-drink",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["cooking"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Late Night; professional bar; mood drink unlocked",
-          "de": "Late Night; professionelle Bar; Stimmungsdrink freigeschaltet",
-          "chips": {"en": ["Late Night", "Professional bar"], "de": ["Late Night", "Profibar"]},
           "critical": true
         }
       ],
@@ -1057,6 +628,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "family-photo",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1067,55 +639,6 @@ export const GamesTheSimsQuests = defineQuests([
           "en": "Seasons; open festival; two household Sims",
           "de": "Jahreszeiten; offenes Fest; zwei Haushaltssims",
           "chips": {"en": ["Seasons", "Open festival"], "de": ["Jahreszeiten", "Fest"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-dog-known-trick",
-    "moodIds": ["relax", "low-energy"],
-    "type": "objective",
-    "tags": ["animals"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Show Me the Trick",
-        "objective": "In **The Sims 3**, with **Pets** and a dog that already knows a trick, **ask it to perform that trick and praise it afterward**. Stay in your own yard.",
-        "gameObjective": "In **The Sims 3**, with **Pets** and a dog that already knows a trick, **ask it to perform that trick and praise it afterward**. Stay in your own yard."
-      },
-      "de": {
-        "name": "Zeig den Trick",
-        "objective": "Geh in **Die Sims 3** mit **Einfach tierisch** und deinem Hund in den eigenen Garten. **Lass ihn einen Trick zeigen, den er schon kann, und lob ihn danach.**",
-        "gameObjective": "Geh in **Die Sims 3** mit **Einfach tierisch** und deinem Hund in den eigenen Garten. **Lass ihn einen Trick zeigen, den er schon kann, und lob ihn danach.**"
-      }
-    },
-    "experience": {
-      "family": "pet-trick",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["animals"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Pets; dog with known trick",
-          "de": "Einfach tierisch; Hund mit gelerntem Trick",
-          "chips": {"en": ["Pets", "Trained dog"], "de": ["Einfach tierisch", "Trainierter Hund"]},
           "critical": true
         }
       ],
@@ -1155,6 +678,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "elixir",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1204,6 +728,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "diving-roaming",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "open",
@@ -1254,6 +779,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "intent": "project",
       "family": "mural",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1302,6 +828,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "grafting",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1325,104 +852,6 @@ export const GamesTheSimsQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-plant-under-microscope",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Leaf Up Close",
-        "objective": "In **The Sims 4**, with a microscope, garden plant and Collect Microscope Sample available, **take a plant sample and analyze it under the microscope**. A collectible print is optional.",
-        "gameObjective": "In **The Sims 4**, with a microscope, garden plant and Collect Microscope Sample available, **take a plant sample and analyze it under the microscope**. A collectible print is optional."
-      },
-      "de": {
-        "name": "Das Blatt ganz nah",
-        "objective": "**Die Sims 4**: **Nimm mit vorhandenem Mikroskop, Gartenpflanze und verfügbarer Probenoption eine Pflanzenprobe und analysiere sie unter dem Mikroskop**. Ein Sammelbild ist optional.",
-        "gameObjective": "**Die Sims 4**: **Nimm mit vorhandenem Mikroskop, Gartenpflanze und verfügbarer Probenoption eine Pflanzenprobe und analysiere sie unter dem Mikroskop**. Ein Sammelbild ist optional."
-      }
-    },
-    "experience": {
-      "family": "microscope",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Microscope; sample interaction unlocked",
-          "de": "Mikroskop; Probenoption freigeschaltet",
-          "chips": {"en": ["Microscope", "Sample interaction"], "de": ["Mikroskop", "Probenoption"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-woodwork-stool",
-    "moodIds": ["create", "relax"],
-    "type": "creation",
-    "tags": ["crafting", "decorating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Stool from Scratch",
-        "objective": "In **The Sims 4**, get a woodworking table and enough money to make an unlocked barstool recipe. Build one and put it in your home, then **have a Sim sit on it**.",
-        "gameObjective": "In **The Sims 4**, get a woodworking table and enough money to make an unlocked barstool recipe. Build one and put it in your home, then **have a Sim sit on it**."
-      },
-      "de": {
-        "name": "Ein selbstgebauter Hocker",
-        "objective": "Geh in **Die Sims 4** mit freigeschaltetem Barhocker-Rezept und genug Geld für die Herstellung an die Holzwerkbank. Bau einen Barhocker, stell ihn zu Hause auf und **lass einen Sim darauf sitzen**.",
-        "gameObjective": "Geh in **Die Sims 4** mit freigeschaltetem Barhocker-Rezept und genug Geld für die Herstellung an die Holzwerkbank. Bau einen Barhocker, stell ihn zu Hause auf und **lass einen Sim darauf sitzen**."
-      }
-    },
-    "gameGenreIds": ["simulation", "management"],
-    "experience": {
-      "family": "woodworking",
-      "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting", "decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Woodworking table; barstool recipe and fee",
-          "de": "Holzwerkbank; Barhocker-Rezept und Gebühr",
-          "chips": {"en": ["Woodworking table", "Barstool recipe"], "de": ["Holzwerkbank", "Barhocker-Rezept"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    }
   },
   {
     "id": "the-sims-s4-paint-the-view",
@@ -1451,6 +880,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "intent": "project",
       "family": "painting",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1473,55 +903,6 @@ export const GamesTheSimsQuests = defineQuests([
         }
       ]
     }
-  },
-  {
-    "id": "the-sims-s4-programming-hack",
-    "moodIds": ["curious", "progress"],
-    "type": "objective",
-    "tags": ["current-save"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "A First Hack",
-        "objective": "In **The Sims 4**, **complete an already unlocked hack at a computer** and see what your Sim earns.",
-        "gameObjective": "In **The Sims 4**, **complete an already unlocked hack at a computer** and see what your Sim earns."
-      },
-      "de": {
-        "name": "Ein erster Hack",
-        "objective": "**Beende in Die Sims 4 an einem Computer einen bereits freigeschalteten Hack**. Schau, was dein Sim damit verdient.",
-        "gameObjective": "**Beende in Die Sims 4 an einem Computer einen bereits freigeschalteten Hack**. Schau, was dein Sim damit verdient."
-      }
-    },
-    "experience": {
-      "family": "programming",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["current-save", "abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Computer; hack target unlocked",
-          "de": "Computer; Hackziel freigeschaltet",
-          "chips": {"en": ["Computer", "Hack target"], "de": ["Computer", "Hackziel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
   },
   {
     "id": "the-sims-s4-comedy-routine-night",
@@ -1548,6 +929,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "comedy",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1597,6 +979,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "skywatching",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "open",
@@ -1607,153 +990,6 @@ export const GamesTheSimsQuests = defineQuests([
           "en": "Observatory available after dark",
           "de": "Observatorium nachts verfügbar",
           "chips": {"en": ["Observatory"], "de": ["Observatorium"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-rocket-trip",
-    "moodIds": ["explore", "curious"],
-    "type": "objective",
-    "tags": ["space"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "Out and Back",
-        "objective": "In **The Sims 4**, with a fully built rocket ready, **send a Sim to explore space, choose the options in the adventure and bring them home**. You do not need a specific souvenir.",
-        "gameObjective": "In **The Sims 4**, with a fully built rocket ready, **send a Sim to explore space, choose the options in the adventure and bring them home**. You do not need a specific souvenir."
-      },
-      "de": {
-        "name": "Hin und zurück",
-        "objective": "Wenn du in **Die Sims 4** eine fertige Rakete hast, **schick deinen Sim ins All, triff unterwegs die Entscheidungen und bring ihn wieder nach Hause.** Was er mitbringt, spielt keine Rolle.",
-        "gameObjective": "Wenn du in **Die Sims 4** eine fertige Rakete hast, **schick deinen Sim ins All, triff unterwegs die Entscheidungen und bring ihn wieder nach Hause.** Was er mitbringt, spielt keine Rolle."
-      }
-    },
-    "experience": {
-      "family": "space-adventure",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["space"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Fully built rocket",
-          "de": "Fertig gebaute Rakete",
-          "chips": {"en": ["Rocket"], "de": ["Rakete"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-frog-breeding-result",
-    "moodIds": ["curious", "progress"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "One More Frog",
-        "objective": "In **The Sims 4**, with two breedable frogs already owned, **breed them once and check the new frog’s species in your collection**. A duplicate still counts.",
-        "gameObjective": "In **The Sims 4**, with two breedable frogs already owned, **breed them once and check the new frog’s species in your collection**. A duplicate still counts."
-      },
-      "de": {
-        "name": "Noch ein Frosch",
-        "objective": "**Die Sims 4**: **Züchte mit zwei vorhandenen zuchtfähigen Fröschen einmal Nachwuchs und prüfe seine Art in deiner Sammlung**. Auch ein Duplikat zählt.",
-        "gameObjective": "**Die Sims 4**: **Züchte mit zwei vorhandenen zuchtfähigen Fröschen einmal Nachwuchs und prüfe seine Art in deiner Sammlung**. Auch ein Duplikat zählt."
-      }
-    },
-    "experience": {
-      "family": "frog-breeding",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Two breedable frogs",
-          "de": "Zwei zuchtfähige Frösche",
-          "chips": {"en": ["Breedable frogs"], "de": ["Zuchtfähige Frösche"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-lab-metal-analysis",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "Metal in the Lab",
-        "objective": "In **The Sims 4**, with **Get to Work**, a scientist Sim already at an active workday and an analyzer available, **analyze one metal and read the result**. Use a specimen you already have.",
-        "gameObjective": "In **The Sims 4**, with **Get to Work**, a scientist Sim already at an active workday and an analyzer available, **analyze one metal and read the result**. Use a specimen you already have."
-      },
-      "de": {
-        "name": "Metall im Labor",
-        "objective": "**Die Sims 4**: **Analysiere mit An die Arbeit, einem Wissenschaftler-Sim im aktiven Arbeitstag und vorhandenem Analysegerät ein schon vorhandenes Metall und lies das Ergebnis**.",
-        "gameObjective": "**Die Sims 4**: **Analysiere mit An die Arbeit, einem Wissenschaftler-Sim im aktiven Arbeitstag und vorhandenem Analysegerät ein schon vorhandenes Metall und lies das Ergebnis**."
-      }
-    },
-    "experience": {
-      "family": "laboratory",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Get to Work; active scientist workday; analyzer",
-          "de": "An die Arbeit; aktiver Wissenschaftler-Arbeitstag; Analysegerät",
-          "chips": {"en": ["Get to Work", "Scientist career"], "de": ["An die Arbeit", "Wissenschaftlerkarriere"]},
           "critical": true
         }
       ],
@@ -1793,6 +1029,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "cooking-club",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1843,6 +1080,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "recipe-learning",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1853,55 +1091,6 @@ export const GamesTheSimsQuests = defineQuests([
           "en": "City Living; open food stall; recipe not learned",
           "de": "Großstadtleben; offener Essensstand; Rezept noch nicht gelernt",
           "chips": {"en": ["City Living", "Open food stall"], "de": ["Großstadtleben", "Essensstand"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-vet-patient-treatment",
-    "moodIds": ["focused", "progress"],
-    "type": "objective",
-    "tags": ["animals"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Vet Patient",
-        "objective": "In **The Sims 4**, with **Cats & Dogs**, **examine a waiting patient at your own vet clinic, identify its illness and give the indicated treatment**.",
-        "gameObjective": "In **The Sims 4**, with **Cats & Dogs**, **examine a waiting patient at your own vet clinic, identify its illness and give the indicated treatment**."
-      },
-      "de": {
-        "name": "Ein Tierarztpatient",
-        "objective": "**Untersuche in Die Sims 4 mit Hunde & Katzen in deiner eigenen Tierklinik einen wartenden Patienten, bestimme seine Krankheit und gib die passende Behandlung**.",
-        "gameObjective": "**Untersuche in Die Sims 4 mit Hunde & Katzen in deiner eigenen Tierklinik einen wartenden Patienten, bestimme seine Krankheit und gib die passende Behandlung**."
-      }
-    },
-    "experience": {
-      "family": "vet-treatment",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["animals"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Cats & Dogs; owned vet clinic; waiting patient",
-          "de": "Hunde & Katzen; eigene Tierklinik; wartender Patient",
-          "chips": {"en": ["Cats & Dogs", "Vet clinic"], "de": ["Hunde & Katzen", "Tierklinik"]},
           "critical": true
         }
       ],
@@ -1942,6 +1131,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "intent": "project",
       "family": "flower-arrangement",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1964,55 +1154,6 @@ export const GamesTheSimsQuests = defineQuests([
         }
       ]
     }
-  },
-  {
-    "id": "the-sims-s4-sulani-beach-cleanup",
-    "moodIds": ["progress", "relax"],
-    "type": "objective",
-    "tags": ["exploration"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Cleaner Shore",
-        "objective": "In **The Sims 4**, with **Island Living** and visible trash on a Sulani beach, **clear three pieces of beach trash**. The island’s full conservation progress can wait.",
-        "gameObjective": "In **The Sims 4**, with **Island Living** and visible trash on a Sulani beach, **clear three pieces of beach trash**. The island’s full conservation progress can wait."
-      },
-      "de": {
-        "name": "Ein saubereres Ufer",
-        "objective": "Such in **Die Sims 4** mit **Inselleben** einen Strand auf Sulani, an dem Müll liegt. **Räum drei sichtbare Müllhaufen weg.** Um den Rest der Insel kannst du dich später kümmern.",
-        "gameObjective": "Such in **Die Sims 4** mit **Inselleben** einen Strand auf Sulani, an dem Müll liegt. **Räum drei sichtbare Müllhaufen weg.** Um den Rest der Insel kannst du dich später kümmern."
-      }
-    },
-    "experience": {
-      "family": "beach-cleanup",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["exploration"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Island Living; visible beach trash",
-          "de": "Inselleben; sichtbarer Strandmüll",
-          "chips": {"en": ["Island Living", "Beach trash"], "de": ["Inselleben", "Sichtbarer Strandmüll"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
   },
   {
     "id": "the-sims-s4-robotics-toy-bot",
@@ -2039,6 +1180,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "toy-build",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2062,55 +1204,6 @@ export const GamesTheSimsQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-handmade-candle",
-    "moodIds": ["create", "relax"],
-    "type": "creation",
-    "tags": ["crafting", "decorating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "Light You Made",
-        "objective": "In **The Sims 4** with **Eco Lifestyle**, bring wax and the other materials to a candle-making table. Make one candle, put it somewhere at home and **light it**.",
-        "gameObjective": "In **The Sims 4** with **Eco Lifestyle**, bring wax and the other materials to a candle-making table. Make one candle, put it somewhere at home and **light it**."
-      },
-      "de": {
-        "name": "Selbst gemachtes Licht",
-        "objective": "Nimm in **Die Sims 4** mit **Nachhaltig leben** Wachs und das restliche Material mit zum Kerzentisch. Mach eine Kerze, stell sie zu Hause auf und **zünde sie an**.",
-        "gameObjective": "Nimm in **Die Sims 4** mit **Nachhaltig leben** Wachs und das restliche Material mit zum Kerzentisch. Mach eine Kerze, stell sie zu Hause auf und **zünde sie an**."
-      }
-    },
-    "gameGenreIds": ["simulation", "management"],
-    "experience": {
-      "family": "candle-making",
-      "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting", "decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Eco Lifestyle; candle table and materials",
-          "de": "Nachhaltig leben; Kerzentisch und Materialien",
-          "chips": {"en": ["Eco Lifestyle", "Candle table"], "de": ["Nachhaltig leben", "Kerzentisch"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    }
   },
   {
     "id": "the-sims-s4-chocolate-cow-milk",
@@ -2137,6 +1230,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "animal-feed",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2147,153 +1241,6 @@ export const GamesTheSimsQuests = defineQuests([
           "en": "Cottage Living; cow ready to milk; Chocolatey Treat",
           "de": "Landhaus-Leben; melkbereite Kuh; Schoko-Leckerli",
           "chips": {"en": ["Cottage Living", "Cow"], "de": ["Landhaus-Leben", "Kuh"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-short-climbing-route",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["traversal", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "The Short Climb",
-        "objective": "In **The Sims 4**, with **Snowy Escape** and a rock wall appropriate to your Sim’s current Climbing skill, **complete one climb**, or stop after three attempts. Use climbing gear if you own it.",
-        "gameObjective": "In **The Sims 4**, with **Snowy Escape** and a rock wall appropriate to your Sim’s current Climbing skill, **complete one climb**, or stop after three attempts. Use climbing gear if you own it."
-      },
-      "de": {
-        "name": "Der kurze Aufstieg",
-        "objective": "Such dir in **Die Sims 4** mit Ab ins Schneeparadies eine Felswand, die zur Kletterstufe deines Sims passt. Nutze Kletterausrüstung, falls er welche hat. **Hör nach dem ersten geschafften Aufstieg oder nach drei Versuchen auf.**",
-        "gameObjective": "Such dir in **Die Sims 4** mit Ab ins Schneeparadies eine Felswand, die zur Kletterstufe deines Sims passt. Nutze Kletterausrüstung, falls er welche hat. **Hör nach dem ersten geschafften Aufstieg oder nach drei Versuchen auf.**"
-      }
-    },
-    "experience": {
-      "family": "climbing",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Snowy Escape; wall suitable for current skill",
-          "de": "Ab ins Schneeparadies; Wand passend zur Kletterstufe",
-          "chips": {"en": ["Snowy Escape", "Climbing wall"], "de": ["Ab ins Schneeparadies", "Kletterwand"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s4-cheer-solo-routine",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["rhythm"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "Try the Cheer Mat",
-        "objective": "In **The Sims 4**, with **High School Years** and a cheerleading mat available, **have a teen Sim perform one solo routine and watch it to the end**. Any performance quality counts.",
-        "gameObjective": "In **The Sims 4**, with **High School Years** and a cheerleading mat available, **have a teen Sim perform one solo routine and watch it to the end**. Any performance quality counts."
-      },
-      "de": {
-        "name": "Auf die Cheerleading-Matte",
-        "objective": "Wenn du in **Die Sims 4** mit Highschool-Jahre eine Cheerleading-Matte hast, **lass einen Teenager darauf eine Solo-Übung machen und schau bis zum Ende zu.** Wie gut sie klappt, ist egal.",
-        "gameObjective": "Wenn du in **Die Sims 4** mit Highschool-Jahre eine Cheerleading-Matte hast, **lass einen Teenager darauf eine Solo-Übung machen und schau bis zum Ende zu.** Wie gut sie klappt, ist egal."
-      }
-    },
-    "experience": {
-      "family": "cheer-routine",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["rhythm"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "High School Years; teen Sim and cheer mat",
-          "de": "Highschool-Jahre; Teenager-Sim und Cheerleading-Matte",
-          "chips": {"en": ["High School Years", "Cheer mat"], "de": ["Highschool-Jahre", "Cheerleading-Matte"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-skill-journal",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["current-save"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Skill Journal Goal",
-        "objective": "Open a Sim's skill journal, choose one visible milestone and **play until its counter moves at least once**.",
-        "gameObjective": "Open a Sim's skill journal, choose one visible milestone and **play until its counter moves at least once**."
-      },
-      "de": {
-        "name": "Ein Ziel im Fähigkeitstagebuch",
-        "objective": "Öffne das Fähigkeitstagebuch eines Sims, such einen sichtbaren Meilenstein und **spiele, bis sein Zähler mindestens einmal steigt**.",
-        "gameObjective": "Öffne das Fähigkeitstagebuch eines Sims, such einen sichtbaren Meilenstein und **spiele, bis sein Zähler mindestens einmal steigt**."
-      }
-    },
-    "experience": {
-      "family": "skill-milestone",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["current-save", "character-progression"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Skill milestone with an achievable next step",
-          "de": "Fähigkeitsmeilenstein mit erreichbarem nächstem Schritt",
-          "chips": {"en": ["Skill milestone"], "de": ["Fähigkeitsmeilenstein"]},
           "critical": true
         }
       ],
@@ -2333,110 +1280,13 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "neighbor-visit",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["dialogue"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-opportunity",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Take the Opportunity",
-        "objective": "Accept an available Opportunity and **finish one step that takes your Sim outside the home lot**.",
-        "gameObjective": "Accept an available Opportunity and **finish one step that takes your Sim outside the home lot**."
-      },
-      "de": {
-        "name": "Eine Gelegenheit nutzen",
-        "objective": "Nimm eine verfügbare Gelegenheit an und **erledige einen Schritt außerhalb des Wohngrundstücks**.",
-        "gameObjective": "Nimm eine verfügbare Gelegenheit an und **erledige einen Schritt außerhalb des Wohngrundstücks**."
-      }
-    },
-    "experience": {
-      "family": "opportunity",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Available Opportunity",
-          "de": "Verfügbare Gelegenheit",
-          "chips": {"en": ["Opportunity"], "de": ["Gelegenheit"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-collectible-cut",
-    "moodIds": ["create", "relax"],
-    "type": "creation",
-    "tags": ["collectibles", "decorating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Gem on Display",
-        "objective": "In **The Sims 3**, collect an already cut gem from your mailbox or inventory. **Display it somewhere at home where it stands out**.",
-        "gameObjective": "In **The Sims 3**, collect an already cut gem from your mailbox or inventory. **Display it somewhere at home where it stands out**."
-      },
-      "de": {
-        "name": "Ein Fund zum Ausstellen",
-        "objective": "Hol in **Die Sims 3** einen bereits geschliffenen Edelstein aus dem Briefkasten oder Inventar. **Stell ihn zu Hause dort aus, wo er zur Geltung kommt**.",
-        "gameObjective": "Hol in **Die Sims 3** einen bereits geschliffenen Edelstein aus dem Briefkasten oder Inventar. **Stell ihn zu Hause dort aus, wo er zur Geltung kommt**."
-      }
-    },
-    "experience": {
-      "family": "gem-cutting",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles", "decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Bereits geschliffener Edelstein in Post oder Inventar",
-          "en": "Already cut gem in mail or inventory",
-          "chips": {"en": ["Cut gem"], "de": ["Geschliffener Edelstein"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -2473,61 +1323,13 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "cemetery-roaming",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
-  },
-  {
-    "id": "the-sims-s3-career-errand",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["current-save"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "After-Work Errand",
-        "objective": "Check a working Sim's career panel and **complete one job-related task away from their rabbit-hole workplace**.",
-        "gameObjective": "Check a working Sim's career panel and **complete one job-related task away from their rabbit-hole workplace**."
-      },
-      "de": {
-        "name": "Auftrag nach der Arbeit",
-        "objective": "Schau ins Karrierefenster eines berufstätigen Sims und **erledige eine Aufgabe für den Job außerhalb des Arbeitsplatzes**.",
-        "gameObjective": "Schau ins Karrierefenster eines berufstätigen Sims und **erledige eine Aufgabe für den Job außerhalb des Arbeitsplatzes**."
-      }
-    },
-    "experience": {
-      "family": "career-task",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["character-progression"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Achievable career task outside workplace",
-          "de": "Machbare Karriereaufgabe außerhalb des Arbeitsplatzes",
-          "chips": {"en": ["Career task"], "de": ["Karriereaufgabe"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -2565,6 +1367,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "intent": "project",
       "family": "emotion-corner",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2587,55 +1390,6 @@ export const GamesTheSimsQuests = defineQuests([
         }
       ]
     }
-  },
-  {
-    "id": "the-sims-s4-whim-reward",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["current-save"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
-    },
-    "translations": {
-      "en": {
-        "name": "Spend the Satisfaction",
-        "objective": "Earn enough Satisfaction Points from a visible goal and **buy one reward trait for the Sim who earned them**.",
-        "gameObjective": "Earn enough Satisfaction Points from a visible goal and **buy one reward trait for the Sim who earned them**."
-      },
-      "de": {
-        "name": "Ein Merkmal zur Belohnung",
-        "objective": "Spiel auf ein angezeigtes Ziel hin, bis dein Sim genug Zufriedenheitspunkte hat. **Kauf mit den Punkten ein Belohnungsmerkmal für diesen Sim.**",
-        "gameObjective": "Spiel auf ein angezeigtes Ziel hin, bis dein Sim genug Zufriedenheitspunkte hat. **Kauf mit den Punkten ein Belohnungsmerkmal für diesen Sim.**"
-      }
-    },
-    "experience": {
-      "family": "satisfaction-reward",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["current-save", "character-progression"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Reachable goal and affordable reward trait",
-          "de": "Erreichbares Ziel und bezahlbare Belohnungseigenschaft",
-          "chips": {"en": ["Reward trait"], "de": ["Belohnungseigenschaft"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"]
   },
   {
     "id": "the-sims-s4-cas-identity",
@@ -2662,6 +1416,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "outfit",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2704,6 +1459,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "neighbor-news",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2753,6 +1509,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "social-event",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2803,6 +1560,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "intent": "project",
       "family": "room-remix",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2834,43 +1592,39 @@ export const GamesTheSimsQuests = defineQuests([
     }
   },
   {
-    "id": "the-sims-s4-career-choice",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
+    "id": "the-sims-bad-decisions",
+    "moodIds": ["curious"],
+    "type": "inspiration",
+    "tags": ["new-approach"],
+    "minimumDurationMinutes": 0,
     "suggestedDurationMinutes": 15,
     "universal": false,
     "curated": {
       "gameId": "the-sims",
-      "installmentIds": ["sims-4"]
+      "installmentIds": ["sims-3"]
     },
     "translations": {
       "en": {
-        "name": "One Career Step",
-        "objective": "Check the next promotion requirement and **complete one specific skill or daily-task step** for it.",
-        "gameObjective": "Check the next promotion requirement and **complete one specific skill or daily-task step** for it."
+        "name": "Bad Decisions",
+        "objective": "Let the first wish your Sim rolls in the morning **set the agenda for the day**, even if you have a much better idea.",
+        "gameObjective": "Let the first wish your Sim rolls in the morning **set the agenda for the day**, even if you have a much better idea."
       },
       "de": {
-        "name": "Ein Schritt im Beruf",
-        "objective": "Schau nach, was dein Sim für seine nächste Beförderung braucht. **Mach dafür einen konkreten Schritt bei einer Fähigkeit oder erledige eine Tagesaufgabe.**",
-        "gameObjective": "Schau nach, was dein Sim für seine nächste Beförderung braucht. **Mach dafür einen konkreten Schritt bei einer Fähigkeit oder erledige eine Tagesaufgabe.**"
+        "name": "Schlechte Entscheidungen",
+        "objective": "**Der erste Wunsch deines Sims am Morgen bestimmt den Tagesplan.** Geh ihm nach, selbst wenn du schon eine viel bessere Idee hast.",
+        "gameObjective": "**Der erste Wunsch deines Sims am Morgen bestimmt den Tagesplan.** Geh ihm nach, selbst wenn du schon eine viel bessere Idee hast."
       }
     },
     "experience": {
-      "family": "career-task",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
+      "family": "the-sims-bad-decisions",
+      "cardMetadata": {
+        "genreIds": ["simulation"],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["mechanic-discovery"],
       "rules": [],
-      "prerequisites": [
-        {
-          "en": "Available promotion task",
-          "de": "Verfügbare Beförderungsaufgabe",
-          "chips": {"en": ["Promotion task"], "de": ["Beförderungsaufgabe"]},
-          "critical": true
-        }
-      ],
+      "prerequisites": [],
       "contexts": [
         {
           "connection": "offline",
@@ -2878,8 +1632,9 @@ export const GamesTheSimsQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["simulation"]
-  }
+  },
 ]);

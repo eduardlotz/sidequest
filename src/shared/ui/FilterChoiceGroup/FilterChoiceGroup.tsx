@@ -18,12 +18,14 @@ export function FilterChoiceGroup<Id extends string>({
   choices,
   mode,
   className,
+  mainFocus,
   onChange,
 }: {
   label: string;
   choices: readonly Choice<Id>[];
   mode: "radio" | "toggle" | "checkbox";
   className?: string;
+  mainFocus?: boolean;
   onChange: (id: Id) => void;
 }) {
   const { t } = useTranslation();
@@ -90,6 +92,7 @@ export function FilterChoiceGroup<Id extends string>({
       {choices.map((choice) => {
         const buttonProps = {
           "data-filter-choice": choice.id,
+          "data-main-focus": (mainFocus && choice.id === tabStop) || undefined,
           disabled: choice.disabled,
           tabIndex: composite ? (choice.id === tabStop ? 0 : -1) : undefined,
           onFocus: composite && !radio ? () => setLastFocusedId(choice.id) : undefined,

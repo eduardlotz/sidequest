@@ -19,9 +19,11 @@ import layoutStyles from "../../QuestFlowLayout.module.css";
 import { QuestCard } from "../../../../shared/quest-card/QuestCard/QuestCard";
 import cardStyles from "../../../../shared/quest-card/QuestCard/QuestCard.module.css";
 import { plainObjectiveText } from "../../../../shared/quest-card/QuestObjectiveText/QuestObjectiveText";
+import { CARD_ENTER, CARD_EXIT } from "../SelectionLayer/selectionMotion";
 import { SELECTION_HANDOFF_EASE } from "../../../../shared/motion/transitions";
 import { usePlayLayout } from "../../usePlayLayout";
-import { useQuestCardDrag } from "./useQuestCardDrag";
+import { useCardStackDrag } from "../CardStack/useCardStackDrag";
+import stackStyles from "../CardStack/CardStack.module.css";
 import { useQuestStore } from "../../../../stores/useQuestStore";
 
 export type QuestOfferItem = Quest & { offerId: string; sessionAlternative?: true; changeOfPace: boolean };
@@ -293,7 +295,7 @@ export function QuestOfferDeck({
             : undefined;
           return (
             <motion.div
-              className={`${cardStyles.questCardFrame} ${styles.previewCardSlot}`}
+              className={`${cardStyles.questCardFrame} ${styles.previewCardSlot} ${stackStyles.stackSlot}`}
               data-position={
                 displayIndex === 0
                   ? "left"
@@ -431,7 +433,7 @@ function QuestOfferCard({
     (state) => state.questProgressById[shownItem.id]?.favorite ?? false,
   );
   const { isCompact } = usePlayLayout();
-  const drag = useQuestCardDrag({
+  const drag = useCardStackDrag({
     reduceMotion,
     onCycle: () => onCycle(1),
     onExit: () => onSwipeStart(item.offerId),
@@ -502,7 +504,7 @@ function QuestOfferCard({
         }
         exit={
           returningToMoods
-            ? hiddenSiblingPose
+            ? reduceMotion ? undefined : CARD_EXIT
             : selectionStarted
               ? selected
                 ? {
@@ -515,10 +517,9 @@ function QuestOfferCard({
         transition={
           reduceMotion
             ? { duration: 0 }
-            : {
-                duration: QUEST_CARD_PRESENCE_DURATION,
-                ease: CARD_FADE_EASE,
-              }
+            : !selectionStarted && entryMotion === "bottom"
+              ? CARD_ENTER
+              : { duration: QUEST_CARD_PRESENCE_DURATION, ease: CARD_FADE_EASE }
         }
       >
         <button

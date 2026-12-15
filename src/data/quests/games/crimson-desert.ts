@@ -26,6 +26,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "abyss-gate",
       "cardMetadata": { "genreIds": ["adventure", "puzzle"], "playStyleIds": [] },
       "finish": "outcome",
@@ -49,55 +50,6 @@ export const GamesCrimsonDesertQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "puzzle"]
-  },
-  {
-    "id": "crimson-desert-abyss-refinement",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["crafting", "loadout"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "An Artifact in the Blade",
-        "objective": "Take a favorite weapon and an **Abyss Artifact** to a refinement station. **Use the artifact for its next refinement and test the weapon in one fight.**",
-        "gameObjective": "Take a favorite weapon and an **Abyss Artifact** to a refinement station. **Use the artifact for its next refinement and test the weapon in one fight.**"
-      },
-      "de": {
-        "name": "Ein Artefakt für die Klinge",
-        "objective": "Bring eine Lieblingswaffe und ein **Abyss-Artefakt** zu einer Verbesserungsstation. **Nutze das Artefakt für die nächste Stufe und teste die Waffe in einem Kampf.**",
-        "gameObjective": "Bring eine Lieblingswaffe und ein **Abyss-Artefakt** zu einer Verbesserungsstation. **Nutze das Artefakt für die nächste Stufe und teste die Waffe in einem Kampf.**"
-      }
-    },
-    "experience": {
-      "family": "weapon-refinement",
-      "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting", "loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Verbesserungsstation; Waffe für nächste Artefakt-Stufe geeignet; Artefakt und übrige Materialien",
-          "en": "Refinement station; weapon eligible for next artifact tier; artifact and other materials",
-          "chips": {"en": ["Refinement station", "Weapon"], "de": ["Verbesserungsstation", "Waffe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg"]
   },
   {
     "id": "crimson-desert-fish-pond",
@@ -124,6 +76,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "fish-pond",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -173,6 +126,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "pet-roaming",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "open",
@@ -222,6 +176,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "abyss-puzzle",
       "cardMetadata": { "genreIds": ["adventure", "puzzle"], "playStyleIds": [] },
       "finish": "outcome",
@@ -245,56 +200,6 @@ export const GamesCrimsonDesertQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "puzzle"]
-  },
-  {
-    "id": "crimson-desert-boss-rematch",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["boss", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "One More Round",
-        "objective": "Open an available Crimson Desert boss Memory Fragment and choose **Resonate**, where the boss scales to your progress. **Win the rematch or finish your third attempt.**",
-        "gameObjective": "Open an available Crimson Desert boss Memory Fragment and choose **Resonate**, where the boss scales to your progress. **Win the rematch or finish your third attempt.**"
-      },
-      "de": {
-        "name": "Noch eine Runde",
-        "objective": "Öffne in Crimson Desert ein verfügbares Boss-Erinnerungsfragment und wähl **Resonanz**. Der Boss passt sich dabei deinem Fortschritt an. **Hör nach dem ersten Sieg oder nach drei Versuchen auf.**",
-        "gameObjective": "Öffne in Crimson Desert ein verfügbares Boss-Erinnerungsfragment und wähl **Resonanz**. Der Boss passt sich dabei deinem Fortschritt an. **Hör nach dem ersten Sieg oder nach drei Versuchen auf.**"
-      }
-    },
-    "experience": {
-      "family": "boss-rematch",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["boss"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Patch 1.05+; defeated boss and lantern",
-          "de": "Patch 1.05+; besiegter Boss und Laterne",
-          "chips": {"en": ["Patch 1.05+", "Lantern"], "de": ["Patch 1.05+", "Laterne"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"],
-    "rarity": "special"
   },
   {
     "id": "crimson-desert-pinball-break",
@@ -321,6 +226,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "pinball",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -370,6 +276,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "photography",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -386,55 +293,6 @@ export const GamesCrimsonDesertQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure"]
-  },
-  {
-    "id": "crimson-desert-new-combat-chain",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Link Two Skills",
-        "objective": "With two combat skills unlocked in **Crimson Desert**, **try them consecutively in an ordinary enemy encounter** and see how smoothly the second follows the first.",
-        "gameObjective": "With two combat skills unlocked in **Crimson Desert**, **try them consecutively in an ordinary enemy encounter** and see how smoothly the second follows the first."
-      },
-      "de": {
-        "name": "Zwei Skills verbinden",
-        "objective": "**Probier in Crimson Desert zwei freigeschaltete Kampfskills direkt nacheinander an einem normalen Gegner aus.** Schau, wie gut der zweite auf den ersten folgt.",
-        "gameObjective": "**Probier in Crimson Desert zwei freigeschaltete Kampfskills direkt nacheinander an einem normalen Gegner aus.** Schau, wie gut der zweite auf den ersten folgt."
-      }
-    },
-    "experience": {
-      "family": "skill-chain",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Zwei nutzbare Kampfskills freigeschaltet",
-          "en": "Two usable combat skills unlocked",
-          "chips": {"en": ["Two combat skills"], "de": ["Zwei Kampfskills"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
   },
   {
     "id": "crimson-desert-house-layout",
@@ -461,6 +319,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "home-layout",
       "cardMetadata": { "genreIds": ["rpg", "simulation"], "playStyleIds": [] },
       "finish": "outcome",
@@ -484,55 +343,6 @@ export const GamesCrimsonDesertQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["rpg", "simulation"]
-  },
-  {
-    "id": "crimson-desert-cook-before-departure",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["cooking"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Cook for the Road",
-        "objective": "At an **available Crimson Desert cooking fire**, choose a known recipe whose ingredients you already have. **Cook one serving and put it in a quick slot** before leaving camp.",
-        "gameObjective": "At an **available Crimson Desert cooking fire**, choose a known recipe whose ingredients you already have. **Cook one serving and put it in a quick slot** before leaving camp."
-      },
-      "de": {
-        "name": "Essen für den Weg",
-        "objective": "Wähl an einem **verfügbaren Kochfeuer in Crimson Desert** ein bekanntes Rezept, dessen Zutaten du schon hast. **Koch eine Portion und leg sie in einen Schnellzugriff**, bevor du das Lager verlässt.",
-        "gameObjective": "Wähl an einem **verfügbaren Kochfeuer in Crimson Desert** ein bekanntes Rezept, dessen Zutaten du schon hast. **Koch eine Portion und leg sie in einen Schnellzugriff**, bevor du das Lager verlässt."
-      }
-    },
-    "experience": {
-      "family": "cooking",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["cooking"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Known cooking recipe and ingredients",
-          "de": "Bekanntes Kochrezept und Zutaten",
-          "chips": {"en": ["Recipe", "Ingredients"], "de": ["Rezept", "Zutaten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
   },
   {
     "id": "crimson-desert-dye-one-piece",
@@ -559,6 +369,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "armor-dye",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -569,104 +380,6 @@ export const GamesCrimsonDesertQuests = defineQuests([
           "en": "Dyehouse unlocked; dyeable armor and dye",
           "de": "Färber freigeschaltet; färbbare Rüstung und Farbe",
           "chips": {"en": ["Dyehouse", "Dye"], "de": ["Färber", "Farbe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-log-for-camp",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Timber for the Camp",
-        "objective": "In **Crimson Desert**, choose an available Greymane Camp request that needs timber and has a nearby source. **Chop the missing timber and hand in that request**.",
-        "gameObjective": "In **Crimson Desert**, choose an available Greymane Camp request that needs timber and has a nearby source. **Chop the missing timber and hand in that request**."
-      },
-      "de": {
-        "name": "Holz fürs Lager",
-        "objective": "Such dir in **Crimson Desert** einen offenen Auftrag des Graumähnenlagers aus, für den du in der Nähe Holz schlagen kannst. **Hack so viel Holz, wie noch fehlt, und gib den Auftrag ab.**",
-        "gameObjective": "Such dir in **Crimson Desert** einen offenen Auftrag des Graumähnenlagers aus, für den du in der Nähe Holz schlagen kannst. **Hack so viel Holz, wie noch fehlt, und gib den Auftrag ab.**"
-      }
-    },
-    "experience": {
-      "family": "camp-request",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Available camp timber request; nearby trees",
-          "de": "Verfügbarer Holz-Lagerauftrag; Bäume in der Nähe",
-          "chips": {"en": ["Camp timber request", "Trees"], "de": ["Holz-Lagerauftrag", "Bäume"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-loom-house-item",
-    "moodIds": ["create", "progress"],
-    "type": "creation",
-    "tags": ["crafting", "decorating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Made at the Loom",
-        "objective": "At a **Crimson Desert loom**, use a known furnishing recipe with materials you already own. **Craft it and place it in your unlocked house**.",
-        "gameObjective": "At a **Crimson Desert loom**, use a known furnishing recipe with materials you already own. **Craft it and place it in your unlocked house**."
-      },
-      "de": {
-        "name": "Am Webstuhl gemacht",
-        "objective": "Nutz an einem **Webstuhl in Crimson Desert** ein bekanntes Möbelrezept mit vorhandenen Materialien. **Stell das Stück her und platziere es in deinem freigeschalteten Haus**.",
-        "gameObjective": "Nutz an einem **Webstuhl in Crimson Desert** ein bekanntes Möbelrezept mit vorhandenen Materialien. **Stell das Stück her und platziere es in deinem freigeschalteten Haus**."
-      }
-    },
-    "experience": {
-      "family": "furnishing-craft",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting", "decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Patch 1.12+; loom, furnishing recipe and materials",
-          "de": "Patch 1.12+; Webstuhl, Möbelrezept und Materialien",
-          "chips": {"en": ["Patch 1.12+", "Loom"], "de": ["Patch 1.12+", "Webstuhl"]},
           "critical": true
         }
       ],
@@ -706,6 +419,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "exterior-lighting",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -716,55 +430,6 @@ export const GamesCrimsonDesertQuests = defineQuests([
           "de": "Patch 1.12+; Außendekoration und Leuchten; Dunkelheit",
           "en": "Patch 1.12+; outdoor housing decoration and lights; after dark",
           "chips": {"en": ["Patch 1.12+", "Outdoor lights"], "de": ["Patch 1.12+", "Außenleuchten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-read-a-memory",
-    "moodIds": ["curious", "focused"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Look through Visiones",
-        "objective": "With **Visiones available in Crimson Desert**, choose a reachable unread memory already on your route. **Watch that memory through to its end** and see whose past it shows.",
-        "gameObjective": "With **Visiones available in Crimson Desert**, choose a reachable unread memory already on your route. **Watch that memory through to its end** and see whose past it shows."
-      },
-      "de": {
-        "name": "Durch Visiones schauen",
-        "objective": "Wenn du in **Crimson Desert** Visiones nutzen kannst, such dir auf deinem Weg eine erreichbare Erinnerung aus, die du noch nicht kennst. **Schau sie bis zum Ende an** und sieh, wessen Vergangenheit sie zeigt.",
-        "gameObjective": "Wenn du in **Crimson Desert** Visiones nutzen kannst, such dir auf deinem Weg eine erreichbare Erinnerung aus, die du noch nicht kennst. **Schau sie bis zum Ende an** und sieh, wessen Vergangenheit sie zeigt."
-      }
-    },
-    "experience": {
-      "family": "memory-viewing",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Visiones available; reachable unread memory",
-          "de": "Visiones verfügbar; erreichbare ungelesene Erinnerung",
-          "chips": {"en": ["Visiones", "Memory"], "de": ["Visiones", "Erinnerung"]},
           "critical": true
         }
       ],
@@ -804,6 +469,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "skill-observation",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -853,6 +519,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "gliding-roaming",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "open",
@@ -863,55 +530,6 @@ export const GamesCrimsonDesertQuests = defineQuests([
           "en": "Gliding unlocked",
           "de": "Gleiten freigeschaltet",
           "chips": {"en": ["Gliding"], "de": ["Gleiten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-horse-without-map",
-    "moodIds": ["relax"],
-    "type": "inspiration",
-    "tags": ["free-roam"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Follow the Road",
-        "objective": "Mount a horse you already own in Crimson Desert outside a safe settlement. Follow a road through familiar countryside and **take the turn that looks inviting**, without planning a destination.",
-        "gameObjective": "Mount a horse you already own in Crimson Desert outside a safe settlement. Follow a road through familiar countryside and **take the turn that looks inviting**, without planning a destination."
-      },
-      "de": {
-        "name": "Der Straße folgen",
-        "objective": "Steig in **Crimson Desert** vor einer sicheren Siedlung auf eines deiner Pferde. Reit auf einer vertrauten Straße los und bieg ab, wo es gut aussieht. Ein Ziel brauchst du nicht.",
-        "gameObjective": "Steig in **Crimson Desert** vor einer sicheren Siedlung auf eines deiner Pferde. Reit auf einer vertrauten Straße los und bieg ab, wo es gut aussieht. Ein Ziel brauchst du nicht."
-      }
-    },
-    "experience": {
-      "family": "horse-roaming",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["free-roam", "traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned horse and safe settlement",
-          "de": "Eigenes Pferd und sichere Siedlung",
-          "chips": {"en": ["Horse", "Settlement"], "de": ["Pferd", "Siedlung"]},
           "critical": true
         }
       ],
@@ -951,110 +569,13 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "arm-wrestling",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["arm-wrestling"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-archery-steady-shot",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Hold for the Target",
-        "objective": "Enter an **available Crimson Desert Archery Contest**. **Beat its posted target score while waiting for a clear aim before each shot**, or finish your third contest.",
-        "gameObjective": "Enter an **available Crimson Desert Archery Contest**. **Beat its posted target score while waiting for a clear aim before each shot**, or finish your third contest."
-      },
-      "de": {
-        "name": "Auf das Ziel warten",
-        "objective": "Starte einen **verfügbaren Bogenschießwettbewerb in Crimson Desert**. **Überbiete die angezeigte Zielpunktzahl und warte vor jedem Schuss auf ein klares Ziel** oder beende deinen dritten Wettkampf.",
-        "gameObjective": "Starte einen **verfügbaren Bogenschießwettbewerb in Crimson Desert**. **Überbiete die angezeigte Zielpunktzahl und warte vor jedem Schuss auf ein klares Ziel** oder beende deinen dritten Wettkampf."
-      }
-    },
-    "experience": {
-      "family": "archery",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["archery"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Available archery contest",
-          "de": "Verfügbarer Bogenschießwettbewerb",
-          "chips": {"en": ["Archery contest"], "de": ["Bogenschießwettbewerb"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-marksmanship-first",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Try the Other Range",
-        "objective": "At an **available Marksmanship minigame in Crimson Desert**, **play once using aimed shots and keep the result**. Compare its targets with the bow contests you may know.",
-        "gameObjective": "At an **available Marksmanship minigame in Crimson Desert**, **play once using aimed shots and keep the result**. Compare its targets with the bow contests you may know."
-      },
-      "de": {
-        "name": "Den anderen Schießstand testen",
-        "objective": "**Spiel das verfügbare Marksmanship-Minigame in Crimson Desert einmal mit gezielten Schüssen und behalte das Ergebnis**. Vergleiche seine Ziele mit den Bogenschießwettbewerben, die du vielleicht schon kennst.",
-        "gameObjective": "**Spiel das verfügbare Marksmanship-Minigame in Crimson Desert einmal mit gezielten Schüssen und behalte das Ergebnis**. Vergleiche seine Ziele mit den Bogenschießwettbewerben, die du vielleicht schon kennst."
-      }
-    },
-    "experience": {
-      "family": "marksmanship",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["aiming-practice"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Available marksmanship minigame",
-          "de": "Verfügbares Marksmanship-Minigame",
-          "chips": {"en": ["Marksmanship minigame"], "de": ["Marksmanship-Minigame"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -1092,6 +613,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "ranged-mining",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1102,153 +624,6 @@ export const GamesCrimsonDesertQuests = defineQuests([
           "en": "Kliff; Force Current unlocked",
           "de": "Kliff; Force Current freigeschaltet",
           "chips": {"en": ["Kliff", "Force Current"], "de": ["Kliff", "Force Current"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-palm-socket-range",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["puzzles", "abilities"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Seat the Core Remotely",
-        "objective": "At an **unfinished Crimson Desert puzzle with a movable power core**, and with Kliff’s Force Current unlocked, **try seating the core through Axiom Force from a distance**. Stop after the socket activates or three placements.",
-        "gameObjective": "At an **unfinished Crimson Desert puzzle with a movable power core**, and with Kliff’s Force Current unlocked, **try seating the core through Axiom Force from a distance**. Stop after the socket activates or three placements."
-      },
-      "de": {
-        "name": "Den Kern fern einsetzen",
-        "objective": "Wenn Kliff Force Current freigeschaltet hat, such dir ein **ungelöstes Rätsel mit beweglichem Energiekern in Crimson Desert**. **Versuch, den Kern mit Axiom Force aus der Ferne einzusetzen.** Hör auf, sobald der Sockel anspringt oder du es dreimal versucht hast.",
-        "gameObjective": "Wenn Kliff Force Current freigeschaltet hat, such dir ein **ungelöstes Rätsel mit beweglichem Energiekern in Crimson Desert**. **Versuch, den Kern mit Axiom Force aus der Ferne einzusetzen.** Hör auf, sobald der Sockel anspringt oder du es dreimal versucht hast."
-      }
-    },
-    "experience": {
-      "family": "remote-socket",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["puzzles", "abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Kliff; Force Current; unfinished power-core puzzle",
-          "de": "Kliff; Force Current; offenes Energiekern-Rätsel",
-          "chips": {"en": ["Force Current", "Power-core puzzle"], "de": ["Force Current", "Energiekern-Rätsel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-slide-chain-combat",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Attack from the Slide",
-        "objective": "With a sliding chain attack unlocked in **Crimson Desert**, enter a fight against ordinary enemies and **try the chain from a slide**.",
-        "gameObjective": "With a sliding chain attack unlocked in **Crimson Desert**, enter a fight against ordinary enemies and **try the chain from a slide**."
-      },
-      "de": {
-        "name": "Aus dem Rutschen angreifen",
-        "objective": "Starte in **Crimson Desert** mit freigeschaltetem Kettenangriff beim Rutschen einen Kampf gegen normale Gegner. **Probier die Kette aus dem Rutschen**.",
-        "gameObjective": "Starte in **Crimson Desert** mit freigeschaltetem Kettenangriff beim Rutschen einen Kampf gegen normale Gegner. **Probier die Kette aus dem Rutschen**."
-      }
-    },
-    "experience": {
-      "family": "slide-combat",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Sliding chain attack unlocked",
-          "de": "Kettenangriff beim Rutschen freigeschaltet",
-          "chips": {"en": ["Sliding chain attack"], "de": ["Rutsch-Kettenangriff"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "crimson-desert-storage-adventure-kit",
-    "moodIds": ["overwhelmed", "progress"],
-    "type": "objective",
-    "tags": ["loadout"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "crimson-desert",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Inventory Space",
-        "objective": "At private storage in **Crimson Desert**, keep your usual weapon and food. **Store one spare armor piece to free space in your carried inventory**.",
-        "gameObjective": "At private storage in **Crimson Desert**, keep your usual weapon and food. **Store one spare armor piece to free space in your carried inventory**."
-      },
-      "de": {
-        "name": "Platz im Inventar",
-        "objective": "Behalte am privaten Lager in **Crimson Desert** deine übliche Waffe und dein Essen. **Lagere ein übriges Rüstungsteil ein, um Platz im mitgeführten Inventar zu schaffen**.",
-        "gameObjective": "Behalte am privaten Lager in **Crimson Desert** deine übliche Waffe und dein Essen. **Lagere ein übriges Rüstungsteil ein, um Platz im mitgeführten Inventar zu schaffen**."
-      }
-    },
-    "experience": {
-      "family": "inventory-storage",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Private storage; spare armor",
-          "de": "Privates Lager; übrige Rüstung",
-          "chips": {"en": ["Private storage", "Armor"], "de": ["Privates Lager", "Rüstung"]},
           "critical": true
         }
       ],
@@ -1288,6 +663,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "fountain-building",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1337,6 +713,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "alternate-character",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "open",
@@ -1386,6 +763,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "rooftop-navigation",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1428,6 +806,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "camp-cooking",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "open",
@@ -1451,5 +830,5 @@ export const GamesCrimsonDesertQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["rpg", "adventure"]
-  }
+  },
 ]);

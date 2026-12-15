@@ -10,21 +10,22 @@ export const NostalgicQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "Childhood Save",
-        "objective": "Open **a game you loved as a child**. Visit the first level or place you remember and **play it like you used to**. Progress can wait.",
-        "gameObjective": "If **{{game}}** was a childhood favorite, **visit the first level or place you remember and play like you used to**."
+        "name": "Muscle Memory",
+        "objective": "Think of a game you loved as a kid. **Go to the first place that comes to mind** and take the route you used to take.",
+        "gameObjective": "Think back to playing {{game}} as a kid. **Go to the first place that comes to mind** and take the route you used to take."
       },
       "de": {
-        "name": "Spielstand von früher",
-        "objective": "Starte **ein Lieblingsspiel aus deiner Kindheit**. Besuche das Level oder den Ort, der dir zuerst einfällt, und **spiele wie damals**. Fortschritt kann warten.",
-        "gameObjective": "Wenn **{{game}}** eins deiner Lieblingsspiele als Kind war, **kehr zu dem Level oder Ort zurück, der dir zuerst einfällt, und spiel wie damals**. Fortschritt kann warten."
+        "name": "Wie damals",
+        "objective": "Denk an ein Spiel, das du als Kind geliebt hast. **Geh an den ersten Ort, der dir einfällt**, und nimm den Weg von damals.",
+        "gameObjective": "Denk daran, wie du früher {{game}} gespielt hast. **Geh an den ersten Ort, der dir einfällt**, und nimm den Weg von damals."
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["route-retracing"],
       "rules": [],
       "prerequisites": [
         {
@@ -56,20 +57,21 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Back Then",
-        "objective": "Open **a game tied to an old gaming friend**. **Return to your shared map, mode, or character**, even if you are playing alone today.",
-        "gameObjective": "If **{{game}}** reminds you of an old gaming friend, **return to your shared map, mode or character**, even alone today."
+        "objective": "Open a game that reminds you of an old friend. **Bring back your usual map, mode or character** and retrace your first few moves, even if you’re playing alone today.",
+        "gameObjective": "Does {{game}} remind you of an old friend? **Bring back your usual map, mode or character** and retrace your first few moves, even if you’re playing alone today."
       },
       "de": {
         "name": "Weißt du noch",
-        "objective": "Starte **ein Spiel, das du früher oft mit jemandem zusammen gespielt hast**. **Kehre zu eurer Multiplayer-Map, eurem Modus oder eurer Figur zurück**, auch wenn du heute allein spielst.",
-        "gameObjective": "Wenn **{{game}}** dich an jemanden erinnert, mit dem du früher gespielt hast, **kehr zu eurer Multiplayer-Map, eurem Modus oder eurer Figur zurück**, auch wenn du heute allein spielst."
+        "objective": "Starte ein Spiel, das dich an jemanden von früher erinnert. **Wähl eure alte Karte, euren Modus oder deine Figur von damals.** Wie habt ihr immer angefangen? Probier’s ruhig allein aus.",
+        "gameObjective": "Erinnert dich {{game}} an jemanden von früher? **Wähl eure alte Karte, euren Modus oder deine Figur von damals.** Wie habt ihr immer angefangen? Probier’s ruhig allein aus."
       }
     },
     "experience": {
+      "intent": "game-hunt",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["route-retracing"],
       "rules": [],
       "prerequisites": [
         {
@@ -111,6 +113,7 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "recreate-old-screenshot",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -143,53 +146,6 @@ export const NostalgicQuests = defineQuests([
     "customGameOverrideOnly": true
   },
   {
-    "id": "classic-route",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["racing", "replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "The Old Route",
-        "objective": "Pick a **racer you used to play on a track you remember**. Take a car you used to drive and **finish one race on that track**, whatever your placing.",
-        "gameObjective": "Take a car you used to drive onto a track you remember in **{{game}}**. **Finish one race on that track**, whatever your placing."
-      },
-      "de": {
-        "name": "Die alte Strecke",
-        "objective": "Nimm ein **Rennspiel von früher mit einer Strecke, an die du dich erinnerst**. Hol deinen Wagen von damals raus und **fahr dort ein Rennen zu Ende**. Die Platzierung ist egal.",
-        "gameObjective": "Nimm in **{{game}}** einen Wagen, den du früher gefahren bist, und **fahr damit ein Rennen auf einer vertrauten Strecke zu Ende**. Die Platzierung ist egal."
-      }
-    },
-    "experience": {
-      "family": "racing",
-      "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["racing"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Older racing game; familiar car and track",
-          "de": "Älteres Rennspiel; vertrauter Wagen und Strecke",
-          "chips": {"en": ["Familiar car", "Track"], "de": ["Vertrauter Wagen", "Strecke"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["racing"],
-    "customGameCompatibility": {
-      "capabilityIds": ["racing"]
-    }
-  },
-  {
     "id": "return-to-first-character",
     "moodIds": ["nostalgic"],
     "type": "inspiration",
@@ -199,20 +155,21 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Your First Character",
-        "objective": "Load **your first character or an early save you still have**. Go back to a place where you learned the game and play with your old setup, changing only what you need.",
-        "gameObjective": "Load your first character or an early save you still have in **{{game}}**. Go back to a place where you learned the game and play with your old setup, changing only what you need."
+        "objective": "Load your first character or an early save in a game you know well. **Find your way back to where you learned to play.** Keep as much of your old setup as you can.",
+        "gameObjective": "Load your first character or an early save in {{game}}. **Find your way back to where you learned to play.** Keep as much of your old setup as you can."
       },
       "de": {
         "name": "Deine erste Figur",
-        "objective": "Lad **deine erste Figur oder einen frühen Spielstand, den du noch hast**. Geh an einen Ort zurück, an dem du das Spiel gelernt hast. Spiel mit deinem alten Setup und ändere nur, was du brauchst.",
-        "gameObjective": "Lad in **{{game}}** deine erste Figur oder einen frühen Spielstand, den du noch hast. Geh an einen Ort zurück, an dem du das Spiel gelernt hast. Spiel mit deinem alten Setup und ändere nur, was du brauchst."
+        "objective": "Lade in einem vertrauten Spiel deine erste Figur oder einen frühen Spielstand. **Geh zurück an den Ort, an dem du die ersten Schritte gelernt hast.** Lass dein altes Setup möglichst so, wie es war.",
+        "gameObjective": "Lade in {{game}} deine erste Figur oder einen frühen Spielstand. **Geh zurück an den Ort, an dem du die ersten Schritte gelernt hast.** Lass dein altes Setup möglichst so, wie es war."
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["route-retracing"],
       "rules": [],
       "prerequisites": [
         {
@@ -244,23 +201,24 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "That Mission Again",
-        "objective": "Open a **game with replayable missions or levels**. Choose an unlocked favorite and **play it through to the end**. Use the route or approach you remember.",
-        "gameObjective": "Open **{{game}}**. Choose an unlocked favorite and **play it through to the end**. Use the route or approach you remember."
+        "objective": "Open a game with mission or level replay. Pick an unlocked favorite and **play it to the end** using the route or approach you remember.",
+        "gameObjective": "Open the mission or level select screen in {{game}}. Pick an unlocked favorite and **play it to the end** using the route or approach you remember."
       },
       "de": {
         "name": "Diese eine Mission",
-        "objective": "Starte ein **Spiel mit wiederholbaren Missionen oder Leveln**. Wähle einen freigeschalteten Lieblingsabschnitt und **spiel ihn bis zum Ende**. Nimm den Weg, den du damals genommen hast.",
-        "gameObjective": "Starte **{{game}}**. Wähle einen freigeschalteten Lieblingsabschnitt und **spiel ihn bis zum Ende**. Nimm den Weg, den du damals genommen hast."
+        "objective": "Wähl ein Spiel, in dem du Missionen oder Level wiederholen kannst. Such dir einen freigeschalteten Favoriten aus und **spiel ihn so durch, wie du es von früher kennst**.",
+        "gameObjective": "Öffne in {{game}} die Missions- oder Levelauswahl. Such dir einen freigeschalteten Favoriten aus und **spiel ihn so durch, wie du es von früher kennst**."
       }
     },
     "customGameCompatibility": {
       "capabilityIds": ["missions-or-levels", "replayable-encounters"]
     },
     "experience": {
+      "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["route-retracing"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -283,14 +241,14 @@ export const NostalgicQuests = defineQuests([
     "suggestedDurationMinutes": 30,
     "translations": {
       "en": {
-        "name": "Your Old Main",
-        "objective": "Open a **game with selectable characters**. Choose a character you used to play and **finish one full match with them**. Keep your usual mode and accept the result.",
-        "gameObjective": "Open **{{game}}**. Choose a character you used to play and **finish one full match with them**. Keep your usual mode and accept the result."
+        "name": "Still Got It?",
+        "objective": "Boot up a game you used to play every night. **Play a full match with your old main** and see what your fingers remember.",
+        "gameObjective": "**Play a full match with your old main** in {{game}}. How much do your fingers remember?"
       },
       "de": {
-        "name": "Dein alter Main",
-        "objective": "Starte ein **Spiel mit wählbaren Figuren**. Wähle eine Figur, die früher dein Main war, und **spiel ein ganzes Match mit ihr**. Bleib bei deinem üblichen Modus, egal wie das Match ausgeht.",
-        "gameObjective": "Starte **{{game}}**. Wähle eine Figur, die früher dein Main war, und **spiel ein ganzes Match mit ihr**. Bleib bei deinem üblichen Modus, egal wie das Match ausgeht."
+        "name": "Noch drauf?",
+        "objective": "Starte ein Spiel, das du früher jeden Abend gespielt hast. **Spiel ein ganzes Match mit deinem alten Main.** Welche Griffe sitzen noch?",
+        "gameObjective": "**Spiel in {{game}} ein ganzes Match mit deinem alten Main.** Welche Griffe sitzen noch?"
       }
     },
     "customGameCompatibility": {
@@ -298,7 +256,10 @@ export const NostalgicQuests = defineQuests([
     },
     "experience": {
       "family": "abilities",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["abilities"],
       "rules": [],
@@ -310,49 +271,10 @@ export const NostalgicQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["shooter", "rpg", "roguelike", "fighting", "moba"]
-  },
-  {
-    "id": "favorite-weapon-session",
-    "moodIds": ["nostalgic", "restless"],
-    "type": "inspiration",
-    "tags": ["loadout", "replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Old Reliable",
-        "objective": "Open a **game with selectable weapons**. Equip an old favorite from your save and **bring it back into ordinary fights**. Switch weapons when needed.",
-        "gameObjective": "Open **{{game}}**. Equip an old favorite from your save and **bring it back into ordinary fights**. Switch weapons when needed."
-      },
-      "de": {
-        "name": "Altbewährt",
-        "objective": "Starte ein **Spiel mit wählbaren Waffen**. Rüste eine Lieblingswaffe aus einem früheren Spielabschnitt aus und **probier sie wieder in normalen Kämpfen aus**. Wechsle bei Bedarf.",
-        "gameObjective": "Starte **{{game}}**. Rüste eine Lieblingswaffe aus einem früheren Spielabschnitt aus und **probier sie wieder in normalen Kämpfen aus**. Wechsle bei Bedarf."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-loadouts"]
-    },
-    "experience": {
-      "family": "loadout",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "rpg", "roguelike"]
   },
   {
     "id": "stealth-familiar-ground",
@@ -377,6 +299,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["stealth"]
     },
     "experience": {
+      "intent": "experience",
       "family": "stealth",
       "cardMetadata": { "genreIds": ["stealth"], "playStyleIds": [] },
       "finish": "open",
@@ -393,52 +316,6 @@ export const NostalgicQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["stealth"]
-  },
-  {
-    "id": "fish-at-home",
-    "moodIds": ["nostalgic", "relax"],
-    "type": "inspiration",
-    "tags": ["fishing", "replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Your Fishing Spot",
-        "objective": "Open a **game with fishing**. Return to a fishing spot you remember. **Cast with your usual rod and bait** and take the catches as they come.",
-        "gameObjective": "Open **{{game}}**. Return to a fishing spot you remember. **Cast with your usual rod and bait** and take the catches as they come."
-      },
-      "de": {
-        "name": "Dein Angelplatz",
-        "objective": "Such dir ein **Spiel, in dem du angeln kannst**, und geh an einen Angelplatz, den du noch von früher kennst. Nimm deine übliche Angel und den Köder, den du sonst nimmst, und schau, was anbeißt.",
-        "gameObjective": "Geh in **{{game}}** an einen Angelplatz, den du noch von früher kennst. Nimm deine übliche Angel und den Köder, den du sonst nimmst, und schau, was anbeißt."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["fishing"]
-    },
-    "experience": {
-      "family": "fishing",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["fishing"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "cozy"]
   },
   {
     "id": "drive-a-familiar-district",
@@ -463,6 +340,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["free-driving"]
     },
     "experience": {
+      "intent": "experience",
       "family": "driving",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
       "finish": "open",
@@ -487,52 +365,6 @@ export const NostalgicQuests = defineQuests([
     "gameGenreIds": ["racing"]
   },
   {
-    "id": "photo-favorite-place",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["photography", "replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "A Place You Remember",
-        "objective": "Open a **game with photo mode**. Return to a place from earlier in your playthrough. **Photograph the detail you remember most** and save the picture.",
-        "gameObjective": "Open **{{game}}**. Return to a place from earlier in your playthrough. **Photograph the detail you remember most** and save the picture."
-      },
-      "de": {
-        "name": "Ein vertrauter Ort",
-        "objective": "Such dir **ein Spiel mit Fotomodus** und kehr an einen Ort zurück, den du von früher kennst. **Fotografier das Detail, das dir am besten im Kopf geblieben ist, und speicher das Bild.**",
-        "gameObjective": "Kehr in **{{game}}** an einen Ort zurück, den du von früher kennst. **Fotografier im Fotomodus das Detail, das dir am besten im Kopf geblieben ist, und speicher das Bild.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["photo-mode"]
-    },
-    "experience": {
-      "family": "photography",
-      "cardMetadata": { "genreIds": ["sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox"]
-  },
-  {
     "id": "story-revisit-a-voice",
     "moodIds": ["nostalgic", "low-energy"],
     "type": "inspiration",
@@ -555,6 +387,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["choices-or-lore"]
     },
     "experience": {
+      "intent": "experience",
       "family": "story",
       "cardMetadata": { "genreIds": ["narrative"], "playStyleIds": [] },
       "finish": "open",
@@ -595,6 +428,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["animal-companions"]
     },
     "experience": {
+      "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -611,87 +445,6 @@ export const NostalgicQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "lane-return-to-your-role",
-    "moodIds": ["nostalgic"],
-    "type": "inspiration",
-    "tags": ["abilities", "lanes", "replay"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "translations": {
-      "en": {
-        "name": "Back to Your Lane",
-        "objective": "Open a **MOBA with a lane and champion you used to play**. Return to a lane and an available champion you once played often, in a familiar mode. **Revisit the matchups and rhythms you remember**, adjusting to changes as you play. Finish each match normally.",
-        "gameObjective": "In **{{game}}**: Return to a lane and an available champion you once played often, in a familiar mode. **Revisit the matchups and rhythms you remember**, adjusting to changes as you play. Finish each match normally."
-      },
-      "de": {
-        "name": "Zurück auf deine Lane",
-        "objective": "Starte **ein MOBA, in dem dein früherer Champion noch verfügbar ist**. Geh in deinem vertrauten Modus auf die alte Lane und **spiel mit deinem Champion von damals**. Schau, was sich verändert hat, und pass dich beim Spielen an.",
-        "gameObjective": "Geh in **{{game}}** in deinem vertrauten Modus auf die alte Lane und **spiel mit deinem Champion von damals**. Schau, was sich verändert hat, und pass dich beim Spielen an."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["lanes-and-towers", "character-abilities"],
-      "genreIds": ["moba"]
-    },
-    "experience": {
-      "family": "abilities",
-      "cardMetadata": { "genreIds": ["moba"], "playStyleIds": ["co-op"] },
-      "finish": "open",
-      "activities": ["abilities", "lanes"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "team"
-        }
-      ]
-    },
-    "gameGenreIds": ["moba"]
-  },
-  {
-    "id": "time-trial-old-route",
-    "moodIds": ["nostalgic", "restless"],
-    "type": "inspiration",
-    "tags": ["time-trial", "replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "That Fast Route",
-        "objective": "Open a **game with a time trial you used to practice**. Pick an unlocked route you know well and **try the shortcuts and timing you remember**. Your old record can stand.",
-        "gameObjective": "Pick an unlocked time trial in **{{game}}** that you used to practice and **try the shortcuts and timing you remember**. Your old record can stand."
-      },
-      "de": {
-        "name": "Die schnelle Strecke",
-        "objective": "Such dir ein **Spiel mit einem Zeitrennen, das du früher oft geübt hast**. Nimm eine freigeschaltete Strecke von damals und **probier die Abkürzungen und das Timing aus, an die du dich erinnerst**. Dein alter Rekord darf stehen bleiben.",
-        "gameObjective": "Nimm in **{{game}}** ein freigeschaltetes Zeitrennen, das du früher oft geübt hast. **Probier die Abkürzungen und das Timing aus, an die du dich erinnerst.** Dein alter Rekord darf stehen bleiben."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["time-trials"]
-    },
-    "experience": {
-      "family": "time-trial",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["time-trial", "traversal"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "platformer", "racing", "sports"]
   },
   {
     "id": "rhythm-old-favorite",
@@ -716,6 +469,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["rhythm-play"]
     },
     "experience": {
+      "intent": "experience",
       "family": "rhythm",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
       "finish": "outcome",
@@ -734,47 +488,6 @@ export const NostalgicQuests = defineQuests([
     "gameGenreIds": ["rhythm"]
   },
   {
-    "id": "units-old-army",
-    "moodIds": ["nostalgic"],
-    "type": "inspiration",
-    "tags": ["units", "replay"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Your Old Army",
-        "objective": "Open a **strategy game with a faction you used to play**. Return to an available faction you once used regularly. **Play a familiar solo scenario with the units you remember**, using your usual difficulty rather than relearning every alternative.",
-        "gameObjective": "In **{{game}}**: Return to an available faction you once used regularly. **Play a familiar solo scenario with the units you remember**, using your usual difficulty rather than relearning every alternative."
-      },
-      "de": {
-        "name": "Deine alte Armee",
-        "objective": "Starte ein **Strategiespiel mit einer Fraktion von früher**. Kehre zu einer verfügbaren Fraktion zurück, die du früher regelmäßig gespielt hast. **Spiele ein vertrautes Solo-Szenario mit bekannten Einheiten** auf deinem üblichen Schwierigkeitsgrad, statt jede Alternative neu zu lernen.",
-        "gameObjective": "In **{{game}}**: Kehre zu einer verfügbaren Fraktion zurück, die du früher regelmäßig gespielt hast. **Spiele ein vertrautes Solo-Szenario mit bekannten Einheiten** auf deinem üblichen Schwierigkeitsgrad, statt jede Alternative neu zu lernen."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["unit-command"],
-      "genreIds": ["strategy"]
-    },
-    "experience": {
-      "family": "units",
-      "cardMetadata": { "genreIds": ["strategy"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["units"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["strategy"]
-  },
-  {
     "id": "nostalgic-family-game",
     "moodIds": ["nostalgic"],
     "type": "inspiration",
@@ -783,21 +496,22 @@ export const NostalgicQuests = defineQuests([
     "suggestedDurationMinutes": 15,
     "translations": {
       "en": {
-        "name": "Family Memory",
-        "objective": "Open a game connected to a family member or childhood home. **Return to the mode or place you shared** and let its sounds and routines bring back the person or room around it.",
-        "gameObjective": "If {{game}} reminds you of a family member or childhood home, **return to the mode or place from that time**. Let its sounds and routines bring back the memories."
+        "name": "Sounds Like Home",
+        "objective": "Pick a game that reminds you of family or your childhood home. **Go back to a place or mode from that time.** Which sound takes you right back?",
+        "gameObjective": "Does {{game}} remind you of family or your childhood home? **Go back to a place or mode from that time.** Which sound takes you right back?"
       },
       "de": {
-        "name": "Familienerinnerung",
-        "objective": "Such dir ein Spiel, das dich an jemanden aus deiner Familie oder an dein Zuhause von früher erinnert. **Kehr zu dem Modus oder Ort von damals zurück.** Schau, was dir bei den vertrauten Geräuschen und Abläufen wieder einfällt.",
-        "gameObjective": "Wenn {{game}} dich an jemanden aus deiner Familie oder an dein Zuhause von früher erinnert, **kehr zu dem Modus oder Ort von damals zurück**. Schau, was dir bei den vertrauten Geräuschen und Abläufen wieder einfällt."
+        "name": "Klingt nach zu Hause",
+        "objective": "Such dir ein Spiel aus, das dich an deine Familie oder dein Zuhause von früher erinnert. **Besuch den Ort oder Modus von damals.** Bei welchem Geräusch bist du sofort wieder da?",
+        "gameObjective": "Erinnert dich {{game}} an deine Familie oder dein Zuhause von früher? **Besuch den Ort oder Modus von damals.** Bei welchem Geräusch bist du sofort wieder da?"
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
-      "activities": [],
+      "activities": ["audio-cues"],
       "rules": [],
       "prerequisites": [
         {
@@ -839,6 +553,7 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "game-hunt",
       "family": "story",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -871,108 +586,6 @@ export const NostalgicQuests = defineQuests([
     "customGameOverrideOnly": true
   },
   {
-    "id": "nostalgic-first-rival",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["replay", "one-round"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "First Rival",
-        "objective": "Open **a game with a rival, CPU team, or opponent you remember**. Choose that opponent under familiar rules and **finish one round, race, or match against them**.",
-        "gameObjective": "Open **{{game}}**. Choose that opponent under familiar rules and **finish one round, race, or match against them**."
-      },
-      "de": {
-        "name": "Erster Rivale",
-        "objective": "Starte **ein Spiel mit einem Gegner oder CPU-Team, an das du dich von früher erinnerst**. Wähle diesen Gegner mit vertrauten Regeln und **beende eine Runde, ein Rennen oder ein Match gegen ihn**.",
-        "gameObjective": "Starte **{{game}}**. Wähle diesen Gegner mit vertrauten Regeln und **beende eine Runde, ein Rennen oder ein Match gegen ihn**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["rounds-or-matches"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "revisit",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": [],
-      "rules": ["one-round"],
-      "prerequisites": [
-        {
-          "en": "a game with a rival, CPU team, or opponent you remember",
-          "de": "ein Spiel mit einem Gegner oder CPU-Team, an das du dich von früher erinnerst",
-          "chips": {"en": ["Old rival"], "de": ["Früherer Gegner"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["fighting", "sports", "racing"]
-  },
-  {
-    "id": "nostalgic-opening-side-path",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["replay", "exploration"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Opening Side Path",
-        "objective": "Open **a game whose opening area you remember**. Return to the opening area, take the side path you rarely used, and **reach its first landmark or room**.",
-        "gameObjective": "Open **{{game}}**. Return to the opening area, take the side path you rarely used, and **reach its first landmark or room**."
-      },
-      "de": {
-        "name": "Seitenweg vom Anfang",
-        "objective": "Starte **ein Spiel mit einem vertrauten Anfangsgebiet**. Kehre ins Anfangsgebiet zurück, nimm den selten genutzten Seitenweg und **erreiche seine erste Landmarke oder seinen ersten Raum**.",
-        "gameObjective": "Starte **{{game}}**. Kehre ins Anfangsgebiet zurück, nimm den selten genutzten Seitenweg und **erreiche seine erste Landmarke oder seinen ersten Raum**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["open-world", "missions-or-levels"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "exploration",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["exploration"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a game whose opening area you remember",
-          "de": "ein Spiel mit einem vertrauten Anfangsgebiet",
-          "chips": {"en": ["Familiar opening"], "de": ["Vertrauter Spielstart"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "platformer"]
-  },
-  {
     "id": "nostalgic-soundtrack-place",
     "moodIds": ["nostalgic"],
     "type": "inspiration",
@@ -996,6 +609,7 @@ export const NostalgicQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "intent": "experience",
       "family": "story",
       "cardMetadata": { "genreIds": ["adventure", "rpg"], "playStyleIds": [] },
       "finish": "open",
@@ -1027,224 +641,6 @@ export const NostalgicQuests = defineQuests([
     "gameGenreIds": ["adventure", "rpg"]
   },
   {
-    "id": "nostalgic-old-build-signature",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["building", "replay"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Old Building Habit",
-        "objective": "Open **a building game where you remember a signature design habit**. Use that old roof, doorway, window, or floor pattern and **add one finished example to the current world**.",
-        "gameObjective": "Open **{{game}}**. Use that old roof, doorway, window, or floor pattern and **add one finished example to the current world**."
-      },
-      "de": {
-        "name": "Alte Baugewohnheit",
-        "objective": "Starte **ein Bauspiel, in dem du früher immer ähnlich gebaut hast**. Bau noch einmal ein Dach, eine Tür, ein Fenster oder einen Boden in deinem Stil von damals. **Füg dieses fertige Stück deiner aktuellen Welt hinzu**.",
-        "gameObjective": "Starte **{{game}}**. Bau noch einmal ein Dach, eine Tür, ein Fenster oder einen Boden in deinem Stil von damals. **Füg dieses fertige Stück deiner aktuellen Welt hinzu**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["building"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "recreate-building-detail",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a building game where you remember a signature design habit",
-          "de": "ein Bauspiel, in dem du früher immer ähnlich gebaut hast",
-          "chips": {"en": ["Old building style"], "de": ["Früherer Baustil"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "survival", "sandbox"]
-  },
-  {
-    "id": "nostalgic-retired-loadout",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["loadout", "replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Retired Loadout",
-        "objective": "Load a **game where you can still equip the loadout you used to play with**. Bring it to a mission or standalone round you remember and **play that one through with the old setup**.",
-        "gameObjective": "Equip the old loadout you can still use in **{{game}}**. Bring it to a mission or standalone round you remember and **play that one through with the old setup**."
-      },
-      "de": {
-        "name": "Ausrüstung von früher",
-        "objective": "Lad ein **Spiel, in dem du dein Loadout von früher noch ausrüsten kannst**. Wähl eine Mission oder eigenständige Runde, an die du dich erinnerst, und **spiel sie mit der alten Ausrüstung zu Ende**.",
-        "gameObjective": "Rüste in **{{game}}** dein noch verfügbares Loadout von früher aus. Wähl eine Mission oder eigenständige Runde, an die du dich erinnerst, und **spiel sie mit der alten Ausrüstung zu Ende**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-loadouts"],
-      "requirement": {
-        "all": [
-          "combat-loadouts",
-          {
-            "any": ["missions-or-levels", "rounds-or-matches"]
-          }
-        ]
-      }
-    },
-    "experience": {
-      "family": "loadout",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a game where your former equipment setup is still available",
-          "de": "ein Spiel, in dem deine frühere Ausrüstung noch verfügbar ist",
-          "chips": {"en": ["Old equipment"], "de": ["Frühere Ausrüstung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "rpg", "roguelike"]
-  },
-  {
-    "id": "nostalgic-home-hub",
-    "moodIds": ["nostalgic"],
-    "type": "inspiration",
-    "tags": ["replay", "free-roam"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Old Home Hub",
-        "objective": "Open a game with a hub you once knew well. Walk through it without opening the objective list. **Visit the rooms, vendors, or corners** that used to anchor your sessions.",
-        "gameObjective": "Walk through a hub in {{game}} you used to know well without opening the objective list. **Revisit the rooms, vendors, or corners** that were part of your old sessions."
-      },
-      "de": {
-        "name": "Alter Heimat-Hub",
-        "objective": "Starte ein Spiel mit einem Hub, den du früher gut kanntest. Geh hindurch, ohne die Zielliste zu öffnen. **Besuche Räume, Händler oder Ecken**, die früher deine Sessions geprägt haben.",
-        "gameObjective": "Bummel in {{game}} durch einen Hub, den du früher gut kanntest, und lass die Zielliste zu. **Schau in den Räumen, bei den Händlern oder in den Ecken vorbei**, in denen du früher Zeit verbracht hast."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["open-world"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "free-roam",
-      "cardMetadata": { "genreIds": ["adventure", "rpg"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["free-roam", "traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a game with a hub you once knew well",
-          "de": "ein Spiel mit einem Hub, den du früher gut kanntest",
-          "chips": {"en": ["Familiar hub"], "de": ["Vertrauter Hub"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg"]
-  },
-  {
-    "id": "nostalgic-loading-screen-place",
-    "rarity": "special",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["photography", "replay"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Loading-Screen View",
-        "objective": "Open **a game whose loading screen shows a reachable location**. Use the loading-screen image as your reference. Find its viewpoint, line up the same landmark and camera angle, and **save your own version of that view**.",
-        "gameObjective": "Open **{{game}}**. Use the loading-screen image as your reference. Find its viewpoint, line up the same landmark and camera angle, and **save your own version of that view**."
-      },
-      "de": {
-        "name": "Wie auf dem Ladebild",
-        "objective": "Such dir **ein Spiel, dessen Ladebildschirm einen Ort zeigt, den du erreichen kannst**. Geh an die Stelle, von der aus das Ladebild aufgenommen ist. Richte die Kamera so aus, dass derselbe markante Ort aus demselben Winkel zu sehen ist, und **speicher dein eigenes Bild davon**.",
-        "gameObjective": "Geh in **{{game}}** an die Stelle, von der aus das Ladebild aufgenommen ist. Richte die Kamera so aus, dass derselbe markante Ort aus demselben Winkel zu sehen ist, und **speicher dein eigenes Bild davon**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["photo-mode", "open-world"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "photography",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a game whose loading screen shows a reachable location",
-          "de": "ein Spiel, dessen Ladebildschirm einen erreichbaren Ort zeigt",
-          "chips": {"en": ["Loading-screen place"], "de": ["Ladebildschirm-Ort"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
     "id": "nostalgic-original-controls",
     "moodIds": ["nostalgic"],
     "type": "objective",
@@ -1254,20 +650,21 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Original Controls",
-        "objective": "Open **a familiar game with its original control preset**. Select that preset and **finish one familiar level or round**. Restore your current settings afterward if you prefer.",
-        "gameObjective": "Open **{{game}}**. Select that preset and **finish one familiar level or round**. Restore your current settings afterward if you prefer."
+        "objective": "Open a familiar game with its original control preset. Select the original controls and **finish one level or round you know**. Switch back afterwards if you like.",
+        "gameObjective": "Open the control settings in {{game}}. Select the original controls and **finish one level or round you know**. Switch back afterwards if you like."
       },
       "de": {
         "name": "Alte Steuerung",
-        "objective": "Such dir **ein Spiel, das du kennst und das noch seine ursprünglichen Steuerungseinstellungen anbietet**. Stell sie ein und **spiel ein vertrautes Level oder eine Runde bis zum Ende**. Danach kannst du deine aktuellen Einstellungen wiederherstellen.",
-        "gameObjective": "Wähl in **{{game}}** die ursprünglichen Steuerungseinstellungen und **spiel ein vertrautes Level oder eine Runde bis zum Ende**. Danach kannst du deine aktuellen Einstellungen wiederherstellen."
+        "objective": "Wähl ein vertrautes Spiel mit der ursprünglichen Steuerung als Option. Stell die Steuerung von damals ein und **spiel ein bekanntes Level oder eine Runde durch**. Danach kannst du zurückwechseln.",
+        "gameObjective": "Öffne die Steuerung in {{game}}. Stell die Steuerung von damals ein und **spiel ein bekanntes Level oder eine Runde durch**. Danach kannst du zurückwechseln."
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["control-practice"],
       "rules": [],
       "prerequisites": [
         {
@@ -1290,59 +687,6 @@ export const NostalgicQuests = defineQuests([
     "customGameOverrideOnly": true
   },
   {
-    "id": "nostalgic-legacy-outfit",
-    "moodIds": ["nostalgic"],
-    "type": "inspiration",
-    "tags": ["outfit", "replay"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Legacy Outfit",
-        "objective": "Open a **game with a look you used to wear**. Put it on and **return to a familiar part of the game**.",
-        "gameObjective": "In **{{game}}**, put on a look you used to wear and **return to a familiar place with it**."
-      },
-      "de": {
-        "name": "Klassisches Outfit",
-        "objective": "Starte ein **Spiel mit einem Look, den du früher getragen hast**. Zieh ihn an und **kehr an einen vertrauten Ort im Spiel zurück**.",
-        "gameObjective": "Zieh in **{{game}}** einen Look an, den du früher getragen hast, und **kehr damit an einen vertrauten Ort zurück**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["customization"]
-    },
-    "experience": {
-      "family": "old-outfit-revisit",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned look you used to wear",
-          "de": "Vorhandener Look von früher",
-          "chips": {"en": ["Old outfit"], "de": ["Früherer Look"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
     "id": "nostalgic-revisit-old-choice",
     "moodIds": ["nostalgic"],
     "type": "inspiration",
@@ -1362,6 +706,7 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "story",
       "cardMetadata": { "genreIds": ["narrative", "rpg"], "playStyleIds": [] },
       "finish": "open",
@@ -1388,112 +733,6 @@ export const NostalgicQuests = defineQuests([
     "customGameOverrideOnly": true
   },
   {
-    "id": "nostalgic-pickup-jingle",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "That Old Jingle",
-        "objective": "Find a **game you used to play whose coin or ring pickup sound you remember**. Turn the sound up if needed, then **collect one of those pickups and hear the jingle again**.",
-        "gameObjective": "Turn the sound up if needed in **{{game}}** and find a coin or ring whose pickup sound you remember. **Collect it and hear the jingle again.**",
-        "hint": "Try an early level or hub you remember having loose coins or rings."
-      },
-      "de": {
-        "name": "Dieser alte Klang",
-        "objective": "Such ein **Spiel von früher, in dem du den Sound beim Einsammeln von Münzen oder Ringen noch kennst**. Stell den Ton bei Bedarf lauter, **sammle eine Münze oder einen Ring ein und hör den Klang wieder**.",
-        "gameObjective": "Stell in **{{game}}** bei Bedarf den Ton lauter und such eine Münze oder einen Ring, dessen Klang du noch kennst. **Sammle das Stück ein und hör den Klang wieder.**",
-        "hint": "Schau in einem frühen Level oder Hub nach, in dem du dich an Münzen oder Ringe erinnerst."
-      }
-    },
-    "customGameOverrideOnly": true,
-    "experience": {
-      "family": "remembered-collectible-sound",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Reachable coin or ring with a remembered pickup sound; game audio on",
-          "de": "Erreichbare Münze oder erreichbarer Ring mit bekanntem Sound; Spielton an",
-          "chips": {"en": ["Pickup sound"], "de": ["Sammel-Sound"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["platformer", "adventure"]
-  },
-  {
-    "id": "nostalgic-finish-an-old-puzzle",
-    "moodIds": ["nostalgic"],
-    "type": "objective",
-    "tags": ["puzzles", "current-save"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 10,
-    "translations": {
-      "en": {
-        "name": "That One Puzzle",
-        "objective": "Load an **old save with a short, unsolved puzzle you remember getting stuck on**. **Solve that puzzle** with whatever hints or assists you have available.",
-        "gameObjective": "Load an old save in **{{game}}** with a short, unsolved puzzle you remember getting stuck on. **Solve that puzzle** with whatever hints or assists you have available."
-      },
-      "de": {
-        "name": "Genau dieses Rätsel",
-        "objective": "Lad einen **alten Spielstand mit einem kurzen, ungelösten Rätsel, an dem du früher hängen geblieben bist**. **Lös dieses Rätsel.** Hinweise und Spielhilfen darfst du benutzen.",
-        "gameObjective": "Lad in **{{game}}** einen alten Spielstand mit einem kurzen, ungelösten Rätsel, an dem du früher hängen geblieben bist. **Lös dieses Rätsel.** Hinweise und Spielhilfen darfst du benutzen."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["puzzles"]
-    },
-    "experience": {
-      "family": "solve-remembered-unfinished-puzzle",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Old save with a reachable short puzzle you remember leaving unsolved",
-          "de": "Alter Spielstand mit einem erreichbaren kurzen Rätsel, das dir noch ungelöst in Erinnerung ist",
-          "chips": {"en": ["Old save"], "de": ["Alter Spielstand"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["puzzle", "adventure"]
-  },
-  {
     "id": "nostalgic-old-level-new-character",
     "moodIds": ["nostalgic"],
     "type": "objective",
@@ -1503,21 +742,22 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Same Level, New Face",
-        "objective": "Pick a **game with a short level you used to replay and another unlocked character who can play it**. **Finish the old favorite with the other character** and see where you take a different approach.",
-        "gameObjective": "Pick a short level you used to replay in **{{game}}** and another unlocked character who can play it. **Finish the level with that character** and see where you take a different approach."
+        "objective": "Pick a game where several characters can play the same level. Choose a short favorite and **finish it with another character you’ve unlocked**. Where do you change tactics?",
+        "gameObjective": "Open the level select screen in {{game}}. Choose a short favorite and **finish it with another character you’ve unlocked**. Where do you change tactics?"
       },
       "de": {
         "name": "Altes Level, neue Figur",
-        "objective": "Nimm ein **Spiel mit einem kurzen Level, das du früher oft gespielt hast und mit einer anderen freigeschalteten Figur spielen kannst**. **Spiel das Level mit dieser Figur zu Ende** und schau, wo du anders vorgehst.",
-        "gameObjective": "Such dir in **{{game}}** ein kurzes Level aus, das du früher oft gespielt hast, und eine andere freigeschaltete Figur, die dort spielbar ist. **Spiel das Level mit ihr zu Ende** und schau, wo du anders vorgehst."
+        "objective": "Such dir ein Spiel, in dem mehrere Figuren dasselbe Level spielen können. **Spiel ein kurzes Lieblingslevel mit einer anderen freigeschalteten Figur durch.** Wo gehst du diesmal anders vor?",
+        "gameObjective": "Öffne in {{game}} die Levelauswahl. **Spiel ein kurzes Lieblingslevel mit einer anderen freigeschalteten Figur durch.** Wo gehst du diesmal anders vor?"
       }
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "intent": "different-play",
       "family": "revisit-favorite-level-different-character",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["character-switching"],
       "rules": [],
       "prerequisites": [
         {
@@ -1543,5 +783,106 @@ export const NostalgicQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["platformer"]
-  }
+  },
+  {
+    "id": "hand-me-down",
+    "moodIds": ["nostalgic"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "customGameOverrideOnly": true,
+    "translations": {
+      "en": {
+        "name": "Pass It On",
+        "objective": "Think of a game someone showed you as a kid. **Play the part they handed you the controller for.**"
+      },
+      "de": {
+        "name": "Weitergereicht",
+        "objective": "Welches Spiel hat dir als Kind jemand gezeigt? **Spiel die Stelle, an der du damals den Controller bekommen hast.**"
+      }
+    },
+    "experience": {
+      "family": "hand-me-down",
+      "intent": "game-hunt",
+      "activities": ["route-retracing"],
+      "finish": "open",
+      "rules": [],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    }
+  },
+  {
+    "id": "first-day-look",
+    "moodIds": [
+      "nostalgic",
+      "create"
+    ],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 5,
+    "customGameCompatibility": {
+      "capabilityIds": [
+        "customization"
+      ]
+    },
+    "translations": {
+      "en": {
+        "name": "Day One",
+        "objective": "Open a game where you can change your outfit. **Recreate the look you wore when you first started playing.** What did you change first?",
+        "gameObjective": "Open your wardrobe in {{game}}. **Recreate the look you wore when you first started playing.** What did you change first?"
+      },
+      "de": {
+        "name": "Wie am ersten Tag",
+        "objective": "Starte ein Spiel, in dem du dein Outfit wechseln kannst. **Stell dein allererstes Outfit nach.** Was hast du damals als Erstes geändert?",
+        "gameObjective": "Öffne in {{game}} deine Garderobe. **Stell dein allererstes Outfit nach.** Was hast du damals als Erstes geändert?"
+      }
+    },
+    "experience": {
+      "family": "first-day-look",
+      "intent": "experience",
+      "activities": [
+        "outfit"
+      ],
+      "finish": "open",
+      "rules": [],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    }
+  },
 ]);

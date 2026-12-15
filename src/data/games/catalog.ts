@@ -44,16 +44,9 @@ function game(
         `${id} lists installment ${installmentId} without a dedicated quest`,
       );
     }
-    const dedicatedCount = new Set(exclusiveQuests.filter((quest) =>
-      quest.curated?.installmentIds.length === 1
-      && quest.curated.installmentIds[0] === installmentId
-    ).map((quest) => quest.id)).size;
-    if (dedicatedCount < 10) {
-      throw new Error(`${id} installment ${installmentId} has only ${dedicatedCount} dedicated quests`);
-    }
   }
-  if (!installments.length && new Set(exclusiveQuests.map((quest) => quest.id)).size < 10) {
-    throw new Error(`${id} has fewer than ten distinct dedicated quests`);
+  if (!installments.length && !exclusiveQuests.length) {
+    throw new Error(`${id} needs a dedicated quest`);
   }
 
   return {

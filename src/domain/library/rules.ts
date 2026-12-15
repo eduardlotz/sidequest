@@ -75,7 +75,7 @@ export function libraryGamesFromState(state: Pick<LibraryState, "selectedCurated
   return [...curatedGames, ...customGames];
 }
 
-export function customGameQuestIds(game: CustomGame): string[] {
+export function customGameQuestIds(game: Pick<CustomGame, "capabilityIds" | "genreIds" | "questOverrides">): string[] {
   const capabilities = new Set<GameCapabilityId>(game.capabilityIds);
   const genres = new Set(game.genreIds);
   return CUSTOM_GAME_QUESTS.filter((quest) => {

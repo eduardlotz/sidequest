@@ -6,7 +6,7 @@ const rowboat = questSetup(["A working rowboat already found", "Ruderboot bereit
 
 export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adventure", "sandbox"], saferSeas, [
   {
-    id: "table-to-island", area: "safer-seas-voyage", type: "objective",
+    intent: "experience", id: "table-to-island", area: "safer-seas-voyage", type: "objective",
     title: ["One Island Is Enough", "Eine Insel reicht"],
     moodIds: ["explore", "overwhelmed"], tags: ["exploration", "traversal"], minutes: 15,
     setup: afloat, followUps: ["one-chest", "one-turn-around-island"],
@@ -16,7 +16,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "one-chest", area: "safer-seas-voyage", type: "objective",
+    intent: "continue", id: "one-chest", area: "safer-seas-voyage", type: "objective",
     title: ["One X on the Map", "Ein X auf der Karte"],
     moodIds: ["progress", "explore"], tags: ["puzzles", "exploration"], minutes: 10,
     setup: questSetup(["On the island with an active treasure map", "Auf der Insel mit aktiver Schatzkarte"], ["Treasure map", "Schatzkarte"]),
@@ -27,7 +27,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "one-turn-around-island", area: "safer-seas-voyage", type: "inspiration",
+    intent: "experience", id: "one-turn-around-island", area: "safer-seas-voyage", type: "inspiration",
     title: ["Around the Island", "Ein Stück um die Insel"],
     moodIds: ["relax", "low-energy"], tags: ["on-foot", "exploration"], minutes: 5,
     followUps: ["short-row", "one-chest"],
@@ -37,7 +37,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "short-row", area: "safer-seas-voyage", type: "experiment",
+    intent: "different-play", id: "short-row", area: "safer-seas-voyage", type: "experiment",
     title: ["Take the Little Boat", "Nimm das kleine Boot"],
     moodIds: ["curious", "explore"], tags: ["traversal", "exploration"], minutes: 5,
     setup: rowboat, followUps: ["rowboat-cargo", "one-turn-around-island"],
@@ -49,7 +49,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     hint: ["Pick a sheltered stretch where you can still see your sloop.", "Such einen geschützten Abschnitt, von dem aus du deine Schaluppe noch siehst."],
   },
   {
-    id: "rowboat-cargo", rarity: "special", area: "safer-seas-voyage", type: "objective",
+    intent: "continue", id: "rowboat-cargo", rarity: "special", area: "safer-seas-voyage", type: "objective",
     title: ["The Shallows Delivery", "Die Lieferung durchs Flachwasser"],
     moodIds: ["progress", "restless"], tags: ["traversal", "exploration"], minutes: 10,
     setup: questSetup(["A rowboat and one piece of treasure ashore", "Ruderboot und ein Schatz an Land"], ["Rowboat", "Ruderboot"], ["Treasure", "Schatz"]),
@@ -60,7 +60,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "easy-cash-in", area: "safer-seas-voyage", type: "objective",
+    intent: "continue", id: "easy-cash-in", area: "safer-seas-voyage", type: "objective",
     title: ["Unload at the Outpost", "Am Außenposten ausladen"],
     moodIds: ["progress", "overwhelmed"], tags: ["trading", "traversal"], minutes: 10,
     setup: questSetup(["A Gold Hoarders chest already aboard", "Goldsammler-Truhe bereits an Bord"], ["Chest aboard", "Truhe an Bord"]),
@@ -70,7 +70,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "splashtail-break", area: "safer-seas-sloop", type: "objective",
+    intent: "experience", id: "splashtail-break", area: "safer-seas-sloop", type: "objective",
     title: ["A Splashtail Break", "Eine Platschwedel-Pause"],
     moodIds: ["relax", "low-energy"], tags: ["fishing"], minutes: 5,
     followUps: ["fish-in-the-pan", "watch-the-sail"],
@@ -80,7 +80,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "fish-in-the-pan", area: "safer-seas-sloop", type: "experiment",
+    intent: "different-play", id: "fish-in-the-pan", area: "safer-seas-sloop", type: "experiment",
     title: ["Watch the Pan", "Schau auf die Pfanne"],
     moodIds: ["curious", "focused"], tags: ["cooking", "fishing"], minutes: 5,
     setup: questSetup(["One raw fish and the sloop’s stove", "Ein roher Fisch und der Herd der Schaluppe"], ["Raw fish", "Roher Fisch"]),
@@ -90,7 +90,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "watch-the-sail", area: "safer-seas-sloop", type: "experiment",
+    intent: "different-play", id: "watch-the-sail", area: "safer-seas-sloop", type: "experiment",
     title: ["See the Wind Take It", "Wenn der Wind das Segel füllt"],
     moodIds: ["curious", "focused"], tags: ["traversal"], minutes: 5,
     setup: afloat, followUps: ["splashtail-break", "table-to-island"],
@@ -100,7 +100,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    id: "maiden-voyage-journal", rarity: "special", area: "old-sailor-isle", type: "objective", repeatability: "one-time",
+    intent: "experience", id: "maiden-voyage-journal", rarity: "special", area: "old-sailor-isle", type: "objective", repeatability: "one-time",
     title: ["A Page on Old Sailor Isle", "Eine Seite auf Old Sailor Isle"],
     moodIds: ["explore", "nostalgic", "curious"], tags: ["story", "exploration"], minutes: 10,
     setup: questSetup(["Maiden Voyage selected", "Jungfernfahrt ausgewählt"], ["Maiden Voyage", "Jungfernfahrt"]),
@@ -111,4 +111,4 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     hint: ["Head toward the Magpie’s Fortune wreck and look around the ship and the rocks beside it.", "Geh zum Wrack der Magpie’s Fortune und such im Schiff und an den Felsen daneben."],
     context: { ...saferSeas, mode: "maiden-voyage" },
   },
-]);
+  ]);

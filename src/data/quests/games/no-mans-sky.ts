@@ -26,6 +26,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "field-photo",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -75,6 +76,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "ship-repair",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -131,68 +133,13 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "companion-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
       "activities": ["animals", "exploration"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "survival", "sandbox"]
-  },
-  {
-    "id": "no-mans-sky-cronus-tasting",
-    "moodIds": ["curious", "create"],
-    "type": "experiment",
-    "tags": ["cooking"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "For the Cook",
-        "objective": "With a Nutrient Processor and Anomaly access in **No Man’s Sky**, cook a dish from ingredients you already own. **Offer a serving to Cronus and hear his verdict**. No particular rating is required.",
-        "gameObjective": "With a Nutrient Processor and Anomaly access in **No Man’s Sky**, cook a dish from ingredients you already own. **Offer a serving to Cronus and hear his verdict**. No particular rating is required."
-      },
-      "de": {
-        "name": "Für den Koch",
-        "objective": "Koch in **No Man’s Sky** mit vorhandenen Zutaten ein Gericht im Nährstoffprozessor. Besuch danach Cronus in der Anomalie. **Gib ihm eine Portion und hör dir sein Urteil an**. Eine bestimmte Bewertung brauchst du nicht.",
-        "gameObjective": "Koch in **No Man’s Sky** mit vorhandenen Zutaten ein Gericht im Nährstoffprozessor. Besuch danach Cronus in der Anomalie. **Gib ihm eine Portion und hör dir sein Urteil an**. Eine bestimmte Bewertung brauchst du nicht."
-      }
-    },
-    "experience": {
-      "family": "food-verdict",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["cooking"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Nährstoffprozessor, Zutaten und Zugang zur Anomalie",
-          "en": "Nutrient Processor, ingredients and Anomaly access",
-          "chips": {"en": ["Nutrient Processor", "Anomaly"], "de": ["Nährstoffprozessor", "Anomalie"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -236,59 +183,11 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "catch-cooking",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["fishing", "cooking"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "survival", "sandbox"]
-  },
-  {
-    "id": "no-mans-sky-exocraft-recovery",
-    "moodIds": ["restless", "explore"],
-    "type": "objective",
-    "tags": ["driving", "exploration"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Ground Crew",
-        "objective": "With an Exocraft ready in **No Man’s Sky**, mark a nearby Buried Technology Module with your visor. Drive there, dig up the Salvaged Data, and **return to your ship in the same Exocraft** without summoning either vehicle.",
-        "gameObjective": "With an Exocraft ready in **No Man’s Sky**, mark a nearby Buried Technology Module with your visor. Drive there, dig up the Salvaged Data, and **return to your ship in the same Exocraft** without summoning either vehicle."
-      },
-      "de": {
-        "name": "Bodenteam",
-        "objective": "Halte in **No Man’s Sky** dein Exofahrzeug bereit und markier mit dem Visier ein vergrabenes Technologiemodul in der Nähe. Fahr hin, grab die Daten aus und **kehr mit demselben Exofahrzeug zum Schiff zurück**. Ruf unterwegs weder das Schiff noch das Exofahrzeug.",
-        "gameObjective": "Halte in **No Man’s Sky** dein Exofahrzeug bereit und markier mit dem Visier ein vergrabenes Technologiemodul in der Nähe. Fahr hin, grab die Daten aus und **kehr mit demselben Exofahrzeug zum Schiff zurück**. Ruf unterwegs weder das Schiff noch das Exofahrzeug."
-      }
-    },
-    "experience": {
-      "family": "exocraft-expedition",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving", "exploration"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -334,68 +233,13 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "music-loop",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["rhythm", "building"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
-    "id": "no-mans-sky-mineral-hotspot-start",
-    "moodIds": ["create", "progress"],
-    "type": "creation",
-    "tags": ["automation", "building"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Your First Extractor",
-        "objective": "Have a Survey Device, the Mineral Extractor and Supply Depot blueprints, and the building materials ready in **No Man’s Sky**. Find a mineral hotspot near your base. **Power an extractor, connect the depot, and collect the first minerals it stores.**",
-        "gameObjective": "Have a Survey Device, the Mineral Extractor and Supply Depot blueprints, and the building materials ready in **No Man’s Sky**. Find a mineral hotspot near your base. **Power an extractor, connect the depot, and collect the first minerals it stores.**"
-      },
-      "de": {
-        "name": "Dein erster Extraktor",
-        "objective": "Leg in **No Man’s Sky** das Analysegerät, die Baupläne für Mineralextraktor und Vorratsdepot und das Baumaterial bereit. Such einen Mineral-Hotspot nahe deiner Basis. **Schließ den Extraktor an den Strom an, verbinde das Depot damit und hol die erste Ladung Mineralien ab.**",
-        "gameObjective": "Leg in **No Man’s Sky** das Analysegerät, die Baupläne für Mineralextraktor und Vorratsdepot und das Baumaterial bereit. Such einen Mineral-Hotspot nahe deiner Basis. **Schließ den Extraktor an den Strom an, verbinde das Depot damit und hol die erste Ladung Mineralien ab.**"
-      }
-    },
-    "experience": {
-      "family": "mineral-extractor",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["automation", "building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Survey Device installed; extractor, depot and pipe blueprints; materials and power ready",
-          "de": "Analysegerät installiert; Extraktor-, Depot- und Rohrbaupläne; Material und Strom bereit",
-          "chips": {"en": ["Survey Device", "Mineral Extractor"], "de": ["Analysegerät", "Mineralextraktor"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -439,6 +283,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "teleporter-link",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -449,62 +294,6 @@ export const GamesNoMansSkyQuests = defineQuests([
           "en": "Short-range teleporters and cable unlocked; materials and base power ready",
           "de": "Nahbereichsteleporter und Kabel freigeschaltet; Material und Basisstrom bereit",
           "chips": {"en": ["Teleporters"], "de": ["Nahteleporter"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
-    "id": "no-mans-sky-guild-one-donation",
-    "moodIds": ["progress", "low-energy"],
-    "type": "objective",
-    "tags": ["trading"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "For the Guild",
-        "objective": "Visit a space-station guild envoy in **No Man’s Sky**. **Donate an accepted item you already own** to gain standing with the guild.",
-        "gameObjective": "Visit a space-station guild envoy in **No Man’s Sky**. **Donate an accepted item you already own** to gain standing with the guild."
-      },
-      "de": {
-        "name": "Für die Gilde",
-        "objective": "Besuch in **No Man’s Sky** einen Gildenvertreter auf einer Raumstation. **Spende einen gewünschten Gegenstand, den du bereits hast**, und hol dir damit mehr Ansehen bei der Gilde.",
-        "gameObjective": "Besuch in **No Man’s Sky** einen Gildenvertreter auf einer Raumstation. **Spende einen gewünschten Gegenstand, den du bereits hast**, und hol dir damit mehr Ansehen bei der Gilde."
-      }
-    },
-    "experience": {
-      "family": "guild-donation",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Passender Spendengegenstand im Inventar",
-          "en": "Accepted donation item already owned",
-          "chips": {"en": ["Donation item"], "de": ["Spendengegenstand"]},
           "critical": true
         }
       ],
@@ -551,6 +340,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "ship-fabrication",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -584,55 +374,6 @@ export const GamesNoMansSkyQuests = defineQuests([
     "rarity": "special"
   },
   {
-    "id": "no-mans-sky-frigate-debrief",
-    "moodIds": ["progress", "low-energy"],
-    "type": "objective",
-    "tags": ["space"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Back from the Expedition",
-        "objective": "In **No Man’s Sky**, with a freighter and a completed frigate expedition waiting, visit its Fleet Command Room. **Read the expedition report and collect its rewards**.",
-        "gameObjective": "In **No Man’s Sky**, with a freighter and a completed frigate expedition waiting, visit its Fleet Command Room. **Read the expedition report and collect its rewards**."
-      },
-      "de": {
-        "name": "Zurück von der Expedition",
-        "objective": "**No Man’s Sky**: Besuche auf deinem Frachter den Flottenkommandoraum, wenn eine Fregattenexpedition schon beendet ist. **Lies den Bericht und hol die Belohnungen ab**.",
-        "gameObjective": "**No Man’s Sky**: Besuche auf deinem Frachter den Flottenkommandoraum, wenn eine Fregattenexpedition schon beendet ist. **Lies den Bericht und hol die Belohnungen ab**."
-      }
-    },
-    "experience": {
-      "family": "expedition-report",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["space"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
     "id": "no-mans-sky-submarine-coast-tour",
     "moodIds": ["relax", "explore"],
     "type": "inspiration",
@@ -657,6 +398,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "submarine-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -713,6 +455,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "egg-size",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
@@ -726,55 +469,6 @@ export const GamesNoMansSkyQuests = defineQuests([
           "critical": true
         }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
-    "id": "no-mans-sky-biodome-harvest-route",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["farming", "building"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Under the Glass",
-        "objective": "In **No Man’s Sky**, with a powered biodome, crop blueprints and planting materials ready, **plant two different crops inside and keep access to its harvest control clear**. Leave the crops to grow.",
-        "gameObjective": "In **No Man’s Sky**, with a powered biodome, crop blueprints and planting materials ready, **plant two different crops inside and keep access to its harvest control clear**. Leave the crops to grow."
-      },
-      "de": {
-        "name": "Unter Glas",
-        "objective": "Halte in **No Man’s Sky** eine Biokuppel mit Strom, die Pflanzenbaupläne und das Material bereit. **Pflanz zwei verschiedene Nutzpflanzen in der Kuppel** und lass den Weg zum Sammelschalter frei. Lass die Pflanzen danach wachsen.",
-        "gameObjective": "Halte in **No Man’s Sky** eine Biokuppel mit Strom, die Pflanzenbaupläne und das Material bereit. **Pflanz zwei verschiedene Nutzpflanzen in der Kuppel** und lass den Weg zum Sammelschalter frei. Lass die Pflanzen danach wachsen."
-      }
-    },
-    "experience": {
-      "family": "biodome-garden",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming", "building"],
-      "rules": [],
-      "prerequisites": [],
       "contexts": [
         {
           "connection": "offline",
@@ -818,6 +512,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "animal-production",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -867,117 +562,13 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "economy-trade",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["trading", "space"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
-    "id": "no-mans-sky-harmonic-terminal-code",
-    "moodIds": ["curious", "focused"],
-    "type": "objective",
-    "tags": ["puzzles"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Read the Harmonic Code",
-        "objective": "In **No Man’s Sky**, with an Echo Locator already owned on a dissonant planet, locate a Harmonic Camp. **Solve its terminal’s arithmetic clues and lift the lockdown**.",
-        "gameObjective": "In **No Man’s Sky**, with an Echo Locator already owned on a dissonant planet, locate a Harmonic Camp. **Solve its terminal’s arithmetic clues and lift the lockdown**."
-      },
-      "de": {
-        "name": "Den harmonischen Code lesen",
-        "objective": "Such in **No Man’s Sky** mit einem Echo-Ortungsgerät auf einem dissonanten Planeten nach einem harmonischen Lager. **Lös die Rechenaufgaben am Terminal und heb die Sperre auf.**",
-        "gameObjective": "Such in **No Man’s Sky** mit einem Echo-Ortungsgerät auf einem dissonanten Planeten nach einem harmonischen Lager. **Lös die Rechenaufgaben am Terminal und heb die Sperre auf.**"
-      }
-    },
-    "experience": {
-      "family": "harmonic-puzzle",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
-    "id": "no-mans-sky-interceptor-brain-ritual",
-    "moodIds": ["explore", "progress"],
-    "type": "objective",
-    "tags": ["story", "space"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "The Brain’s Way",
-        "objective": "In **No Man’s Sky**, with a crashed Interceptor already marked and its Hyaline Brain collected, activate the brain and follow the monolith marker. **Turn it into a Harmonic Brain and bring it back to the Interceptor**. The other repairs can wait.",
-        "gameObjective": "In **No Man’s Sky**, with a crashed Interceptor already marked and its Hyaline Brain collected, activate the brain and follow the monolith marker. **Turn it into a Harmonic Brain and bring it back to the Interceptor**. The other repairs can wait."
-      },
-      "de": {
-        "name": "Der Weg des Gehirns",
-        "objective": "**No Man’s Sky**: Aktiviere das schon gesammelte Hyalin-Gehirn eines markierten Interceptor-Wracks und folge seiner Monolithenmarkierung. **Wandle es in ein harmonisches Gehirn um und bring es zum Interceptor zurück**. Die übrigen Reparaturen können warten.",
-        "gameObjective": "**No Man’s Sky**: Aktiviere das schon gesammelte Hyalin-Gehirn eines markierten Interceptor-Wracks und folge seiner Monolithenmarkierung. **Wandle es in ein harmonisches Gehirn um und bring es zum Interceptor zurück**. Die übrigen Reparaturen können warten."
-      }
-    },
-    "experience": {
-      "family": "interceptor-repair",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story", "space"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Marked Interceptor; Hyaline Brain",
-          "de": "Markierter Interceptor; Hyalin-Gehirn",
-          "chips": {"en": ["Interceptor", "Hyaline Brain"], "de": ["Interceptor", "Hyalin-Gehirn"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -1023,6 +614,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "stellar-travel",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -1079,6 +671,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "lookout-building",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1135,6 +728,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "shared-missions",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
       "finish": "outcome",
@@ -1185,6 +779,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "ruin-excavation",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1217,230 +812,6 @@ export const GamesNoMansSkyQuests = defineQuests([
     "gameGenreIds": ["adventure", "sandbox", "survival"]
   },
   {
-    "id": "no-mans-sky-archive-artifact-exchange",
-    "moodIds": ["curious", "progress"],
-    "type": "objective",
-    "tags": ["collectibles", "trading"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "An Archive Exchange",
-        "objective": "In **No Man’s Sky**, with a planetary archive already marked and an accepted artifact owned, **exchange it at the archive’s artifact vault and inspect the replacement**. No particular quality is required.",
-        "gameObjective": "In **No Man’s Sky**, with a planetary archive already marked and an accepted artifact owned, **exchange it at the archive’s artifact vault and inspect the replacement**. No particular quality is required."
-      },
-      "de": {
-        "name": "Ein Artefakt fürs Archiv",
-        "objective": "**No Man’s Sky**: **Tausch an einem markierten planetaren Archiv ein vorhandenes passendes Artefakt im Artefakttresor und sieh dir den Ersatz an**. Eine bestimmte Qualität brauchst du nicht.",
-        "gameObjective": "**No Man’s Sky**: **Tausch an einem markierten planetaren Archiv ein vorhandenes passendes Artefakt im Artefakttresor und sieh dir den Ersatz an**. Eine bestimmte Qualität brauchst du nicht."
-      }
-    },
-    "experience": {
-      "family": "artifact-trading",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles", "trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Marked archive; accepted artifact",
-          "de": "Markiertes Archiv; passendes Artefakt",
-          "chips": {"en": ["Archive", "Artifact"], "de": ["Archiv", "Artefakt"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
-    "id": "no-mans-sky-oxygen-refiner-comparison",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "More Chlorine",
-        "objective": "In **No Man’s Sky**, use a Medium Refiner to **refine spare Chlorine with Oxygen**. Try a small batch and inspect how much Chlorine the recipe produces.",
-        "gameObjective": "In **No Man’s Sky**, use a Medium Refiner to **refine spare Chlorine with Oxygen**. Try a small batch and inspect how much Chlorine the recipe produces."
-      },
-      "de": {
-        "name": "Chlor vermehren",
-        "objective": "Nutze in **No Man’s Sky** eine mittlere Raffinerie, um **übriges Chlor mit Sauerstoff zu verarbeiten**. Probiere eine kleine Menge und sieh dir an, wie viel Chlor das Rezept ergibt.",
-        "gameObjective": "Nutze in **No Man’s Sky** eine mittlere Raffinerie, um **übriges Chlor mit Sauerstoff zu verarbeiten**. Probiere eine kleine Menge und sieh dir an, wie viel Chlor das Rezept ergibt."
-      }
-    },
-    "experience": {
-      "family": "refiner-recipes",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Medium Refiner; Chlorine and Oxygen",
-          "de": "Mittlere Raffinerie; Chlor und Sauerstoff",
-          "chips": {"en": ["Medium Refiner", "Chlorine"], "de": ["Mittlere Raffinerie", "Chlor"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
-    "id": "no-mans-sky-scanner-supercharged-test",
-    "moodIds": ["curious", "explore"],
-    "type": "inspiration",
-    "tags": ["scouting", "loadout"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Supercharged Exploration",
-        "objective": "With a scanner upgrade and an unlocked supercharged Multi-Tool slot, **move the upgrade into that slot and take the tool exploring**. Let the scanner lead you to unfamiliar life.",
-        "gameObjective": "With a scanner upgrade and an unlocked supercharged Multi-Tool slot, **move the upgrade into that slot and take the tool exploring**. Let the scanner lead you to unfamiliar life."
-      },
-      "de": {
-        "name": "Verstärkt auf Erkundung",
-        "objective": "**Setze ein Scanner-Upgrade in einen freigeschalteten Supercharge-Platz deines Multiwerkzeugs und geh damit auf Erkundung**. Lass dich vom Scanner zu unbekannten Lebensformen führen.",
-        "gameObjective": "**Setze ein Scanner-Upgrade in einen freigeschalteten Supercharge-Platz deines Multiwerkzeugs und geh damit auf Erkundung**. Lass dich vom Scanner zu unbekannten Lebensformen führen."
-      }
-    },
-    "experience": {
-      "family": "scanner-exploration",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["scouting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Scanner upgrade; supercharged tool slot",
-          "de": "Scanner-Upgrade; Supercharge-Platz im Multiwerkzeug",
-          "chips": {"en": ["Scanner upgrade"], "de": ["Scanner-Upgrade"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox", "survival"]
-  },
-  {
-    "id": "no-mans-sky-language-stone-conversation",
-    "moodIds": ["curious"],
-    "type": "objective",
-    "tags": ["dialogue"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "One Word Further",
-        "objective": "Find a Knowledge Stone, **learn one word, then use a dialogue option with an alien** and see whether that word changes what you understand.",
-        "gameObjective": "Find a Knowledge Stone, **learn one word, then use a dialogue option with an alien** and see whether that word changes what you understand."
-      },
-      "de": {
-        "name": "Ein Wort weiter",
-        "objective": "Finde einen Wissensstein, **lerne ein Wort und sprich danach mit einem Alien**. Schau, ob du dadurch mehr vom Gespräch verstehst.",
-        "gameObjective": "Finde einen Wissensstein, **lerne ein Wort und sprich danach mit einem Alien**. Schau, ob du dadurch mehr vom Gespräch verstehst."
-      }
-    },
-    "experience": {
-      "family": "language-learning",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["dialogue"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Erreichbarer Wissensstein und Alien zum Ansprechen",
-          "en": "Reachable Knowledge Stone and an alien to speak with",
-          "chips": {"en": ["Knowledge Stone", "Alien"], "de": ["Wissensstein", "Alien"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "simulation", "sandbox"]
-  },
-  {
     "id": "no-mans-sky-signal-booster-wreck",
     "moodIds": ["explore"],
     "type": "objective",
@@ -1465,6 +836,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "wreck-investigation",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1475,62 +847,6 @@ export const GamesNoMansSkyQuests = defineQuests([
           "de": "Markiertes Raumschiffwrack mit Notsignal",
           "en": "Marked starship wreck with a distress signal",
           "chips": {"en": ["Starship wreck"], "de": ["Raumschiffwrack"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "simulation", "sandbox"]
-  },
-  {
-    "id": "no-mans-sky-portal-base-return",
-    "moodIds": ["focused"],
-    "type": "creation",
-    "tags": ["building"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "no-mans-sky",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A Way Back",
-        "objective": "At a base you want to revisit, **power a teleporter and make one return trip through it**. A working route home is the finish.",
-        "gameObjective": "At a base you want to revisit, **power a teleporter and make one return trip through it**. A working route home is the finish."
-      },
-      "de": {
-        "name": "Ein Weg zurück",
-        "objective": "Stell an einer Basis, zu der du zurückwillst, einen Teleporter auf und schließ ihn an den Strom an. **Kehr einmal über den Teleporter zur Basis zurück.**",
-        "gameObjective": "Stell an einer Basis, zu der du zurückwillst, einen Teleporter auf und schließ ihn an den Strom an. **Kehr einmal über den Teleporter zur Basis zurück.**"
-      }
-    },
-    "experience": {
-      "family": "teleporter-building",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Base teleporter unlocked; materials and base power ready",
-          "de": "Basisteleporter freigeschaltet; Material und Basisstrom bereit",
-          "chips": {"en": ["Base teleporter"], "de": ["Basisteleporter"]},
           "critical": true
         }
       ],
@@ -1578,6 +894,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "derelict-exploration",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
@@ -1608,5 +925,58 @@ export const GamesNoMansSkyQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "simulation", "sandbox"]
-  }
+  },
+  {
+    "id": "no-mans-sky-frontier",
+    "moodIds": ["explore"],
+    "type": "inspiration",
+    "tags": ["exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "universal": false,
+    "curated": {
+      "gameId": "no-mans-sky",
+      "installmentIds": []
+    },
+    "translations": {
+      "en": {
+        "name": "Last Flight Out",
+        "objective": "Land on the planet in your system that looks least inviting. **Look for a view that would convince someone to move there.**",
+        "gameObjective": "Land on the planet in your system that looks least inviting. **Look for a view that would convince someone to move there.**"
+      },
+      "de": {
+        "name": "Der letzte Flug",
+        "objective": "Lande auf dem Planeten in deinem System, der am wenigsten einladend aussieht. **Such eine Aussicht, für die jemand dorthin ziehen würde.**",
+        "gameObjective": "Lande auf dem Planeten in deinem System, der am wenigsten einladend aussieht. **Such eine Aussicht, für die jemand dorthin ziehen würde.**"
+      }
+    },
+    "experience": {
+      "family": "no-mans-sky-frontier",
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none",
+          "mode": "independent shared-world play"
+        }
+      ],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["adventure", "survival", "sandbox"]
+  },
 ]);

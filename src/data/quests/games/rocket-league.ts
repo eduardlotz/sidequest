@@ -30,6 +30,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "challenge",
       family: "boost-management",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -84,6 +85,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "challenge",
       family: "wall-shots",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -97,53 +99,6 @@ export const GamesRocketLeagueQuests = defineQuests([
           participation: "co-op",
           formation: "team",
           mode: "bot exhibition",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-back-post-route",
-    moodIds: ["connect", "focused"],
-    type: "objective",
-    tags: ["support", "full-match"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Back Post Route",
-        objective:
-          "In **Rocket League Casual 2v2**, rotate toward the goalpost farther from the ball after your attacks, collecting small pads on the way. **Practice that return route throughout one full match**.",
-        gameObjective:
-          "In **Rocket League Casual 2v2**, rotate toward the goalpost farther from the ball after your attacks, collecting small pads on the way. **Practice that return route throughout one full match**.",
-      },
-      de: {
-        name: "Zum hinteren Pfosten",
-        objective:
-          "Fahr in **Rocket League Casual 2v2** nach deinen Angriffen zu dem Pfosten zurück, der weiter vom Ball weg ist. Sammle auf dem Rückweg kleine Boost-Pads. **Üb das ein ganzes Match lang.**",
-        gameObjective:
-          "Fahr in **Rocket League Casual 2v2** nach deinen Angriffen zu dem Pfosten zurück, der weiter vom Ball weg ist. Sammle auf dem Rückweg kleine Boost-Pads. **Üb das ein ganzes Match lang.**",
-      },
-    },
-    experience: {
-      family: "goal-rotation",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: ["co-op"] },
-      finish: "attempt",
-      activities: ["support", "boost-management"],
-      rules: ["full-match"],
-      prerequisites: [],
-      contexts: [
-        {
-          connection: "online",
-          people: "others",
-          participation: "co-op",
-          formation: "team",
-          mode: "Casual 2v2",
         },
       ],
     },
@@ -178,6 +133,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "challenge",
       family: "backboard-defense",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -198,115 +154,6 @@ export const GamesRocketLeagueQuests = defineQuests([
           participation: "solo",
           formation: "none",
           mode: "Custom Training",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-training-pack-first-three",
-    moodIds: ["focused", "curious"],
-    type: "objective",
-    tags: [],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Three Training Shots",
-        objective:
-          "Open a **Rocket League shooting training pack** with at least three shots. **Try each of its first three shots once** and notice where you need to approach the ball.",
-        gameObjective:
-          "Open a **Rocket League shooting training pack** with at least three shots. **Try each of its first three shots once** and notice where you need to approach the ball.",
-      },
-      de: {
-        name: "Drei Trainingsschüsse",
-        objective:
-          "Öffne in **Rocket League** ein Torschusstraining mit mindestens drei Schüssen. **Probier die ersten drei Schüsse je einmal** und achte auf die Anfahrt zum Ball.",
-        gameObjective:
-          "Öffne in **Rocket League** ein Torschusstraining mit mindestens drei Schüssen. **Probier die ersten drei Schüsse je einmal** und achte auf die Anfahrt zum Ball.",
-      },
-    },
-    experience: {
-      family: "training-shots",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      followUpQuestIds: ["rocket-league-mirrored-shot-read", "rocket-league-backboard-saves"],
-      activities: ["sports-finishing", "training-drills"],
-      rules: [],
-      prerequisites: [
-        {
-          en: "Shooting pack with three shots",
-          de: "Torschusspack mit drei Schüssen",
-          chips: { en: ["Shooting pack"], de: ["Torschusspack"] },
-          critical: true,
-        },
-      ],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "Custom Training",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-kickoff-follow-up",
-    moodIds: ["challenge", "focused"],
-    type: "challenge",
-    tags: ["vs-bots", "three-attempts", "full-match"],
-    minimumDurationMinutes: 2,
-    suggestedDurationMinutes: 15,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Kickoff Follow-Up",
-        objective:
-          "Take the opening kickoff in a **Rocket League Soccar exhibition against bots** and try to score before the next kickoff. Play the match to the end. **Stop after the first match where that goal works, or after three matches.**",
-        gameObjective:
-          "Take the opening kickoff in a **Rocket League Soccar exhibition against bots** and try to score before the next kickoff. Play the match to the end. **Stop after the first match where that goal works, or after three matches.**",
-      },
-      de: {
-        name: "Nach dem Anstoß",
-        objective:
-          "Nimm in einem **Soccar-Schaukampf gegen Bots in Rocket League** den ersten Anstoß und versuch, vor dem nächsten Anstoß ein Tor zu schießen. Spiel das Match zu Ende. **Hör nach dem ersten Match mit so einem Tor auf, spätestens nach drei Matches.**",
-        gameObjective:
-          "Nimm in einem **Soccar-Schaukampf gegen Bots in Rocket League** den ersten Anstoß und versuch, vor dem nächsten Anstoß ein Tor zu schießen. Spiel das Match zu Ende. **Hör nach dem ersten Match mit so einem Tor auf, spätestens nach drei Matches.**",
-      },
-    },
-    experience: {
-      family: "kickoff-attack",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      activities: ["sports-finishing"],
-      rules: ["three-attempts", "full-match"],
-      prerequisites: [
-        {
-          en: "Solo / bot mode available",
-          de: "Solo- / Bot-Modus verfügbar",
-          chips: { en: ["Bot mode"], de: ["Bot-Modus"] },
-          critical: true,
-        },
-      ],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "co-op",
-          formation: "team",
-          mode: "bot exhibition",
         },
       ],
     },
@@ -341,6 +188,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "different-play",
       family: "car-handling",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "outcome",
@@ -361,101 +209,6 @@ export const GamesRocketLeagueQuests = defineQuests([
           participation: "solo",
           formation: "none",
           mode: "Free Play",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-freeplay-ground-shot",
-    moodIds: ["restless", "focused"],
-    type: "objective",
-    tags: [],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Ground Shot",
-        objective:
-          "In **Rocket League Free Play**, move the ball forward along the ground and shoot from outside the box. **Score once with a low shot**.",
-        gameObjective:
-          "In **Rocket League Free Play**, move the ball forward along the ground and shoot from outside the box. **Score once with a low shot**.",
-      },
-      de: {
-        name: "Schuss vom Boden",
-        objective:
-          "Spiel in **Rocket League Free Play** den Ball am Boden nach vorn und schieß von außerhalb des Strafraums aufs Tor. **Triff einmal mit einem flachen Schuss**.",
-        gameObjective:
-          "Spiel in **Rocket League Free Play** den Ball am Boden nach vorn und schieß von außerhalb des Strafraums aufs Tor. **Triff einmal mit einem flachen Schuss**.",
-      },
-    },
-    experience: {
-      family: "ground-shots",
-      followUpQuestIds: ["rocket-league-powerslide-cut-goal", "rocket-league-bounce-before-shot"],
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "outcome",
-      activities: ["ball-control", "sports-finishing"],
-      rules: [],
-      prerequisites: [],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "Free Play",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-one-touch-clearance",
-    moodIds: ["focused", "connect"],
-    type: "objective",
-    tags: ["full-match", "support"],
-    minimumDurationMinutes: 2,
-    suggestedDurationMinutes: 15,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Clear It Wide",
-        objective:
-          "In a **Rocket League Casual 2v2** match, when the ball enters your half, make one touch that sends it toward a side wall instead of the middle. **Finish the match after the clearance.**",
-        gameObjective:
-          "In a **Rocket League Casual 2v2** match, when the ball enters your half, make one touch that sends it toward a side wall instead of the middle. **Finish the match after the clearance.**",
-      },
-      de: {
-        name: "Zur Seite klären",
-        objective:
-          "Wenn der Ball in **Rocket League Casual 2v2** in deine Hälfte kommt, spiel ihn mit einer Berührung zur Seitenwand. **Spiel das Match danach zu Ende.**",
-        gameObjective:
-          "Wenn der Ball in **Rocket League Casual 2v2** in deine Hälfte kommt, spiel ihn mit einer Berührung zur Seitenwand. **Spiel das Match danach zu Ende.**",
-      },
-    },
-    experience: {
-      family: "side-clearance",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: ["co-op"] },
-      finish: "attempt",
-      activities: ["support"],
-      rules: ["full-match"],
-      prerequisites: [],
-      contexts: [
-        {
-          connection: "online",
-          people: "others",
-          participation: "co-op",
-          formation: "team",
-          mode: "Casual 2v2",
         },
       ],
     },
@@ -487,6 +240,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "challenge",
       family: "ground-only",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -507,203 +261,6 @@ export const GamesRocketLeagueQuests = defineQuests([
           participation: "solo",
           formation: "none",
           mode: "1v1 bot exhibition",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-shadow-the-bot",
-    moodIds: ["curious", "focused"],
-    type: "experiment",
-    tags: ["vs-bots", "full-match"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Stay Behind the Ball",
-        objective:
-          "In a **Rocket League 1v1 exhibition against bots**, defend one attack by driving toward your goal alongside the ball instead of rushing into it. **Finish the match** and compare this with your usual tackle.",
-        gameObjective:
-          "In a **Rocket League 1v1 exhibition against bots**, defend one attack by driving toward your goal alongside the ball instead of rushing into it. **Finish the match** and compare this with your usual tackle.",
-      },
-      de: {
-        name: "Hinter dem Ball bleiben",
-        objective:
-          "Verteidige in einem **Rocket-League-1-gegen-1 gegen Bots** einen Angriff, indem du neben dem Ball Richtung eigenes Tor fährst, statt sofort reinzugehen. **Beende das Match** und vergleiche das mit deinem üblichen Angriff auf den Ball.",
-        gameObjective:
-          "Verteidige in einem **Rocket-League-1-gegen-1 gegen Bots** einen Angriff, indem du neben dem Ball Richtung eigenes Tor fährst, statt sofort reinzugehen. **Beende das Match** und vergleiche das mit deinem üblichen Angriff auf den Ball.",
-      },
-    },
-    experience: {
-      family: "shadow-defense",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      activities: ["driving"],
-      rules: ["full-match"],
-      prerequisites: [
-        {
-          en: "Solo / bot mode available",
-          de: "Solo- / Bot-Modus verfügbar",
-          chips: { en: ["Bot mode"], de: ["Bot-Modus"] },
-          critical: true,
-        },
-      ],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "1v1 bot exhibition",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-recover-and-chase",
-    moodIds: ["focused", "curious"],
-    type: "experiment",
-    tags: ["traversal"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Land and Follow",
-        objective:
-          "In **Rocket League Free Play**, hit the ball up a wall and follow it. Use air roll to land on your wheels, then **touch the ball again without resetting it**.",
-        gameObjective:
-          "In **Rocket League Free Play**, hit the ball up a wall and follow it. Use air roll to land on your wheels, then **touch the ball again without resetting it**.",
-      },
-      de: {
-        name: "Landen und dranbleiben",
-        objective:
-          "Spiel in **Rocket League Free Play** den Ball die Wand hoch und fahr hinterher. Lande mit Air Roll auf den Rädern und **berühre den Ball erneut, ohne ihn zurückzusetzen**.",
-        gameObjective:
-          "Spiel in **Rocket League Free Play** den Ball die Wand hoch und fahr hinterher. Lande mit Air Roll auf den Rädern und **berühre den Ball erneut, ohne ihn zurückzusetzen**.",
-      },
-    },
-    experience: {
-      family: "aerial-recovery",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      activities: ["traversal"],
-      rules: [],
-      prerequisites: [],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "Free Play",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-powerslide-cut-goal",
-    moodIds: ["focused", "challenge"],
-    type: "challenge",
-    tags: ["three-attempts"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Cut Across",
-        objective:
-          "In **Rocket League Free Play**, push the ball toward one side of the goal, then use a powerslide turn to send it toward the other. **Score after that change of direction**, or stop after three runs from midfield.",
-        gameObjective:
-          "In **Rocket League Free Play**, push the ball toward one side of the goal, then use a powerslide turn to send it toward the other. **Score after that change of direction**, or stop after three runs from midfield.",
-      },
-      de: {
-        name: "Quer zum Tor",
-        objective:
-          "Schieb in **Rocket League Free Play** den Ball Richtung einer Torseite und lenk ihn mit einem Powerslide zur anderen. **Triff nach dem Richtungswechsel** oder hör nach drei Anläufen von der Mittellinie auf.",
-        gameObjective:
-          "Schieb in **Rocket League Free Play** den Ball Richtung einer Torseite und lenk ihn mit einem Powerslide zur anderen. **Triff nach dem Richtungswechsel** oder hör nach drei Anläufen von der Mittellinie auf.",
-      },
-    },
-    experience: {
-      family: "powerslide-shot",
-      followUpQuestIds: ["rocket-league-hood-to-flick"],
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      activities: ["driving", "ball-control", "sports-finishing"],
-      rules: ["three-attempts"],
-      prerequisites: [],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "Free Play",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-bounce-before-shot",
-    moodIds: ["curious", "focused"],
-    type: "experiment",
-    tags: ["new-approach"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Catch the Bounce",
-        objective:
-          "In **Rocket League Free Play**, shoot once as the ball rises from a bounce and once while it drops. **Take both shots from midfield** and compare the height they reach.",
-        gameObjective:
-          "In **Rocket League Free Play**, shoot once as the ball rises from a bounce and once while it drops. **Take both shots from midfield** and compare the height they reach.",
-      },
-      de: {
-        name: "Den Aufsprung nutzen",
-        objective:
-          "Schieß in **Rocket League Free Play** einmal, während der Ball nach einem Aufsprung steigt, und einmal beim Fallen. **Nimm beide Schüsse von der Mittellinie** und vergleiche ihre Höhe.",
-        gameObjective:
-          "Schieß in **Rocket League Free Play** einmal, während der Ball nach einem Aufsprung steigt, und einmal beim Fallen. **Nimm beide Schüsse von der Mittellinie** und vergleiche ihre Höhe.",
-      },
-    },
-    experience: {
-      family: "bounce-shot",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      followUpQuestIds: ["rocket-league-hood-to-flick"],
-      activities: ["sports-finishing"],
-      rules: [],
-      prerequisites: [],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "Free Play",
         },
       ],
     },
@@ -738,59 +295,12 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "challenge",
       family: "dribble-flick",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
       activities: ["ball-control", "sports-finishing"],
       rules: ["three-attempts"],
-      prerequisites: [],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "Free Play",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-wall-descent-touch",
-    moodIds: ["focused", "curious"],
-    type: "experiment",
-    tags: ["traversal"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Down the Wall",
-        objective:
-          "In **Rocket League Free Play**, drive up a side wall, turn down it, and keep your wheels against it until you reach the floor. **Continue into a ball touch without resetting the car** and compare it with jumping off.",
-        gameObjective:
-          "In **Rocket League Free Play**, drive up a side wall, turn down it, and keep your wheels against it until you reach the floor. **Continue into a ball touch without resetting the car** and compare it with jumping off.",
-      },
-      de: {
-        name: "Die Wand runter",
-        objective:
-          "Fahr in **Rocket League Free Play** eine Seitenwand hoch, dreh nach unten und bleib mit den Rädern an der Wand bis zum Boden. **Berühre danach den Ball, ohne das Auto zurückzusetzen**, und vergleiche das mit einem Absprung.",
-        gameObjective:
-          "Fahr in **Rocket League Free Play** eine Seitenwand hoch, dreh nach unten und bleib mit den Rädern an der Wand bis zum Boden. **Berühre danach den Ball, ohne das Auto zurückzusetzen**, und vergleiche das mit einem Absprung.",
-      },
-    },
-    experience: {
-      family: "wall-recovery",
-      followUpQuestIds: ["rocket-league-recover-and-chase"],
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      activities: ["traversal"],
-      rules: [],
       prerequisites: [],
       contexts: [
         {
@@ -833,6 +343,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "project",
       family: "training-editor",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "outcome",
@@ -881,6 +392,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "experience",
       family: "shared-passing",
       cardMetadata: {
         genreIds: ["sports"],
@@ -938,6 +450,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "different-play",
       family: "powerup-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -985,6 +498,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "experience",
       family: "hoop-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "open",
@@ -1032,6 +546,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "different-play",
       family: "puck-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -1079,6 +594,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "different-play",
       family: "aerial-gravity",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -1092,61 +608,6 @@ export const GamesRocketLeagueQuests = defineQuests([
           participation: "co-op",
           formation: "team",
           mode: "low-gravity Soccar exhibition",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-camera-at-possession",
-    moodIds: ["curious", "focused"],
-    type: "experiment",
-    tags: ["full-match", "vs-bots"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Two Camera Views",
-        objective:
-          "In a **Rocket League Soccar exhibition against bots**, use ball cam while defending and switch to car cam when carrying the ball. **Finish the match with both views used** and compare what you could see.",
-        gameObjective:
-          "In a **Rocket League Soccar exhibition against bots**, use ball cam while defending and switch to car cam when carrying the ball. **Finish the match with both views used** and compare what you could see.",
-      },
-      de: {
-        name: "Zwei Kamerablicke",
-        objective:
-          "Nutz in einem **Soccar-Schaukampf gegen Bots in Rocket League** beim Verteidigen die Ballkamera und wechsel beim Dribbeln zur Autokamera. **Probier beide Ansichten aus und spiel das Match zu Ende.** Vergleich, was du jeweils sehen konntest.",
-        gameObjective:
-          "Nutz in einem **Soccar-Schaukampf gegen Bots in Rocket League** beim Verteidigen die Ballkamera und wechsel beim Dribbeln zur Autokamera. **Probier beide Ansichten aus und spiel das Match zu Ende.** Vergleich, was du jeweils sehen konntest.",
-      },
-    },
-    experience: {
-      family: "camera-perspectives",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      followUpQuestIds: ["rocket-league-wall-bank-goal"],
-      activities: ["ball-control"],
-      rules: ["full-match"],
-      prerequisites: [
-        {
-          en: "Solo / bot mode available",
-          de: "Solo- / Bot-Modus verfügbar",
-          chips: { en: ["Bot mode"], de: ["Bot-Modus"] },
-          critical: true,
-        },
-      ],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "co-op",
-          formation: "team",
-          mode: "bot exhibition",
         },
       ],
     },
@@ -1181,6 +642,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "different-play",
       family: "replay-analysis",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -1201,54 +663,6 @@ export const GamesRocketLeagueQuests = defineQuests([
           participation: "solo",
           formation: "none",
           mode: "saved replay",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-launch-and-meet",
-    moodIds: ["challenge", "focused"],
-    type: "challenge",
-    tags: ["three-attempts"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Meet It Airborne",
-        objective:
-          "Use Launch Ball in **Rocket League Free Play**. **Touch the ball in the air before it bounces**, or stop after three launches.",
-        gameObjective:
-          "Use Launch Ball in **Rocket League Free Play**. **Touch the ball in the air before it bounces**, or stop after three launches.",
-      },
-      de: {
-        name: "In der Luft treffen",
-        objective:
-          "Nutz im **Free Play von Rocket League** die Funktion Launch Ball. **Triff den Ball in der Luft, bevor er aufsetzt.** Hör nach dem ersten Treffer oder nach drei Starts auf.",
-        gameObjective:
-          "Nutz im **Free Play von Rocket League** die Funktion Launch Ball. **Triff den Ball in der Luft, bevor er aufsetzt.** Hör nach dem ersten Treffer oder nach drei Starts auf.",
-      },
-    },
-    experience: {
-      family: "aerial-interception",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      followUpQuestIds: ["rocket-league-hood-to-flick"],
-      activities: ["ball-control"],
-      rules: ["three-attempts"],
-      prerequisites: [],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "Free Play",
         },
       ],
     },
@@ -1283,6 +697,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "challenge",
       family: "reverse-defense",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "attempt",
@@ -1296,117 +711,6 @@ export const GamesRocketLeagueQuests = defineQuests([
           participation: "solo",
           formation: "none",
           mode: "Free Play",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-bot-bump-space",
-    moodIds: ["focused", "curious"],
-    type: "experiment",
-    tags: ["vs-bots", "full-match"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Room for the Ball",
-        objective:
-          "In a **Rocket League 1v1 exhibition against bots**, try bumping the bot away from the ball before your next touch. **Finish the match** and compare the space you gained with a direct ball challenge.",
-        gameObjective:
-          "In a **Rocket League 1v1 exhibition against bots**, try bumping the bot away from the ball before your next touch. **Finish the match** and compare the space you gained with a direct ball challenge.",
-      },
-      de: {
-        name: "Platz für den Ball",
-        objective:
-          "Versuch in einem **Rocket-League-1-gegen-1 gegen Bots**, den Bot vor deiner nächsten Ballberührung wegzuschieben. **Beende das Match** und vergleiche den Platz mit einem direkten Angriff auf den Ball.",
-        gameObjective:
-          "Versuch in einem **Rocket-League-1-gegen-1 gegen Bots**, den Bot vor deiner nächsten Ballberührung wegzuschieben. **Beende das Match** und vergleiche den Platz mit einem direkten Angriff auf den Ball.",
-      },
-    },
-    experience: {
-      family: "opponent-bumping",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      activities: ["driving"],
-      rules: ["full-match"],
-      prerequisites: [
-        {
-          en: "Solo / bot mode available",
-          de: "Solo- / Bot-Modus verfügbar",
-          chips: { en: ["Bot mode"], de: ["Bot-Modus"] },
-          critical: true,
-        },
-      ],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "1v1 bot exhibition",
-        },
-      ],
-    },
-    gameGenreIds: ["sports"],
-  },
-  {
-    id: "rocket-league-mirrored-shot-read",
-    moodIds: ["focused", "curious"],
-    type: "experiment",
-    tags: ["new-approach"],
-    minimumDurationMinutes: 1,
-    suggestedDurationMinutes: 5,
-    universal: false,
-    curated: {
-      gameId: "rocket-league",
-      installmentIds: [],
-    },
-    translations: {
-      en: {
-        name: "Read the Other Side",
-        objective:
-          "Open a **Rocket League Custom Training shot** and use the mirror option. **Try the original and mirrored setup once each**, then compare which turn you needed before the shot.",
-        gameObjective:
-          "Open a **Rocket League Custom Training shot** and use the mirror option. **Try the original and mirrored setup once each**, then compare which turn you needed before the shot.",
-      },
-      de: {
-        name: "Von der anderen Seite",
-        objective:
-          "Öffne einen **Rocket-League-Custom-Training-Schuss** und nutze die Spiegeloption. **Probier Original und gespiegelte Aufstellung je einmal** und vergleiche deine Drehung vor dem Schuss.",
-        gameObjective:
-          "Öffne einen **Rocket-League-Custom-Training-Schuss** und nutze die Spiegeloption. **Probier Original und gespiegelte Aufstellung je einmal** und vergleiche deine Drehung vor dem Schuss.",
-      },
-    },
-    experience: {
-      family: "mirrored-shots",
-      cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
-      finish: "attempt",
-      activities: ["sports-finishing", "training-drills"],
-      rules: [],
-      prerequisites: [
-        {
-          en: "Custom Training shot; mirror control",
-          de: "Custom-Training-Schuss; Spiegelsteuerung",
-          chips: {
-            en: ["Custom Training shot", "Mirror control"],
-            de: ["Custom-Training-Schuss", "Spiegelsteuerung"],
-          },
-          critical: true,
-        },
-      ],
-      contexts: [
-        {
-          connection: "offline",
-          people: "alone",
-          participation: "solo",
-          formation: "none",
-          mode: "Custom Training",
         },
       ],
     },
@@ -1428,23 +732,24 @@ export const GamesRocketLeagueQuests = defineQuests([
       en: {
         name: "Your Old Team",
         objective:
-          "Load an **existing offline Season in Rocket League**. **Return to the field with your old team** and pick up at the next fixture.",
+          "Load your offline Season save in Rocket League. **Take your old team into the next match.** How does it feel to be back on the pitch?",
         gameObjective:
-          "Load an **existing offline Season in Rocket League**. **Return to the field with your old team** and pick up at the next fixture.",
+          "Load your offline Season save in Rocket League. **Take your old team into the next match.** How does it feel to be back on the pitch?",
       },
       de: {
         name: "Dein altes Team",
         objective:
-          "Lad eine **bestehende Offline-Saison in Rocket League**. **Kehre mit deinem alten Team auf den Platz zurück** und setz die Saison beim nächsten Spiel auf dem Spielplan fort.",
+          "Lade deine angefangene Offline-Saison in Rocket League. **Tritt mit deinem alten Team zum nächsten Spiel an.** Wie fühlt es sich an, wieder auf dem Platz zu stehen?",
         gameObjective:
-          "Lad eine **bestehende Offline-Saison in Rocket League**. **Kehre mit deinem alten Team auf den Platz zurück** und setz die Saison beim nächsten Spiel auf dem Spielplan fort.",
+          "Lade deine angefangene Offline-Saison in Rocket League. **Tritt mit deinem alten Team zum nächsten Spiel an.** Wie fühlt es sich an, wieder auf dem Platz zu stehen?",
       },
     },
     experience: {
+      "intent": "continue",
       family: "season-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "open",
-      activities: [],
+      activities: ["league-play", "driving"],
       rules: [],
       prerequisites: [
         {
@@ -1495,6 +800,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "intent": "project",
       family: "car-style",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
       finish: "outcome",
@@ -1522,5 +828,52 @@ export const GamesRocketLeagueQuests = defineQuests([
       ],
     },
     gameGenreIds: ["sports"],
+  },
+  {
+    "id": "rocket-league-own-half",
+    "moodIds": ["challenge", "focused"],
+    "type": "challenge",
+    "tags": ["vs-bots", "full-match"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 5,
+    "universal": false,
+    "curated": {
+      "gameId": "rocket-league",
+      "installmentIds": []
+    },
+    "translations": {
+      "en": {
+        "name": "Home Turf",
+        "objective": "Start a team exhibition against bots. **Win without crossing the halfway line.** You have one match to pull it off.",
+        "gameObjective": "Start a team exhibition against bots. **Win without crossing the halfway line.** You have one match to pull it off."
+      },
+      "de": {
+        "name": "Heimvorteil",
+        "objective": "Starte ein Team-Freundschaftsspiel gegen Bots. **Gewinne, ohne die Mittellinie zu überqueren.** Du hast ein Match Zeit.",
+        "gameObjective": "Starte ein Team-Freundschaftsspiel gegen Bots. **Gewinne, ohne die Mittellinie zu überqueren.** Du hast ein Match Zeit."
+      }
+    },
+    "experience": {
+      "family": "rocket-league-own-half",
+      "cardMetadata": {
+        "genreIds": ["sports"],
+        "playStyleIds": []
+      },
+      "finish": "attempt",
+      "activities": ["ball-control"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "co-op",
+          "formation": "team",
+          "mode": "bot exhibition"
+        }
+      ],
+      "intent": "challenge"
+    },
+    "gameGenreIds": ["sports"]
   },
 ]);

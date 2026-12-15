@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 import type { GameReference } from "../../../data/gameTypes";
 import { GameVisual } from "../GameVisual/GameVisual";
 import styles from "./GameRow.module.css";
@@ -9,10 +9,11 @@ type Props = {
   children?: ReactNode;
   actions?: ReactNode;
   className?: string;
-  onClick?: () => void;
+  current?: boolean;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
 };
 
-export function GameRow({ game, title = game.name, children, actions, className, onClick }: Props) {
+export function GameRow({ game, title = game.name, children, actions, className, current, onClick }: Props) {
   const content = <>
     <GameVisual game={game} />
     <span className={styles.copy}>
@@ -23,7 +24,7 @@ export function GameRow({ game, title = game.name, children, actions, className,
   </>;
   const classes = [styles.row, className].filter(Boolean).join(" ");
   return onClick ? (
-    <button className={classes} type="button" onClick={onClick}>{content}</button>
+    <button className={classes} type="button" aria-current={current || undefined} onClick={onClick}>{content}</button>
   ) : (
     <div className={classes}>{content}</div>
   );

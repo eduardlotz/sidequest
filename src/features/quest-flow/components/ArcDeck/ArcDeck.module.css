@@ -1,17 +1,14 @@
 .arcDeck {
   --arc-track-top: var(--mood-arc-track-top);
-  --arc-card-height: calc(var(--mood-card-width) * 0.75);
   --arc-controls-gap: 46px;
   --arc-controls-height: 35px;
+  --arc-footer-space: calc(var(--quest-controls-bottom) + var(--quest-control-height) + 12px);
   position: relative;
   width: 100%;
   height: calc(
     var(--app-height) - var(--mood-screen-top) - var(--mood-header-height)
   );
   min-height: 0;
-  overflow: hidden;
-  overflow-x: clip;
-  overflow-y: hidden;
   cursor: grab;
   perspective: 1200px;
   overscroll-behavior-y: none;
@@ -24,6 +21,16 @@
 }
 
 .arcDeck[data-card-shape="landscape"] {
+  --arc-card-width: min(
+    var(--mood-card-width),
+    calc(max(
+      120px,
+      var(--app-height) - var(--mood-screen-top) - var(--mood-header-height) -
+        var(--arc-track-top) + 42px - var(--arc-controls-gap) -
+        var(--arc-controls-height) - var(--arc-footer-space)
+    ) * 4 / 3)
+  );
+  --arc-card-height: calc(var(--arc-card-width) * 0.75);
   --mood-desktop-track-top: clamp(
     54px,
     calc(var(--app-height) - 681px),
@@ -49,20 +56,176 @@
   .arcDeck[data-card-shape="landscape"] {
     --arc-track-top: var(--mood-desktop-track-top);
     --arc-controls-gap: var(--mood-desktop-controls-gap);
-    /* Reserve space for the surprise button and the mood/game switch. */
-    --mood-picker-footer-space: calc(
-      var(--quest-controls-bottom) + var(--quest-control-height) +
-        var(--quest-controls-gap) + 33px + 13px
-    );
-    --mood-card-width: min(
-      clamp(440px, calc(23cqw + 244px), 512px),
-      calc(
-        (var(--app-height) - var(--mood-screen-top) - var(--mood-header-height) -
-          var(--arc-track-top) + 42px - var(--arc-controls-gap) -
-          var(--arc-controls-height) - var(--mood-picker-footer-space)) * 4 / 3
-      )
+    --arc-footer-space: calc(var(--quest-controls-bottom) + var(--quest-control-height) +
+      var(--quest-controls-gap) + 46px - var(--mood-step-space, 0px));
+    --mood-card-width: clamp(440px, calc(23cqw + 244px), 512px);
+  }
+}
+
+.arcDeck.choiceDeck {
+  --choice-aspect-ratio: 0.77;
+  --choice-top: clamp(10px, calc(var(--app-height) - 590px), 44px);
+  --choice-browse-space: 0px;
+  --choice-overhang: clamp(18px, 3cqw, 38px);
+  --choice-overlap: clamp(18px, calc(7cqw - 26px), 44px);
+  --choice-available-height: calc(
+    var(--app-height) - var(--mood-screen-top) - var(--mood-header-height)
+      - var(--quest-controls-bottom) - var(--quest-control-height) - 12px
+      - var(--choice-top) - var(--choice-overhang) - var(--choice-browse-space)
+  );
+  --arc-card-width: min(
+    344px,
+    calc((100% - 32px + 2 * var(--choice-overlap)) / 3),
+    calc(max(104px, var(--choice-available-height)) * var(--choice-aspect-ratio))
+  );
+  cursor: auto;
+  touch-action: auto;
+  user-select: none;
+}
+
+@media (min-width: 1101px) {
+  .arcDeck.choiceDeck {
+    --choice-aspect-ratio: 0.84;
+    --arc-card-width: min(
+      clamp(360px, 30cqw, 424px),
+      calc((100% - 32px + 2 * var(--choice-overlap)) / 3),
+      calc(max(104px, var(--choice-available-height)) * var(--choice-aspect-ratio))
     );
   }
+}
+
+.choiceCards {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  isolation: isolate;
+  margin-top: var(--choice-top);
+}
+
+.choiceDeck .arcCardSlot {
+  aspect-ratio: var(--choice-aspect-ratio);
+  --mood-card-radius: 10cqw;
+}
+
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .arcCardSlot {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  flex: none;
+  margin: 0;
+}
+
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .arcCardSlot + .arcCardSlot {
+  margin-inline-start: calc(-1 * var(--choice-overlap));
+}
+
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .arcCardSlot[data-center] {
+  z-index: 2;
+}
+
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .arcCardSlot:not([data-center]) {
+  transform: translateY(clamp(10px, 2.8cqw, 30px)) rotateZ(var(--fan-angle));
+}
+
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-flat-carousel]) .arcCardSlot:not([data-center]) {
+  transform: translate3d(0, clamp(10px, 2.8cqw, 30px), -12px)
+    rotateZ(var(--fan-angle)) rotateY(var(--fan-tilt));
+}
+
+.choiceDeck .arcCardSlot:first-child {
+  --fan-angle: -9deg;
+  --fan-tilt: 10deg;
+}
+
+.choiceDeck .arcCardSlot:last-child {
+  --fan-angle: 9deg;
+  --fan-tilt: -10deg;
+}
+
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck
+  .arcCardSlot:first-child:not([data-center]) .arcCardContent {
+  inset-inline-end: max(8cqw, calc(var(--choice-overlap) + var(--choice-copy-clearance, 10px)));
+}
+
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck
+  .arcCardSlot:last-child:not([data-center]) .arcCardContent {
+  inset-inline-start: max(8cqw, calc(var(--choice-overlap) + var(--choice-copy-clearance, 10px)));
+}
+
+.choiceDeck .arcCardContent {
+  inset: 9cqw 8cqw auto;
+}
+
+.choiceDeck .arcCardTitle {
+  max-width: none;
+  font-size: clamp(0.73rem, 11cqw, 2.3rem);
+  line-height: 1.03;
+  hyphens: manual;
+}
+
+.choiceDeck .arcCardDescription {
+  max-width: none;
+  margin-top: clamp(4px, 4cqw, 13px);
+  font-size: clamp(0.58rem, 5.4cqw, 1.06rem);
+  text-wrap: pretty;
+}
+
+.choiceDeck .moodIllustrationLayer {
+  inset: auto 4cqw 1cqw;
+}
+
+.choiceDrag {
+  width: 100%;
+  height: 100%;
+}
+
+:global([data-play-layout="compact"]) .arcDeck.choiceDeck {
+  --choice-browse-space: 40px;
+  --choice-overhang: 39px;
+  --arc-card-width: min(
+    86cqw, 344px,
+    calc(max(104px, var(--choice-available-height)) * var(--choice-aspect-ratio))
+  );
+}
+
+:global([data-play-layout="compact"]) .choiceCards {
+  height: calc(var(--arc-card-width) / var(--choice-aspect-ratio) + var(--choice-overhang));
+}
+
+:global([data-play-layout="compact"]) .choiceDrag {
+  touch-action: none;
+}
+
+:global([data-play-layout="compact"]) .choiceDeck .arcCardSlot:not([data-center]) .moodSelectionCardBody {
+  outline: 1px solid color-mix(in srgb, var(--mood-card-accent) 46%, transparent);
+  outline-offset: -1px;
+}
+
+@media (max-height: 480px) {
+  :global([data-play-layout]:not([data-play-layout="compact"])) .arcDeck.choiceDeck {
+    --choice-overlap: 8px;
+    --choice-copy-clearance: 4px;
+    --choice-overhang: 14px;
+  }
+
+  :global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .moodIllustrationLayer {
+    inset-inline: 12cqw;
+  }
+}
+
+.choiceBrowse {
+  position: relative;
+  display: flex;
+  width: max-content;
+  min-height: 40px;
+  margin: 0 auto;
+  gap: 4px;
+}
+
+.choiceBrowse svg {
+  width: 0.8em;
+  height: 0.8em;
 }
 
 .arcDeck[data-flat-carousel] {
@@ -89,8 +252,8 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--mood-card-width);
-  margin-left: calc(var(--mood-card-width) / -2);
+  width: var(--arc-card-width);
+  margin-left: calc(var(--arc-card-width) / -2);
   aspect-ratio: 4 / 3;
   container-name: arc-card;
   container-type: inline-size;
@@ -101,37 +264,30 @@
 }
 
 .arcDeck[data-card-shape="portrait"] {
-  /* Hover can enter the header's open space; the screen owns vertical clipping. */
-  overflow-y: visible;
-  --arc-track-top: calc(var(--mood-arc-track-top) - 30px);
+  --game-card-top: clamp(12px, 7cqh, 42px);
+  --arc-track-top: calc(42px + var(--game-card-top));
   --arc-card-max-width: 270px;
-  --arc-footer-space: 122px;
-  --arc-controls-gap: 54px;
+  --arc-controls-gap: clamp(8px, 3cqh, 18px);
   --arc-card-width: min(
     70cqw,
     var(--arc-card-max-width),
-    calc((var(--app-height) - var(--mood-screen-top) - var(--mood-header-height) - var(--arc-track-top) - var(--arc-footer-space)) * 270 / 365)
+    calc(max(0px, 100cqh - var(--game-card-top) - var(--arc-controls-gap) -
+      var(--arc-controls-height) - 12px) * 270 / 365)
   );
   --arc-card-height: calc(var(--arc-card-width) * 365 / 270);
+  height: 100%;
 }
 
 :global([data-play-layout="paired"]) .arcDeck[data-card-shape="portrait"] {
   --arc-card-max-width: 290px;
-  --arc-controls-gap: 28px;
-  --arc-footer-space: 96px;
 }
 
 :global([data-play-layout="wide"]) .arcDeck[data-card-shape="portrait"] {
   --arc-card-max-width: 320px;
-  --arc-track-top: calc(var(--mood-arc-track-top) - 50px);
-  --arc-controls-gap: 20px;
-  --arc-footer-space: 88px;
 }
 
 .arcDeck[data-card-shape="portrait"] .arcCardSlot {
   --mood-card-radius: 26px;
-  width: var(--arc-card-width);
-  margin-left: calc(var(--arc-card-width) / -2);
   aspect-ratio: 270 / 365;
 }
 
@@ -541,9 +697,7 @@
 }
 
 .arcDeck[data-flat-carousel] .moodCardExit {
-  /* Clear any blur(0px) retained by Motion when depth is disabled. */
   backface-visibility: visible;
-  filter: none !important;
   -webkit-backface-visibility: visible;
 }
 

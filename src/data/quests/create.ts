@@ -21,6 +21,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "building",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
       "finish": "open",
@@ -48,59 +49,6 @@ export const CreateQuests = defineQuests([
     }
   },
   {
-    "id": "one-room",
-    "moodIds": ["create"],
-    "type": "inspiration",
-    "tags": ["decorating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Around One Object",
-        "objective": "Open a **game where you can rearrange a furnished room**. Pick something that's already there and try moving things around to bring out its color or shape.",
-        "gameObjective": "Pick an item already in a furnished room you can rearrange in **{{game}}**. Try moving things around to bring out its color or shape."
-      },
-      "de": {
-        "name": "Um einen Gegenstand",
-        "objective": "Nimm ein **Spiel, in dem du ein eingerichtetes Zimmer umgestalten kannst**. Such dir etwas aus, das schon dort steht, und probier, wie du seine Farbe oder Form beim Umstellen zur Geltung bringst.",
-        "gameObjective": "Such dir in **{{game}}** etwas aus, das schon in einem Zimmer steht, das du umgestalten kannst. Probier, wie du seine Farbe oder Form beim Umstellen zur Geltung bringst."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["decoration"]
-    },
-    "experience": {
-      "family": "decorating",
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Furnished room you can redecorate",
-          "de": "Möblierter Raum, den du umgestalten kannst",
-          "chips": {"en": ["Furnished room"], "de": ["Möblierter Raum"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "sandbox"]
-  },
-  {
     "id": "short-course",
     "moodIds": ["create"],
     "type": "creation",
@@ -123,6 +71,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["level-editors"]
     },
     "experience": {
+      "intent": "project",
       "family": "playable-obstacle-course",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -173,6 +122,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "compose-eight-bars",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
       "finish": "outcome",
@@ -199,63 +149,6 @@ export const CreateQuests = defineQuests([
     "customGameOverrideOnly": true
   },
   {
-    "id": "workshop-inspiration",
-    "moodIds": ["create"],
-    "type": "inspiration",
-    "tags": ["building"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Borrow an Idea",
-        "objective": "Pick a **building game with a community build gallery**. Browse a few small builds and try putting your own spin on one idea with the tools you already have.",
-        "gameObjective": "Browse small builds in the community gallery in **{{game}}** and try putting your own spin on one idea with the tools you already have."
-      },
-      "de": {
-        "name": "Eine Idee aufgreifen",
-        "objective": "Nimm ein **Bauspiel mit einer Community-Galerie für Bauwerke**. Schau dir ein paar kleine Bauten an und probier mit deinen vorhandenen Werkzeugen deine eigene Variante einer Idee aus.",
-        "gameObjective": "Schau dir in der Community-Galerie von **{{game}}** ein paar kleine Bauten an und probier mit deinen vorhandenen Werkzeugen deine eigene Variante einer Idee aus."
-      }
-    },
-    "experience": {
-      "family": "building",
-      "finish": "open",
-      "activities": ["building"],
-      "rules": [],
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
-      "prerequisites": [
-        {
-          "en": "Community build gallery",
-          "de": "Community-Baugalerie",
-          "chips": {"en": ["Community gallery"], "de": ["Community-Galerie"]},
-          "critical": true
-        },
-        {
-          "en": "Available building tools",
-          "de": "Verfügbare Bauwerkzeuge",
-          "chips": {"en": ["Building tools"], "de": ["Bauwerkzeuge"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "sandbox"],
-    "customGameOverrideOnly": true
-  },
-  {
     "id": "build-with-three-materials",
     "moodIds": ["create", "focused"],
     "type": "creation",
@@ -278,6 +171,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "intent": "project",
       "family": "three-material-shelter",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -317,14 +211,14 @@ export const CreateQuests = defineQuests([
     "suggestedDurationMinutes": 15,
     "translations": {
       "en": {
-        "name": "Room from Memory",
-        "objective": "Open a **game with free building**. Recreate the rough shape of a room you know. **Add its doorway and save the build**. Keep the details simple.",
-        "gameObjective": "Open **{{game}}**. Recreate the rough shape of a room you know. **Add its doorway and save the build**. Keep the details simple."
+        "name": "Your Childhood Bedroom",
+        "objective": "Open a building game. **Rebuild your childhood bedroom from memory**, right down to where the bed stood. Save the room.",
+        "gameObjective": "In {{game}}, **rebuild your childhood bedroom from memory** and save it. Where did the bed go?"
       },
       "de": {
-        "name": "Raum aus Erinnerung",
-        "objective": "Starte ein **Spiel mit freiem Bauen**. Bau einen Raum nach, an den du dich gut erinnerst. **Setz die Tür an die richtige Stelle und speichere den Bau**. Die kleinen Details können warten.",
-        "gameObjective": "Starte **{{game}}**. Bau einen Raum nach, an den du dich gut erinnerst. **Setz die Tür an die richtige Stelle und speichere den Bau**. Die kleinen Details können warten."
+        "name": "Dein Kinderzimmer",
+        "objective": "Starte ein Bauspiel. **Bau dein Kinderzimmer aus dem Gedächtnis nach.** Weißt du noch, wo das Bett stand? Speichere den Raum.",
+        "gameObjective": "**Bau in {{game}} dein Kinderzimmer aus dem Gedächtnis nach** und speichere es. Wo stand noch mal das Bett?"
       }
     },
     "customGameCompatibility": {
@@ -332,7 +226,10 @@ export const CreateQuests = defineQuests([
     },
     "experience": {
       "family": "room-from-memory",
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["simulation", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["building"],
       "rules": [],
@@ -350,7 +247,8 @@ export const CreateQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["simulation", "sandbox"]
   },
@@ -377,57 +275,12 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["customization"]
     },
     "experience": {
+      "intent": "project",
       "family": "outfit",
       "cardMetadata": { "genreIds": ["sandbox"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["outfit"],
       "rules": ["two-colors"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox"]
-  },
-  {
-    "id": "photo-three-angles",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["photography"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Three Angles",
-        "objective": "Open a **game with photo mode**. Photograph one subject close up, from below, and in a wide shot. **Save all three photos**.",
-        "gameObjective": "Open **{{game}}**. Photograph one subject close up, from below, and in a wide shot. **Save all three photos**."
-      },
-      "de": {
-        "name": "Drei Blickwinkel",
-        "objective": "Starte ein **Spiel mit Fotomodus**. Fotografiere ein Motiv nah, von unten und aus der Ferne. **Speichere alle drei Bilder**.",
-        "gameObjective": "Starte **{{game}}**. Fotografiere ein Motiv nah, von unten und aus der Ferne. **Speichere alle drei Bilder**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["photo-mode"]
-    },
-    "experience": {
-      "family": "three-photo-angles",
-      "cardMetadata": { "genreIds": ["sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
       "prerequisites": [],
       "contexts": [
         {
@@ -469,6 +322,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "intent": "project",
       "family": "build-waymarker",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -493,98 +347,6 @@ export const CreateQuests = defineQuests([
     "gameGenreIds": ["simulation", "sandbox"]
   },
   {
-    "id": "build-doorway-view",
-    "moodIds": ["create", "curious"],
-    "type": "experiment",
-    "tags": ["building", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Frame the View",
-        "objective": "Open a **game with free building**. Frame a nearby view with a doorway or window. Look through it, move the frame once, and **compare both views in gameplay**.",
-        "gameObjective": "Open **{{game}}**. Frame a nearby view with a doorway or window. Look through it, move the frame once, and **compare both views in gameplay**."
-      },
-      "de": {
-        "name": "Die Aussicht rahmen",
-        "objective": "Starte ein **Spiel mit freiem Bauen**. Rahme eine nahe Aussicht mit einer Tür oder einem Fenster. Schau hindurch, versetze den Rahmen einmal und **vergleiche beide Aussichten im Spiel**.",
-        "gameObjective": "Starte **{{game}}**. Rahme eine nahe Aussicht mit einer Tür oder einem Fenster. Schau hindurch, versetze den Rahmen einmal und **vergleiche beide Aussichten im Spiel**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["building"]
-    },
-    "experience": {
-      "family": "frame-view-comparison",
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "sandbox"]
-  },
-  {
-    "id": "crafting-bench-session",
-    "moodIds": ["create"],
-    "type": "inspiration",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "At the Workbench",
-        "objective": "Load a **crafting save with materials already in storage**. Open the recipe list and see what your supplies make you want to try.",
-        "gameObjective": "In **{{game}}**, check the recipes you can make with the materials you already have in storage. See what you'd like to try."
-      },
-      "de": {
-        "name": "An der Werkbank",
-        "objective": "Lad einen **Spielstand, in dem du craften kannst und Material auf Vorrat hast**. Schau dir die Rezepte an und probier aus, worauf du mit deinen Vorräten Lust hast.",
-        "gameObjective": "Schau in **{{game}}** nach, welche Rezepte mit deinen vorhandenen Vorräten gehen. Probier aus, worauf du Lust hast."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["crafting"]
-    },
-    "experience": {
-      "family": "crafting",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "survival", "sandbox"]
-  },
-  {
     "id": "garden-pattern",
     "moodIds": ["create", "focused"],
     "type": "creation",
@@ -607,6 +369,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["grow-crops"]
     },
     "experience": {
+      "intent": "project",
       "family": "crop-pattern",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
       "finish": "outcome",
@@ -638,52 +401,6 @@ export const CreateQuests = defineQuests([
     "gameGenreIds": ["simulation", "cozy"]
   },
   {
-    "id": "outfit-start-with-one",
-    "moodIds": ["create", "overwhelmed"],
-    "type": "inspiration",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "One Favorite Piece",
-        "objective": "Pick a **game where you already have a favorite piece of clothing or gear for your character**. Put it on and try combinations with the other pieces you own.",
-        "gameObjective": "Put on a favorite piece of clothing or gear in **{{game}}** and try combinations with the other pieces you own."
-      },
-      "de": {
-        "name": "Ein Lieblingsstück",
-        "objective": "Nimm ein **Spiel, in dem deine Figur ein Lieblingsteil hat, das du gern anziehst**. Zieh es an und probier aus, was aus deiner Sammlung dazu passt.",
-        "gameObjective": "Zieh deiner Figur in **{{game}}** ein Lieblingsteil an und probier aus, was aus deiner Sammlung dazu passt."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["customization"]
-    },
-    "experience": {
-      "family": "outfit",
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "sandbox"]
-  },
-  {
     "id": "outfit-for-the-place",
     "moodIds": ["create", "focused"],
     "type": "creation",
@@ -706,56 +423,11 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["customization"]
     },
     "experience": {
+      "intent": "project",
       "family": "place-themed-outfit",
       "cardMetadata": { "genreIds": ["sandbox"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox"]
-  },
-  {
-    "id": "photo-one-subject-two-moods",
-    "moodIds": ["create", "curious"],
-    "type": "experiment",
-    "tags": ["photography", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Change the Mood",
-        "objective": "Open a **game with photo mode**. Save a photo of one nearby subject. Change only the angle or lighting and **save a second photo with a different mood**.",
-        "gameObjective": "Open **{{game}}**. Save a photo of one nearby subject. Change only the angle or lighting and **save a second photo with a different mood**."
-      },
-      "de": {
-        "name": "Andere Stimmung",
-        "objective": "Starte ein **Spiel mit Fotomodus**. Speichere ein Foto eines nahen Motivs. Ändere nur Winkel oder Licht und **speichere ein zweites Bild mit anderer Stimmung**.",
-        "gameObjective": "Starte **{{game}}**. Speichere ein Foto eines nahen Motivs. Ändere nur Winkel oder Licht und **speichere ein zweites Bild mit anderer Stimmung**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["photo-mode"]
-    },
-    "experience": {
-      "family": "photo-mood-comparison",
-      "cardMetadata": { "genreIds": ["sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -798,6 +470,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["character-abilities"]
     },
     "experience": {
+      "intent": "different-play",
       "family": "ability-sequence",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -823,149 +496,6 @@ export const CreateQuests = defineQuests([
     "gameGenreIds": ["shooter", "rpg", "roguelike", "fighting", "moba"]
   },
   {
-    "id": "gadget-try-another-position",
-    "moodIds": ["create", "curious"],
-    "type": "experiment",
-    "tags": ["gadgets", "new-approach", "vs-bots"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Placement Matters",
-        "objective": "Open a **game with placeable tactical gadgets**. In solo, training, or bot play with a placeable gadget, try it in two different positions. **Play an encounter from each setup and compare the space it protects or controls**.",
-        "gameObjective": "In **{{game}}**: In solo, training, or bot play with a placeable gadget, try it in two different positions. **Play an encounter from each setup and compare the space it protects or controls**."
-      },
-      "de": {
-        "name": "Der Platz zählt",
-        "objective": "Starte ein **Spiel mit platzierbaren taktischen Gadgets**. Platziere dasselbe Gadget in zwei Solo-, Trainings- oder Bot-Kämpfen an verschiedenen Stellen. **Spiel beide Kämpfe zu Ende und vergleiche, welchen Bereich es jeweils schützt oder kontrolliert**.",
-        "gameObjective": "In **{{game}}**: Platziere dasselbe Gadget in zwei Solo-, Trainings- oder Bot-Kämpfen an verschiedenen Stellen. **Spiel beide Kämpfe zu Ende und vergleiche, welchen Bereich es jeweils schützt oder kontrolliert**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["placeable-gadgets", "replayable-encounters"]
-    },
-    "experience": {
-      "family": "gadgets",
-      "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["gadgets"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Placeable gadget; replayable encounter",
-          "de": "Platzierbares Gadget; wiederholbare Begegnung",
-          "chips": {"en": ["Placeable gadget"], "de": ["Platzierbares Gadget"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter"]
-  },
-  {
-    "id": "deck-build-around-effect",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["cards", "vs-bots"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "translations": {
-      "en": {
-        "name": "Build Around It",
-        "objective": "Open a **game with editable decks and card battles**. Choose one effect on a card you own. Adjust a legal deck to support that effect, then **save the deck and finish one solo or bot battle with it**.",
-        "gameObjective": "In **{{game}}**: Choose one effect on a card you own. Adjust a legal deck to support that effect, then **save the deck and finish one solo or bot battle with it**."
-      },
-      "de": {
-        "name": "Ein Deck für einen Effekt",
-        "objective": "Such dir **ein Kartenspiel, in dem du deine Decks ändern und damit kämpfen kannst**. Wähl einen Effekt auf einer Karte, die du schon hast, und ändere ein gültiges Deck so, dass es den Effekt unterstützt. **Speicher das Deck und spiel damit einen Solo- oder Bot-Kampf bis zum Ende.**",
-        "gameObjective": "Wähl in **{{game}}** einen Effekt auf einer Karte, die du schon hast, und ändere ein gültiges Deck so, dass es den Effekt unterstützt. **Speicher das Deck und spiel damit einen Solo- oder Bot-Kampf bis zum Ende.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["card-decks"]
-    },
-    "experience": {
-      "family": "build-and-use-deck",
-      "cardMetadata": { "genreIds": ["card"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["cards"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Bearbeitbares Deck, eigene Karten und Solo- oder Bot-Kampf",
-          "en": "Editable deck, owned cards and a solo or bot battle",
-          "chips": {"en": ["Deck builder"], "de": ["Deckbau"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["card"],
-    "rarity": "special"
-  },
-  {
-    "id": "units-try-a-formation",
-    "moodIds": ["create", "curious"],
-    "type": "experiment",
-    "tags": ["units", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Change the Formation",
-        "objective": "Open a **tactics game with controllable unit positions**. In a solo scenario that lets you position units, put a durable unit ahead of a more vulnerable one. **Play an encounter with that arrangement and compare it with your usual deployment**.",
-        "gameObjective": "In **{{game}}**: In a solo scenario that lets you position units, put a durable unit ahead of a more vulnerable one. **Play an encounter with that arrangement and compare it with your usual deployment**."
-      },
-      "de": {
-        "name": "Anders aufstellen",
-        "objective": "Such dir **ein Taktikspiel, in dem du deine Einheiten selbst aufstellen kannst**. Stell im Solo-Modus eine robuste Einheit vor eine, die weniger aushält. **Spiel damit einen Kampf und vergleich die Aufstellung mit deiner üblichen.**",
-        "gameObjective": "Stell in einem Solo-Szenario von **{{game}}** eine robuste Einheit vor eine, die weniger aushält. **Spiel damit einen Kampf und vergleich die Aufstellung mit deiner üblichen.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["unit-command"],
-      "genreIds": ["strategy"]
-    },
-    "experience": {
-      "family": "formation-comparison",
-      "cardMetadata": { "genreIds": ["strategy"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["units"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Solo-Szenario mit frei platzierbaren robusten und empfindlichen Einheiten",
-          "en": "Solo scenario with positionable durable and vulnerable units",
-          "chips": {"en": ["Durable units", "Fragile units"], "de": ["Robuste Einheiten", "Schwache Einheiten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["strategy"]
-  },
-  {
     "id": "automation-one-working-chain",
     "moodIds": ["create", "progress"],
     "type": "creation",
@@ -988,6 +518,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["automation"]
     },
     "experience": {
+      "intent": "project",
       "family": "working-production-chain",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1041,6 +572,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "intent": "project",
       "family": "add-upper-floor",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1072,52 +604,6 @@ export const CreateQuests = defineQuests([
     "gameGenreIds": ["simulation", "survival", "sandbox"]
   },
   {
-    "id": "photo-route-story",
-    "moodIds": ["create", "relax"],
-    "type": "creation",
-    "tags": ["photography", "exploration"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Route in Three Frames",
-        "objective": "Pick a **game you can explore with photo mode** and choose a short route. **Take a photo at the start, halfway along, and at the destination**, then save the three as a sequence.",
-        "gameObjective": "Choose a short route in **{{game}}**. In photo mode, **take a photo at the start, halfway along, and at the destination**, then save the three as a sequence."
-      },
-      "de": {
-        "name": "Drei Bilder vom Weg",
-        "objective": "Such dir ein **Spiel, das du frei erkunden kannst und das einen Fotomodus hat**. Wähl eine kurze Strecke und **mach je ein Foto am Start, auf halbem Weg und am Ziel**. Speichere die drei Bilder als Reihe.",
-        "gameObjective": "Wähl in **{{game}}** eine kurze Strecke und **mach im Fotomodus je ein Bild am Start, auf halbem Weg und am Ziel**. Speichere die drei Bilder als Reihe."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["open-world", "photo-mode"]
-    },
-    "experience": {
-      "family": "journey-photo-sequence",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography", "exploration"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "simulation", "sandbox"]
-  },
-  {
     "id": "create-three-frame-story",
     "rarity": "special",
     "moodIds": ["create"],
@@ -1142,6 +628,7 @@ export const CreateQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "intent": "project",
       "family": "staged-photo-story",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1173,113 +660,6 @@ export const CreateQuests = defineQuests([
     "gameGenreIds": ["adventure", "sandbox"]
   },
   {
-    "id": "create-room-around-one-item",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["decorating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "One-Item Room",
-        "objective": "Load a **save with a small room you can decorate and furniture in storage**. Pick a favorite piece from storage and **arrange the room with that piece as the centerpiece**.",
-        "gameObjective": "Pick a favorite piece from storage in **{{game}}** and **arrange a small room around it as the centerpiece**."
-      },
-      "de": {
-        "name": "Raum um ein Objekt",
-        "objective": "Lad einen **Spielstand mit einem kleinen Zimmer zum Einrichten und Möbeln im Lager**. Hol ein Lieblingsstück aus dem Lager und **richte das Zimmer so ein, dass dieses Stück im Mittelpunkt steht**.",
-        "gameObjective": "Hol in **{{game}}** ein Lieblingsmöbelstück aus dem Lager und **richte ein kleines Zimmer so ein, dass dieses Stück im Mittelpunkt steht**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["decoration"]
-    },
-    "experience": {
-      "family": "decorating",
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a game with interior decoration and stored furniture",
-          "de": "ein Spiel mit Inneneinrichtung und gelagerten Möbeln",
-          "chips": {"en": ["Furniture"], "de": ["Möbel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "sandbox"]
-  },
-  {
-    "id": "create-repeating-shape",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["building"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Repeat One Shape",
-        "objective": "Open **a building game with simple structural pieces**. Choose one arch, triangle, or stepped shape and **finish a small structure that repeats it at least three times**.",
-        "gameObjective": "Open **{{game}}**. Choose one arch, triangle, or stepped shape and **finish a small structure that repeats it at least three times**."
-      },
-      "de": {
-        "name": "Eine Form wiederholen",
-        "objective": "Starte **ein Bauspiel mit einfachen Bauteilen**. Wähle einen Bogen, ein Dreieck oder eine Stufenform und **baue eine kleine Struktur fertig, die sie mindestens dreimal wiederholt**.",
-        "gameObjective": "Starte **{{game}}**. Wähle einen Bogen, ein Dreieck oder eine Stufenform und **baue eine kleine Struktur fertig, die sie mindestens dreimal wiederholt**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["building"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "repeated-building-shape",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a building game with simple structural pieces",
-          "de": "ein Bauspiel mit einfachen Bauteilen",
-          "chips": {"en": ["Building parts"], "de": ["Bauteile"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "survival", "sandbox"]
-  },
-  {
     "id": "create-themed-vehicle",
     "moodIds": ["create"],
     "type": "creation",
@@ -1299,6 +679,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "vehicle-look",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1331,60 +712,6 @@ export const CreateQuests = defineQuests([
     "customGameOverrideOnly": true
   },
   {
-    "id": "create-role-outfit",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Role Outfit",
-        "objective": "Open **a game with unlocked clothing customization**. Choose a role such as traveler, mechanic, or scout and **save or equip an outfit that communicates it**.",
-        "gameObjective": "Open **{{game}}**. Choose a role such as traveler, mechanic, or scout and **save or equip an outfit that communicates it**."
-      },
-      "de": {
-        "name": "Outfit für eine Rolle",
-        "objective": "Starte **ein Spiel mit freigeschalteter Kleidungsanpassung**. Denk dir eine Rolle aus, etwa Reisende, Mechaniker oder Späherin, und **stell ein Outfit zusammen, das dazu passt**. Speichere es oder zieh es an.",
-        "gameObjective": "Starte **{{game}}**. Denk dir eine Rolle aus, etwa Reisende, Mechaniker oder Späherin, und **stell ein Outfit zusammen, das dazu passt**. Speichere es oder zieh es an."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["customization"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "role-themed-outfit",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a game with unlocked clothing customization",
-          "de": "ein Spiel mit freigeschalteter Kleidungsanpassung",
-          "chips": {"en": ["Clothing options"], "de": ["Kleidungsanpassung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "simulation", "sandbox"]
-  },
-  {
     "id": "create-level-with-shortcut",
     "moodIds": ["create"],
     "type": "creation",
@@ -1407,6 +734,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["level-editors"]
     },
     "experience": {
+      "intent": "project",
       "family": "playable-shortcut-level",
       "cardMetadata": { "genreIds": ["platformer", "racing"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1439,61 +767,6 @@ export const CreateQuests = defineQuests([
     "rarity": "special"
   },
   {
-    "id": "create-split-production-line",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["automation"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "translations": {
-      "en": {
-        "name": "Split the Line",
-        "objective": "Pick an **automation save with space, one material source, and parts for two production paths**. Split that source between the paths and **let one finished item reach each output without moving anything by hand**.",
-        "gameObjective": "Find an empty work area in **{{game}}** and use the parts you have to split one material source between two production paths. **Let one finished item reach each output without moving anything by hand.**"
-      },
-      "de": {
-        "name": "Anlage aufteilen",
-        "objective": "Lad einen **Automatisierungs-Spielstand mit freier Fläche, einer Materialquelle und Teilen für zwei Produktionswege**. Teil das Material auf beide Wege auf und **lass an jedem Ausgang ein fertiges Item ankommen, ohne etwas von Hand zu verschieben**.",
-        "gameObjective": "Such dir in **{{game}}** einen freien Platz und verteil mit deinen Bauteilen das Material aus einer Quelle auf zwei Produktionswege. **Lass an jedem Ausgang ein fertiges Item ankommen, ohne etwas von Hand zu verschieben.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["automation"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "split-production-chain",
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["automation"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Freie Fläche, Materialquelle und Bauteile für zwei automatische Produktionswege",
-          "en": "Free area, material source and parts for two automatic production paths",
-          "chips": {"en": ["Production parts"], "de": ["Produktionsbauteile"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "sandbox"],
-    "rarity": "special"
-  },
-  {
     "id": "create-scenic-overlook",
     "moodIds": ["create"],
     "type": "creation",
@@ -1516,6 +789,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building", "decoration"]
     },
     "experience": {
+      "intent": "project",
       "family": "build-scenic-overlook",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1567,6 +841,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "compose-call-response",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1593,57 +868,6 @@ export const CreateQuests = defineQuests([
     "customGameOverrideOnly": true
   },
   {
-    "id": "create-asymmetrical-look",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Asymmetrical Look",
-        "objective": "Open **a game with detailed character customization**. Make the left and right sides visibly different while keeping one shared color, then **save the finished character look**.",
-        "gameObjective": "Open **{{game}}**. Make the left and right sides visibly different while keeping one shared color, then **save the finished character look**."
-      },
-      "de": {
-        "name": "Asymmetrischer Look",
-        "objective": "Such dir **ein Spiel, in dem du Details am Aussehen deiner Figur ändern kannst**. Gestalte die linke und rechte Seite so, dass man den Unterschied sieht. Lass eine Farbe auf beiden Seiten gleich und **speicher den fertigen Look**.",
-        "gameObjective": "Gestalte die linke und rechte Seite deiner Figur in **{{game}}** so, dass man den Unterschied sieht. Lass eine Farbe auf beiden Seiten gleich und **speicher den fertigen Look**."
-      }
-    },
-    "experience": {
-      "family": "outfit",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a game with detailed character customization",
-          "de": "ein Spiel mit genauer Figurenanpassung",
-          "chips": {"en": ["Character creator"], "de": ["Figureneditor"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "simulation", "sandbox"],
-    "customGameOverrideOnly": true
-  },
-  {
     "id": "create-path-through-garden",
     "moodIds": ["create"],
     "type": "creation",
@@ -1666,6 +890,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "intent": "project",
       "family": "garden-path",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1697,108 +922,6 @@ export const CreateQuests = defineQuests([
     "gameGenreIds": ["simulation", "cozy", "sandbox"]
   },
   {
-    "id": "create-deck-curve",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["cards"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Deck Curve",
-        "objective": "Pick a **card game where you can edit decks and own cards at several costs**. Put low-, mid-, and high-cost cards into one deck. **Save it once it's legal and has playable options at all three costs.**",
-        "gameObjective": "In **{{game}}**, build a deck from cards you own at low, middle, and high costs. **Save it once it's legal and has playable options at all three costs.**"
-      },
-      "de": {
-        "name": "Deck-Kurve",
-        "objective": "Nimm ein **Kartenspiel mit Deckbau, in dem du Karten mit verschiedenen Kosten besitzt**. Bau ein Deck mit günstigen, mittleren und teuren Karten. **Speicher es, sobald es gültig ist und du in allen drei Kostenbereichen spielbare Karten hast.**",
-        "gameObjective": "Bau in **{{game}}** ein Deck aus deinen günstigen, mittleren und teuren Karten. **Speicher es, sobald es gültig ist und du in allen drei Kostenbereichen spielbare Karten hast.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["card-decks"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "deck-cost-curve",
-      "cardMetadata": { "genreIds": ["card"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["cards"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Deckbau mit Kartenkosten und eigenen Karten in mehreren Kostenstufen",
-          "en": "Deckbuilding with card costs and owned cards at several costs",
-          "chips": {"en": ["Deck builder"], "de": ["Deckbau"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["card"]
-  },
-  {
-    "id": "create-skate-line",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Design a Line",
-        "objective": "Open **a skating game with free skate**. Link three nearby obstacles into a route with tricks you choose. **Ride your designed route** and adjust transitions that do not fit yet.",
-        "gameObjective": "In **{{game}}** free skate, link three nearby obstacles into a route with tricks you choose. **Ride your designed route** and adjust transitions that do not fit yet."
-      },
-      "de": {
-        "name": "Eine Line entwerfen",
-        "objective": "Starte **ein Skatespiel mit Free Skate**. Verbinde drei Hindernisse in der Nähe zu einer Route mit Tricks deiner Wahl. **Fahr deine entworfene Route ab** und pass die Übergänge an, wo sie noch nicht zusammenpassen.",
-        "gameObjective": "Verbinde in **{{game}}** im Free Skate drei nahe Hindernisse zu einer Route mit Tricks deiner Wahl. **Fahr deine entworfene Route ab** und pass die Übergänge an, wo sie noch nicht zusammenpassen."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["skate-tricks"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "design-skate-route",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a skating game with free play",
-          "de": "ein Skatespiel mit freiem Modus",
-          "chips": {"en": ["Free skate"], "de": ["Freier Skate-Modus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
     "id": "create-playable-puzzle",
     "rarity": "special",
     "moodIds": ["create"],
@@ -1822,6 +945,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["level-editors", "puzzles"]
     },
     "experience": {
+      "intent": "project",
       "family": "build-playable-puzzle",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1866,6 +990,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "banner",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1921,6 +1046,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "neighborhood-decoration",
       "cardMetadata": { "genreIds": ["management"], "playStyleIds": [] },
       "finish": "open",
@@ -1974,6 +1100,7 @@ export const CreateQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "intent": "project",
       "family": "subject-and-reflection-photo",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -2027,6 +1154,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building", "open-world"]
     },
     "experience": {
+      "intent": "project",
       "family": "finish-and-cross-existing-bridge",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -2078,6 +1206,7 @@ export const CreateQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "intent": "different-play",
       "family": "room-lighting-position-comparison",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -2107,5 +1236,110 @@ export const CreateQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["simulation", "sandbox", "cozy"]
-  }
+  },
+  {
+    "id": "blank-wall",
+    "moodIds": ["create", "relax"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "One Good Wall",
+        "objective": "Open a game where you can decorate a room. **Give one blank wall your full attention** and see how much it changes the room.",
+        "gameObjective": "In {{game}}, **give one blank wall your full attention**. Decorate it until it changes the whole room."
+      },
+      "de": {
+        "name": "Die schönste Wand",
+        "objective": "Starte ein Spiel, in dem du Zimmer einrichten kannst. **Gestalte nur eine kahle Wand** und schau, wie sich der Raum verändert.",
+        "gameObjective": "**Gestalte in {{game}} eine kahle Wand** und schau, wie sich der ganze Raum verändert."
+      }
+    },
+    "experience": {
+      "family": "blank-wall",
+      "intent": "project",
+      "activities": ["decorating"],
+      "finish": "open",
+      "rules": [],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    },
+    "customGameCompatibility": {
+      "capabilityIds": ["decoration"]
+    }
+  },
+  {
+    "id": "room-for-a-guest",
+    "moodIds": [
+      "create",
+      "relax"
+    ],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "customGameCompatibility": {
+      "capabilityIds": [
+        "decoration"
+      ]
+    },
+    "translations": {
+      "en": {
+        "name": "Staying Over",
+        "objective": "Open a game where you can furnish a room. Imagine your best friend is staying over. **Make space for them** using things you already own.",
+        "gameObjective": "Pick a room in {{game}}. Imagine your best friend is staying over. **Make space for them** using things you already own."
+      },
+      "de": {
+        "name": "Übernachtungsgast",
+        "objective": "Starte ein Spiel, in dem du Räume einrichten kannst. Stell dir vor, dein bester Freund übernachtet bei dir. **Mach ihm Platz** mit den Möbeln, die du schon hast.",
+        "gameObjective": "Such dir in {{game}} ein Zimmer aus. Stell dir vor, dein bester Freund übernachtet bei dir. **Mach ihm Platz** mit den Möbeln, die du schon hast."
+      }
+    },
+    "experience": {
+      "family": "room-for-a-guest",
+      "intent": "project",
+      "activities": [
+        "decorating"
+      ],
+      "finish": "open",
+      "rules": [],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    }
+  },
 ]);

@@ -21,6 +21,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "traversal",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "open",
@@ -67,6 +68,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
       "finish": "open",
@@ -107,6 +109,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "three-songs",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
       "finish": "outcome",
@@ -125,59 +128,6 @@ export const RestlessQuests = defineQuests([
     "gameGenreIds": ["rhythm"],
     "customGameCompatibility": {
       "capabilityIds": ["rhythm-play"]
-    }
-  },
-  {
-    "id": "five-trick-line",
-    "moodIds": ["restless"],
-    "type": "challenge",
-    "tags": ["skating", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Five in a Line",
-        "objective": "Open **a skating game with trick combos**. On a familiar stretch, **land five different tricks in one line without falling**. Stop after success or three attempts.",
-        "gameObjective": "On a familiar skating stretch in **{{game}}**, **land five different tricks in one connected line without falling**, or finish three attempts."
-      },
-      "de": {
-        "name": "Fünfer-Line",
-        "objective": "Such dir ein **Skatespiel mit Trickkombos** und einen Abschnitt, den du kennst. **Lande fünf verschiedene Tricks in einer Line, ohne zu stürzen.** Hör nach der ersten sauberen Line oder nach drei Versuchen auf.",
-        "gameObjective": "Such dir in **{{game}}** einen Abschnitt aus, den du kennst. **Lande fünf verschiedene Tricks in einer Line, ohne zu stürzen.** Hör nach der ersten sauberen Line oder nach drei Versuchen auf."
-      }
-    },
-    "experience": {
-      "family": "skating",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Five familiar tricks that can form one line",
-          "de": "Fünf vertraute Tricks für eine zusammenhängende Line",
-          "chips": {"en": ["Familiar tricks"], "de": ["Vertraute Tricks"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"],
-    "customGameCompatibility": {
-      "capabilityIds": ["skate-tricks"]
     }
   },
   {
@@ -200,6 +150,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "brawler-roaming",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
       "finish": "open",
@@ -234,14 +185,14 @@ export const RestlessQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "Straight In",
-        "objective": "Open a **game with short rounds**. Pick a familiar mode and **play two standalone rounds back to back**. Keep the same setup.",
-        "gameObjective": "Open **{{game}}**. Pick a familiar mode and **play two standalone rounds back to back**. Keep the same setup."
+        "name": "Run It Back",
+        "objective": "Open your last quick-play game. **Play two rounds back to back** with the same setup.",
+        "gameObjective": "Jump into {{game}} and **play two rounds back to back** with the same setup."
       },
       "de": {
-        "name": "Direkt rein",
-        "objective": "Such dir **ein Spiel mit kurzen, eigenständigen Runden** und nimm einen Modus, den du kennst. **Spiel zwei Runden direkt hintereinander**, beide mit demselben Setup.",
-        "gameObjective": "Nimm in **{{game}}** einen Modus, den du kennst. **Spiel zwei kurze, eigenständige Runden direkt hintereinander**, beide mit demselben Setup."
+        "name": "Gleich noch mal",
+        "objective": "Starte das letzte Spiel, in dem du schnelle Runden gespielt hast. **Spiel zwei Runden direkt hintereinander**, ohne dein Setup zu ändern.",
+        "gameObjective": "Starte {{game}} und **spiel zwei Runden direkt hintereinander**, ohne dein Setup zu ändern."
       }
     },
     "customGameCompatibility": {
@@ -249,9 +200,12 @@ export const RestlessQuests = defineQuests([
     },
     "experience": {
       "family": "standalone-round",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "attempt",
-      "activities": [],
+      "activities": ["match-play"],
       "rules": ["two-rounds"],
       "prerequisites": [],
       "contexts": [
@@ -267,146 +221,10 @@ export const RestlessQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["card", "shooter", "moba", "strategy", "sports", "rhythm", "fighting"]
-  },
-  {
-    "id": "mage-back-in-action",
-    "moodIds": ["restless", "nostalgic"],
-    "type": "inspiration",
-    "tags": ["spells", "replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Back to Magic",
-        "objective": "Open **a game with damage spells you used to enjoy**. Bring those familiar spells back into your build and **take them into the next fights**.",
-        "gameObjective": "In **{{game}}**, bring damage spells you used to enjoy back into your build and **take them into the next fights**."
-      },
-      "de": {
-        "name": "Zurück zur Magie",
-        "objective": "Starte **ein Spiel mit Schadenszaubern**, die du früher gern genutzt hast. Hol die vertrauten Zauber wieder in deinen Build und **geh damit in die nächsten Kämpfe**.",
-        "gameObjective": "Hol in **{{game}}** Schadenszauber zurück in deinen Build, die du früher gern genutzt hast, und **geh damit in die nächsten Kämpfe**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-spells"]
-    },
-    "experience": {
-      "family": "spells",
-      "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["spells"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg"]
-  },
-  {
-    "id": "restless-short-action-stage",
-    "moodIds": ["restless"],
-    "type": "inspiration",
-    "tags": ["replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Action Stage",
-        "objective": "Open an action game with short selectable stages. Pick one that starts quickly and **jump into the first stretch of movement and combat**. Play another if you’re still in the mood.",
-        "gameObjective": "Pick a short stage in {{game}} that starts quickly and **jump into the first stretch of movement and combat**. Play another if you’re still in the mood."
-      },
-      "de": {
-        "name": "Direkt in die Action",
-        "objective": "Such dir ein Actionspiel, in dem du einen kurzen Abschnitt direkt auswählen kannst. Nimm einen, in dem es schnell losgeht, und **probier direkt das Movement und die Kämpfe aus**. Spiel einen weiteren, wenn du noch Lust hast.",
-        "gameObjective": "Wähl in {{game}} einen kurzen Abschnitt, in dem es schnell losgeht, und **probier direkt das Movement und die Kämpfe aus**. Spiel einen weiteren, wenn du noch Lust hast."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["missions-or-levels"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "revisit",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "followUpQuestIds": ["restless-one-horde-wave"],
-      "activities": [],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "an action game with short selectable stages",
-          "de": "ein Actionspiel mit kurzen wählbaren Stufen",
-          "chips": {"en": ["Stage select"], "de": ["Stufenauswahl"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "platformer", "fighting"]
-  },
-  {
-    "id": "restless-moving-clear",
-    "moodIds": ["restless"],
-    "type": "challenge",
-    "tags": ["traversal", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Clear in Motion",
-        "objective": "Open **a solo action game with a short enemy room**. **Clear it while staying on the move**: circle enemies, dodge and attack as you go. Settling into one spot ends an attempt; try up to three times.",
-        "gameObjective": "In **{{game}}**, **clear a short enemy room while staying on the move**: circle enemies, dodge and attack as you go. Settling into one spot ends an attempt; try up to three times."
-      },
-      "de": {
-        "name": "Immer in Bewegung",
-        "objective": "Such dir **ein Solo-Actionspiel mit einem überschaubaren Raum voller Gegner**. **Räum den Raum und bleib dabei in Bewegung.** Lauf um die Gegner herum, weich aus und greif aus der Bewegung an. Längeres Stehenbleiben beendet den Versuch. Du hast bis zu drei Versuche.",
-        "gameObjective": "Such dir in **{{game}}** einen überschaubaren Raum voller Gegner im Solo-Modus. **Räum den Raum und bleib dabei in Bewegung.** Lauf um die Gegner herum, weich aus und greif aus der Bewegung an. Längeres Stehenbleiben beendet den Versuch. Du hast bis zu drei Versuche."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-loadouts", "missions-or-levels"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "moving-combat",
-      "cardMetadata": { "genreIds": ["shooter", "roguelike"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "a solo combat game with a short enemy room",
-          "de": "ein Solo-Actionspiel mit einem kurzen Raum voller Gegner",
-          "chips": {"en": ["Combat room"], "de": ["Kampfraum"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "roguelike"]
   },
   {
     "id": "restless-three-sprint-races",
@@ -432,6 +250,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "intent": "experience",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
       "finish": "outcome",
@@ -457,60 +276,6 @@ export const RestlessQuests = defineQuests([
     "gameGenreIds": ["racing"]
   },
   {
-    "id": "restless-traversal-loop",
-    "moodIds": ["restless"],
-    "type": "objective",
-    "tags": ["traversal", "no-fast-travel"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Movement Loop",
-        "objective": "Pick a **game with a hub you can move through by climbing, jumping, or using movement abilities**. Choose three landmarks you can see there. **Make a loop through all three and return to your starting landmark without fast travel.**",
-        "gameObjective": "Choose three visible landmarks in a hub in **{{game}}** you can climb, jump, or use movement abilities to navigate. **Make a loop through all three and return to your starting landmark without fast travel.**"
-      },
-      "de": {
-        "name": "Runde durch den Hub",
-        "objective": "Nimm ein **Spiel mit einem Hub, in dem du klettern, springen oder Bewegungsfähigkeiten nutzen kannst**. Such dir dort drei sichtbare Orientierungspunkte. **Mach eine Runde über alle drei und kehr ohne Schnellreise zum ersten zurück.**",
-        "gameObjective": "Such in einem Hub in **{{game}}**, in dem du klettern, springen oder Bewegungsfähigkeiten nutzen kannst, drei sichtbare Orientierungspunkte. **Mach eine Runde über alle drei und kehr ohne Schnellreise zum ersten zurück.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["advanced-traversal", "open-world"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "movement-landmark-loop",
-      "cardMetadata": { "genreIds": ["adventure", "platformer"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["traversal"],
-      "rules": ["no-fast-travel"],
-      "prerequisites": [
-        {
-          "en": "a game with a hub and advanced movement",
-          "de": "ein Spiel mit einem zentralen Bereich und schnellen Bewegungsfähigkeiten",
-          "chips": {"en": ["Movement abilities"], "de": ["Bewegungsfähigkeiten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "platformer"]
-  },
-  {
     "id": "restless-one-horde-wave",
     "moodIds": ["restless"],
     "type": "objective",
@@ -520,20 +285,21 @@ export const RestlessQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Horde Wave",
-        "objective": "Pick an **action game with a wave mode that gives you a break between waves**. Use a familiar setup and **clear one wave, then stop when the next prep phase begins**.",
-        "gameObjective": "Enter a wave mode in **{{game}}** that gives you a break between waves and use a familiar setup. **Clear one wave and stop when the next prep phase begins.**"
+        "objective": "Pick an action game with breaks between waves. Use your usual setup and **clear one wave**. Stop when the next prep phase starts.",
+        "gameObjective": "Start wave mode in {{game}}. Use your usual setup and **clear one wave**. Stop when the next prep phase starts."
       },
       "de": {
         "name": "Eine Hordenwelle",
-        "objective": "Nimm ein **Actionspiel mit einem Wellenmodus, in dem du zwischen den Wellen kurz Zeit hast**. Nimm ein vertrautes Setup, **schließ eine Welle ab und hör bei der Vorbereitung auf die nächste auf**.",
-        "gameObjective": "Wähl in **{{game}}** einen Wellenmodus mit Zeit zwischen den Wellen und nimm ein vertrautes Setup. **Schließ eine Welle ab und hör bei der Vorbereitung auf die nächste auf.**"
+        "objective": "Wähl ein Actionspiel mit Pausen zwischen den Wellen. **Schaff mit deinem üblichen Setup eine Welle.** Sobald die nächste Vorbereitungsphase beginnt, bist du fertig.",
+        "gameObjective": "Starte den Wellenmodus in {{game}}. **Schaff mit deinem üblichen Setup eine Welle.** Sobald die nächste Vorbereitungsphase beginnt, bist du fertig."
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "horde-wave",
       "cardMetadata": { "genreIds": ["shooter", "fighting"], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["combat"],
       "rules": ["one-round"],
       "prerequisites": [
         {
@@ -553,51 +319,6 @@ export const RestlessQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["shooter", "fighting"],
-    "customGameOverrideOnly": true
-  },
-  {
-    "id": "restless-brawler-stage",
-    "moodIds": ["restless"],
-    "type": "objective",
-    "tags": [],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Brawler Burst",
-        "objective": "Open **a brawler with short stages**. Pick a stage you can enter immediately and **fight through to its result screen**. Ignore score and rank.",
-        "gameObjective": "Open **{{game}}**. Pick a stage you can enter immediately and **fight through to its result screen**. Ignore score and rank."
-      },
-      "de": {
-        "name": "Kurze Prügelei",
-        "objective": "Starte **ein Prügelspiel mit kurzen Stufen**. Wähle eine Stufe, die sofort startet, und **kämpfe dich bis zum Ergebnisbildschirm durch**. Punkte und Rang sind egal.",
-        "gameObjective": "Starte **{{game}}**. Wähle eine Stufe, die sofort startet, und **kämpfe dich bis zum Ergebnisbildschirm durch**. Punkte und Rang sind egal."
-      }
-    },
-    "experience": {
-      "family": "brawler-stage",
-      "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["melee-combat"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a brawler with short stages",
-          "de": "ein Prügelspiel mit kurzen Stufen",
-          "chips": {"en": ["Brawler"], "de": ["Prügelspiel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["fighting"],
     "customGameOverrideOnly": true
   },
   {
@@ -624,6 +345,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "intent": "experience",
       "family": "direct-action",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
       "finish": "open",
@@ -649,54 +371,6 @@ export const RestlessQuests = defineQuests([
     "gameGenreIds": ["shooter", "adventure"]
   },
   {
-    "id": "restless-no-stop-checkpoint",
-    "moodIds": ["restless"],
-    "type": "challenge",
-    "tags": ["traversal", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "No-Stop Checkpoint",
-        "objective": "Open **a platformer with a familiar checkpoint section**. Start moving and **reach the next checkpoint without stopping, or finish three attempts**. Normal deaths end an attempt.",
-        "gameObjective": "Open **{{game}}**. Start moving and **reach the next checkpoint without stopping, or finish three attempts**. Normal deaths end an attempt."
-      },
-      "de": {
-        "name": "Ohne Stopp zum Ziel",
-        "objective": "Wähl **einen Plattformer mit einem Checkpoint-Abschnitt, den du kennst**. Lauf los und **komm bis zum nächsten Checkpoint, ohne anzuhalten.** Wenn du stirbst, endet der Versuch. Hör auf, wenn du ankommst oder drei Versuche hinter dir hast.",
-        "gameObjective": "Starte in **{{game}}** in einem Checkpoint-Abschnitt, den du kennst. **Komm bis zum nächsten Checkpoint, ohne anzuhalten.** Wenn du stirbst, endet der Versuch. Hör auf, wenn du ankommst oder drei Versuche hinter dir hast."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["platforming"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "traversal",
-      "cardMetadata": { "genreIds": ["platformer"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "a platformer with a familiar checkpoint section",
-          "de": "ein Plattformspiel mit einem vertrauten Kontrollpunkt-Abschnitt",
-          "chips": {"en": ["Checkpoint"], "de": ["Checkpoint"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["platformer"]
-  },
-  {
     "id": "restless-boss-rematch",
     "moodIds": ["restless"],
     "type": "inspiration",
@@ -719,6 +393,7 @@ export const RestlessQuests = defineQuests([
       "capabilityIds": ["boss-fights", "replayable-encounters"]
     },
     "experience": {
+      "intent": "experience",
       "family": "boss",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -767,6 +442,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "intent": "experience",
       "family": "driving",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
       "finish": "open",
@@ -798,51 +474,6 @@ export const RestlessQuests = defineQuests([
     "gameGenreIds": ["racing", "sandbox"]
   },
   {
-    "id": "restless-first-route-run",
-    "moodIds": ["restless"],
-    "type": "objective",
-    "tags": [],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "First Route Run",
-        "objective": "Open **a roguelike with branching early paths**. Take the first available route at every branch and **finish its first stage or room set**. The run may continue afterward.",
-        "gameObjective": "Open **{{game}}**. Take the first available route at every branch and **finish its first stage or room set**. The run may continue afterward."
-      },
-      "de": {
-        "name": "Run auf erster Route",
-        "objective": "Such dir **ein Roguelike, das dir gleich am Anfang mehrere Wege anbietet**. Nimm an jeder Abzweigung den ersten verfügbaren Weg. **Spiel den ersten Abschnitt oder die erste Gruppe von Räumen zu Ende.** Danach kannst du weiterspielen.",
-        "gameObjective": "Nimm in **{{game}}** an jeder Abzweigung den ersten Weg, der verfügbar ist. **Spiel den ersten Abschnitt oder die erste Gruppe von Räumen zu Ende.** Danach kannst du weiterspielen."
-      }
-    },
-    "experience": {
-      "family": "first-branch",
-      "cardMetadata": { "genreIds": ["roguelike"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a roguelike with branching early paths",
-          "de": "ein Roguelike mit verzweigten frühen Wegen",
-          "chips": {"en": ["Branching paths"], "de": ["Verzweigte Wege"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["roguelike"],
-    "customGameOverrideOnly": true
-  },
-  {
     "id": "restless-local-gear-sprint",
     "moodIds": ["restless"],
     "type": "objective",
@@ -865,6 +496,7 @@ export const RestlessQuests = defineQuests([
       "capabilityIds": ["combat-loadouts", "rounds-or-matches", "weapon-pickups"]
     },
     "experience": {
+      "intent": "experience",
       "family": "pickup-round",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
@@ -912,6 +544,7 @@ export const RestlessQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "intent": "experience",
       "family": "downhill-slide-to-bottom",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -943,90 +576,34 @@ export const RestlessQuests = defineQuests([
     "gameGenreIds": ["platformer", "adventure"]
   },
   {
-    "id": "restless-breakable-scenery",
+    "id": "instant-replay",
     "moodIds": ["restless"],
     "type": "inspiration",
     "tags": [],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "customGameOverrideOnly": true,
     "translations": {
       "en": {
-        "name": "Break Some Crates",
-        "objective": "Pick a **game with breakable scenery and one of your usual moves ready**. Start with a crate or pot in reach, then keep moving and see what else breaks along the way.",
-        "gameObjective": "In **{{game}}**, break a nearby crate or pot with one of your usual moves. Keep moving and see what else breaks along the way."
+        "name": "Instant Replay",
+        "objective": "What game gets you from the menu into a match fastest? **Launch it and hit quick play.**"
       },
       "de": {
-        "name": "Kisten zu Kleinholz",
-        "objective": "Nimm ein **Spiel mit zerstörbaren Gegenständen, in dem dir einer deiner üblichen Moves schon zur Verfügung steht**. Fang mit einer Kiste oder einem Topf in der Nähe an. Bleib in Bewegung und schau, was unterwegs noch kaputtgeht.",
-        "gameObjective": "Mach in **{{game}}** mit einem deiner üblichen Moves eine Kiste oder einen Topf in der Nähe kaputt. Bleib in Bewegung und schau, was unterwegs noch kaputtgeht."
+        "name": "Sofort wieder drin",
+        "objective": "Bei welchem Spiel bist du am schnellsten mitten im Match? **Starte es und geh direkt in die Schnellsuche.**"
       }
     },
-    "customGameOverrideOnly": true,
     "experience": {
-      "family": "break-props-in-motion",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "family": "instant-replay",
+      "intent": "game-hunt",
+      "activities": ["match-play"],
       "finish": "open",
-      "activities": ["environmental-physics"],
       "rules": [],
-      "prerequisites": [
-        {
-          "en": "Breakable crates, pots, or similar props within reach and a usable move that breaks them",
-          "de": "Zerstörbare Kisten, Töpfe oder ähnliche Gegenstände in Reichweite; passender Move verfügbar",
-          "chips": {"en": ["Breakable props"], "de": ["Zerstörbare Objekte"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "restless-melee-opening",
-    "moodIds": ["restless"],
-    "type": "objective",
-    "tags": ["traversal", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Close the Gap",
-        "objective": "Return to a **short solo fight you usually open from range** in a game where you can sprint or dash into melee. **Rush in and make your first attack up close**, then play the rest of the fight normally to its end.",
-        "gameObjective": "Return to a short solo fight you usually open from range in **{{game}}**. Sprint or dash in, **make your first attack up close**, then play the rest of the fight normally to its end."
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
       },
-      "de": {
-        "name": "Ran an den Gegner",
-        "objective": "Kehre zu einem **kurzen Solo-Kampf zurück, den du sonst aus der Distanz eröffnest** und in dem du nah an den Gegner sprinten oder dashen kannst. **Greif zuerst aus der Nähe an** und spiel den Rest des Kampfs wie gewohnt zu Ende.",
-        "gameObjective": "Kehre in **{{game}}** zu einem kurzen Solo-Kampf zurück, den du sonst aus der Distanz eröffnest. Sprinte oder dashe zum Gegner, **greif zuerst aus der Nähe an** und spiel den Rest des Kampfs wie gewohnt zu Ende."
-      }
-    },
-    "customGameOverrideOnly": true,
-    "experience": {
-      "family": "sprint-into-melee-opener",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Familiar solo fight; sprint or dash and an available close-range attack",
-          "de": "Vertrauter Solo-Kampf; Sprint oder Dash und verfügbarer Nahkampfangriff",
-          "chips": {"en": ["Close-range opener"], "de": ["Nahkampfeinstieg"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -1041,7 +618,6 @@ export const RestlessQuests = defineQuests([
           "formation": "none"
         }
       ]
-    },
-    "gameGenreIds": ["rpg", "shooter"]
-  }
+    }
+  },
 ]);

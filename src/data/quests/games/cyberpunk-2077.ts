@@ -27,6 +27,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "camera-heist",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
@@ -76,6 +77,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "city-wandering",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -125,6 +127,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "place-themed-outfit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -174,6 +177,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "cyberpsycho-investigation",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -184,104 +188,6 @@ export const GamesCyberpunk2077Quests = defineQuests([
           "en": "Unfinished Cyberpsycho Sighting",
           "de": "Offene Cyberpsycho-Sichtung",
           "chips": {"en": ["Cyberpsycho Sighting"], "de": ["Cyberpsycho-Sichtung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-device-decoy",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["stealth", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Wrong Way",
-        "objective": "With a cyberdeck in **Cyberpunk 2077**, find a guard watching a passage beside a hackable device. Trigger a distraction and **use the opening to pass unseen**, without hacking or attacking the guard.",
-        "gameObjective": "With a cyberdeck in **Cyberpunk 2077**, find a guard watching a passage beside a hackable device. Trigger a distraction and **use the opening to pass unseen**, without hacking or attacking the guard."
-      },
-      "de": {
-        "name": "Falsche Richtung",
-        "objective": "Such in **Cyberpunk 2077** mit deinem Cyberdeck eine Wache, die neben einem hackbaren Gerät einen Durchgang im Blick hat. Lenk sie über das Gerät ab und **schleich ungesehen vorbei**. Hack die Wache selbst nicht und greif sie nicht an.",
-        "gameObjective": "Such in **Cyberpunk 2077** mit deinem Cyberdeck eine Wache, die neben einem hackbaren Gerät einen Durchgang im Blick hat. Lenk sie über das Gerät ab und **schleich ungesehen vorbei**. Hack die Wache selbst nicht und greif sie nicht an."
-      }
-    },
-    "experience": {
-      "family": "device-distraction",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["stealth"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Cyberdeck; hackable distraction device",
-          "de": "Cyberdeck; hackbares Ablenkungsgerät",
-          "chips": {"en": ["Cyberdeck", "Hackable device"], "de": ["Cyberdeck", "Hackbares Gerät"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-air-dash-route",
-    "moodIds": ["restless", "challenge"],
-    "type": "challenge",
-    "tags": ["traversal", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "One Rooftop Gap",
-        "objective": "With Air Dash unlocked in **Cyberpunk 2077**, choose one rooftop gap whose landing side you can see and reach safely. **Air-dash across it and land on the far roof**. Stop after success or three attempts.",
-        "gameObjective": "With Air Dash unlocked in **Cyberpunk 2077**, choose one rooftop gap whose landing side you can see and reach safely. **Air-dash across it and land on the far roof**. Stop after success or three attempts."
-      },
-      "de": {
-        "name": "Eine Dachlücke",
-        "objective": "Wähle in **Cyberpunk 2077** mit freigeschaltetem Luftsprint eine Dachlücke, deren sichere Landefläche du sehen und erreichen kannst. **Sprinte darüber und lande auf dem anderen Dach**. Nach Erfolg oder drei Versuchen ist Schluss.",
-        "gameObjective": "Wähle in **Cyberpunk 2077** mit freigeschaltetem Luftsprint eine Dachlücke, deren sichere Landefläche du sehen und erreichen kannst. **Sprinte darüber und lande auf dem anderen Dach**. Nach Erfolg oder drei Versuchen ist Schluss."
-      }
-    },
-    "experience": {
-      "family": "air-dash",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Air Dash unlocked",
-          "de": "Luftsprint freigeschaltet",
-          "chips": {"en": ["Air Dash"], "de": ["Luftsprint"]},
           "critical": true
         }
       ],
@@ -321,6 +227,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "city-wandering",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -370,6 +277,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "partner-hangout",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -419,6 +327,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "skyline-viewing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -429,55 +338,6 @@ export const GamesCyberpunk2077Quests = defineQuests([
           "en": "Update 2.1+",
           "de": "Update 2.1+",
           "chips": {"en": ["Update 2.1+"], "de": ["Update 2.1+"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-wheelie-stretch",
-    "moodIds": ["restless", "challenge"],
-    "type": "challenge",
-    "tags": ["driving", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Front Wheel Up",
-        "objective": "With update 2.1 or later in **Cyberpunk 2077**, take a motorcycle to an empty straight road. **Keep a wheelie going between two nearby lampposts**. Stop after success or three runs.",
-        "gameObjective": "With update 2.1 or later in **Cyberpunk 2077**, take a motorcycle to an empty straight road. **Keep a wheelie going between two nearby lampposts**. Stop after success or three runs."
-      },
-      "de": {
-        "name": "Vorderrad hoch",
-        "objective": "Fahr in **Cyberpunk 2077** ab Update 2.1 mit einem Motorrad auf eine leere, gerade Straße. **Fahr auf dem Hinterrad von einer Straßenlaterne zur nächsten**. Hör nach dem Erfolg oder drei Fahrten auf.",
-        "gameObjective": "Fahr in **Cyberpunk 2077** ab Update 2.1 mit einem Motorrad auf eine leere, gerade Straße. **Fahr auf dem Hinterrad von einer Straßenlaterne zur nächsten**. Hör nach dem Erfolg oder drei Fahrten auf."
-      }
-    },
-    "experience": {
-      "family": "motorcycle-stunt",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["driving"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Motorcycle; update 2.1+",
-          "de": "Motorrad; Update 2.1+",
-          "chips": {"en": ["Motorcycle", "Update 2.1+"], "de": ["Motorrad", "Update 2.1+"]},
           "critical": true
         }
       ],
@@ -517,6 +377,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "street-racing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
@@ -527,55 +388,6 @@ export const GamesCyberpunk2077Quests = defineQuests([
           "en": "The Beast in Me completed; update 2.1+",
           "de": "The Beast in Me abgeschlossen; Update 2.1+",
           "chips": {"en": ["The Beast in Me", "Update 2.1+"], "de": ["The Beast in Me", "Update 2.1+"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-twintone-borrowed-colors",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Borrowed Paint",
-        "objective": "With update 2.2 or later in **Cyberpunk 2077**, scan a compatible parked car’s paint using TWINTONE. **Buy that scheme and apply it to a compatible car you own**.",
-        "gameObjective": "With update 2.2 or later in **Cyberpunk 2077**, scan a compatible parked car’s paint using TWINTONE. **Buy that scheme and apply it to a compatible car you own**."
-      },
-      "de": {
-        "name": "Geliehener Lack",
-        "objective": "Scanne in **Cyberpunk 2077** ab Update 2.2 mit TWINTONE den Lack eines passenden geparkten Autos. **Kauf das Farbschema und wende es auf ein kompatibles eigenes Auto an**.",
-        "gameObjective": "Scanne in **Cyberpunk 2077** ab Update 2.2 mit TWINTONE den Lack eines passenden geparkten Autos. **Kauf das Farbschema und wende es auf ein kompatibles eigenes Auto an**."
-      }
-    },
-    "experience": {
-      "family": "vehicle-paint",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving", "vehicle-customization"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Update 2.2+; compatible car; eddies",
-          "de": "Update 2.2+; passendes Auto; Eddies",
-          "chips": {"en": ["Update 2.2+", "Car"], "de": ["Update 2.2+", "Auto"]},
           "critical": true
         }
       ],
@@ -615,6 +427,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "photo-display",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -664,6 +477,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "pet-portrait",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -714,6 +528,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "coaster-ride",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -756,6 +571,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "arcade-platforming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
@@ -798,6 +614,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "arcade-combat",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
@@ -808,153 +625,6 @@ export const GamesCyberpunk2077Quests = defineQuests([
           "en": "Trauma Drama cabinet; update 2.0+",
           "de": "Trauma-Drama-Automat; Update 2.0+",
           "chips": {"en": ["Trauma Drama cabinet", "Update 2.0+"], "de": ["Trauma-Drama-Automat", "Update 2.0+"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-breach-access-point",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["puzzles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Follow the Buffer",
-        "objective": "With a cyberdeck and an accessible access point in **Cyberpunk 2077**, plan the sequence before selecting the first code. **Finish one breach and check which rewards uploaded**.",
-        "gameObjective": "With a cyberdeck and an accessible access point in **Cyberpunk 2077**, plan the sequence before selecting the first code. **Finish one breach and check which rewards uploaded**."
-      },
-      "de": {
-        "name": "Dem Puffer nach",
-        "objective": "Such mit deinem Cyberdeck in **Cyberpunk 2077** einen Zugangspunkt, den du hacken kannst. Plan die Reihenfolge, bevor du den ersten Code auswählst. **Spiel den Hack zu Ende und schau nach, welche Belohnungen du bekommen hast.**",
-        "gameObjective": "Such mit deinem Cyberdeck in **Cyberpunk 2077** einen Zugangspunkt, den du hacken kannst. Plan die Reihenfolge, bevor du den ersten Code auswählst. **Spiel den Hack zu Ende und schau nach, welche Belohnungen du bekommen hast.**"
-      }
-    },
-    "experience": {
-      "family": "breach-puzzle",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Cyberdeck; available access point",
-          "de": "Cyberdeck; verfügbarer Zugangspunkt",
-          "chips": {"en": ["Cyberdeck", "Access point"], "de": ["Cyberdeck", "Zugangspunkt"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-tech-cover-shot",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["loadout"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Through Thin Cover",
-        "objective": "With a charged Tech weapon in **Cyberpunk 2077**, mark a hostile behind thin cover. **Test a charged shot through that cover and compare it with an exposed shot**. Success through every material is not required.",
-        "gameObjective": "With a charged Tech weapon in **Cyberpunk 2077**, mark a hostile behind thin cover. **Test a charged shot through that cover and compare it with an exposed shot**. Success through every material is not required."
-      },
-      "de": {
-        "name": "Durch dünne Deckung",
-        "objective": "Markiere in **Cyberpunk 2077** mit einer aufladbaren Tech-Waffe einen Gegner hinter dünner Deckung. **Teste einen aufgeladenen Schuss durch die Deckung und vergleiche ihn mit einem freien Schuss**. Nicht jedes Material muss durchlässig sein.",
-        "gameObjective": "Markiere in **Cyberpunk 2077** mit einer aufladbaren Tech-Waffe einen Gegner hinter dünner Deckung. **Teste einen aufgeladenen Schuss durch die Deckung und vergleiche ihn mit einem freien Schuss**. Nicht jedes Material muss durchlässig sein."
-      }
-    },
-    "experience": {
-      "family": "penetrating-cover",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Charged Tech weapon",
-          "de": "Aufladbare Tech-Waffe",
-          "chips": {"en": ["Charged Tech weapon"], "de": ["Aufladbare Tech-Waffe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-smart-lock-angle",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["loadout"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Let the Lock Finish",
-        "objective": "With a Smart weapon and Smart Link installed in **Cyberpunk 2077**, face a hostile group from cover. **Fire once before full target lock and once after it**, then finish or leave the encounter. Compare the hits.",
-        "gameObjective": "With a Smart weapon and Smart Link installed in **Cyberpunk 2077**, face a hostile group from cover. **Fire once before full target lock and once after it**, then finish or leave the encounter. Compare the hits."
-      },
-      "de": {
-        "name": "Erst die Zielerfassung",
-        "objective": "Wenn du in **Cyberpunk 2077** eine Smart-Waffe und einen installierten Smart Link hast, such dir gegen eine Gegnergruppe Deckung. **Schieß einmal, bevor die Zielerfassung fertig ist, und einmal danach.** Beende oder verlass den Kampf und vergleich die Treffer.",
-        "gameObjective": "Wenn du in **Cyberpunk 2077** eine Smart-Waffe und einen installierten Smart Link hast, such dir gegen eine Gegnergruppe Deckung. **Schieß einmal, bevor die Zielerfassung fertig ist, und einmal danach.** Beende oder verlass den Kampf und vergleich die Treffer."
-      }
-    },
-    "experience": {
-      "family": "smart-lock",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Smart weapon; Smart Link",
-          "de": "Smart-Waffe; Smart Link",
-          "chips": {"en": ["Smart weapon", "Smart Link"], "de": ["Smart-Waffe", "Smart Link"]},
           "critical": true
         }
       ],
@@ -994,6 +664,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "gig-story",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1004,104 +675,6 @@ export const GamesCyberpunk2077Quests = defineQuests([
           "en": "Unfinished gig with readable computer",
           "de": "Offener Gig mit lesbarem Computer",
           "chips": {"en": ["Gig", "Computer"], "de": ["Gig", "Computer"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-iconic-stash-display",
-    "moodIds": ["create", "progress"],
-    "type": "creation",
-    "tags": ["decorating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "An Icon’s Place",
-        "objective": "At V’s apartment in **Cyberpunk 2077**, choose an owned Iconic weapon with a stash-wall display slot. **Put it in the stash and check it on the wall**.",
-        "gameObjective": "At V’s apartment in **Cyberpunk 2077**, choose an owned Iconic weapon with a stash-wall display slot. **Put it in the stash and check it on the wall**."
-      },
-      "de": {
-        "name": "Platz für eine Ikone",
-        "objective": "Wähle in Vs Wohnung in **Cyberpunk 2077** eine eigene ikonische Waffe mit Platz an der Waffenwand. **Leg sie ins Lager und schau sie dir an der Wand an**.",
-        "gameObjective": "Wähle in Vs Wohnung in **Cyberpunk 2077** eine eigene ikonische Waffe mit Platz an der Waffenwand. **Leg sie ins Lager und schau sie dir an der Wand an**."
-      }
-    },
-    "experience": {
-      "family": "weapon-display",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned display-compatible Iconic weapon",
-          "de": "Eigene ikonische Waffe mit Wandplatz",
-          "chips": {"en": ["Iconic weapon"], "de": ["Ikonische Waffe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "cyberpunk-2077-pl-delivery-contract",
-    "moodIds": ["progress", "restless"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Muamar’s Pickup",
-        "objective": "With Phantom Liberty and vehicle contracts unlocked in **Cyberpunk 2077**, choose a contract car already marked nearby. **Deliver it to Muamar’s handoff point**, accepting the contract’s extra conditions as they appear.",
-        "gameObjective": "With Phantom Liberty and vehicle contracts unlocked in **Cyberpunk 2077**, choose a contract car already marked nearby. **Deliver it to Muamar’s handoff point**, accepting the contract’s extra conditions as they appear."
-      },
-      "de": {
-        "name": "Abholung für Muamar",
-        "objective": "Wähle in **Cyberpunk 2077** mit Phantom Liberty und freigeschalteten Fahrzeugaufträgen einen bereits markierten Wagen in der Nähe. **Liefere ihn an Muamars Übergabepunkt ab** und beachte die zusätzlichen Bedingungen des Auftrags.",
-        "gameObjective": "Wähle in **Cyberpunk 2077** mit Phantom Liberty und freigeschalteten Fahrzeugaufträgen einen bereits markierten Wagen in der Nähe. **Liefere ihn an Muamars Übergabepunkt ab** und beachte die zusätzlichen Bedingungen des Auftrags."
-      }
-    },
-    "experience": {
-      "family": "car-contract",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Phantom Liberty; vehicle contracts unlocked",
-          "de": "Phantom Liberty; Fahrzeugaufträge frei",
-          "chips": {"en": ["Phantom Liberty", "Vehicle contracts"], "de": ["Phantom Liberty", "Fahrzeugaufträge"]},
           "critical": true
         }
       ],
@@ -1141,6 +714,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "relic-terminal",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -1190,6 +764,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "market-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -1239,6 +814,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "bar-evening",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -1288,6 +864,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "tarot",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1298,104 +875,6 @@ export const GamesCyberpunk2077Quests = defineQuests([
           "en": "Unscanned tarot mural",
           "de": "Nicht gescanntes Tarot-Wandbild",
           "chips": {"en": ["Tarot mural"], "de": ["Tarot-Wandbild"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "cyberpunk-2077-braindance-detail",
-    "moodIds": ["curious", "focused"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Pause the Memory",
-        "objective": "In an available braindance investigation in **Cyberpunk 2077**, follow an open lead. Move through the timeline and switch between layers. **Find and scan one new clue**.",
-        "gameObjective": "In an available braindance investigation in **Cyberpunk 2077**, follow an open lead. Move through the timeline and switch between layers. **Find and scan one new clue**."
-      },
-      "de": {
-        "name": "Die Erinnerung anhalten",
-        "objective": "Geh in **Cyberpunk 2077** bei einer verfügbaren Braindance-Ermittlung einer offenen Spur nach. Beweg dich durch die Zeitleiste und wechsle zwischen den Ebenen. **Finde und scanne einen neuen Hinweis**.",
-        "gameObjective": "Geh in **Cyberpunk 2077** bei einer verfügbaren Braindance-Ermittlung einer offenen Spur nach. Beweg dich durch die Zeitleiste und wechsle zwischen den Ebenen. **Finde und scanne einen neuen Hinweis**."
-      }
-    },
-    "experience": {
-      "family": "braindance",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Offene Braindance-Ermittlung mit ungescanntem Hinweis",
-          "en": "Open braindance investigation with an unscanned clue",
-          "chips": {"en": ["Braindance"], "de": ["Braindance"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "adventure"]
-  },
-  {
-    "id": "cyberpunk-2077-ripperdoc-one-change",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "cyberpunk-2077",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "New Chrome, Real Test",
-        "objective": "Install one cyberware upgrade at a ripperdoc and **use its effect during the next real encounter**.",
-        "gameObjective": "Install one cyberware upgrade at a ripperdoc and **use its effect during the next real encounter**."
-      },
-      "de": {
-        "name": "Neues Chrom testen",
-        "objective": "Baue bei einem Ripperdoc **eine Cyberware-Verbesserung ein und nutze ihre Wirkung bei der nächsten echten Begegnung**.",
-        "gameObjective": "Baue bei einem Ripperdoc **eine Cyberware-Verbesserung ein und nutze ihre Wirkung bei der nächsten echten Begegnung**."
-      }
-    },
-    "experience": {
-      "family": "cyberware-test",
-      "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Bezahlbares Cyberware-Upgrade mit nutzbarer Wirkung",
-          "en": "Affordable cyberware upgrade with a usable effect",
-          "chips": {"en": ["Cyberware upgrade"], "de": ["Cyberware-Upgrade"]},
           "critical": true
         }
       ],
@@ -1435,6 +914,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "cab-quest",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1458,5 +938,51 @@ export const GamesCyberpunk2077Quests = defineQuests([
       ]
     },
     "gameGenreIds": ["rpg", "adventure"]
-  }
+  },
+  {
+    "id": "cyberpunk-2077-night-shift",
+    "moodIds": ["explore", "relax"],
+    "type": "inspiration",
+    "tags": ["driving"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "universal": false,
+    "curated": {
+      "gameId": "cyberpunk-2077",
+      "installmentIds": []
+    },
+    "translations": {
+      "en": {
+        "name": "Night Shift",
+        "objective": "Wait until dark in Night City. **Drive from one neon sign to the next** and let the lights decide where you turn.",
+        "gameObjective": "Wait until dark in Night City. **Drive from one neon sign to the next** and let the lights decide where you turn."
+      },
+      "de": {
+        "name": "Nachtschicht",
+        "objective": "Warte in Night City, bis es dunkel wird. **Fahr von einer Leuchtreklame zur nächsten** und lass die Lichter entscheiden, wo du abbiegst.",
+        "gameObjective": "Warte in Night City, bis es dunkel wird. **Fahr von einer Leuchtreklame zur nächsten** und lass die Lichter entscheiden, wo du abbiegst."
+      }
+    },
+    "experience": {
+      "family": "cyberpunk-2077-night-shift",
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["driving"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["adventure", "rpg", "shooter"]
+  },
 ]);

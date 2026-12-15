@@ -82,10 +82,3 @@ export function createCardFlip(
     };
   };
 }
-
-export function moodCardLayoutId(
-  sessionId: number | string,
-  moodId: string,
-) {
-  return `mood-card-${sessionId}-${moodId}`;
-}

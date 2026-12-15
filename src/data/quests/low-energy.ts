@@ -21,6 +21,7 @@ export const LowEnergyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "dialogue",
       "cardMetadata": { "genreIds": ["narrative"], "playStyleIds": [] },
       "finish": "open",
@@ -66,6 +67,7 @@ export const LowEnergyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "museum-browsing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -111,6 +113,7 @@ export const LowEnergyQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "solitaire",
       "cardMetadata": { "genreIds": ["card"], "playStyleIds": [] },
       "finish": "attempt",
@@ -137,96 +140,6 @@ export const LowEnergyQuests = defineQuests([
     "customGameOverrideOnly": true
   },
   {
-    "id": "small-jigsaw",
-    "moodIds": ["low-energy"],
-    "type": "objective",
-    "tags": ["puzzles", "no-timer"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Small Jigsaw",
-        "objective": "Choose a **digital jigsaw of no more than fifty pieces**. Use the preview image and any sorting help, then **put the last piece in place**.",
-        "gameObjective": "In **{{game}}**, choose a jigsaw with no more than fifty pieces. Use the preview and sorting help and **put the last piece in place**."
-      },
-      "de": {
-        "name": "Kleines Puzzle",
-        "objective": "Nimm ein **digitales Puzzle mit höchstens fünfzig Teilen**. Nutze das Vorschaubild und Sortierhilfen und **setze das letzte Teil ein**.",
-        "gameObjective": "Wähle in **{{game}}** ein Puzzle mit höchstens fünfzig Teilen. Nutze Vorschau und Sortierhilfen und **setze das letzte Teil ein**."
-      }
-    },
-    "experience": {
-      "family": "puzzles",
-      "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Jigsaw of at most 50 pieces; preview and sorting help",
-          "de": "Puzzle mit höchstens 50 Teilen; Vorschau und Sortierhilfe",
-          "chips": {"en": ["Small jigsaw"], "de": ["Kleines Puzzle"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["puzzle"],
-    "customGameOverrideOnly": true
-  },
-  {
-    "id": "hidden-object-browse",
-    "moodIds": ["low-energy"],
-    "type": "inspiration",
-    "tags": [],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Hidden Details",
-        "objective": "Open **an untimed hidden-object game**. **Browse the scene for hidden details** and use hints whenever you like.",
-        "gameObjective": "In an untimed hidden-object scene in **{{game}}**, **browse for hidden details**. Use hints whenever you like."
-      },
-      "de": {
-        "name": "Versteckte Details",
-        "objective": "Starte **ein Wimmelbildspiel ohne Zeitlimit**. **Such in der Szene nach versteckten Details** und nutze Hinweise, wann du möchtest.",
-        "gameObjective": "**Such in {{game}} in einer Wimmelbildszene ohne Zeitlimit nach versteckten Details**. Nutze Hinweise, wann du möchtest."
-      }
-    },
-    "experience": {
-      "family": "hidden-object",
-      "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Untimed hidden-object scene with hints",
-          "de": "Wimmelbildszene ohne Zeitlimit mit Hinweisen",
-          "chips": {"en": ["Hidden objects"], "de": ["Wimmelbild"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["puzzle"],
-    "customGameOverrideOnly": true
-  },
-  {
     "id": "story-without-rushing",
     "moodIds": ["low-energy", "overwhelmed"],
     "type": "inspiration",
@@ -250,6 +163,7 @@ export const LowEnergyQuests = defineQuests([
       "genreIds": ["adventure", "rpg", "narrative"]
     },
     "experience": {
+      "intent": "continue",
       "family": "story",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "open",
@@ -275,46 +189,6 @@ export const LowEnergyQuests = defineQuests([
     "gameGenreIds": ["adventure", "rpg", "narrative"]
   },
   {
-    "id": "puzzle-familiar-rules",
-    "moodIds": ["low-energy", "relax"],
-    "type": "inspiration",
-    "tags": ["puzzles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Rules You Know",
-        "objective": "Pick a **puzzle game with rules you know**. Work through the puzzles at your own pace and use any help you like.",
-        "gameObjective": "Work through puzzles with rules you already know in **{{game}}**. Take your time and use any help you like."
-      },
-      "de": {
-        "name": "Bekannte Regeln",
-        "objective": "Starte ein **Rätselspiel mit Regeln, die du kennst**. **Löse Rätsel in deinem Tempo** und nutze die Hilfen, die dir gefallen.",
-        "gameObjective": "**Löse in {{game}} Rätsel mit vertrauten Regeln in deinem Tempo** und nutze die Hilfen, die dir gefallen."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["puzzles"]
-    },
-    "experience": {
-      "family": "puzzles",
-      "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["puzzle"]
-  },
-  {
     "id": "low-energy-one-conversation",
     "moodIds": ["low-energy"],
     "type": "objective",
@@ -337,6 +211,7 @@ export const LowEnergyQuests = defineQuests([
       "capabilityIds": ["optional-dialogue"]
     },
     "experience": {
+      "intent": "experience",
       "family": "nearby-conversation",
       "cardMetadata": { "genreIds": ["narrative", "rpg"], "playStyleIds": [] },
       "finish": "outcome",
@@ -371,13 +246,13 @@ export const LowEnergyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Easy Bot Round",
-        "objective": "Open **a familiar game with short bot rounds**. Keep the default setup and **finish one round against bots**. The result does not matter.",
-        "gameObjective": "Open **{{game}}**. Keep the default setup and **finish one round against bots**. The result does not matter."
+        "objective": "Start a familiar game with short bot rounds and keep the default settings. **Play one round against bots**. Win or lose, you’re done.",
+        "gameObjective": "Start {{game}} and keep the default settings. **Play one round against bots**. Win or lose, you’re done."
       },
       "de": {
         "name": "Leichte Bot-Runde",
-        "objective": "Starte **ein vertrautes Spiel mit kurzen Bot-Runden**. Behalte die Standardausrüstung und **beende eine Runde gegen Bots**. Das Ergebnis ist egal.",
-        "gameObjective": "Starte **{{game}}**. Behalte die Standardausrüstung und **beende eine Runde gegen Bots**. Das Ergebnis ist egal."
+        "objective": "Starte ein vertrautes Spiel mit kurzen Bot-Runden mit den Standardeinstellungen. **Spiel eine Runde gegen Bots**. Das Ergebnis ist egal.",
+        "gameObjective": "Starte {{game}} mit den Standardeinstellungen. **Spiel eine Runde gegen Bots**. Das Ergebnis ist egal."
       }
     },
     "customGameCompatibility": {
@@ -385,16 +260,22 @@ export const LowEnergyQuests = defineQuests([
     },
     "experience": {
       "family": "bot-round",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "followUpQuestIds": ["challenge-starter-bot-win"],
-      "activities": [],
+      "activities": ["bot-battles"],
       "rules": ["one-round"],
       "prerequisites": [
         {
           "en": "Solo / bot mode available",
           "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
+          "chips": {
+            "en": ["Bot mode"],
+            "de": ["Bot-Modus"]
+          },
           "critical": true
         }
       ],
@@ -405,117 +286,10 @@ export const LowEnergyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["shooter", "sports", "fighting"]
-  },
-  {
-    "id": "low-energy-ready-harvest",
-    "moodIds": ["low-energy"],
-    "type": "objective",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Ready to Harvest",
-        "objective": "Load a **farm save with a small patch that's already ripe**. **Harvest just that patch.** The rest of the farm can wait.",
-        "gameObjective": "Find one small patch that's already ripe on your farm in **{{game}}**. **Harvest just that patch.** The rest of the farm can wait."
-      },
-      "de": {
-        "name": "Erntebereit",
-        "objective": "Lad einen **Spielstand mit einem kleinen Beet, in dem schon etwas reif ist**. **Ernte nur dieses eine Beet.** Der Rest des Hofs kann warten.",
-        "gameObjective": "Such auf deinem Hof in **{{game}}** ein kleines Beet, in dem schon etwas reif ist. **Ernte nur dieses eine Beet.** Der Rest kann warten."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["grow-crops"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "ready-harvest",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Ein kleines Beet mit reifen Pflanzen",
-          "en": "Small plot with ripe crops",
-          "chips": {"en": ["Ripe crops"], "de": ["Reife Pflanzen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "cozy"]
-  },
-  {
-    "id": "low-energy-feed-the-pen",
-    "moodIds": ["low-energy", "relax"],
-    "type": "objective",
-    "tags": ["animals"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Feed the Pen",
-        "objective": "Load a **save where you already keep animals and have feed ready**. **Feed the hungry animals in one enclosure.**",
-        "gameObjective": "Load your save in **{{game}}** and use the feed you have ready to **feed the hungry animals in one enclosure**."
-      },
-      "de": {
-        "name": "Fütterungszeit",
-        "objective": "Lad einen **Spielstand, in dem du schon Tiere und passendes Futter hast**. **Füttere die hungrigen Tiere in einem Gehege.**",
-        "gameObjective": "Lad deinen Spielstand in **{{game}}** und **füttere die hungrigen Tiere in einem Gehege** mit dem Futter, das du schon hast."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["animal-care"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "enclosure-feeding",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["animals"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Eigene Tiere und Futter für ein Gehege",
-          "en": "Kept animals and feed for one enclosure",
-          "chips": {"en": ["Animals", "Feed"], "de": ["Tiere", "Futter"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "cozy"]
   },
   {
     "id": "low-energy-nearby-drive",
@@ -541,6 +315,7 @@ export const LowEnergyQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "intent": "experience",
       "family": "nearby-drive",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -572,53 +347,6 @@ export const LowEnergyQuests = defineQuests([
     "gameGenreIds": ["racing", "sandbox"]
   },
   {
-    "id": "low-energy-training-return",
-    "moodIds": ["low-energy"],
-    "type": "objective",
-    "tags": ["replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Training Return",
-        "objective": "Open **a game whose tutorial can be replayed**. Replay one short tutorial section and **reach its completion screen**. Treat it as a controls refresher.",
-        "gameObjective": "Open **{{game}}**. Replay one short tutorial section and **reach its completion screen**. Treat it as a controls refresher."
-      },
-      "de": {
-        "name": "Zurück ins Training",
-        "objective": "Such dir **ein Spiel, in dem du das Tutorial wiederholen kannst**. Spiel einen kurzen Abschnitt zum Auffrischen der Steuerung **bis zum Abschlussbildschirm**.",
-        "gameObjective": "Spiel in **{{game}}** einen kurzen Tutorial-Abschnitt noch mal, um die Steuerung aufzufrischen. **Hör am Abschlussbildschirm auf.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["replayable-tutorials"]
-    },
-    "experience": {
-      "family": "replay-tutorial",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["tutorials"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Kurzer wiederholbarer Tutorial-Abschnitt",
-          "en": "Short replayable tutorial section",
-          "chips": {"en": ["Tutorial"], "de": ["Tutorial"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter", "platformer"]
-  },
-  {
     "id": "low-energy-one-lore-page",
     "moodIds": ["low-energy"],
     "type": "objective",
@@ -641,6 +369,7 @@ export const LowEnergyQuests = defineQuests([
       "capabilityIds": ["readable-journal"]
     },
     "experience": {
+      "intent": "experience",
       "family": "lore-reading",
       "cardMetadata": { "genreIds": ["narrative", "rpg"], "playStyleIds": [] },
       "finish": "outcome",
@@ -666,60 +395,6 @@ export const LowEnergyQuests = defineQuests([
     "gameGenreIds": ["narrative", "rpg"]
   },
   {
-    "id": "low-energy-nearby-photo",
-    "moodIds": ["relax", "create"],
-    "type": "creation",
-    "tags": ["photography"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Nearby Photo",
-        "objective": "Open **a game with photo mode already unlocked**. Photograph the first nearby subject that catches your eye and **save one shot**. Do not travel for a better scene.",
-        "gameObjective": "Open **{{game}}** with photo mode already unlocked. **Save a photo of the first thing nearby that catches your eye.** Skip the trip to look for a better spot."
-      },
-      "de": {
-        "name": "Foto in der Nähe",
-        "objective": "Starte ein **Spiel, in dem der Fotomodus schon frei ist**. **Speichere ein Foto vom ersten Motiv, das dir in der Nähe auffällt.** Zieh dafür nicht extra los.",
-        "gameObjective": "Starte **{{game}}** mit freigeschaltetem Fotomodus. **Speichere ein Foto vom ersten Motiv, das dir in der Nähe auffällt.** Zieh dafür nicht extra los."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["photo-mode"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "nearby-photo",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Fotomodus freigeschaltet",
-          "en": "Photo mode unlocked",
-          "chips": {"en": ["Photo mode"], "de": ["Fotomodus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
     "id": "low-energy-one-song",
     "moodIds": ["low-energy"],
     "type": "objective",
@@ -743,6 +418,7 @@ export const LowEnergyQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "intent": "experience",
       "family": "rhythm",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
       "finish": "outcome",
@@ -768,60 +444,6 @@ export const LowEnergyQuests = defineQuests([
     "gameGenreIds": ["rhythm"]
   },
   {
-    "id": "low-energy-known-deck",
-    "moodIds": ["low-energy", "overwhelmed"],
-    "type": "objective",
-    "tags": ["cards", "vs-bots"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Known Deck",
-        "objective": "Open a **card game with a solo or bot mode**. **Play one game with a deck you know well**.",
-        "gameObjective": "In a **solo or bot mode in {{game}}**, **play one game with a deck you know well**."
-      },
-      "de": {
-        "name": "Vertrautes Deck",
-        "objective": "Starte ein **Kartenspiel mit Solo- oder Bot-Modus**. **Spiel eine Partie mit einem Deck, das du gut kennst**.",
-        "gameObjective": "**Spiel in {{game}} im Solo- oder Bot-Modus eine Partie mit einem Deck, das du gut kennst**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["card-decks"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "familiar-deck",
-      "cardMetadata": { "genreIds": ["card", "roguelike"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["cards"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Familiar legal deck; solo/bot mode",
-          "de": "Vertrautes gültiges Deck; Solo-/Bot-Modus",
-          "chips": {"en": ["Deck", "Bot mode"], "de": ["Deck", "Bot-Modus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["card", "roguelike"]
-  },
-  {
     "id": "low-energy-pick-up-the-mail",
     "moodIds": ["low-energy"],
     "type": "objective",
@@ -831,21 +453,22 @@ export const LowEnergyQuests = defineQuests([
     "translations": {
       "en": {
         "name": "You’ve Got Mail",
-        "objective": "Load a **save with an accessible mailbox and a delivery already waiting**. Open the mailbox and **collect one delivered item**.",
-        "gameObjective": "Open a mailbox in **{{game}}** that already has a delivery waiting and **collect one delivered item**."
+        "objective": "Load a save in a game with a mailbox where a delivery is waiting. **Collect one item from your mailbox.**",
+        "gameObjective": "Load a save in {{game}} where a delivery is waiting. **Collect one item from your mailbox.**"
       },
       "de": {
         "name": "Du hast Post",
-        "objective": "Lad einen **Spielstand mit einem erreichbaren Briefkasten, in dem schon eine Lieferung wartet**. Öffne den Briefkasten und **hol einen gelieferten Gegenstand ab**.",
-        "gameObjective": "Öffne in **{{game}}** einen Briefkasten, in dem schon eine Lieferung wartet, und **hol einen gelieferten Gegenstand ab**."
+        "objective": "Lade in einem Spiel mit Briefkasten einen Spielstand, in dem schon Post auf dich wartet. **Hol einen Gegenstand aus dem Briefkasten.**",
+        "gameObjective": "Lade in {{game}} einen Spielstand, in dem schon Post auf dich wartet. **Hol einen Gegenstand aus dem Briefkasten.**"
       }
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "intent": "continue",
       "family": "collect-one-delivered-mail-item",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": [],
+      "activities": ["inventory-management"],
       "rules": [],
       "prerequisites": [
         {
@@ -881,20 +504,23 @@ export const LowEnergyQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "Sit for a Bit",
-        "objective": "Pick a **game with a safe nearby bench you can sit on**. Take a seat and let the sounds and movement around you set the pace.",
-        "gameObjective": "Sit on a safe nearby bench in **{{game}}** and let the sounds and movement around you set the pace."
+        "name": "People Watching",
+        "objective": "Load a game where you can sit down in town. **Take a seat on a busy street** and watch the world go by.",
+        "gameObjective": "**Take a seat on a busy street** in {{game}} and watch the world go by."
       },
       "de": {
-        "name": "Kurz hinsetzen",
-        "objective": "Nimm ein **Spiel mit einer Bank an einem sicheren Ort in deiner Nähe**. Setz dich und schau einfach ein bisschen, was um dich herum passiert.",
-        "gameObjective": "Setz dich in **{{game}}** an einem sicheren Ort auf eine Bank in der Nähe. Schau einfach ein bisschen, was um dich herum passiert."
+        "name": "Leute gucken",
+        "objective": "Starte ein Spiel, in dem du dich in der Stadt hinsetzen kannst. **Setz dich an eine belebte Straße** und schau dem Treiben zu.",
+        "gameObjective": "**Setz dich in {{game}} an eine belebte Straße** und schau dem Treiben zu."
       }
     },
     "customGameOverrideOnly": true,
     "experience": {
       "family": "sit-on-a-nearby-bench",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["rest-and-recovery"],
       "rules": [],
@@ -902,7 +528,10 @@ export const LowEnergyQuests = defineQuests([
         {
           "en": "Safe accessible bench with a sit interaction",
           "de": "Erreichbare Bank an einem sicheren Ort mit Sitzfunktion",
-          "chips": {"en": ["Sittable bench"], "de": ["Bank zum Hinsetzen"]},
+          "chips": {
+            "en": ["Sittable bench"],
+            "de": ["Bank zum Hinsetzen"]
+          },
           "critical": true
         }
       ],
@@ -919,7 +548,8 @@ export const LowEnergyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["cozy", "simulation", "rpg"]
   },
@@ -946,6 +576,7 @@ export const LowEnergyQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "intent": "experience",
       "family": "pet-a-known-cat",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -975,5 +606,50 @@ export const LowEnergyQuests = defineQuests([
       ]
     },
     "gameGenreIds": []
-  }
+  },
+  {
+    "id": "title-music",
+    "moodIds": ["low-energy", "nostalgic"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "customGameOverrideOnly": true,
+    "translations": {
+      "en": {
+        "name": "Title Music",
+        "objective": "Which game has menu music you can hum from memory? **Start that one.** Let the song play before you jump back in."
+      },
+      "de": {
+        "name": "Titelmusik",
+        "objective": "Welche Menümusik kannst du aus dem Kopf summen? **Starte genau dieses Spiel.** Lass das Lied einmal durchlaufen und spiel dann weiter."
+      }
+    },
+    "experience": {
+      "family": "title-music",
+      "intent": "game-hunt",
+      "activities": ["audio-cues"],
+      "finish": "open",
+      "rules": [],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    }
+  },
 ]);

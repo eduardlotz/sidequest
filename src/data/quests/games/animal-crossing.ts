@@ -2,55 +2,6 @@ import { defineQuests } from "../defineQuests";
 
 export const GamesAnimalCrossingQuests = defineQuests([
   {
-    "id": "animal-crossing-new-horizons-diy-outdoors",
-    "moodIds": ["progress", "curious"],
-    "type": "objective",
-    "tags": ["crafting", "decorating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Made for Outside",
-        "objective": "In **Animal Crossing: New Horizons**, choose a known DIY recipe for furniture you can place outside. Gather any missing materials on your island, **craft the item and place it near your home**.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, choose a known DIY recipe for furniture you can place outside. Gather any missing materials on your island, **craft the item and place it near your home**."
-      },
-      "de": {
-        "name": "Für draußen gemacht",
-        "objective": "Wähle in **Animal Crossing: New Horizons** eine bekannte Bastelanleitung für ein Möbelstück, das draußen stehen kann. Sammle fehlende Materialien auf deiner Insel, **stell das Stück her und platziere es in der Nähe deines Hauses**.",
-        "gameObjective": "Wähle in **Animal Crossing: New Horizons** eine bekannte Bastelanleitung für ein Möbelstück, das draußen stehen kann. Sammle fehlende Materialien auf deiner Insel, **stell das Stück her und platziere es in der Nähe deines Hauses**."
-      }
-    },
-    "experience": {
-      "family": "outdoor-diy",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["crafting", "decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Outdoor DIY recipe; accessible materials",
-          "de": "Outdoor-Bastelanleitung; erreichbare Materialien",
-          "chips": {"en": ["Outdoor DIY recipe"], "de": ["Outdoor-Bastelanleitung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
     "id": "animal-crossing-new-horizons-path-home",
     "moodIds": ["create", "focused"],
     "type": "creation",
@@ -75,6 +26,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "path-building",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -124,6 +76,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "island-exploration",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -134,55 +87,6 @@ export const GamesAnimalCrossingQuests = defineQuests([
           "en": "House; owned Nook Miles Ticket",
           "de": "Haus; vorhandenes Meilenticket",
           "chips": {"en": ["House", "Nook Miles Ticket"], "de": ["Haus", "Meilenticket"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "animal-crossing-nh-wand-quick-change",
-    "moodIds": ["create", "relax"],
-    "type": "creation",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Quick Change",
-        "objective": "Get your wand and wardrobe ready in **Animal Crossing: New Horizons**. Save two outfits from clothes you own for different things you do on the island, then **go outside and switch between them**.",
-        "gameObjective": "Get your wand and wardrobe ready in **Animal Crossing: New Horizons**. Save two outfits from clothes you own for different things you do on the island, then **go outside and switch between them**."
-      },
-      "de": {
-        "name": "Schneller Wechsel",
-        "objective": "Hol in **Animal Crossing: New Horizons** deinen Zauberstab und geh zum Kleiderschrank. Speichere aus deiner eigenen Kleidung zwei Outfits für verschiedene Gelegenheiten auf der Insel. **Geh raus und wechsle zwischen den beiden.**",
-        "gameObjective": "Hol in **Animal Crossing: New Horizons** deinen Zauberstab und geh zum Kleiderschrank. Speichere aus deiner eigenen Kleidung zwei Outfits für verschiedene Gelegenheiten auf der Insel. **Geh raus und wechsle zwischen den beiden.**"
-      }
-    },
-    "experience": {
-      "family": "wand-outfits",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Wand, wardrobe and owned clothes",
-          "de": "Zauberstab, Kleiderschrank und eigene Kleidung",
-          "chips": {"en": ["Wand", "Wardrobe"], "de": ["Zauberstab", "Kleiderschrank"]},
           "critical": true
         }
       ],
@@ -222,6 +126,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "flag-design",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -271,6 +176,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "tripod-photo",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -320,6 +226,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "rock-harvest",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -369,6 +276,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "waterfall",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -395,55 +303,6 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "rarity": "special"
   },
   {
-    "id": "animal-crossing-nh-fruit-tree-row",
-    "moodIds": ["create", "progress"],
-    "type": "creation",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A Harvest Row",
-        "objective": "In **Animal Crossing: New Horizons**, with three mature fruit trees, a shovel and fruit to eat, **move the trees into a small orchard with room to walk between them**. Keep each tree at least one tile from trees, cliffs and buildings.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, with three mature fruit trees, a shovel and fruit to eat, **move the trees into a small orchard with room to walk between them**. Keep each tree at least one tile from trees, cliffs and buildings."
-      },
-      "de": {
-        "name": "Eine Erntereihe",
-        "objective": "Leg in **Animal Crossing: New Horizons** eine Schaufel und Obst zum Essen bereit. **Versetz drei ausgewachsene Obstbäume in einen kleinen Obstgarten, in dem du zwischen den Bäumen durchgehen kannst.** Lass zu anderen Bäumen, Plateaus und Gebäuden mindestens ein Feld frei.",
-        "gameObjective": "Leg in **Animal Crossing: New Horizons** eine Schaufel und Obst zum Essen bereit. **Versetz drei ausgewachsene Obstbäume in einen kleinen Obstgarten, in dem du zwischen den Bäumen durchgehen kannst.** Lass zu anderen Bäumen, Plateaus und Gebäuden mindestens ein Feld frei."
-      }
-    },
-    "experience": {
-      "family": "orchard",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Three mature fruit trees; shovel and fruit",
-          "de": "Drei ausgewachsene Obstbäume; Schaufel und Obst",
-          "chips": {"en": ["Fruit trees", "Shovel"], "de": ["Obstbäume", "Schaufel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
     "id": "animal-crossing-nh-bait-at-the-pier",
     "moodIds": ["relax", "curious"],
     "type": "objective",
@@ -468,6 +327,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "bait-fishing",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -478,104 +338,6 @@ export const GamesAnimalCrossingQuests = defineQuests([
           "en": "Shovel and fishing rod",
           "de": "Schaufel und Angel",
           "chips": {"en": ["Shovel", "Fishing rod"], "de": ["Schaufel", "Angel"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "animal-crossing-nh-fossil-outside-museum",
-    "moodIds": ["progress", "relax"],
-    "type": "objective",
-    "tags": ["collectibles", "decorating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "One More Fossil",
-        "objective": "Take an unassessed fossil to Blathers while the museum is open in **Animal Crossing: New Horizons**. Once he's assessed it, **donate it if the museum needs it, or put it on display outside the museum if it's a duplicate**.",
-        "gameObjective": "Take an unassessed fossil to Blathers while the museum is open in **Animal Crossing: New Horizons**. Once he's assessed it, **donate it if the museum needs it, or put it on display outside the museum if it's a duplicate**."
-      },
-      "de": {
-        "name": "Ein Fossil fürs Museum",
-        "objective": "Bring Eugen in **Animal Crossing: New Horizons** ein unbestimmtes Fossil, solange das Museum offen ist. Lass ihn bestimmen, was es ist. **Spende es, wenn es dem Museum fehlt. Stell es sonst draußen vor dem Museum auf.**",
-        "gameObjective": "Bring Eugen in **Animal Crossing: New Horizons** ein unbestimmtes Fossil, solange das Museum offen ist. Lass ihn bestimmen, was es ist. **Spende es, wenn es dem Museum fehlt. Stell es sonst draußen vor dem Museum auf.**"
-      }
-    },
-    "experience": {
-      "family": "fossil-display",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["collectibles", "decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Unassessed fossil; museum open",
-          "de": "Ungeprüftes Fossil; Museum offen",
-          "chips": {"en": ["Fossil", "Museum open"], "de": ["Fossil", "Museum"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "animal-crossing-nh-fitting-room-look",
-    "moodIds": ["create", "relax"],
-    "type": "creation",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "One Color to Wear",
-        "objective": "In **Animal Crossing: New Horizons**, while Able Sisters is open and you have Bells to spend, use the fitting room to put together an outfit around one color. **Buy and wear the finished outfit outside**.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, while Able Sisters is open and you have Bells to spend, use the fitting room to put together an outfit around one color. **Buy and wear the finished outfit outside**."
-      },
-      "de": {
-        "name": "Eine Farbe fürs Outfit",
-        "objective": "Geh mit genug Sternis in die Umkleide, solange die Schneiderei in **Animal Crossing: New Horizons** offen ist. Such dir eine Farbe aus und stell dazu ein Outfit zusammen. **Kauf es und trag es draußen.**",
-        "gameObjective": "Geh mit genug Sternis in die Umkleide, solange die Schneiderei in **Animal Crossing: New Horizons** offen ist. Such dir eine Farbe aus und stell dazu ein Outfit zusammen. **Kauf es und trag es draußen.**"
-      }
-    },
-    "experience": {
-      "family": "outfit",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Able Sisters open; outfit money",
-          "de": "Schneiderei offen; Outfitbudget",
-          "chips": {"en": ["Able Sisters"], "de": ["Schneiderei"]},
           "critical": true
         }
       ],
@@ -615,6 +377,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "bulletin-sketch",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -657,6 +420,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "resident-letter",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -675,61 +439,6 @@ export const GamesAnimalCrossingQuests = defineQuests([
           "connection": "offline",
           "people": "alone",
           "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "animal-crossing-nh-friend-beach-fishing",
-    "moodIds": ["connect", "relax"],
-    "type": "objective",
-    "tags": ["fishing", "co-op"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Compare Your Catch",
-        "objective": "In **Animal Crossing: New Horizons**, start with a friend already visiting locally or online. You'll need Nintendo Switch Online if you're playing online. Grab a rod each, fish from the same beach and **show each other one fish you caught**.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, start with a friend already visiting locally or online. You'll need Nintendo Switch Online if you're playing online. Grab a rod each, fish from the same beach and **show each other one fish you caught**."
-      },
-      "de": {
-        "name": "Fänge vergleichen",
-        "objective": "Wenn dich in **Animal Crossing: New Horizons** schon jemand lokal oder online besucht, nehmt beide eine Angel mit an denselben Strand. Online braucht ihr Nintendo Switch Online. Angelt dort und **zeigt euch gegenseitig je einen selbst gefangenen Fisch**.",
-        "gameObjective": "Wenn dich in **Animal Crossing: New Horizons** schon jemand lokal oder online besucht, nehmt beide eine Angel mit an denselben Strand. Online braucht ihr Nintendo Switch Online. Angelt dort und **zeigt euch gegenseitig je einen selbst gefangenen Fisch**."
-      }
-    },
-    "experience": {
-      "family": "shared-fishing",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": ["co-op"], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["fishing"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Friend visiting; two fishing rods; NSO for online",
-          "de": "Freund zu Besuch; zwei Angeln; online NSO",
-          "chips": {"en": ["Friend visiting", "Fishing rods"], "de": ["Freund zu Besuch", "Angeln"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
           "formation": "none"
         }
       ]
@@ -761,6 +470,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "treasure-clue",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": ["co-op"], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -792,55 +502,6 @@ export const GamesAnimalCrossingQuests = defineQuests([
     "gameGenreIds": ["cozy", "simulation"]
   },
   {
-    "id": "animal-crossing-nh-workbench-storage-stop",
-    "moodIds": ["create", "progress"],
-    "type": "creation",
-    "tags": ["crafting", "decorating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Supplies within Reach",
-        "objective": "In **Animal Crossing: New Horizons**, with a storage shed or wooden storage shed already owned, **place it beside your outdoor workbench and use it to fetch materials for one known DIY**. Craft the item without going into your house.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, with a storage shed or wooden storage shed already owned, **place it beside your outdoor workbench and use it to fetch materials for one known DIY**. Craft the item without going into your house."
-      },
-      "de": {
-        "name": "Vorräte in Reichweite",
-        "objective": "**Animal Crossing: New Horizons**: **Stell einen vorhandenen Lagerschrank neben deine Werkbank draußen und hol daraus Material für eine bekannte Bastelanleitung**. Bastle den Gegenstand, ohne ins Haus zu gehen.",
-        "gameObjective": "**Animal Crossing: New Horizons**: **Stell einen vorhandenen Lagerschrank neben deine Werkbank draußen und hol daraus Material für eine bekannte Bastelanleitung**. Bastle den Gegenstand, ohne ins Haus zu gehen."
-      }
-    },
-    "experience": {
-      "family": "outdoor-workbench",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["crafting", "decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned storage shed; outdoor workbench; DIY materials",
-          "de": "Eigener Lagerschrank; Außenwerkbank; Bastelmaterial",
-          "chips": {"en": ["Storage shed", "Outdoor workbench"], "de": ["Lagerschrank", "Außenwerkbank"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
     "id": "animal-crossing-nh-grow-to-the-stove",
     "moodIds": ["progress", "relax"],
     "type": "objective",
@@ -865,6 +526,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "garden-cooking",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -914,6 +576,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "vacation-home",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -924,55 +587,6 @@ export const GamesAnimalCrossingQuests = defineQuests([
           "en": "Happy Home Paradise DLC; vacation-home work unlocked",
           "de": "Happy Home Paradise DLC; Ferienhausarbeit freigeschaltet",
           "chips": {"en": ["Happy Home Paradise"], "de": ["Happy Home Paradise"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "animal-crossing-nh-sell-owned-turnips",
-    "moodIds": ["progress", "low-energy"],
-    "type": "objective",
-    "tags": ["trading"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Turnips Before Sunday",
-        "objective": "Ask for today’s turnip price at open Nook’s Cranny in **Animal Crossing: New Horizons**. **Sell one stack of your turnips before they spoil on Sunday**. A profit is not required.",
-        "gameObjective": "Ask for today’s turnip price at open Nook’s Cranny in **Animal Crossing: New Horizons**. **Sell one stack of your turnips before they spoil on Sunday**. A profit is not required."
-      },
-      "de": {
-        "name": "Rüben vor Sonntag",
-        "objective": "Frag in **Animal Crossing: New Horizons** im geöffneten Laden nach dem heutigen Rübenpreis. **Verkauf einen Stapel deiner Rüben, bevor sie am Sonntag verderben**. Gewinn ist kein Muss.",
-        "gameObjective": "Frag in **Animal Crossing: New Horizons** im geöffneten Laden nach dem heutigen Rübenpreis. **Verkauf einen Stapel deiner Rüben, bevor sie am Sonntag verderben**. Gewinn ist kein Muss."
-      }
-    },
-    "experience": {
-      "family": "turnip-sale",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Owned turnips; shop open before Sunday",
-          "de": "Eigene Rüben; Laden vor Sonntag offen",
-          "chips": {"en": ["Turnips"], "de": ["Rüben"]},
           "critical": true
         }
       ],
@@ -1012,6 +626,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "familiar-home",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "open",
@@ -1022,55 +637,6 @@ export const GamesAnimalCrossingQuests = defineQuests([
           "en": "Familiar older save and home",
           "de": "Vertrauter älterer Spielstand und Haus",
           "chips": {"en": ["Old save"], "de": ["Alter Spielstand"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "animal-crossing-nh-plaza-stretching",
-    "moodIds": ["relax", "overwhelmed"],
-    "type": "objective",
-    "tags": ["rhythm"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Stretch at the Plaza",
-        "objective": "In **Animal Crossing: New Horizons**, use the radio outside Resident Services and choose button controls. **Join one complete group-stretching session**. Missed inputs are fine.",
-        "gameObjective": "In **Animal Crossing: New Horizons**, use the radio outside Resident Services and choose button controls. **Join one complete group-stretching session**. Missed inputs are fine."
-      },
-      "de": {
-        "name": "Dehnen am Festplatz",
-        "objective": "**Animal Crossing: New Horizons**: Starte am Radio vor dem Servicecenter die Gruppengymnastik mit Tastensteuerung. **Mach eine ganze Einheit mit**. Verpasste Eingaben sind okay.",
-        "gameObjective": "**Animal Crossing: New Horizons**: Starte am Radio vor dem Servicecenter die Gruppengymnastik mit Tastensteuerung. **Mach eine ganze Einheit mit**. Verpasste Eingaben sind okay."
-      }
-    },
-    "experience": {
-      "family": "stretching",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["rhythm"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Group-stretching radio available",
-          "de": "Radio für Gruppengymnastik verfügbar",
-          "chips": {"en": ["Stretching radio"], "de": ["Gymnastik-Radio"]},
           "critical": true
         }
       ],
@@ -1110,6 +676,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "outfit-test",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -1160,6 +727,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "gyroid-music",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -1209,6 +777,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "boat-exploration",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "open",
@@ -1219,55 +788,6 @@ export const GamesAnimalCrossingQuests = defineQuests([
           "en": "Kapp’n available; boat-tour miles",
           "de": "Käpten verfügbar; Meilen für die Bootstour",
           "chips": {"en": ["Kapp'n"], "de": ["Käpten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "animal-crossing-nh-harvs-custom",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["decorating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "animal-crossing",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Cyrus's Second Look",
-        "objective": "If Reese and Cyrus's stall is open on Harv's Island, **have Cyrus customize one piece of furniture, then place it at home**.",
-        "gameObjective": "If Reese and Cyrus's stall is open on Harv's Island, **have Cyrus customize one piece of furniture, then place it at home**."
-      },
-      "de": {
-        "name": "Ein neuer Look von Björn",
-        "objective": "Wenn Rosina und Björn auf Harveys Insel ihren Laden haben, **lass ein Möbelstück umgestalten und stell es daheim auf**.",
-        "gameObjective": "Wenn Rosina und Björn auf Harveys Insel ihren Laden haben, **lass ein Möbelstück umgestalten und stell es daheim auf**."
-      }
-    },
-    "experience": {
-      "family": "furniture-customization",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["decorating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Reese and Cyrus unlocked; furniture and fee",
-          "de": "Rosina und Björn freigeschaltet; Möbelstück und Gebühr",
-          "chips": {"en": ["Reese and Cyrus"], "de": ["Rosina und Björn"]},
           "critical": true
         }
       ],
@@ -1307,6 +827,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "cafe",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "open",
@@ -1356,6 +877,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "dream-design",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -1405,6 +927,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "sea-donation",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -1454,6 +977,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "island-music",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -1477,5 +1001,52 @@ export const GamesAnimalCrossingQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["cozy", "simulation"]
-  }
+  },
+  {
+    "id": "animal-crossing-cafe",
+    "moodIds": ["create", "relax"],
+    "type": "creation",
+    "tags": ["decorating"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 15,
+    "universal": false,
+    "curated": {
+      "gameId": "animal-crossing",
+      "installmentIds": []
+    },
+    "translations": {
+      "en": {
+        "name": "Table for Two",
+        "objective": "Look for a beach with a good view. **Set up a table and two seats** for a little seaside café. Put something from your island on the menu.",
+        "gameObjective": "Look for a beach with a good view. **Set up a table and two seats** for a little seaside café. Put something from your island on the menu."
+      },
+      "de": {
+        "name": "Tisch für zwei",
+        "objective": "Such dir einen Strand mit schöner Aussicht. **Stell einen Tisch und zwei Sitzplätze auf** und eröffne ein Strandcafé. Auf die Karte kommt etwas von deiner Insel.",
+        "gameObjective": "Such dir einen Strand mit schöner Aussicht. **Stell einen Tisch und zwei Sitzplätze auf** und eröffne ein Strandcafé. Auf die Karte kommt etwas von deiner Insel."
+      }
+    },
+    "experience": {
+      "family": "animal-crossing-cafe",
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": [],
+        "platformIds": ["switch"]
+      },
+      "finish": "outcome",
+      "activities": ["decorating"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "project"
+    },
+    "gameGenreIds": ["cozy", "simulation"]
+  },
 ]);
