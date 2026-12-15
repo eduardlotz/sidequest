@@ -28,7 +28,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "road-navigation",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["driving"],
       "rules": ["no-fast-travel"],
@@ -36,7 +39,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Countryside unlocked; car available",
           "de": "Umland freigeschaltet; Auto verfügbar",
-          "chips": {"en": ["Countryside", "Car"], "de": ["Umland", "Auto"]},
+          "chips": {
+            "en": ["Countryside", "Car"],
+            "de": ["Umland", "Auto"]
+          },
           "critical": true
         }
       ],
@@ -47,7 +53,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -77,7 +84,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "bowling",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["driving"],
       "rules": ["one-round"],
@@ -85,7 +95,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Available bowling invitation",
           "de": "Verfügbare Bowling-Verabredung",
-          "chips": {"en": ["Bowling invitation"], "de": ["Bowling-Verabredung"]},
+          "chips": {
+            "en": ["Bowling invitation"],
+            "de": ["Bowling-Verabredung"]
+          },
           "critical": true
         }
       ],
@@ -96,7 +109,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -126,7 +140,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "taxi-work",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["driving"],
       "rules": [],
@@ -134,7 +151,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Taxi available in Story Mode",
           "de": "Taxi im Storymodus verfügbar",
-          "chips": {"en": ["Taxi in Story Mode"], "de": ["Taxi im Storymodus"]},
+          "chips": {
+            "en": ["Taxi in Story Mode"],
+            "de": ["Taxi im Storymodus"]
+          },
           "critical": true
         }
       ],
@@ -145,7 +165,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -175,7 +196,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "story-continuation",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -183,7 +207,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Familiar unfinished save with story marker",
           "de": "Vertrauter unfertiger Spielstand mit Storymarker",
-          "chips": {"en": ["Story marker"], "de": ["Storymarker"]},
+          "chips": {
+            "en": ["Story marker"],
+            "de": ["Storymarker"]
+          },
           "critical": true
         }
       ],
@@ -194,7 +221,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "continue"
     },
     "gameGenreIds": ["adventure", "narrative", "sandbox"]
   },
@@ -224,7 +252,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "courier",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["driving"],
       "rules": [],
@@ -232,7 +263,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Roboi courier bicycle available",
           "de": "Roboi-Kurierfahrrad verfügbar",
-          "chips": {"en": ["Roboi courier bicycle"], "de": ["Roboi-Kurierfahrrad"]},
+          "chips": {
+            "en": ["Roboi courier bicycle"],
+            "de": ["Roboi-Kurierfahrrad"]
+          },
           "critical": true
         }
       ],
@@ -243,7 +277,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "continue"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -273,7 +308,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "burglary",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["stealth"],
       "rules": ["one-life"],
@@ -281,7 +319,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Burglary Boxville during burglary hours",
           "de": "Einbruchs-Boxville während der Einbruchszeit",
-          "chips": {"en": ["Burglary Boxville"], "de": ["Einbruchs-Boxville"]},
+          "chips": {
+            "en": ["Burglary Boxville"],
+            "de": ["Einbruchs-Boxville"]
+          },
           "critical": true
         }
       ],
@@ -292,7 +333,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"],
     "rarity": "special"
@@ -323,7 +365,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "train-delivery",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["driving"],
       "rules": ["three-attempts"],
@@ -331,7 +376,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "All three cities unlocked",
           "de": "Alle drei Städte freigeschaltet",
-          "chips": {"en": ["All three cities"], "de": ["Alle drei Städte"]},
+          "chips": {
+            "en": ["All three cities"],
+            "de": ["Alle drei Städte"]
+          },
           "critical": true
         }
       ],
@@ -342,105 +390,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-trucker-load",
-    "moodIds": ["focused", "progress"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "RS Haul’s Next Load",
-        "objective": "With RS Haul trucking unlocked in **GTA: San Andreas**, take the next available delivery. **Deliver the trailer under that job’s stated conditions**, keeping it attached until the drop-off.",
-        "gameObjective": "With RS Haul trucking unlocked in **GTA: San Andreas**, take the next available delivery. **Deliver the trailer under that job’s stated conditions**, keeping it attached until the drop-off."
-      },
-      "de": {
-        "name": "Die nächste Ladung",
-        "objective": "Nimm in **GTA: San Andreas** bei freigeschaltetem RS-Haul-Transport den nächsten verfügbaren Auftrag an. **Liefere den Anhänger nach den Bedingungen des Auftrags ab** und lass ihn bis dahin angehängt.",
-        "gameObjective": "Nimm in **GTA: San Andreas** bei freigeschaltetem RS-Haul-Transport den nächsten verfügbaren Auftrag an. **Liefere den Anhänger nach den Bedingungen des Auftrags ab** und lass ihn bis dahin angehängt."
-      }
-    },
-    "experience": {
-      "family": "trucking",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "RS Haul jobs unlocked",
-          "de": "RS-Haul-Aufträge freigeschaltet",
-          "chips": {"en": ["RS Haul jobs"], "de": ["RS-Haul-Aufträge"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-quarry-next-task",
-    "moodIds": ["restless", "progress"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Work the Quarry",
-        "objective": "With quarry jobs unlocked in **GTA: San Andreas**, take the next job at Hunter Quarry. **Finish its marked vehicle task**, whether it calls for the dozer or dump truck.",
-        "gameObjective": "With quarry jobs unlocked in **GTA: San Andreas**, take the next job at Hunter Quarry. **Finish its marked vehicle task**, whether it calls for the dozer or dump truck."
-      },
-      "de": {
-        "name": "Arbeit im Steinbruch",
-        "objective": "Nimm in **GTA: San Andreas** bei freigeschalteten Steinbruchjobs den nächsten Auftrag in Hunter Quarry an. **Erledige seine markierte Fahrzeugaufgabe** mit dem geforderten Bulldozer oder Muldenkipper.",
-        "gameObjective": "Nimm in **GTA: San Andreas** bei freigeschalteten Steinbruchjobs den nächsten Auftrag in Hunter Quarry an. **Erledige seine markierte Fahrzeugaufgabe** mit dem geforderten Bulldozer oder Muldenkipper."
-      }
-    },
-    "experience": {
-      "family": "quarry-work",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Quarry jobs unlocked",
-          "de": "Steinbruchjobs freigeschaltet",
-          "chips": {"en": ["Quarry jobs"], "de": ["Steinbruchjobs"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -470,7 +421,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "valet",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["driving"],
       "rules": ["three-attempts"],
@@ -478,7 +432,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Valet job unlocked; valet uniform",
           "de": "Parkservice freigeschaltet; Parkservice-Uniform",
-          "chips": {"en": ["Valet job", "Valet uniform"], "de": ["Parkservice", "Parkservice-Uniform"]},
+          "chips": {
+            "en": ["Valet job", "Valet uniform"],
+            "de": ["Parkservice", "Parkservice-Uniform"]
+          },
           "critical": true
         }
       ],
@@ -489,56 +446,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-vigilante-first-wave",
-    "moodIds": ["restless", "focused"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "First Pursuit",
-        "objective": "Start Vigilante in an eligible law-enforcement vehicle in **GTA: San Andreas**. **Clear the first level’s marked criminals** before ending the job.",
-        "gameObjective": "Start Vigilante in an eligible law-enforcement vehicle in **GTA: San Andreas**. **Clear the first level’s marked criminals** before ending the job."
-      },
-      "de": {
-        "name": "Die erste Verfolgung",
-        "objective": "Starte in **GTA: San Andreas** in einem passenden Polizeifahrzeug den Bürgerwehrjob. **Schalte die markierten Kriminellen der ersten Stufe aus**, bevor du den Job beendest.",
-        "gameObjective": "Starte in **GTA: San Andreas** in einem passenden Polizeifahrzeug den Bürgerwehrjob. **Schalte die markierten Kriminellen der ersten Stufe aus**, bevor du den Job beendest."
-      }
-    },
-    "experience": {
-      "family": "pursuit",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Eligible law-enforcement vehicle",
-          "de": "Geeignetes Polizeifahrzeug",
-          "chips": {"en": ["Law-enforcement vehicle"], "de": ["Polizeifahrzeug"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -568,7 +477,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "bicycle-course",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["traversal"],
       "rules": ["three-attempts"],
@@ -576,7 +488,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Enough cycling skill for BMX challenge",
           "de": "Genug Radfahrfähigkeit für die BMX-Challenge",
-          "chips": {"en": ["BMX challenge"], "de": ["BMX-Challenge"]},
+          "chips": {
+            "en": ["BMX challenge"],
+            "de": ["BMX-Challenge"]
+          },
           "critical": true
         }
       ],
@@ -587,105 +502,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-nrg-dock",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["driving", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Across the Dry Dock",
-        "objective": "Once San Fierro is accessible in **GTA: San Andreas**, mount the NRG-500 challenge bike at Easter Basin. **Finish its dry-dock checkpoint course**, or stop after three runs.",
-        "gameObjective": "Once San Fierro is accessible in **GTA: San Andreas**, mount the NRG-500 challenge bike at Easter Basin. **Finish its dry-dock checkpoint course**, or stop after three runs."
-      },
-      "de": {
-        "name": "Über das Trockendock",
-        "objective": "Steig in **GTA: San Andreas** bei zugänglichem San Fierro auf die NRG-500 der Challenge in Easter Basin. **Schaff den Checkpointkurs durchs Trockendock** oder hör nach drei Läufen auf.",
-        "gameObjective": "Steig in **GTA: San Andreas** bei zugänglichem San Fierro auf die NRG-500 der Challenge in Easter Basin. **Schaff den Checkpointkurs durchs Trockendock** oder hör nach drei Läufen auf."
-      }
-    },
-    "experience": {
-      "family": "motorcycle-course",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["driving"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "San Fierro accessible",
-          "de": "San Fierro zugänglich",
-          "chips": {"en": ["San Fierro"], "de": ["San Fierro"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-basketball-three-spots",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Around the Hoop",
-        "objective": "On a version of **GTA: San Andreas** with playable basketball, use a court near Grove Street. **Score from three different positions**, or stop after three shots at each position.",
-        "gameObjective": "On a version of **GTA: San Andreas** with playable basketball, use a court near Grove Street. **Score from three different positions**, or stop after three shots at each position."
-      },
-      "de": {
-        "name": "Rund um den Korb",
-        "objective": "Spiel in einer Version von **GTA: San Andreas** mit Basketball auf einem Platz bei Grove Street. **Triff von drei unterschiedlichen Stellen** oder hör nach drei Würfen pro Stelle auf.",
-        "gameObjective": "Spiel in einer Version von **GTA: San Andreas** mit Basketball auf einem Platz bei Grove Street. **Triff von drei unterschiedlichen Stellen** oder hör nach drei Würfen pro Stelle auf."
-      }
-    },
-    "experience": {
-      "family": "basketball",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["sports-finishing"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Version with playable basketball",
-          "de": "Version mit spielbarem Basketball",
-          "chips": {"en": ["Basketball"], "de": ["Basketball"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -715,7 +533,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "arcade",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["arcade-games"],
       "rules": [],
@@ -723,7 +544,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Playable arcade cabinet",
           "de": "Spielbarer Arcade-Automat",
-          "chips": {"en": ["Arcade cabinet"], "de": ["Arcade-Automat"]},
+          "chips": {
+            "en": ["Arcade cabinet"],
+            "de": ["Arcade-Automat"]
+          },
           "critical": true
         }
       ],
@@ -734,56 +558,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-tattoo-visible",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Ink for CJ",
-        "objective": "After tattoo shops unlock in **GTA: San Andreas**, choose a tattoo you can afford. **Apply it and put on clothes that leave it visible**.",
-        "gameObjective": "After tattoo shops unlock in **GTA: San Andreas**, choose a tattoo you can afford. **Apply it and put on clothes that leave it visible**."
-      },
-      "de": {
-        "name": "Tinte für CJ",
-        "objective": "Wähle in **GTA: San Andreas** bei freigeschalteten Tattoo-Läden ein bezahlbares Tattoo. **Lass es stechen und zieh Kleidung an, die es zeigt**.",
-        "gameObjective": "Wähle in **GTA: San Andreas** bei freigeschalteten Tattoo-Läden ein bezahlbares Tattoo. **Lass es stechen und zieh Kleidung an, die es zeigt**."
-      }
-    },
-    "experience": {
-      "family": "tattoo",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Tattoo shop unlocked; spare cash",
-          "de": "Tattoo-Laden freigeschaltet; Geld verfügbar",
-          "chips": {"en": ["Tattoo shop"], "de": ["Tattoo-Laden"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -813,7 +589,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "car-customization",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["driving"],
       "rules": [],
@@ -821,7 +600,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "TransFender unlocked; supported car and cash",
           "de": "TransFender freigeschaltet; geeignetes Auto und Geld",
-          "chips": {"en": ["TransFender", "Car"], "de": ["TransFender", "Auto"]},
+          "chips": {
+            "en": ["TransFender", "Car"],
+            "de": ["TransFender", "Auto"]
+          },
           "critical": true
         }
       ],
@@ -832,7 +614,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -862,7 +645,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "flight-lesson",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["traversal"],
       "rules": ["three-attempts"],
@@ -870,7 +656,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Loop-the-Loop flying lesson unlocked",
           "de": "Looping-Fluglektion freigeschaltet",
-          "chips": {"en": ["Loop-the-Loop lesson"], "de": ["Looping-Fluglektion"]},
+          "chips": {
+            "en": ["Loop-the-Loop lesson"],
+            "de": ["Looping-Fluglektion"]
+          },
           "critical": true
         }
       ],
@@ -881,56 +670,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-boat-school-air",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Boat in the Air",
-        "objective": "With boat school accessible in **GTA: San Andreas**, take the Flying Fish lesson. **Complete one attempt and compare its landing with the displayed medal requirement**. A medal is optional.",
-        "gameObjective": "With boat school accessible in **GTA: San Andreas**, take the Flying Fish lesson. **Complete one attempt and compare its landing with the displayed medal requirement**. A medal is optional."
-      },
-      "de": {
-        "name": "Boot in der Luft",
-        "objective": "Starte in **GTA: San Andreas** bei zugänglicher Bootsschule die Flying-Fish-Lektion. **Beende einen Versuch und vergleiche die Landung mit der angezeigten Medaillenanforderung**. Eine Medaille brauchst du nicht.",
-        "gameObjective": "Starte in **GTA: San Andreas** bei zugänglicher Bootsschule die Flying-Fish-Lektion. **Beende einen Versuch und vergleiche die Landung mit der angezeigten Medaillenanforderung**. Eine Medaille brauchst du nicht."
-      }
-    },
-    "experience": {
-      "family": "boat-lesson",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Boat school accessible",
-          "de": "Bootsschule zugänglich",
-          "chips": {"en": ["Boat school"], "de": ["Bootsschule"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -960,7 +701,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "bicycle-roaming",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["traversal"],
       "rules": [],
@@ -968,7 +712,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Countryside accessible; mountain bike",
           "de": "Umland zugänglich; Mountainbike",
-          "chips": {"en": ["Countryside", "Mountain bike"], "de": ["Umland", "Mountainbike"]},
+          "chips": {
+            "en": ["Countryside", "Mountain bike"],
+            "de": ["Umland", "Mountainbike"]
+          },
           "critical": true
         }
       ],
@@ -979,56 +726,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-jetpack-airfield",
-    "moodIds": ["explore", "curious"],
-    "type": "inspiration",
-    "tags": ["traversal"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Above Verdant Meadows",
-        "objective": "After the jetpack is unlocked in GTA: San Andreas, lift off at Verdant Meadows. **Explore the nearby desert from above** and settle where a rock formation catches your eye.",
-        "gameObjective": "After the jetpack is unlocked in GTA: San Andreas, lift off at Verdant Meadows. **Explore the nearby desert from above** and settle where a rock formation catches your eye."
-      },
-      "de": {
-        "name": "Über Verdant Meadows",
-        "objective": "Starte in GTA: San Andreas mit freigeschaltetem Jetpack in Verdant Meadows. **Erkunde die Wüste von oben** und lande dort, wo dir eine Felsformation auffällt.",
-        "gameObjective": "Starte in GTA: San Andreas mit freigeschaltetem Jetpack in Verdant Meadows. **Erkunde die Wüste von oben** und lande dort, wo dir eine Felsformation auffällt."
-      }
-    },
-    "experience": {
-      "family": "jetpack-roaming",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Jetpack unlocked",
-          "de": "Jetpack freigeschaltet",
-          "chips": {"en": ["Jetpack"], "de": ["Jetpack"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1058,16 +757,21 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "companion-combat",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
-      "followUpQuestIds": ["gta-sa-territory-defend"],
       "activities": ["support"],
       "rules": [],
       "prerequisites": [
         {
           "en": "Gang recruitment unlocked",
           "de": "Gangrekrutierung freigeschaltet",
-          "chips": {"en": ["Gang recruitment"], "de": ["Gangrekrutierung"]},
+          "chips": {
+            "en": ["Gang recruitment"],
+            "de": ["Gangrekrutierung"]
+          },
           "critical": true
         }
       ],
@@ -1078,56 +782,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-export-owned-car",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["driving", "trading"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Export Your Car",
-        "objective": "With import/export unlocked in **GTA: San Andreas**, choose a requested vehicle already in your garage or nearby. **Deliver it to the Easter Basin ship and complete the export**.",
-        "gameObjective": "With import/export unlocked in **GTA: San Andreas**, choose a requested vehicle already in your garage or nearby. **Deliver it to the Easter Basin ship and complete the export**."
-      },
-      "de": {
-        "name": "Ein Wagen fürs Schiff",
-        "objective": "Wähle in **GTA: San Andreas** mit freigeschaltetem Import/Export einen angefragten Wagen, den du schon in der Garage oder Nähe hast. **Liefere ihn am Schiff in Easter Basin ab und schließ den Export ab**.",
-        "gameObjective": "Wähle in **GTA: San Andreas** mit freigeschaltetem Import/Export einen angefragten Wagen, den du schon in der Garage oder Nähe hast. **Liefere ihn am Schiff in Easter Basin ab und schließ den Export ab**."
-      }
-    },
-    "experience": {
-      "family": "vehicle-export",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving", "trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Import/export unlocked; requested car available",
-          "de": "Import/Export freigeschaltet; gesuchtes Auto verfügbar",
-          "chips": {"en": ["Import/export", "Requested car"], "de": ["Import/Export", "Gesuchtes Auto"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "different-play"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1157,7 +813,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "familiar-neighborhood",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["free-roam", "traversal"],
       "rules": [],
@@ -1165,7 +824,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Familiar Grove Street; BMX",
           "de": "Vertraute Grove Street; BMX",
-          "chips": {"en": ["Grove Street", "BMX"], "de": ["Grove Street", "BMX"]},
+          "chips": {
+            "en": ["Grove Street", "BMX"],
+            "de": ["Grove Street", "BMX"]
+          },
           "critical": true
         }
       ],
@@ -1176,105 +838,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-pool-cushion",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": [],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "Read the Cushion",
-        "objective": "At a playable pool table in **GTA IV story mode**, **try a bank shot**. Watch how the cushion changes the ball’s direction.",
-        "gameObjective": "At a playable pool table in **GTA IV story mode**, **try a bank shot**. Watch how the cushion changes the ball’s direction."
-      },
-      "de": {
-        "name": "Die Bande lesen",
-        "objective": "Probier im **Storymodus von GTA IV** an einem spielbaren Billardtisch **einen Bandenstoß**. Beobachte, wie der Kontakt mit der Bande die Richtung der Kugel verändert.",
-        "gameObjective": "Probier im **Storymodus von GTA IV** an einem spielbaren Billardtisch **einen Bandenstoß**. Beobachte, wie der Kontakt mit der Bande die Richtung der Kugel verändert."
-      }
-    },
-    "experience": {
-      "family": "pool",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["precision-minigames"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Playable pool table",
-          "de": "Spielbarer Billardtisch",
-          "chips": {"en": ["Pool table"], "de": ["Billardtisch"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-darts-double",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "Finish on a Double",
-        "objective": "At a darts table in **GTA IV story mode**, **win one game with the required double checkout**. Stop after success or three games.",
-        "gameObjective": "At a darts table in **GTA IV story mode**, **win one game with the required double checkout**. Stop after success or three games."
-      },
-      "de": {
-        "name": "Mit Doppel abschließen",
-        "objective": "Versuch im **Storymodus von GTA IV** am Darttisch, **eine Partie mit dem nötigen Doppel-Finish zu gewinnen**. Hör nach dem Erfolg oder drei Partien auf.",
-        "gameObjective": "Versuch im **Storymodus von GTA IV** am Darttisch, **eine Partie mit dem nötigen Doppel-Finish zu gewinnen**. Hör nach dem Erfolg oder drei Partien auf."
-      }
-    },
-    "experience": {
-      "family": "darts",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["precision-minigames"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Playable darts board",
-          "de": "Spielbares Dartboard",
-          "chips": {"en": ["Darts board"], "de": ["Dartboard"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1305,7 +870,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "metro-exploration",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["exploration"],
       "rules": ["on-foot"],
@@ -1313,7 +881,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Subway available",
           "de": "U-Bahn verfügbar",
-          "chips": {"en": ["Subway"], "de": ["U-Bahn"]},
+          "chips": {
+            "en": ["Subway"],
+            "de": ["U-Bahn"]
+          },
           "critical": true
         }
       ],
@@ -1324,7 +895,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1354,7 +926,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "stage-show",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -1362,7 +937,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Perestroika show available",
           "de": "Perestroika-Vorstellung verfügbar",
-          "chips": {"en": ["Perestroika show"], "de": ["Perestroika-Vorstellung"]},
+          "chips": {
+            "en": ["Perestroika show"],
+            "de": ["Perestroika-Vorstellung"]
+          },
           "critical": true
         }
       ],
@@ -1373,7 +951,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1403,7 +982,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "stage-show",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -1411,7 +993,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Algonquin and comedy club accessible",
           "de": "Algonquin und Comedyclub zugänglich",
-          "chips": {"en": ["Comedy club"], "de": ["Comedyclub"]},
+          "chips": {
+            "en": ["Comedy club"],
+            "de": ["Comedyclub"]
+          },
           "critical": true
         }
       ],
@@ -1422,7 +1007,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1452,7 +1038,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "television",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -1460,7 +1049,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Safehouse with working television",
           "de": "Unterkunft mit nutzbarem Fernseher",
-          "chips": {"en": ["Safehouse TV"], "de": ["Fernseher"]},
+          "chips": {
+            "en": ["Safehouse TV"],
+            "de": ["Fernseher"]
+          },
           "critical": true
         }
       ],
@@ -1471,7 +1063,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1501,7 +1094,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "racing",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["racing"],
       "rules": ["three-attempts"],
@@ -1509,7 +1105,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Brucie’s races unlocked",
           "de": "Brucies Rennen freigeschaltet",
-          "chips": {"en": ["Brucie’s races"], "de": ["Brucies Rennen"]},
+          "chips": {
+            "en": ["Brucie’s races"],
+            "de": ["Brucies Rennen"]
+          },
           "critical": true
         }
       ],
@@ -1520,7 +1119,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1551,7 +1151,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "vehicle-search",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["driving"],
       "rules": [],
@@ -1559,7 +1162,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Active Stevie vehicle request",
           "de": "Aktive Autoanfrage von Stevie",
-          "chips": {"en": ["Stevie's request"], "de": ["Stevies Autoanfrage"]},
+          "chips": {
+            "en": ["Stevie's request"],
+            "de": ["Stevies Autoanfrage"]
+          },
           "critical": true
         }
       ],
@@ -1570,7 +1176,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "continue"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1600,7 +1207,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "gang-war",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["story"],
       "rules": [],
@@ -1608,7 +1218,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "The Lost and Damned; gang wars unlocked",
           "de": "The Lost and Damned; Gangkriege freigeschaltet",
-          "chips": {"en": ["The Lost and Damned", "Gang wars"], "de": ["The Lost and Damned", "Gangkriege"]},
+          "chips": {
+            "en": ["The Lost and Damned", "Gang wars"],
+            "de": ["The Lost and Damned", "Gangkriege"]
+          },
           "critical": true
         }
       ],
@@ -1619,105 +1232,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-dwayne-backup",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["support"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "Dwayne’s Backup",
-        "objective": "With Dwayne’s backup favor unlocked in **GTA IV story mode**, call it before a small hostile gang encounter. **Fight alongside the arriving helpers and finish or leave the encounter**.",
-        "gameObjective": "With Dwayne’s backup favor unlocked in **GTA IV story mode**, call it before a small hostile gang encounter. **Fight alongside the arriving helpers and finish or leave the encounter**."
-      },
-      "de": {
-        "name": "Dwaynes Verstärkung",
-        "objective": "Ruf im **Storymodus von GTA IV** mit freigeschalteter Verstärkung von Dwayne vor einer kleinen feindlichen Gangbegegnung Hilfe. **Kämpf mit den ankommenden Helfern und beende oder verlass den Kampf**.",
-        "gameObjective": "Ruf im **Storymodus von GTA IV** mit freigeschalteter Verstärkung von Dwayne vor einer kleinen feindlichen Gangbegegnung Hilfe. **Kämpf mit den ankommenden Helfern und beende oder verlass den Kampf**."
-      }
-    },
-    "experience": {
-      "family": "companion-combat",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["support"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Dwayne’s backup favor unlocked",
-          "de": "Dwaynes Verstärkung freigeschaltet",
-          "chips": {"en": ["Dwayne’s backup favor"], "de": ["Dwaynes Verstärkung"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-kiki-wanted-call",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["dialogue"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Call to Kiki",
-        "objective": "With Kiki’s wanted-level favor unlocked in **GTA IV story mode** and one to three stars already active outside a mission, **call her for help and see whether she clears the wanted level**.",
-        "gameObjective": "With Kiki’s wanted-level favor unlocked in **GTA IV story mode** and one to three stars already active outside a mission, **call her for help and see whether she clears the wanted level**."
-      },
-      "de": {
-        "name": "Ein Anruf bei Kiki",
-        "objective": "Ruf im **Storymodus von GTA IV** Kiki an, wenn ihre Fahndungshilfe freigeschaltet ist und du außerhalb einer Mission bereits ein bis drei Sterne hast. **Probier ihre Hilfe und schau, ob sie die Fahndung beendet**.",
-        "gameObjective": "Ruf im **Storymodus von GTA IV** Kiki an, wenn ihre Fahndungshilfe freigeschaltet ist und du außerhalb einer Mission bereits ein bis drei Sterne hast. **Probier ihre Hilfe und schau, ob sie die Fahndung beendet**."
-      }
-    },
-    "experience": {
-      "family": "wanted-favor",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["dialogue"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Kiki’s favor unlocked; active wanted level",
-          "de": "Kikis Hilfe freigeschaltet; laufende Fahndung",
-          "chips": {"en": ["Kiki’s favor", "Wanted level"], "de": ["Kikis Hilfe", "Fahndung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1747,7 +1263,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "police-escape",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["driving"],
       "rules": ["one-life"],
@@ -1755,7 +1274,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Active wanted level outside a mission",
           "de": "Laufende Fahndung außerhalb einer Mission",
-          "chips": {"en": ["Wanted level"], "de": ["Fahndung"]},
+          "chips": {
+            "en": ["Wanted level"],
+            "de": ["Fahndung"]
+          },
           "critical": true
         }
       ],
@@ -1766,154 +1288,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-paynspray-unseen",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "Paint without Witnesses",
-        "objective": "With an ordinary car and a wanted level already active in **GTA IV story mode**, lose police sight. **Enter a usable Pay ’n’ Spray unseen and check how the repaint affects the search**.",
-        "gameObjective": "With an ordinary car and a wanted level already active in **GTA IV story mode**, lose police sight. **Enter a usable Pay ’n’ Spray unseen and check how the repaint affects the search**."
-      },
-      "de": {
-        "name": "Lack ohne Zeugen",
-        "objective": "Verlier im **Storymodus von GTA IV** mit normalem Auto und laufender Fahndung den Sichtkontakt. **Fahr ungesehen in ein nutzbares Pay ’n’ Spray und prüfe, was der neue Lack an der Suche ändert**.",
-        "gameObjective": "Verlier im **Storymodus von GTA IV** mit normalem Auto und laufender Fahndung den Sichtkontakt. **Fahr ungesehen in ein nutzbares Pay ’n’ Spray und prüfe, was der neue Lack an der Suche ändert**."
-      }
-    },
-    "experience": {
-      "family": "repaint-escape",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Wanted level; eligible car and repaint money",
-          "de": "Fahndung; geeignetes Auto und Geld für Lackierung",
-          "chips": {"en": ["Wanted level", "Car"], "de": ["Fahndung", "Auto"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-carwash-return",
-    "moodIds": ["relax", "overwhelmed"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "Wash the City Off",
-        "objective": "Take a dirty car and enough cash to a working car wash in **GTA IV story mode**. **Get the car washed.**",
-        "gameObjective": "Take a dirty car and enough cash to a working car wash in **GTA IV story mode**. **Get the car washed.**"
-      },
-      "de": {
-        "name": "Ab in die Waschanlage",
-        "objective": "Fahr im **Storymodus von GTA IV** mit einem dreckigen Auto und genug Geld zur Waschanlage. **Lass den Wagen waschen.**",
-        "gameObjective": "Fahr im **Storymodus von GTA IV** mit einem dreckigen Auto und genug Geld zur Waschanlage. **Lass den Wagen waschen.**"
-      }
-    },
-    "experience": {
-      "family": "car-wash",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Dirty car and car-wash money",
-          "de": "Schmutziger Wagen und Geld für die Wäsche",
-          "chips": {"en": ["Dirty car"], "de": ["Schmutziger Wagen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-burger-health",
-    "moodIds": ["low-energy", "overwhelmed"],
-    "type": "objective",
-    "tags": ["current-save"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "Burger Shot Break",
-        "objective": "With Niko missing health in **GTA IV story mode**, visit an open Burger Shot. **Buy and eat a meal to restore his health**.",
-        "gameObjective": "With Niko missing health in **GTA IV story mode**, visit an open Burger Shot. **Buy and eat a meal to restore his health**."
-      },
-      "de": {
-        "name": "Pause bei Burger Shot",
-        "objective": "Besuche im **Storymodus von GTA IV** mit verletztem Niko einen geöffneten Burger Shot. **Kauf und iss eine Mahlzeit, um seine Gesundheit aufzufüllen**.",
-        "gameObjective": "Besuche im **Storymodus von GTA IV** mit verletztem Niko einen geöffneten Burger Shot. **Kauf und iss eine Mahlzeit, um seine Gesundheit aufzufüllen**."
-      }
-    },
-    "experience": {
-      "family": "healing-meal",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["rest-and-recovery"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Missing health and meal money",
-          "de": "Fehlende Gesundheit und Geld für eine Mahlzeit",
-          "chips": {"en": ["Missing health"], "de": ["Fehlende Gesundheit"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1943,7 +1319,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "city-news",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -1951,7 +1330,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Recent major story mission",
           "de": "Kürzlich gespielte größere Storymission",
-          "chips": {"en": ["Recent story mission"], "de": ["Letzte Storymission"]},
+          "chips": {
+            "en": ["Recent story mission"],
+            "de": ["Letzte Storymission"]
+          },
           "critical": true
         }
       ],
@@ -1962,7 +1344,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1992,7 +1375,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "landmark-exploration",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["exploration"],
       "rules": [],
@@ -2000,7 +1386,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Boat; Happiness Island accessible",
           "de": "Boot; Happiness Island zugänglich",
-          "chips": {"en": ["Boat", "Happiness Island"], "de": ["Boot", "Happiness Island"]},
+          "chips": {
+            "en": ["Boat", "Happiness Island"],
+            "de": ["Boot", "Happiness Island"]
+          },
           "critical": true
         }
       ],
@@ -2011,7 +1400,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2041,7 +1431,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "waterfront-walk",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["traversal"],
       "rules": ["on-foot"],
@@ -2053,7 +1446,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2083,7 +1477,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "familiar-neighborhood",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["free-roam", "traversal"],
       "rules": [],
@@ -2091,7 +1488,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Story moved beyond Roman’s first apartment",
           "de": "Story über Romans erste Wohnung hinausgespielt",
-          "chips": {"en": ["Later story save"], "de": ["Späterer Spielstand"]},
+          "chips": {
+            "en": ["Later story save"],
+            "de": ["Späterer Spielstand"]
+          },
           "critical": true
         }
       ],
@@ -2102,7 +1502,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2132,7 +1533,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "cage-fight",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["melee-combat"],
       "rules": ["three-attempts"],
@@ -2140,7 +1544,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "The Ballad of Gay Tony; cage fighting unlocked",
           "de": "The Ballad of Gay Tony; Käfigkampf freigeschaltet",
-          "chips": {"en": ["The Ballad of Gay Tony", "Cage fighting"], "de": ["The Ballad of Gay Tony", "Käfigkampf"]},
+          "chips": {
+            "en": ["The Ballad of Gay Tony", "Cage fighting"],
+            "de": ["The Ballad of Gay Tony", "Käfigkampf"]
+          },
           "critical": true
         }
       ],
@@ -2151,7 +1558,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2181,7 +1589,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "golf",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["precision-minigames"],
       "rules": ["full-match"],
@@ -2189,7 +1600,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Golf club available",
           "de": "Golfclub verfügbar",
-          "chips": {"en": ["Golf club"], "de": ["Golfclub"]},
+          "chips": {
+            "en": ["Golf club"],
+            "de": ["Golfclub"]
+          },
           "critical": true
         }
       ],
@@ -2200,49 +1614,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-darts-checkout",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Count Down in Darts",
-        "objective": "At the Yellow Jack Inn darts board in **GTA V story mode**, **win one game with a double checkout**. Stop after success or three games.",
-        "gameObjective": "At the Yellow Jack Inn darts board in **GTA V story mode**, **win one game with a double checkout**. Stop after success or three games."
-      },
-      "de": {
-        "name": "Runterzählen im Gasthaus",
-        "objective": "Versuch im **Storymodus von GTA V** am Dartboard des Yellow Jack Inn, **eine Partie mit Doppel-Finish zu gewinnen**. Hör nach dem Erfolg oder drei Partien auf.",
-        "gameObjective": "Versuch im **Storymodus von GTA V** am Dartboard des Yellow Jack Inn, **eine Partie mit Doppel-Finish zu gewinnen**. Hör nach dem Erfolg oder drei Partien auf."
-      }
-    },
-    "experience": {
-      "family": "darts",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["precision-minigames"],
-      "rules": ["three-attempts"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2272,7 +1645,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "yoga",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["current-save", "rest-and-recovery"],
       "rules": [],
@@ -2280,7 +1656,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Michael; yoga unlocked",
           "de": "Michael; Yoga freigeschaltet",
-          "chips": {"en": ["Michael", "Yoga"], "de": ["Michael", "Yoga"]},
+          "chips": {
+            "en": ["Michael", "Yoga"],
+            "de": ["Michael", "Yoga"]
+          },
           "critical": true
         }
       ],
@@ -2291,105 +1670,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-shooting-range-timer",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Ammu-Nation Targets",
-        "objective": "At an Ammu-Nation shooting range in **GTA V story mode**, choose one handgun drill. **Earn at least silver**, or stop after three runs of that same drill.",
-        "gameObjective": "At an Ammu-Nation shooting range in **GTA V story mode**, choose one handgun drill. **Earn at least silver**, or stop after three runs of that same drill."
-      },
-      "de": {
-        "name": "Scheiben bei Ammu-Nation",
-        "objective": "Wähle im **Storymodus von GTA V** am Ammu-Nation-Schießstand eine Pistolenübung. **Hol mindestens Silber** oder hör nach drei Läufen derselben Übung auf.",
-        "gameObjective": "Wähle im **Storymodus von GTA V** am Ammu-Nation-Schießstand eine Pistolenübung. **Hol mindestens Silber** oder hör nach drei Läufen derselben Übung auf."
-      }
-    },
-    "experience": {
-      "family": "shooting-drill",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["aiming-practice"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Shooting range available",
-          "de": "Schießstand verfügbar",
-          "chips": {"en": ["Shooting range"], "de": ["Schießstand"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-flight-school-landing",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["traversal"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Touch Down at LSIA",
-        "objective": "With Flight School unlocked in **GTA V story mode**, take the Runway Landing lesson. **Complete one landing attempt and inspect its result**, noticing when you lowered the landing gear.",
-        "gameObjective": "With Flight School unlocked in **GTA V story mode**, take the Runway Landing lesson. **Complete one landing attempt and inspect its result**, noticing when you lowered the landing gear."
-      },
-      "de": {
-        "name": "Landung am LSIA",
-        "objective": "Wenn die Flugschule im **Storymodus von GTA V** freigeschaltet ist, wähl die Lektion, bei der du auf der Landebahn landest. **Mach einen Landeversuch bis zum Ende und schau aufs Ergebnis.** Merk dir, wann du das Fahrwerk ausgefahren hast.",
-        "gameObjective": "Wenn die Flugschule im **Storymodus von GTA V** freigeschaltet ist, wähl die Lektion, bei der du auf der Landebahn landest. **Mach einen Landeversuch bis zum Ende und schau aufs Ergebnis.** Merk dir, wann du das Fahrwerk ausgefahren hast."
-      }
-    },
-    "experience": {
-      "family": "flight-lesson",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Flight School unlocked",
-          "de": "Flugschule freigeschaltet",
-          "chips": {"en": ["Flight School"], "de": ["Flugschule"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2419,7 +1701,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "aerial-landing",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["traversal"],
       "rules": ["three-attempts"],
@@ -2427,7 +1712,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Parachute activities unlocked",
           "de": "Fallschirmaktivitäten freigeschaltet",
-          "chips": {"en": ["Parachute activities"], "de": ["Fallschirmaktivitäten"]},
+          "chips": {
+            "en": ["Parachute activities"],
+            "de": ["Fallschirmaktivitäten"]
+          },
           "critical": true
         }
       ],
@@ -2438,7 +1726,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2469,7 +1758,10 @@ export const GamesGtaQuests = defineQuests([
     "experience": {
       "sessionArea": "del-perro",
       "family": "triathlon",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["racing"],
       "rules": [],
@@ -2477,7 +1769,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Vespucci triathlon available",
           "de": "Vespucci-Triathlon verfügbar",
-          "chips": {"en": ["Vespucci triathlon"], "de": ["Vespucci-Triathlon"]},
+          "chips": {
+            "en": ["Vespucci triathlon"],
+            "de": ["Vespucci-Triathlon"]
+          },
           "critical": true
         }
       ],
@@ -2488,7 +1783,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2518,7 +1814,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "towing",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["driving"],
       "rules": [],
@@ -2526,7 +1825,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Franklin; available Tonya job",
           "de": "Franklin; verfügbarer Tonya-Auftrag",
-          "chips": {"en": ["Franklin", "Tonya job"], "de": ["Franklin", "Tonya-Auftrag"]},
+          "chips": {
+            "en": ["Franklin", "Tonya job"],
+            "de": ["Franklin", "Tonya-Auftrag"]
+          },
           "critical": true
         }
       ],
@@ -2537,56 +1839,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-maude-alive",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Alive for Maude",
-        "objective": "As Trevor with an open Maude bail-bond target in **GTA V story mode**, use her email’s location clue. **Make the target surrender and return them alive**, or stop after three capture attempts.",
-        "gameObjective": "As Trevor with an open Maude bail-bond target in **GTA V story mode**, use her email’s location clue. **Make the target surrender and return them alive**, or stop after three capture attempts."
-      },
-      "de": {
-        "name": "Lebend für Maude",
-        "objective": "Nutze im **Storymodus von GTA V** als Trevor mit offenem Maude-Kopfgeld das Ortsbild ihrer Mail. **Bring das Ziel zur Aufgabe und liefere es lebend ab** oder hör nach drei Fangversuchen auf.",
-        "gameObjective": "Nutze im **Storymodus von GTA V** als Trevor mit offenem Maude-Kopfgeld das Ortsbild ihrer Mail. **Bring das Ziel zur Aufgabe und liefere es lebend ab** oder hör nach drei Fangversuchen auf."
-      }
-    },
-    "experience": {
-      "family": "live-bounty",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["bounty-hunting"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Trevor; open Maude target",
-          "de": "Trevor; offenes Ziel von Maude",
-          "chips": {"en": ["Trevor", "Open Maude target"], "de": ["Trevor", "Ziel von Maude"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2616,7 +1870,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "hunting-report",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["hunting", "photography"],
       "rules": [],
@@ -2624,7 +1881,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Trevor; Fair Game finished; hunting hours",
           "de": "Trevor; Fair Game beendet; Jagdzeit",
-          "chips": {"en": ["Trevor", "Fair Game completed"], "de": ["Trevor", "Fair Game abgeschlossen"]},
+          "chips": {
+            "en": ["Trevor", "Fair Game completed"],
+            "de": ["Trevor", "Fair Game abgeschlossen"]
+          },
           "critical": true
         }
       ],
@@ -2635,105 +1895,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-arms-buggy-run",
-    "moodIds": ["restless", "progress"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "McKenzie’s Ground Run",
-        "objective": "As Trevor with McKenzie Field Hangar owned in **GTA V story mode**, take an available ground arms-trafficking job. **Collect its marked cargo and bring the buggy home**.",
-        "gameObjective": "As Trevor with McKenzie Field Hangar owned in **GTA V story mode**, take an available ground arms-trafficking job. **Collect its marked cargo and bring the buggy home**."
-      },
-      "de": {
-        "name": "Bodenauftrag für McKenzie",
-        "objective": "Nimm im **Storymodus von GTA V** als Trevor mit eigenem McKenzie-Hangar einen verfügbaren Bodentransport an. **Hol die markierte Fracht und bring den Buggy zurück**.",
-        "gameObjective": "Nimm im **Storymodus von GTA V** als Trevor mit eigenem McKenzie-Hangar einen verfügbaren Bodentransport an. **Hol die markierte Fracht und bring den Buggy zurück**."
-      }
-    },
-    "experience": {
-      "family": "cargo-driving",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Trevor owns McKenzie Field Hangar",
-          "de": "Trevor besitzt den McKenzie-Hangar",
-          "chips": {"en": ["McKenzie Hangar"], "de": ["McKenzie-Hangar"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-arms-air-drop",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["traversal", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Cargo over the County",
-        "objective": "As Trevor with McKenzie Field Hangar owned in **GTA V story mode**, start an air arms-trafficking job. **Complete its deliveries and land back at the hangar**, or stop after three flights.",
-        "gameObjective": "As Trevor with McKenzie Field Hangar owned in **GTA V story mode**, start an air arms-trafficking job. **Complete its deliveries and land back at the hangar**, or stop after three flights."
-      },
-      "de": {
-        "name": "Fracht über dem County",
-        "objective": "Starte im **Storymodus von GTA V** als Trevor mit eigenem McKenzie-Hangar einen Lufttransport. **Schließ die Lieferungen ab und lande wieder am Hangar** oder hör nach drei Flügen auf.",
-        "gameObjective": "Starte im **Storymodus von GTA V** als Trevor mit eigenem McKenzie-Hangar einen Lufttransport. **Schließ die Lieferungen ab und lande wieder am Hangar** oder hör nach drei Flügen auf."
-      }
-    },
-    "experience": {
-      "family": "cargo-flight",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Trevor owns McKenzie Field Hangar",
-          "de": "Trevor besitzt den McKenzie-Hangar",
-          "chips": {"en": ["McKenzie Hangar"], "de": ["McKenzie-Hangar"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2751,19 +1914,22 @@ export const GamesGtaQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "A Los Santos Build",
-        "objective": "Bring a supported car to Los Santos Customs in **GTA V story mode**. Give it matching paint and wheels, then **store the customized car in your character’s garage**.",
-        "gameObjective": "Bring a supported car to Los Santos Customs in **GTA V story mode**. Give it matching paint and wheels, then **store the customized car in your character’s garage**."
+        "name": "Used Car Dealer",
+        "objective": "Take an ordinary street car to Los Santos Customs. Give it new paint and wheels, then **park your makeover in your garage**.",
+        "gameObjective": "Take an ordinary street car to Los Santos Customs. Give it new paint and wheels, then **park your makeover in your garage**."
       },
       "de": {
-        "name": "Ein Los-Santos-Build",
-        "objective": "Bring im **Storymodus von GTA V** ein Auto zu Los Santos Customs, das sich dort umbauen lässt. Such Lack und Räder aus, die zusammenpassen. **Stell den fertigen Wagen in die Garage deiner Figur.**",
-        "gameObjective": "Bring im **Storymodus von GTA V** ein Auto zu Los Santos Customs, das sich dort umbauen lässt. Such Lack und Räder aus, die zusammenpassen. **Stell den fertigen Wagen in die Garage deiner Figur.**"
+        "name": "Gebrauchtwagenhandel",
+        "objective": "Fahr mit einem unscheinbaren Straßenauto zu Los Santos Customs. Spendier ihm Lack und Felgen und **stell es in deine Garage**.",
+        "gameObjective": "Fahr mit einem unscheinbaren Straßenauto zu Los Santos Customs. Spendier ihm Lack und Felgen und **stell es in deine Garage**."
       }
     },
     "experience": {
       "family": "car-customization",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["driving"],
       "rules": [],
@@ -2771,7 +1937,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Supported car, cash and garage space",
           "de": "Geeignetes Auto, Geld und Garagenplatz",
-          "chips": {"en": ["Car", "Garage space"], "de": ["Auto", "Garagenplatz"]},
+          "chips": {
+            "en": ["Car", "Garage space"],
+            "de": ["Auto", "Garagenplatz"]
+          },
           "critical": true
         }
       ],
@@ -2782,7 +1951,9 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "followUpQuestIds": ["gta-v-commute"],
+      "intent": "project"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2812,7 +1983,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "photography",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["photography"],
       "rules": [],
@@ -2820,7 +1994,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Safe viewpoint and parked vehicle",
           "de": "Sicherer Aussichtspunkt und geparktes Fahrzeug",
-          "chips": {"en": ["Viewpoint", "Vehicle"], "de": ["Aussichtspunkt", "Fahrzeug"]},
+          "chips": {
+            "en": ["Viewpoint", "Vehicle"],
+            "de": ["Aussichtspunkt", "Fahrzeug"]
+          },
           "critical": true
         }
       ],
@@ -2831,7 +2008,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2863,7 +2041,10 @@ export const GamesGtaQuests = defineQuests([
       "sessionArea": "mount-chiliad",
       "followUpQuestIds": ["gta-v-chiliad-trail"],
       "family": "cable-car",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["traversal"],
       "rules": [],
@@ -2875,7 +2056,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -2907,7 +2089,10 @@ export const GamesGtaQuests = defineQuests([
       "sessionArea": "del-perro",
       "followUpQuestIds": ["gta-v-pier-to-vespucci", "gta-v-under-the-pier"],
       "family": "fairground",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["free-roam", "traversal"],
       "rules": [],
@@ -2919,154 +2104,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-sea-race",
-    "moodIds": ["restless", "challenge"],
-    "type": "challenge",
-    "tags": ["racing", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Race the Water",
-        "objective": "With sea races available in **GTA V story mode**, enter one jet-ski race. **Finish in first place**, or stop after three entries on that same course.",
-        "gameObjective": "With sea races available in **GTA V story mode**, enter one jet-ski race. **Finish in first place**, or stop after three entries on that same course."
-      },
-      "de": {
-        "name": "Rennen auf dem Wasser",
-        "objective": "Starte im **Storymodus von GTA V** bei verfügbaren Seerennen ein Jetski-Rennen. **Komm als Erster ins Ziel** oder hör nach drei Starts auf derselben Strecke auf.",
-        "gameObjective": "Starte im **Storymodus von GTA V** bei verfügbaren Seerennen ein Jetski-Rennen. **Komm als Erster ins Ziel** oder hör nach drei Starts auf derselben Strecke auf."
-      }
-    },
-    "experience": {
-      "family": "water-racing",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["racing"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Sea races available",
-          "de": "Seerennen verfügbar",
-          "chips": {"en": ["Sea races"], "de": ["Seerennen"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-michael-bullet-time",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Michael’s Extra Second",
-        "objective": "As Michael in **GTA V story mode**, approach a small hostile gang encounter. **Use his slow-motion shooting ability to change targets during one activation**, then finish or leave the fight.",
-        "gameObjective": "As Michael in **GTA V story mode**, approach a small hostile gang encounter. **Use his slow-motion shooting ability to change targets during one activation**, then finish or leave the fight."
-      },
-      "de": {
-        "name": "Michaels Extra-Sekunde",
-        "objective": "Nähere dich im **Storymodus von GTA V** als Michael einer kleinen feindlichen Ganggruppe. **Wechsle während einer Aktivierung seiner Schuss-Zeitlupe das Ziel**. Beende oder verlass den Kampf.",
-        "gameObjective": "Nähere dich im **Storymodus von GTA V** als Michael einer kleinen feindlichen Ganggruppe. **Wechsle während einer Aktivierung seiner Schuss-Zeitlupe das Ziel**. Beende oder verlass den Kampf."
-      }
-    },
-    "experience": {
-      "family": "ability-combat",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Michael’s ability charged",
-          "de": "Michaels Fähigkeit aufgeladen",
-          "chips": {"en": ["Michael's ability"], "de": ["Michaels Fähigkeit"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-franklin-barber",
-    "moodIds": ["create", "relax"],
-    "type": "creation",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Franklin’s New Cut",
-        "objective": "Take Franklin to an open barbershop in **GTA V story mode** with enough cash for a cut. **Get a haircut that goes with what he's wearing.**",
-        "gameObjective": "Take Franklin to an open barbershop in **GTA V story mode** with enough cash for a cut. **Get a haircut that goes with what he's wearing.**"
-      },
-      "de": {
-        "name": "Franklins neuer Haarschnitt",
-        "objective": "Geh im **Storymodus von GTA V** mit Franklin und genug Geld zum Friseur. **Lass ihm einen Haarschnitt verpassen, der zu seinem aktuellen Outfit passt.**",
-        "gameObjective": "Geh im **Storymodus von GTA V** mit Franklin und genug Geld zum Friseur. **Lass ihm einen Haarschnitt verpassen, der zu seinem aktuellen Outfit passt.**"
-      }
-    },
-    "experience": {
-      "family": "haircut",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Franklin; barber money",
-          "de": "Franklin; Geld für den Friseur",
-          "chips": {"en": ["Franklin"], "de": ["Franklin"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3096,7 +2135,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "cinema",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -3104,7 +2146,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Open cinema; ticket money",
           "de": "Geöffnetes Kino; Geld für eine Karte",
-          "chips": {"en": ["Cinema"], "de": ["Kino"]},
+          "chips": {
+            "en": ["Cinema"],
+            "de": ["Kino"]
+          },
           "critical": true
         }
       ],
@@ -3115,56 +2160,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-gym-move",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Learn a Move",
-        "objective": "Visit a San Andreas gym and **learn one fighting move from its trainer, then use it once outside**.",
-        "gameObjective": "Visit a San Andreas gym and **learn one fighting move from its trainer, then use it once outside**."
-      },
-      "de": {
-        "name": "Einen Griff lernen",
-        "objective": "Besuche ein Fitnessstudio in San Andreas, **lerne beim Trainer einen Kampfgriff und nutze ihn danach einmal draußen**.",
-        "gameObjective": "Besuche ein Fitnessstudio in San Andreas, **lerne beim Trainer einen Kampfgriff und nutze ihn danach einmal draußen**."
-      }
-    },
-    "experience": {
-      "family": "combat-lesson",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Gym trainer available; required physique",
-          "de": "Fitnessstudio-Trainer verfügbar; nötige Fitness",
-          "chips": {"en": ["Gym trainer", "Physique"], "de": ["Fitnessstudio-Trainer", "Fitness"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3194,7 +2191,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "lowrider-rhythm",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["rhythm"],
       "rules": ["three-attempts"],
@@ -3202,7 +2202,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Lowrider event unlocked; eligible car",
           "de": "Lowrider-Event freigeschaltet; geeignetes Auto",
-          "chips": {"en": ["Lowrider event", "Car"], "de": ["Lowrider-Event", "Auto"]},
+          "chips": {
+            "en": ["Lowrider event", "Car"],
+            "de": ["Lowrider-Event", "Auto"]
+          },
           "critical": true
         }
       ],
@@ -3213,56 +2216,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-gang-tag",
-    "moodIds": ["explore"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Paint the Block",
-        "objective": "Find a rival gang tag away from Grove Street and **spray over it, then leave the area without a wanted level**.",
-        "gameObjective": "Find a rival gang tag away from Grove Street and **spray over it, then leave the area without a wanted level**."
-      },
-      "de": {
-        "name": "Den Block markieren",
-        "objective": "Finde abseits von Grove Street ein feindliches Gang-Graffiti, **übersprüh es und verlass das Gebiet ohne Fahndungssterne**.",
-        "gameObjective": "Finde abseits von Grove Street ein feindliches Gang-Graffiti, **übersprüh es und verlass das Gebiet ohne Fahndungssterne**."
-      }
-    },
-    "experience": {
-      "family": "graffiti",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Spray can and unpainted gang tag",
-          "de": "Sprühdose und nicht übersprühtes Gang-Graffiti",
-          "chips": {"en": ["Spray can", "Gang tag"], "de": ["Sprühdose", "Gang-Graffiti"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3292,7 +2247,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "firefighting",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["driving"],
       "rules": [],
@@ -3300,7 +2258,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Firetruck available",
           "de": "Feuerwehrwagen verfügbar",
-          "chips": {"en": ["Firetruck"], "de": ["Feuerwehrwagen"]},
+          "chips": {
+            "en": ["Firetruck"],
+            "de": ["Feuerwehrwagen"]
+          },
           "critical": true
         }
       ],
@@ -3311,203 +2272,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-driving-school",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "One School Lesson",
-        "objective": "At driving school, **pass one lesson you have not cleared before**.",
-        "gameObjective": "At driving school, **pass one lesson you have not cleared before**."
-      },
-      "de": {
-        "name": "Eine Fahrstunde",
-        "objective": "Bestehe in der Fahrschule **eine Lektion, die du bisher noch nicht geschafft hast**.",
-        "gameObjective": "Bestehe in der Fahrschule **eine Lektion, die du bisher noch nicht geschafft hast**."
-      }
-    },
-    "experience": {
-      "family": "driving-lesson",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Driving school unlocked; unfinished lesson",
-          "de": "Fahrschule freigeschaltet; offene Lektion",
-          "chips": {"en": ["Driving school", "Unfinished lesson"], "de": ["Fahrschule", "Lektion"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-territory-defend",
-    "moodIds": ["challenge"],
-    "type": "challenge",
-    "tags": ["one-life"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Hold the Turf",
-        "objective": "Once gang wars are unlocked, **defend one Grove Street territory without using a vehicle during the fight**. One attempt.",
-        "gameObjective": "Once gang wars are unlocked, **defend one Grove Street territory without using a vehicle during the fight**. One attempt."
-      },
-      "de": {
-        "name": "Revier halten",
-        "objective": "Wenn Gangkriege freigeschaltet sind, **versuch, ein Revier der Grove Street zu verteidigen.** Benutz beim Kampf kein Fahrzeug. Du hast einen Versuch.",
-        "gameObjective": "Wenn Gangkriege freigeschaltet sind, **versuch, ein Revier der Grove Street zu verteidigen.** Benutz beim Kampf kein Fahrzeug. Du hast einen Versuch."
-      }
-    },
-    "experience": {
-      "family": "territory-defense",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": [],
-      "rules": ["one-life"],
-      "prerequisites": [
-        {
-          "en": "Gang wars unlocked; territory under attack",
-          "de": "Gangkriege freigeschaltet; angegriffenes Revier",
-          "chips": {"en": ["Gang wars", "Territory under attack"], "de": ["Gangkriege", "Angegriffenes Revier"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-clothes-reaction",
-    "moodIds": ["create", "relax"],
-    "type": "creation",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Change CJ's Look",
-        "objective": "At an unlocked clothing shop in **GTA: San Andreas**, **put together and buy an outfit for CJ** using clothes you can afford.",
-        "gameObjective": "At an unlocked clothing shop in **GTA: San Andreas**, **put together and buy an outfit for CJ** using clothes you can afford."
-      },
-      "de": {
-        "name": "CJs neuer Look",
-        "objective": "Geh in **GTA: San Andreas** in einen Kleiderladen, den du schon freigeschaltet hast. **Stell ein Outfit für CJ zusammen, das du dir leisten kannst, und kauf es.**",
-        "gameObjective": "Geh in **GTA: San Andreas** in einen Kleiderladen, den du schon freigeschaltet hast. **Stell ein Outfit für CJ zusammen, das du dir leisten kannst, und kauf es.**"
-      }
-    },
-    "experience": {
-      "family": "outfit",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Clothing shop unlocked; spare cash",
-          "de": "Kleiderladen freigeschaltet; Geld verfügbar",
-          "chips": {"en": ["Clothing shop"], "de": ["Kleiderladen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-ambulance-round",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Paramedic Round",
-        "objective": "Start the ambulance side job and **deliver the first group of patients to hospital**.",
-        "gameObjective": "Start the ambulance side job and **deliver the first group of patients to hospital**."
-      },
-      "de": {
-        "name": "Eine Sanitäter-Runde",
-        "objective": "Starte den Krankenwagen-Nebenjob und **bring die erste Gruppe Verletzter ins Krankenhaus**.",
-        "gameObjective": "Starte den Krankenwagen-Nebenjob und **bring die erste Gruppe Verletzter ins Krankenhaus**."
-      }
-    },
-    "experience": {
-      "family": "ambulance",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Ambulance available",
-          "de": "Krankenwagen verfügbar",
-          "chips": {"en": ["Ambulance"], "de": ["Krankenwagen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3537,7 +2303,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "photography",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["photography"],
       "rules": [],
@@ -3545,7 +2314,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "San Fierro unlocked; camera",
           "de": "San Fierro freigeschaltet; Kamera",
-          "chips": {"en": ["San Fierro", "Camera"], "de": ["San Fierro", "Kamera"]},
+          "chips": {
+            "en": ["San Fierro", "Camera"],
+            "de": ["San Fierro", "Kamera"]
+          },
           "critical": true
         }
       ],
@@ -3556,7 +2328,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3586,7 +2359,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "police-job",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["story"],
       "rules": [],
@@ -3594,7 +2370,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Police car with usable computer",
           "de": "Polizeiwagen mit nutzbarem Computer",
-          "chips": {"en": ["Police computer"], "de": ["Polizeicomputer"]},
+          "chips": {
+            "en": ["Police computer"],
+            "de": ["Polizeicomputer"]
+          },
           "critical": true
         }
       ],
@@ -3605,7 +2384,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3635,7 +2415,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "taxi-roaming",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["driving"],
       "rules": [],
@@ -3647,7 +2430,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3677,7 +2461,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "stunt-jump",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["driving"],
       "rules": ["three-attempts"],
@@ -3685,7 +2472,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Car and accessible stunt jump",
           "de": "Auto und zugänglicher Stunt-Sprung",
-          "chips": {"en": ["Car", "Stunt jump"], "de": ["Auto", "Stunt-Sprung"]},
+          "chips": {
+            "en": ["Car", "Stunt jump"],
+            "de": ["Auto", "Stunt-Sprung"]
+          },
           "critical": true
         }
       ],
@@ -3696,7 +2486,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3726,7 +2517,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "friend-outing",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["story"],
       "rules": [],
@@ -3734,7 +2528,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Available friend invitation",
           "de": "Verfügbare Einladung eines Freundes",
-          "chips": {"en": ["Friend invitation"], "de": ["Freundeseinladung"]},
+          "chips": {
+            "en": ["Friend invitation"],
+            "de": ["Freundeseinladung"]
+          },
           "critical": true
         }
       ],
@@ -3745,196 +2542,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-little-jacob",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["trading"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Delivery for Jacob",
-        "objective": "If Little Jacob's work is available, **complete one package delivery without abandoning the drop-off**.",
-        "gameObjective": "If Little Jacob's work is available, **complete one package delivery without abandoning the drop-off**."
-      },
-      "de": {
-        "name": "Lieferung für Jacob",
-        "objective": "Wenn Little Jacobs Aufträge verfügbar sind, **erledige eine Paketlieferung bis zur Übergabe**.",
-        "gameObjective": "Wenn Little Jacobs Aufträge verfügbar sind, **erledige eine Paketlieferung bis zur Übergabe**."
-      }
-    },
-    "experience": {
-      "family": "courier",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Little Jacob’s work unlocked",
-          "de": "Little Jacobs Aufträge freigeschaltet",
-          "chips": {"en": ["Little Jacob’s work"], "de": ["Little Jacobs Aufträge"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-pigeon-search",
-    "moodIds": ["explore"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Pigeon in Plain Sight",
-        "objective": "Explore a block you have not searched and **find one hidden pigeon without using an external map**.",
-        "gameObjective": "Explore a block you have not searched and **find one hidden pigeon without using an external map**."
-      },
-      "de": {
-        "name": "Eine Taube entdecken",
-        "objective": "Erkunde einen noch nicht abgesuchten Häuserblock und **finde eine versteckte Taube ohne externe Karte**.",
-        "gameObjective": "Erkunde einen noch nicht abgesuchten Häuserblock und **finde eine versteckte Taube ohne externe Karte**."
-      }
-    },
-    "experience": {
-      "family": "collectible-search",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-internet-date",
-    "moodIds": ["curious"],
-    "type": "objective",
-    "tags": ["dialogue"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "Meet Through the Web",
-        "objective": "In **GTA IV story mode**, use an already confirmed invitation from in-game internet dating. **Pick up your date and do your chosen activity together**.",
-        "gameObjective": "In **GTA IV story mode**, use an already confirmed invitation from in-game internet dating. **Pick up your date and do your chosen activity together**."
-      },
-      "de": {
-        "name": "Treffen übers Netz",
-        "objective": "Nutze im **Storymodus von GTA IV** eine bereits bestätigte Verabredung aus dem Internet-Dating. **Hol dein Date ab und macht die gewählte Aktivität zusammen**.",
-        "gameObjective": "Nutze im **Storymodus von GTA IV** eine bereits bestätigte Verabredung aus dem Internet-Dating. **Hol dein Date ab und macht die gewählte Aktivität zusammen**."
-      }
-    },
-    "experience": {
-      "family": "dating",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["dialogue"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Bereits bestätigte Internet-Verabredung",
-          "en": "Already confirmed internet date",
-          "chips": {"en": ["Internet date"], "de": ["Internet-Verabredung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-iv-bridge-crossing",
-    "moodIds": ["focused"],
-    "type": "challenge",
-    "tags": ["driving", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-iv"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Clean Crossing",
-        "objective": "Drive from Broker to Algonquin **without a collision or a wanted star**. Stop after three trips.",
-        "gameObjective": "Drive from Broker to Algonquin **without a collision or a wanted star**. Stop after three trips."
-      },
-      "de": {
-        "name": "Eine saubere Überfahrt",
-        "objective": "Fahr von Broker nach Algonquin **ohne Zusammenstoß und ohne Fahndungsstern**. Nach drei Fahrten ist Schluss.",
-        "gameObjective": "Fahr von Broker nach Algonquin **ohne Zusammenstoß und ohne Fahndungsstern**. Nach drei Fahrten ist Schluss."
-      }
-    },
-    "experience": {
-      "family": "road-navigation",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["driving"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Algonquin accessible; car",
-          "de": "Algonquin zugänglich; Auto",
-          "chips": {"en": ["Algonquin", "Car"], "de": ["Algonquin", "Auto"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -3964,7 +2573,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "aerial-sightseeing",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["exploration"],
       "rules": [],
@@ -3972,7 +2584,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Helicopter tours available",
           "de": "Hubschrauberrundflüge verfügbar",
-          "chips": {"en": ["Helicopter tours"], "de": ["Hubschrauberrundflüge"]},
+          "chips": {
+            "en": ["Helicopter tours"],
+            "de": ["Hubschrauberrundflüge"]
+          },
           "critical": true
         }
       ],
@@ -3983,7 +2598,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -4014,7 +2630,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "character-activities",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -4022,7 +2641,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "All three protagonists and unique activities unlocked",
           "de": "Alle drei Hauptfiguren und ihre Aktivitäten freigeschaltet",
-          "chips": {"en": ["Three protagonists"], "de": ["Drei Hauptfiguren"]},
+          "chips": {
+            "en": ["Three protagonists"],
+            "de": ["Drei Hauptfiguren"]
+          },
           "critical": true
         }
       ],
@@ -4033,56 +2655,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-franklin-focus",
-    "moodIds": ["challenge"],
-    "type": "challenge",
-    "tags": ["driving", "abilities", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Franklin's Slow Motion",
-        "objective": "As Franklin in **GTA V**, **overtake three cars in dense traffic during one driving-ability activation without touching them**. Finish after success or three activations.",
-        "gameObjective": "As Franklin in **GTA V**, **overtake three cars in dense traffic during one driving-ability activation without touching them**. Finish after success or three activations."
-      },
-      "de": {
-        "name": "Franklins Zeitlupe",
-        "objective": "Nutze als Franklin in **GTA V** seine Fahr-Zeitlupe und **überhole in einer Aktivierung drei Autos im dichten Verkehr, ohne sie zu berühren**. Hör nach dem Erfolg oder drei Aktivierungen auf.",
-        "gameObjective": "Nutze als Franklin in **GTA V** seine Fahr-Zeitlupe und **überhole in einer Aktivierung drei Autos im dichten Verkehr, ohne sie zu berühren**. Hör nach dem Erfolg oder drei Aktivierungen auf."
-      }
-    },
-    "experience": {
-      "family": "ability-driving",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["driving", "abilities"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Franklin’s driving ability charged",
-          "de": "Franklins Fahrfähigkeit aufgeladen",
-          "chips": {"en": ["Franklin's ability"], "de": ["Franklins Fähigkeit"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -4112,7 +2686,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "side-mission",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["story"],
       "rules": [],
@@ -4120,7 +2697,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Available Strangers and Freaks encounter",
           "de": "Verfügbare Fremde-und-Freaks-Begegnung",
-          "chips": {"en": ["Strangers and Freaks"], "de": ["Fremde und Freaks"]},
+          "chips": {
+            "en": ["Strangers and Freaks"],
+            "de": ["Fremde und Freaks"]
+          },
           "critical": true
         }
       ],
@@ -4131,56 +2711,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-heist-prep",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Heist Preparation",
-        "objective": "In Story Mode, **complete one available heist setup and inspect what equipment or crew it changes**.",
-        "gameObjective": "In Story Mode, **complete one available heist setup and inspect what equipment or crew it changes**."
-      },
-      "de": {
-        "name": "Eine Raubzug-Vorbereitung",
-        "objective": "Erledige im Story-Modus **eine verfügbare Raubzug-Vorbereitung und prüfe, was sich bei Ausrüstung oder Team ändert**.",
-        "gameObjective": "Erledige im Story-Modus **eine verfügbare Raubzug-Vorbereitung und prüfe, was sich bei Ausrüstung oder Team ändert**."
-      }
-    },
-    "experience": {
-      "family": "heist-setup",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Available heist setup",
-          "de": "Verfügbare Raubzug-Vorbereitung",
-          "chips": {"en": ["Heist setup"], "de": ["Raubzug-Vorbereitung"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -4210,7 +2742,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "tennis",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["precision-minigames"],
       "rules": ["three-attempts"],
@@ -4218,7 +2753,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Character with tennis available",
           "de": "Figur mit verfügbarem Tennis",
-          "chips": {"en": ["Tennis"], "de": ["Tennis"]},
+          "chips": {
+            "en": ["Tennis"],
+            "de": ["Tennis"]
+          },
           "critical": true
         }
       ],
@@ -4229,56 +2767,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-v-stock-ripple",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["trading"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-v"]
-    },
-    "translations": {
-      "en": {
-        "name": "Watch a Stock Move",
-        "objective": "In **GTA V story mode**, buy a small holding in one stock. **Play a short available activity, then check how your investment has changed** before deciding whether to sell.",
-        "gameObjective": "In **GTA V story mode**, buy a small holding in one stock. **Play a short available activity, then check how your investment has changed** before deciding whether to sell."
-      },
-      "de": {
-        "name": "Eine Aktie beobachten",
-        "objective": "Kauf im **Storymodus von GTA V** für einen kleinen Betrag Anteile an einem Unternehmen. **Spiel eine kurze Aktivität, die gerade verfügbar ist, und schau danach, wie sich der Wert deiner Anteile verändert hat.** Entscheide dann, ob du verkaufst.",
-        "gameObjective": "Kauf im **Storymodus von GTA V** für einen kleinen Betrag Anteile an einem Unternehmen. **Spiel eine kurze Aktivität, die gerade verfügbar ist, und schau danach, wie sich der Wert deiner Anteile verändert hat.** Entscheide dann, ob du verkaufst."
-      }
-    },
-    "experience": {
-      "family": "stock-observation",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Aktienhandel und Geld; kurze verfügbare Aktivität",
-          "en": "Stock trading and funds; short available activity",
-          "chips": {"en": ["Stock trading"], "de": ["Aktienhandel"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "challenge"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -4311,7 +2801,10 @@ export const GamesGtaQuests = defineQuests([
     "experience": {
       "family": "diving-exploration",
       "sessionArea": "paleto-cove",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["diving"],
       "rules": [],
@@ -4319,7 +2812,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Abigail’s search active and dinghy available",
           "de": "Abigails Suche aktiv und Schlauchboot verfügbar",
-          "chips": {"en": ["Abigail’s search", "Dinghy"], "de": ["Abigails Suche", "Schlauchboot"]},
+          "chips": {
+            "en": ["Abigail’s search", "Dinghy"],
+            "de": ["Abigails Suche", "Schlauchboot"]
+          },
           "critical": true
         }
       ],
@@ -4330,7 +2826,8 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -4360,7 +2857,10 @@ export const GamesGtaQuests = defineQuests([
     },
     "experience": {
       "family": "street-racing",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["racing"],
       "rules": [],
@@ -4368,7 +2868,10 @@ export const GamesGtaQuests = defineQuests([
         {
           "en": "Franklin; street race available at night",
           "de": "Franklin; Straßenrennen nachts verfügbar",
-          "chips": {"en": ["Franklin", "Street race"], "de": ["Franklin", "Straßenrennen"]},
+          "chips": {
+            "en": ["Franklin", "Street race"],
+            "de": ["Franklin", "Straßenrennen"]
+          },
           "critical": true
         }
       ],
@@ -4379,8 +2882,102 @@ export const GamesGtaQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]
-  }
+  },
+  {
+    "id": "gta-v-commute",
+    "moodIds": ["relax", "curious"],
+    "type": "objective",
+    "tags": ["driving"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "universal": false,
+    "curated": {
+      "gameId": "gta",
+      "installmentIds": ["gta-v"]
+    },
+    "translations": {
+      "en": {
+        "name": "The Morning Commute",
+        "objective": "Drive from home to Del Perro Pier in story mode. **Obey the lights and stay in your lane** all the way to the coast.",
+        "gameObjective": "Drive from home to Del Perro Pier in story mode. **Obey the lights and stay in your lane** all the way to the coast."
+      },
+      "de": {
+        "name": "Berufsverkehr",
+        "objective": "Fahr im Storymodus von zu Hause zum Del Perro Pier. **Halte an roten Ampeln und bleib auf deiner Spur**, bis du am Meer bist.",
+        "gameObjective": "Fahr im Storymodus von zu Hause zum Del Perro Pier. **Halte an roten Ampeln und bleib auf deiner Spur**, bis du am Meer bist."
+      }
+    },
+    "experience": {
+      "family": "gta-v-commute",
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
+      "finish": "outcome",
+      "activities": ["driving"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "followUpQuestIds": ["gta-v-pier-rides"],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["adventure", "sandbox"]
+  },
+  {
+    "id": "gta-sa-radio",
+    "moodIds": ["relax", "nostalgic"],
+    "type": "inspiration",
+    "tags": ["driving"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "universal": false,
+    "curated": {
+      "gameId": "gta",
+      "installmentIds": ["gta-sa"]
+    },
+    "translations": {
+      "en": {
+        "name": "Radio Los Santos",
+        "objective": "Get in a car near Grove Street and tune in to Radio Los Santos. **Take a lap around the neighborhood** while the first song plays.",
+        "gameObjective": "Get in a car near Grove Street and tune in to Radio Los Santos. **Take a lap around the neighborhood** while the first song plays."
+      },
+      "de": {
+        "name": "Radio Los Santos",
+        "objective": "Steig in der Nähe der Grove Street ins Auto und schalte Radio Los Santos ein. **Dreh eine Runde durchs Viertel**, während der erste Song läuft.",
+        "gameObjective": "Steig in der Nähe der Grove Street ins Auto und schalte Radio Los Santos ein. **Dreh eine Runde durchs Viertel**, während der erste Song läuft."
+      }
+    },
+    "experience": {
+      "family": "gta-sa-radio",
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["driving"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["adventure", "sandbox"]
+  },
 ]);

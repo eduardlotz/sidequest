@@ -99,6 +99,7 @@ export const QUEST_COIN_VARIANTS = ["gold", "special"] as const;
 export type QuestCoinVariant = (typeof QUEST_COIN_VARIANTS)[number];
 
 export type PlaySession = {
+  guide?: import("./guidance").Guide;
   source: "game" | "mood" | "random";
   game: GameSelection | null;
   /** Undefined uses the usual session deck. An empty selection offers game-independent quests. */
@@ -160,6 +161,7 @@ export type QuestPoolPreferences = {
 export type QuestActions = {
   setQuestBlacklisted: (questId: string, blacklisted: boolean) => boolean;
   excludeCurrentQuest: () => boolean;
+  startGuidedSession: (guide: import("./guidance").Guide, game?: GameSelection) => boolean;
   chooseGame: (gameId: string, installmentId?: string) => boolean;
   editGame: () => boolean;
   markQuestsSeen: (questIds: readonly string[]) => void;

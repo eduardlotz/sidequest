@@ -20,7 +20,7 @@ void reviewI18n.init({
   resources: { en: { translation: { ui: englishUi } }, de: { translation: { ui: germanUi } } },
   interpolation: { escapeValue: false },
 });
-const reviewIds = ["three-fast-laps", "team-signals", "workshop-inspiration"];
+const reviewIds = ["three-fast-laps", "pass-the-controller", "homecoming"];
 const reviewOptions = new URLSearchParams(window.location.search);
 const selectedIds = reviewOptions.get("quests")?.split(",") ?? reviewIds;
 const reviewQuests = reviewOptions.get("catalog") === "all"

@@ -30,8 +30,11 @@ export const GamesMinecraftQuests = defineQuests([
     "experience": {
       "family": "fishing-pier",
       "sessionArea": "minecraft-home-shore",
-      "followUpQuestIds": ["fish-two-waters", "going-fishing"],
-      "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
+      "followUpQuestIds": ["minecraft-shore"],
+      "cardMetadata": {
+        "genreIds": ["survival", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["building", "fishing"],
       "rules": [],
@@ -39,7 +42,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Building materials and fishing rod",
           "de": "Baumaterial und Angel",
-          "chips": {"en": ["Rod", "Building materials"], "de": ["Angel", "Baumaterial"]},
+          "chips": {
+            "en": ["Rod", "Building materials"],
+            "de": ["Angel", "Baumaterial"]
+          },
           "critical": true
         }
       ],
@@ -57,7 +63,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["survival", "sandbox"]
   },
@@ -87,7 +94,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "village-trading",
-      "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["survival", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["farming", "trading"],
       "rules": [],
@@ -95,7 +105,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Wheat field; wheat-buying farmer",
           "de": "Weizenfeld; Bauer mit Weizenhandel",
-          "chips": {"en": ["Wheat", "Farmer"], "de": ["Weizen", "Bauer"]},
+          "chips": {
+            "en": ["Wheat", "Farmer"],
+            "de": ["Weizen", "Bauer"]
+          },
           "critical": true
         }
       ],
@@ -113,7 +126,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "continue"
     },
     "gameGenreIds": ["survival", "sandbox"]
   },
@@ -143,7 +157,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "food-automation",
-      "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["survival", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["automation", "cooking"],
       "rules": [],
@@ -151,7 +168,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Hoppers; chests; furnace; food and fuel",
           "de": "Trichter; Truhen; Ofen; Nahrung und Brennstoff",
-          "chips": {"en": ["Hoppers", "Furnace"], "de": ["Trichter", "Ofen"]},
+          "chips": {
+            "en": ["Hoppers", "Furnace"],
+            "de": ["Trichter", "Ofen"]
+          },
           "critical": true
         }
       ],
@@ -169,7 +189,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["survival", "sandbox"]
   },
@@ -200,7 +221,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "musical-building",
-      "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["survival", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["automation", "rhythm"],
       "rules": [],
@@ -208,7 +232,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Note blocks; repeaters; button",
           "de": "Notenblöcke; Verstärker; Knopf",
-          "chips": {"en": ["Note blocks", "Repeaters"], "de": ["Notenblöcke", "Verstärker"]},
+          "chips": {
+            "en": ["Note blocks", "Repeaters"],
+            "de": ["Notenblöcke", "Verstärker"]
+          },
           "critical": true
         }
       ],
@@ -226,7 +253,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["survival", "sandbox"]
   },
@@ -256,7 +284,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "beekeeping",
-      "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["survival", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["farming"],
       "rules": [],
@@ -264,7 +295,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Full bee nest; bottle and campfire",
           "de": "Volles Bienennest; Flasche und Lagerfeuer",
-          "chips": {"en": ["Bee nest", "Campfire"], "de": ["Bienennest", "Lagerfeuer"]},
+          "chips": {
+            "en": ["Bee nest", "Campfire"],
+            "de": ["Bienennest", "Lagerfeuer"]
+          },
           "critical": true
         }
       ],
@@ -282,63 +316,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
-    },
-    "gameGenreIds": ["survival", "sandbox"]
-  },
-  {
-    "id": "minecraft-second-chance-villager",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": [],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Second Chance",
-        "objective": "In **Minecraft Survival**, with a zombie villager, golden apple, and splash potion of Weakness ready, shelter the villager from sunlight. Apply Weakness, feed it the apple, and **keep it safe through the cure**.",
-        "gameObjective": "In **Minecraft Survival**, with a zombie villager, golden apple, and splash potion of Weakness ready, shelter the villager from sunlight. Apply Weakness, feed it the apple, and **keep it safe through the cure**."
-      },
-      "de": {
-        "name": "Zweite Chance",
-        "objective": "Halte in **Minecraft im Überlebensmodus** einen goldenen Apfel und einen Wurftrank der Schwäche bereit. Bring einen Zombiedorfbewohner aus der Sonne, wirf den Trank auf ihn und gib ihm den Apfel. **Pass auf ihn auf, bis er geheilt ist.**",
-        "gameObjective": "Halte in **Minecraft im Überlebensmodus** einen goldenen Apfel und einen Wurftrank der Schwäche bereit. Bring einen Zombiedorfbewohner aus der Sonne, wirf den Trank auf ihn und gib ihm den Apfel. **Pass auf ihn auf, bis er geheilt ist.**"
-      }
-    },
-    "experience": {
-      "family": "villager-cure",
-      "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Zombie villager; golden apple; Weakness",
-          "de": "Zombiedorfbewohner; Goldapfel; Schwäche",
-          "chips": {"en": ["Zombie villager", "Golden apple"], "de": ["Zombiedorfbewohner", "Goldapfel"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
+      "intent": "experience"
     },
     "gameGenreIds": ["survival", "sandbox"]
   },
@@ -368,7 +347,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "map-exploration",
-      "cardMetadata": { "genreIds": ["survival", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["survival", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["exploration"],
       "rules": ["on-foot"],
@@ -376,7 +358,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "New unexpanded map; food",
           "de": "Neue unvergrößerte Karte; Essen",
-          "chips": {"en": ["New map"], "de": ["Neue Karte"]},
+          "chips": {
+            "en": ["New map"],
+            "de": ["Neue Karte"]
+          },
           "critical": true
         }
       ],
@@ -394,121 +379,10 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["survival", "sandbox"]
-  },
-  {
-    "id": "minecraft-target-signal-range",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["automation"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A Target That Answers",
-        "objective": "In **Minecraft**, build a target block connected to a line of redstone lamps. With a bow and arrows ready, **make an edge hit light fewer lamps than a center hit**.",
-        "gameObjective": "In **Minecraft**, build a target block connected to a line of redstone lamps. With a bow and arrows ready, **make an edge hit light fewer lamps than a center hit**."
-      },
-      "de": {
-        "name": "Ein Ziel, das reagiert",
-        "objective": "**Minecraft**: Verbinde einen Zielblock mit einer Reihe Redstone-Lampen. Halte Bogen und Pfeile bereit und **lass einen Randtreffer weniger Lampen einschalten als einen Treffer in die Mitte**.",
-        "gameObjective": "**Minecraft**: Verbinde einen Zielblock mit einer Reihe Redstone-Lampen. Halte Bogen und Pfeile bereit und **lass einen Randtreffer weniger Lampen einschalten als einen Treffer in die Mitte**."
-      }
-    },
-    "experience": {
-      "family": "redstone-signals",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["automation"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Target block; redstone circuit; bow",
-          "de": "Zielblock; Redstone-Schaltung; Bogen",
-          "chips": {"en": ["Target block", "Redstone circuit"], "de": ["Zielblock", "Redstone-Schaltung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-copper-wax-scrape",
-    "moodIds": ["curious", "create"],
-    "type": "experiment",
-    "tags": ["building"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Keep the Copper Color",
-        "objective": "In **Minecraft**, with oxidized copper, honeycomb and an axe ready, **wax one block and scrape oxidation from another**. Place them side by side to compare the finishes.",
-        "gameObjective": "In **Minecraft**, with oxidized copper, honeycomb and an axe ready, **wax one block and scrape oxidation from another**. Place them side by side to compare the finishes."
-      },
-      "de": {
-        "name": "Die Kupferfarbe behalten",
-        "objective": "Nimm in **Minecraft** zwei oxidierte Kupferblöcke, eine Honigwabe und eine Axt. **Trag auf einen Block Wachs auf und schab vom anderen die Oxidschicht ab.** Stell die beiden nebeneinander und vergleich sie.",
-        "gameObjective": "Nimm in **Minecraft** zwei oxidierte Kupferblöcke, eine Honigwabe und eine Axt. **Trag auf einen Block Wachs auf und schab vom anderen die Oxidschicht ab.** Stell die beiden nebeneinander und vergleich sie."
-      }
-    },
-    "experience": {
-      "family": "material-finishes",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Oxidized copper; honeycomb; axe",
-          "de": "Oxidiertes Kupfer; Honigwabe; Axt",
-          "chips": {"en": ["Oxidized copper", "Honeycomb"], "de": ["Oxidiertes Kupfer", "Honigwabe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
   },
   {
     "id": "minecraft-loom-house-banner",
@@ -536,7 +410,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "banner-design",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["decorating"],
       "rules": [],
@@ -544,7 +421,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Loom; banner and dyes",
           "de": "Webstuhl; Banner und Farbstoffe",
-          "chips": {"en": ["Loom", "Banner"], "de": ["Webstuhl", "Banner"]},
+          "chips": {
+            "en": ["Loom", "Banner"],
+            "de": ["Webstuhl", "Banner"]
+          },
           "critical": true
         }
       ],
@@ -562,119 +442,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-stonecutter-stair-comparison",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Same Stone, More Stairs",
-        "objective": "In **Minecraft**, with twelve cobblestone ready, use six in a crafting-table stair recipe and the other six in a stonecutter. **Compare the stair counts and place both batches in a short staircase**.",
-        "gameObjective": "In **Minecraft**, with twelve cobblestone ready, use six in a crafting-table stair recipe and the other six in a stonecutter. **Compare the stair counts and place both batches in a short staircase**."
-      },
-      "de": {
-        "name": "Gleicher Stein, mehr Treppen",
-        "objective": "Nimm in **Minecraft** zwölf Bruchsteine. Mach aus sechs an der Werkbank Treppen und aus den anderen sechs im Steinschneider. **Vergleich, wie viele Stufen du jeweils bekommst, und bau aus allen eine kleine Treppe.**",
-        "gameObjective": "Nimm in **Minecraft** zwölf Bruchsteine. Mach aus sechs an der Werkbank Treppen und aus den anderen sechs im Steinschneider. **Vergleich, wie viele Stufen du jeweils bekommst, und bau aus allen eine kleine Treppe.**"
-      }
-    },
-    "experience": {
-      "family": "crafting-yield",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Stonecutter; twelve cobblestone",
-          "de": "Steinschneider; zwölf Bruchsteine",
-          "chips": {"en": ["Stonecutter"], "de": ["Steinschneider"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-smithing-owned-trim",
-    "moodIds": ["create", "progress"],
-    "type": "creation",
-    "tags": ["outfit", "crafting"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A Trim You Choose",
-        "objective": "At a smithing table in **Minecraft**, trim an armor piece with a template and color material you choose. **Wear the armor and see the pattern in play**. Use a template you can spare.",
-        "gameObjective": "At a smithing table in **Minecraft**, trim an armor piece with a template and color material you choose. **Wear the armor and see the pattern in play**. Use a template you can spare."
-      },
-      "de": {
-        "name": "Dein Rüstungsmuster",
-        "objective": "Verziere in **Minecraft** an einem Schmiedetisch ein Rüstungsteil mit einer Vorlage und einem Farbmaterial deiner Wahl. **Zieh die Rüstung an und schau dir das Muster im Spiel an**. Nutze eine Vorlage, die du entbehren kannst.",
-        "gameObjective": "Verziere in **Minecraft** an einem Schmiedetisch ein Rüstungsteil mit einer Vorlage und einem Farbmaterial deiner Wahl. **Zieh die Rüstung an und schau dir das Muster im Spiel an**. Nutze eine Vorlage, die du entbehren kannst."
-      }
-    },
-    "experience": {
-      "family": "armor-decoration",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["outfit", "crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Schmiedetisch, Rüstung, übrige Vorlage und Farbmaterial",
-          "en": "Smithing table, armor, spare template and color material",
-          "chips": {"en": ["Smithing table", "Armor trim"], "de": ["Schmiedetisch", "Schmiedevorlage"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
+      "intent": "project"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -704,7 +473,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "archaeology",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["collectibles"],
       "rules": [],
@@ -712,7 +484,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Brush; suspicious sand or gravel",
           "de": "Pinsel; verdächtiger Sand oder Kies",
-          "chips": {"en": ["Brush", "Suspicious blocks"], "de": ["Pinsel", "Verdächtige Blöcke"]},
+          "chips": {
+            "en": ["Brush", "Suspicious blocks"],
+            "de": ["Pinsel", "Verdächtige Blöcke"]
+          },
           "critical": true
         }
       ],
@@ -730,7 +505,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -760,7 +536,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "keepsake-decoration",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["decorating", "collectibles"],
       "rules": [],
@@ -768,7 +547,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Pottery sherds; bricks",
           "de": "Keramikscherben; Ziegel",
-          "chips": {"en": ["Pottery sherds", "Bricks"], "de": ["Keramikscherben", "Ziegel"]},
+          "chips": {
+            "en": ["Pottery sherds", "Bricks"],
+            "de": ["Keramikscherben", "Ziegel"]
+          },
           "critical": true
         }
       ],
@@ -786,64 +568,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-camel-two-riders",
-    "moodIds": ["connect", "explore"],
-    "type": "objective",
-    "tags": ["co-op", "traversal"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Two on One Camel",
-        "objective": "In **Minecraft**, on a shared world with a friend already present and a saddled camel ready, **ride together to a nearby landmark and back on the same camel**. Let each person steer one leg.",
-        "gameObjective": "In **Minecraft**, on a shared world with a friend already present and a saddled camel ready, **ride together to a nearby landmark and back on the same camel**. Let each person steer one leg."
-      },
-      "de": {
-        "name": "Ein Kamel für zwei",
-        "objective": "Wenn ein Freund in eurer gemeinsamen **Minecraft**-Welt schon da ist und ihr ein gesatteltes Kamel habt, steigt zusammen auf. **Reitet zu einem markanten Ort in der Nähe und auf demselben Kamel zurück.** Eine Person steuert hin, die andere zurück.",
-        "gameObjective": "Wenn ein Freund in eurer gemeinsamen **Minecraft**-Welt schon da ist und ihr ein gesatteltes Kamel habt, steigt zusammen auf. **Reitet zu einem markanten Ort in der Nähe und auf demselben Kamel zurück.** Eine Person steuert hin, die andere zurück."
-      }
-    },
-    "experience": {
-      "family": "shared-riding",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": ["co-op"] },
-      "finish": "outcome",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Friend present; saddled camel",
-          "de": "Freund anwesend; gesatteltes Kamel",
-          "chips": {"en": ["Saddled camel"], "de": ["Gesatteltes Kamel"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "none",
-          "mode": "shared world"
-        },
-        {
-          "connection": "offline",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "none",
-          "mode": "local shared world"
-        }
-      ]
+      "intent": "project"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -873,7 +599,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "vertical-transport",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["building", "automation"],
       "rules": [],
@@ -881,7 +610,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Soul sand; water and blocks",
           "de": "Seelensand; Wasser und Baublöcke",
-          "chips": {"en": ["Soul sand"], "de": ["Seelensand"]},
+          "chips": {
+            "en": ["Soul sand"],
+            "de": ["Seelensand"]
+          },
           "critical": true
         }
       ],
@@ -899,63 +631,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-snow-golem-workshop",
-    "moodIds": ["create", "progress"],
-    "type": "creation",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Snow on Demand",
-        "objective": "In **Minecraft**, in a biome where snow golems leave snow, make a roofed enclosure sheltered from rain. Build a golem inside and **collect eight snowballs from the snow it leaves**. Keep its standing block intact.",
-        "gameObjective": "In **Minecraft**, in a biome where snow golems leave snow, make a roofed enclosure sheltered from rain. Build a golem inside and **collect eight snowballs from the snow it leaves**. Keep its standing block intact."
-      },
-      "de": {
-        "name": "Schnee auf Vorrat",
-        "objective": "**Minecraft**: Bau in einem Biom, in dem Schneegolems Schnee hinterlassen, ein regengeschütztes Gehege mit Dach. Bau dort einen Golem und **sammle acht Schneebälle aus seinem Schnee**. Lass seinen Standblock stehen.",
-        "gameObjective": "**Minecraft**: Bau in einem Biom, in dem Schneegolems Schnee hinterlassen, ein regengeschütztes Gehege mit Dach. Bau dort einen Golem und **sammle acht Schneebälle aus seinem Schnee**. Lass seinen Standblock stehen."
-      }
-    },
-    "experience": {
-      "family": "snow-production",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Snow golem materials; suitable biome",
-          "de": "Schneegolem-Materialien; geeignetes Biom",
-          "chips": {"en": ["Snow golem materials", "Suitable biome"], "de": ["Schneegolem-Materialien", "Biom"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
+      "intent": "project"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -965,7 +642,7 @@ export const GamesMinecraftQuests = defineQuests([
     "type": "creation",
     "tags": ["building", "automation"],
     "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
+    "suggestedDurationMinutes": 40,
     "universal": false,
     "curated": {
       "gameId": "minecraft",
@@ -973,19 +650,22 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "A Station That Stops",
-        "objective": "In **Minecraft**, with rails, powered rails and a minecart ready, build a short line with a button-controlled powered rail at each end. **Ride both ways and stop at each station without breaking the cart**.",
-        "gameObjective": "In **Minecraft**, with rails, powered rails and a minecart ready, build a short line with a button-controlled powered rail at each end. **Ride both ways and stop at each station without breaking the cart**."
+        "name": "The Night Train",
+        "objective": "Connect two places you visit often with a railway. Add a launch button at each end and **ride the line both ways after dark**.",
+        "gameObjective": "Connect two places you visit often with a railway. Add a launch button at each end and **ride the line both ways after dark**."
       },
       "de": {
-        "name": "Ein Halt, der klappt",
-        "objective": "**Minecraft**: Bau mit vorhandenen Schienen, Antriebsschienen und Lore eine kurze Strecke mit knopfgesteuerter Antriebsschiene an beiden Enden. **Fahr hin und zurück und halte an beiden Stationen, ohne die Lore abzubauen**.",
-        "gameObjective": "**Minecraft**: Bau mit vorhandenen Schienen, Antriebsschienen und Lore eine kurze Strecke mit knopfgesteuerter Antriebsschiene an beiden Enden. **Fahr hin und zurück und halte an beiden Stationen, ohne die Lore abzubauen**."
+        "name": "Der Nachtzug",
+        "objective": "Verbinde zwei Orte, an denen du oft bist, mit einer Bahnstrecke. Bau an jedem Ende einen Startknopf und **fahr nachts einmal hin und zurück**.",
+        "gameObjective": "Verbinde zwei Orte, an denen du oft bist, mit einer Bahnstrecke. Bau an jedem Ende einen Startknopf und **fahr nachts einmal hin und zurück**."
       }
     },
     "experience": {
       "family": "rail-transport",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["building", "automation"],
       "rules": [],
@@ -993,7 +673,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Rails; powered rails; minecart",
           "de": "Schienen; Antriebsschienen; Lore",
-          "chips": {"en": ["Rails", "Powered rails"], "de": ["Schienen", "Antriebsschienen"]},
+          "chips": {
+            "en": ["Rails", "Powered rails"],
+            "de": ["Schienen", "Antriebsschienen"]
+          },
           "critical": true
         }
       ],
@@ -1011,7 +694,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["sandbox", "survival"],
     "rarity": "special"
@@ -1042,7 +726,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "portal-shelter",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["building"],
       "rules": [],
@@ -1050,7 +737,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Existing Nether portal; cobblestone",
           "de": "Vorhandenes Netherportal; Bruchstein",
-          "chips": {"en": ["Nether portal", "Cobblestone"], "de": ["Netherportal", "Bruchstein"]},
+          "chips": {
+            "en": ["Nether portal", "Cobblestone"],
+            "de": ["Netherportal", "Bruchstein"]
+          },
           "critical": true
         }
       ],
@@ -1068,7 +758,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -1098,7 +789,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "compass-navigation",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["exploration"],
       "rules": [],
@@ -1106,7 +800,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Lodestone; compass",
           "de": "Magnetstein; Kompass",
-          "chips": {"en": ["Lodestone", "Compass"], "de": ["Magnetstein", "Kompass"]},
+          "chips": {
+            "en": ["Lodestone", "Compass"],
+            "de": ["Magnetstein", "Kompass"]
+          },
           "critical": true
         }
       ],
@@ -1124,63 +821,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-slow-falling-descent",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["traversal"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A Slower Descent",
-        "objective": "In **Minecraft**, bring a Potion of Slow Falling you’ve already brewed to a drop you know with safe ground below. Mark a landing spot, drink the potion, and check that it’s active. **Step off and steer toward the marker as you fall.**",
-        "gameObjective": "In **Minecraft**, bring a Potion of Slow Falling you’ve already brewed to a drop you know with safe ground below. Mark a landing spot, drink the potion, and check that it’s active. **Step off and steer toward the marker as you fall.**"
-      },
-      "de": {
-        "name": "Langsamer nach unten",
-        "objective": "Nimm in **Minecraft** einen fertig gebrauten Trank des sanften Falls zu einem Abstieg mit, den du kennst und unter dem du sicher landen kannst. Markier den Landeplatz, trink den Trank und prüf, ob er wirkt. **Geh erst dann über die Kante und lenk im Fallen auf die Markierung zu.**",
-        "gameObjective": "Nimm in **Minecraft** einen fertig gebrauten Trank des sanften Falls zu einem Abstieg mit, den du kennst und unter dem du sicher landen kannst. Markier den Landeplatz, trink den Trank und prüf, ob er wirkt. **Geh erst dann über die Kante und lenk im Fallen auf die Markierung zu.**"
-      }
-    },
-    "experience": {
-      "family": "potion-traversal",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Potion of Slow Falling; safe drop",
-          "de": "Trank des sanften Falls; sicherer Abstieg",
-          "chips": {"en": ["Potion of Slow Falling", "Drop"], "de": ["Trank des sanften Falls", "Abstieg"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -1210,7 +852,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "musical-building",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["building", "rhythm"],
       "rules": [],
@@ -1218,7 +863,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Amethyst and ordinary blocks",
           "de": "Amethyst- und gewöhnliche Blöcke",
-          "chips": {"en": ["Amethyst blocks"], "de": ["Amethystblöcke"]},
+          "chips": {
+            "en": ["Amethyst blocks"],
+            "de": ["Amethystblöcke"]
+          },
           "critical": true
         }
       ],
@@ -1236,175 +884,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-wool-vibration-test",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["automation"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "What the Sensor Hears",
-        "objective": "In **Minecraft**, with a sculk sensor, lamp and wool ready, connect the sensor to the lamp. **Compare its response to nearby footsteps with and without wool between you and the sensor**. Keep other movement away.",
-        "gameObjective": "In **Minecraft**, with a sculk sensor, lamp and wool ready, connect the sensor to the lamp. **Compare its response to nearby footsteps with and without wool between you and the sensor**. Keep other movement away."
-      },
-      "de": {
-        "name": "Was der Sensor hört",
-        "objective": "**Minecraft**: Verbinde mit vorhandenem Sculk-Sensor, Lampe und Wolle den Sensor mit der Lampe. **Vergleiche seine Reaktion auf Schritte mit und ohne Wolle zwischen dir und dem Sensor**. Halte andere Bewegung fern.",
-        "gameObjective": "**Minecraft**: Verbinde mit vorhandenem Sculk-Sensor, Lampe und Wolle den Sensor mit der Lampe. **Vergleiche seine Reaktion auf Schritte mit und ohne Wolle zwischen dir und dem Sensor**. Halte andere Bewegung fern."
-      }
-    },
-    "experience": {
-      "family": "redstone-signals",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["automation"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Sculk sensor; lamp and wool",
-          "de": "Sculk-Sensor; Lampe und Wolle",
-          "chips": {"en": ["Sculk sensor"], "de": ["Sculk-Sensor"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-nether-respawn-stop",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["building"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A Nether Return Point",
-        "objective": "In **Minecraft**, with a Respawn Anchor and glowstone ready, place the anchor in a sheltered **Nether** room. **Charge it and set your respawn point there**. Use it only in the Nether.",
-        "gameObjective": "In **Minecraft**, with a Respawn Anchor and glowstone ready, place the anchor in a sheltered **Nether** room. **Charge it and set your respawn point there**. Use it only in the Nether."
-      },
-      "de": {
-        "name": "Rückkehrpunkt im Nether",
-        "objective": "**Minecraft**: Stell mit vorhandenem Seelenanker und Leuchtstein den Anker in einen geschützten Raum im **Nether**. **Lade ihn auf und setze dort deinen Wiedereinstiegspunkt**. Nutze ihn nur im Nether.",
-        "gameObjective": "**Minecraft**: Stell mit vorhandenem Seelenanker und Leuchtstein den Anker in einen geschützten Raum im **Nether**. **Lade ihn auf und setze dort deinen Wiedereinstiegspunkt**. Nutze ihn nur im Nether."
-      }
-    },
-    "experience": {
-      "family": "respawn-building",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Nether access; Respawn Anchor; glowstone",
-          "de": "Netherzugang; Seelenanker; Leuchtstein",
-          "chips": {"en": ["Nether access", "Respawn Anchor"], "de": ["Netherzugang", "Seelenanker"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-enchanting-shelf-test",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["crafting"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "What the Shelves Change",
-        "objective": "At your bookshelf-lined enchanting table in **Minecraft**, check the offered levels for a tool. Block some gaps between the table and shelves with torches and **compare how the offered levels change**. Clear the gaps afterward; no enchantment purchase is needed.",
-        "gameObjective": "At your bookshelf-lined enchanting table in **Minecraft**, check the offered levels for a tool. Block some gaps between the table and shelves with torches and **compare how the offered levels change**. Clear the gaps afterward; no enchantment purchase is needed."
-      },
-      "de": {
-        "name": "Was die Regale verändern",
-        "objective": "Schau in **Minecraft** an deinem Zaubertisch mit Bücherregalen nach, welche Stufen er für ein Werkzeug anbietet. Stell ein paar Fackeln zwischen Tisch und Regale und **vergleich die angebotenen Stufen**. Räum die Fackeln wieder weg. Du brauchst nichts zu verzaubern.",
-        "gameObjective": "Schau in **Minecraft** an deinem Zaubertisch mit Bücherregalen nach, welche Stufen er für ein Werkzeug anbietet. Stell ein paar Fackeln zwischen Tisch und Regale und **vergleich die angebotenen Stufen**. Räum die Fackeln wieder weg. Du brauchst nichts zu verzaubern."
-      }
-    },
-    "experience": {
-      "family": "enchanting-layout",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Enchanting table; bookshelves",
-          "de": "Zaubertisch; Bücherregale",
-          "chips": {"en": ["Enchanting table", "Bookshelves"], "de": ["Zaubertisch", "Bücherregale"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
+      "intent": "project"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -1434,7 +915,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "firework-design",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["crafting"],
       "rules": [],
@@ -1442,7 +926,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "de": "Schwarzpulver, Papier, Farbstoffe und eine bereits dunkle Nacht",
           "en": "Gunpowder, paper, dyes and night already underway",
-          "chips": {"en": ["Firework materials", "Night"], "de": ["Feuerwerksmaterial", "Nacht"]},
+          "chips": {
+            "en": ["Firework materials", "Night"],
+            "de": ["Feuerwerksmaterial", "Nacht"]
+          },
           "critical": true
         }
       ],
@@ -1460,63 +947,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
-    },
-    "gameGenreIds": ["sandbox", "survival"]
-  },
-  {
-    "id": "minecraft-compost-back-to-crops",
-    "moodIds": ["progress", "relax"],
-    "type": "objective",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "minecraft",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Back into the Garden",
-        "objective": "Put spare plants into a composter in **Minecraft** to make one bone meal, then **use it on a crop that's still growing**.",
-        "gameObjective": "Put spare plants into a composter in **Minecraft** to make one bone meal, then **use it on a crop that's still growing**."
-      },
-      "de": {
-        "name": "Zurück ins Beet",
-        "objective": "Gib in **Minecraft** Pflanzen, die du übrig hast und kompostieren kannst, in den Komposter. Stell damit einmal Knochenmehl her und **gib es auf eine Pflanze im Beet, die noch wächst**.",
-        "gameObjective": "Gib in **Minecraft** Pflanzen, die du übrig hast und kompostieren kannst, in den Komposter. Stell damit einmal Knochenmehl her und **gib es auf eine Pflanze im Beet, die noch wächst**."
-      }
-    },
-    "experience": {
-      "family": "composting",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Composter; surplus plants; crop",
-          "de": "Komposter; übrige Pflanzen; Feldfrucht",
-          "chips": {"en": ["Composter", "Surplus plants"], "de": ["Komposter", "Pflanzen"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent shared-world play"
-        }
-      ]
+      "intent": "project"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -1546,7 +978,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "lava-production",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["automation"],
       "rules": [],
@@ -1554,7 +989,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Pointed dripstone; lava; cauldron",
           "de": "Spitzer Tropfstein; Lava; Kessel",
-          "chips": {"en": ["Pointed dripstone", "Lava"], "de": ["Spitzer Tropfstein", "Lava"]},
+          "chips": {
+            "en": ["Pointed dripstone", "Lava"],
+            "de": ["Spitzer Tropfstein", "Lava"]
+          },
           "critical": true
         }
       ],
@@ -1572,7 +1010,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -1602,7 +1041,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "redstone-signals",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["automation"],
       "rules": [],
@@ -1610,7 +1052,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "de": "Lesepult, mehrseitiges Buch, Komparator, Redstone und Lampe",
           "en": "Lectern, multi-page book, comparator, redstone and lamp",
-          "chips": {"en": ["Lectern", "Comparator"], "de": ["Lesepult", "Komparator"]},
+          "chips": {
+            "en": ["Lectern", "Comparator"],
+            "de": ["Lesepult", "Komparator"]
+          },
           "critical": true
         }
       ],
@@ -1628,7 +1073,8 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["sandbox", "survival"]
   },
@@ -1658,7 +1104,10 @@ export const GamesMinecraftQuests = defineQuests([
     },
     "experience": {
       "family": "allay-delivery",
-      "cardMetadata": { "genreIds": ["sandbox", "survival"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["sandbox", "survival"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["automation"],
       "rules": [],
@@ -1666,7 +1115,10 @@ export const GamesMinecraftQuests = defineQuests([
         {
           "en": "Available allay",
           "de": "Verfügbarer Allay",
-          "chips": {"en": ["Allay"], "de": ["Allay"]},
+          "chips": {
+            "en": ["Allay"],
+            "de": ["Allay"]
+          },
           "critical": true
         }
       ],
@@ -1684,8 +1136,127 @@ export const GamesMinecraftQuests = defineQuests([
           "formation": "none",
           "mode": "independent shared-world play"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["sandbox", "survival"]
-  }
+  },
+  {
+    "id": "minecraft-cabin",
+    "moodIds": ["relax", "create"],
+    "type": "creation",
+    "tags": ["building", "exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 20,
+    "universal": false,
+    "curated": {
+      "gameId": "minecraft",
+      "installmentIds": []
+    },
+    "translations": {
+      "en": {
+        "name": "Somewhere to Stay",
+        "objective": "Follow the shore until home disappears from view. **Build a little cabin with a bed and a window facing the water.** Spend the night there.",
+        "gameObjective": "Follow the shore until home disappears from view. **Build a little cabin with a bed and a window facing the water.** Spend the night there."
+      },
+      "de": {
+        "name": "Eine Nacht am See",
+        "objective": "Folge dem Ufer, bis dein Zuhause außer Sicht ist. **Bau eine kleine Hütte mit Bett und Blick aufs Wasser.** Verbring die Nacht dort.",
+        "gameObjective": "Folge dem Ufer, bis dein Zuhause außer Sicht ist. **Bau eine kleine Hütte mit Bett und Blick aufs Wasser.** Verbring die Nacht dort."
+      }
+    },
+    "experience": {
+      "family": "minecraft-cabin",
+      "cardMetadata": {
+        "genreIds": ["survival", "sandbox"],
+        "playStyleIds": []
+      },
+      "finish": "outcome",
+      "activities": ["building", "exploration"],
+      "rules": [],
+      "prerequisites": [
+        {
+          "en": "Bed and blocks",
+          "de": "Bett und Blöcke",
+          "critical": true,
+          "chips": {
+            "en": ["Bed and blocks"],
+            "de": ["Bett und Blöcke"]
+          }
+        }
+      ],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none",
+          "mode": "independent shared-world play"
+        }
+      ],
+      "followUpQuestIds": ["minecraft-minecart-station-brake"],
+      "intent": "project"
+    },
+    "gameGenreIds": ["survival", "sandbox"]
+  },
+  {
+    "id": "minecraft-shore",
+    "moodIds": ["relax", "explore", "low-energy", "overwhelmed"],
+    "type": "inspiration",
+    "tags": ["exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 5,
+    "universal": false,
+    "curated": {
+      "gameId": "minecraft",
+      "installmentIds": []
+    },
+    "translations": {
+      "en": {
+        "name": "A Room with a View",
+        "objective": "From your front door, head for the nearest water. **Follow the shoreline** until you spot a place you’d love to wake up in.",
+        "gameObjective": "From your front door, head for the nearest water. **Follow the shoreline** until you spot a place you’d love to wake up in."
+      },
+      "de": {
+        "name": "Zimmer mit Aussicht",
+        "objective": "Geh von deiner Haustür zum nächsten Gewässer. **Folge dem Ufer**, bis du einen Ort findest, an dem du gern aufwachen würdest.",
+        "gameObjective": "Geh von deiner Haustür zum nächsten Gewässer. **Folge dem Ufer**, bis du einen Ort findest, an dem du gern aufwachen würdest."
+      }
+    },
+    "experience": {
+      "family": "minecraft-shore",
+      "cardMetadata": {
+        "genreIds": ["survival", "sandbox"],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none",
+          "mode": "independent shared-world play"
+        }
+      ],
+      "followUpQuestIds": ["minecraft-cabin"],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["survival", "sandbox"]
+  },
 ]);

@@ -26,6 +26,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "street-lines",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -76,6 +77,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "spot-scoring",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -128,6 +130,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "project",
       "family": "prop-lines",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "outcome",
@@ -178,6 +181,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "different-play",
       "family": "switch-grinds",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "attempt",
@@ -194,49 +198,6 @@ export const GamesSkateQuests = defineQuests([
         }
       ]
     }
-  },
-  {
-    "id": "skate-s3-pump-the-bowl",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Speed from the Bowl",
-        "objective": "In a **Skate 3 bowl**, take a lap using pushes, then a lap gaining speed by pumping the transitions. **Try both laps** and compare where your speed comes from.",
-        "gameObjective": "In a **Skate 3 bowl**, take a lap using pushes, then a lap gaining speed by pumping the transitions. **Try both laps** and compare where your speed comes from."
-      },
-      "de": {
-        "name": "Tempo aus der Bowl",
-        "objective": "Fahr in einer **Bowl in Skate 3** eine Runde mit Anschieben. **Fahr noch eine Runde und hol dabei dein Tempo durchs Pumpen in den Übergängen.** Vergleich, wo du in den beiden Runden schneller wirst.",
-        "gameObjective": "Fahr in einer **Bowl in Skate 3** eine Runde mit Anschieben. **Fahr noch eine Runde und hol dabei dein Tempo durchs Pumpen in den Übergängen.** Vergleich, wo du in den beiden Runden schneller wirst."
-      }
-    },
-    "experience": {
-      "family": "bowl-pumping",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
   },
   {
     "id": "skate-s3-footplant-return",
@@ -263,6 +224,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "footplants",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -306,6 +268,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "hippy-jumps",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -349,6 +312,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "coffin-clearance",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
@@ -392,93 +356,8 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "bowl-transfers",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": ["three-attempts"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "skate-s3-nollie-stair",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Pop from the Nose",
-        "objective": "At a small stair set in **Skate 3**, **try an ollie and then a nollie from the same run-up**. Compare when you need to pop.",
-        "gameObjective": "At a small stair set in **Skate 3**, **try an ollie and then a nollie from the same run-up**. Compare when you need to pop."
-      },
-      "de": {
-        "name": "Absprung über die Nose",
-        "objective": "**Probier in Skate 3 an einer kleinen Treppe erst einen Ollie und dann einen Nollie.** Nimm beide Male dieselbe Anfahrt und vergleich, wann du abspringen musst.",
-        "gameObjective": "**Probier in Skate 3 an einer kleinen Treppe erst einen Ollie und dann einen Nollie.** Nimm beide Male dieselbe Anfahrt und vergleich, wann du abspringen musst."
-      }
-    },
-    "experience": {
-      "family": "ollie-timing",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "skate-s3-fakie-bank-exit",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["skating", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Fakie Bank Exit",
-        "objective": "In **Skate 3**, ride up a low bank and land back on it in fakie without turning around. **Roll down backward without a bail**, or stop after three attempts.",
-        "gameObjective": "In **Skate 3**, ride up a low bank and land back on it in fakie without turning around. **Roll down backward without a bail**, or stop after three attempts."
-      },
-      "de": {
-        "name": "Rückwärts von der Schräge",
-        "objective": "Fahr in **Skate 3** eine niedrige Schräge hoch und lande ohne Umdrehen in Fakie wieder darauf. **Roll rückwärts ohne Sturz runter** oder hör nach drei Versuchen auf.",
-        "gameObjective": "Fahr in **Skate 3** eine niedrige Schräge hoch und lande ohne Umdrehen in Fakie wieder darauf. **Roll rückwärts ohne Sturz runter** oder hör nach drei Versuchen auf."
-      }
-    },
-    "experience": {
-      "family": "fakie-rollout",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["skating"],
@@ -521,6 +400,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-skate-routes",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
@@ -571,6 +451,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "career-filming",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -581,106 +462,6 @@ export const GamesSkateQuests = defineQuests([
           "en": "Unlocked short film assignment",
           "de": "Freigeschalteter kurzer Filmauftrag",
           "chips": {"en": ["Short film assignment"], "de": ["Kurzer Filmauftrag"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "skate-s3-deathrace-line",
-    "moodIds": ["restless", "focused"],
-    "type": "objective",
-    "tags": ["racing"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Follow the Race Line",
-        "objective": "Start an **unlocked Skate 3 Deathrace**. Follow the checkpoints and **finish one race without restarting for a better place**.",
-        "gameObjective": "Start an **unlocked Skate 3 Deathrace**. Follow the checkpoints and **finish one race without restarting for a better place**."
-      },
-      "de": {
-        "name": "Der Rennlinie folgen",
-        "objective": "Starte ein **freigeschaltetes Deathrace in Skate 3**. Fahr durch die Checkpoints und **beende ein Rennen**, ohne für eine bessere Platzierung neu zu starten.",
-        "gameObjective": "Starte ein **freigeschaltetes Deathrace in Skate 3**. Fahr durch die Checkpoints und **beende ein Rennen**, ohne für eine bessere Platzierung neu zu starten."
-      }
-    },
-    "experience": {
-      "family": "downhill-racing",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["racing"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Deathrace unlocked",
-          "de": "Deathrace freigeschaltet",
-          "chips": {"en": ["Deathrace"], "de": ["Deathrace"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "skate-s3-contest-round",
-    "moodIds": ["focused", "progress"],
-    "type": "objective",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Inside the Transition",
-        "objective": "Enter an **unlocked Skate 3 transition contest**. Use the ramps to link airs with grinds and **finish the contest**, keeping your result.",
-        "gameObjective": "Enter an **unlocked Skate 3 transition contest**. Use the ramps to link airs with grinds and **finish the contest**, keeping your result."
-      },
-      "de": {
-        "name": "In der Transition",
-        "objective": "Starte einen **freigeschalteten Transition-Contest in Skate 3**. Verbinde auf den Rampen Airs und Grinds und **fahr den Contest bis zum Ergebnis**. Deine Platzierung bleibt stehen.",
-        "gameObjective": "Starte einen **freigeschalteten Transition-Contest in Skate 3**. Verbinde auf den Rampen Airs und Grinds und **fahr den Contest bis zum Ergebnis**. Deine Platzierung bleibt stehen."
-      }
-    },
-    "experience": {
-      "family": "transition-contests",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Transition contest unlocked",
-          "de": "Transition-Contest freigeschaltet",
-          "chips": {"en": ["Transition contest"], "de": ["Transition-Contest"]},
           "critical": true
         }
       ],
@@ -721,6 +502,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "guided-skating",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
@@ -764,6 +546,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "park-design",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "outcome",
@@ -791,106 +574,6 @@ export const GamesSkateQuests = defineQuests([
     "rarity": "special"
   },
   {
-    "id": "skate-s3-object-stair-seat",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["building", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Street Bench",
-        "objective": "With **Skate 3 Object Drop**, place a bench at a quiet flat-ground spot. **Land a nose- or tailslide across it and roll away**, or stop after three tries.",
-        "gameObjective": "With **Skate 3 Object Drop**, place a bench at a quiet flat-ground spot. **Land a nose- or tailslide across it and roll away**, or stop after three tries."
-      },
-      "de": {
-        "name": "Eine Bank zum Sliden",
-        "objective": "Stell mit **Skate 3 Object Drop** eine Bank an einen ruhigen ebenen Spot. **Lande einen Nose- oder Tailslide darüber und roll weiter** oder hör nach drei Versuchen auf.",
-        "gameObjective": "Stell mit **Skate 3 Object Drop** eine Bank an einen ruhigen ebenen Spot. **Lande einen Nose- oder Tailslide darüber und roll weiter** oder hör nach drei Versuchen auf."
-      }
-    },
-    "experience": {
-      "family": "prop-slides",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["building"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Object Drop available",
-          "de": "Object Drop verfügbar",
-          "chips": {"en": ["Object Drop"], "de": ["Object Drop"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "skate-s3-camera-follow-test",
-    "moodIds": ["curious", "create"],
-    "type": "experiment",
-    "tags": ["photography"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Follow the Landing",
-        "objective": "In the **Skate 3 replay editor**, take a recording of a landed trick. **Preview it with a moving camera and with a fixed camera**, then compare which view keeps the landing visible.",
-        "gameObjective": "In the **Skate 3 replay editor**, take a recording of a landed trick. **Preview it with a moving camera and with a fixed camera**, then compare which view keeps the landing visible."
-      },
-      "de": {
-        "name": "Die Landung verfolgen",
-        "objective": "Nimm im **Replay-Editor von Skate 3** die Aufnahme eines gelandeten Tricks. **Sieh sie mit bewegter und mit fester Kamera an** und vergleiche, wo die Landung besser zu sehen ist.",
-        "gameObjective": "Nimm im **Replay-Editor von Skate 3** die Aufnahme eines gelandeten Tricks. **Sieh sie mit bewegter und mit fester Kamera an** und vergleiche, wo die Landung besser zu sehen ist."
-      }
-    },
-    "experience": {
-      "family": "replay-camera",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Recording of a landed trick",
-          "de": "Aufnahme eines gelandeten Tricks",
-          "chips": {"en": ["Trick recording"], "de": ["Trick-Aufnahme"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
     "id": "skate-s3-carve-downhill",
     "moodIds": ["relax", "restless"],
     "type": "inspiration",
@@ -915,54 +598,12 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "downhill-carving",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "open",
       "activities": ["free-roam", "skating"],
       "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "skate-s3-rail-entry-foot",
-    "moodIds": ["explore", "curious"],
-    "type": "experiment",
-    "tags": ["on-foot", "skating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Walk the Run-Up",
-        "objective": "Find a **Skate 3 rail whose run-up looks awkward**. Get off the board to inspect the approach, set a marker, and **try a grind from the route you found**.",
-        "gameObjective": "Find a **Skate 3 rail whose run-up looks awkward**. Get off the board to inspect the approach, set a marker, and **try a grind from the route you found**."
-      },
-      "de": {
-        "name": "Die Anfahrt ablaufen",
-        "objective": "Such in **Skate 3 eine Rail mit kniffliger Anfahrt**. Steig ab, schau dir den Weg zu Fuß an und setz einen Marker. **Versuch einen Grind mit der Anfahrt, die du dir ausgesucht hast.**",
-        "gameObjective": "Such in **Skate 3 eine Rail mit kniffliger Anfahrt**. Steig ab, schau dir den Weg zu Fuß an und setz einen Marker. **Versuch einen Grind mit der Anfahrt, die du dir ausgesucht hast.**"
-      }
-    },
-    "experience": {
-      "family": "rail-approaches",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": ["on-foot"],
       "prerequisites": [],
       "contexts": [
         {
@@ -1001,62 +642,13 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "difficulty-timing",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["skating"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "individual skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "skate-s3-skate-school-tip",
-    "moodIds": ["progress", "curious"],
-    "type": "objective",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Frank’s Next Tip",
-        "objective": "Choose an **unlocked Skate 3 Skate.School lesson** for a trick you rarely use. **Finish the lesson, then try its trick at an unlocked street spot**, using the nearby pavement for your run-up.",
-        "gameObjective": "Choose an **unlocked Skate 3 Skate.School lesson** for a trick you rarely use. **Finish the lesson, then try its trick at an unlocked street spot**, using the nearby pavement for your run-up."
-      },
-      "de": {
-        "name": "Franks nächster Tipp",
-        "objective": "Wähl eine **freigeschaltete Skate.School-Lektion in Skate 3** für einen selten genutzten Trick. **Beende die Lektion und probier ihren Trick an einem freigeschalteten Straßenspot**, mit der nahen Straße als Anfahrt.",
-        "gameObjective": "Wähl eine **freigeschaltete Skate.School-Lektion in Skate 3** für einen selten genutzten Trick. **Beende die Lektion und probier ihren Trick an einem freigeschalteten Straßenspot**, mit der nahen Straße als Anfahrt."
-      }
-    },
-    "experience": {
-      "family": "trick-lessons",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Skate.School lesson unlocked",
-          "de": "Skate.School-Lektion freigeschaltet",
-          "chips": {"en": ["Skate.School lesson"], "de": ["Skate.School-Lektion"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -1094,6 +686,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "shared-tricks",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": ["local-play"] },
       "finish": "outcome",
@@ -1145,6 +738,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "continue",
       "family": "side-missions",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1155,156 +749,6 @@ export const GamesSkateQuests = defineQuests([
           "en": "Available Side Mission",
           "de": "Verfügbare Nebenmission",
           "chips": {"en": ["Side Mission"], "de": ["Nebenmission"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-speedline-try",
-    "moodIds": ["restless", "challenge"],
-    "type": "challenge",
-    "tags": ["skating", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Follow the Speedline",
-        "objective": "Choose an **unlocked Speedline Challenge in skate. (2025)**. **Reach its finish within the challenge’s time**, or stop after three runs.",
-        "gameObjective": "Choose an **unlocked Speedline Challenge in skate. (2025)**. **Reach its finish within the challenge’s time**, or stop after three runs."
-      },
-      "de": {
-        "name": "Der Speedline folgen",
-        "objective": "Wähl in **skate. (2025) eine freigeschaltete Speedline-Challenge**. **Komm vor Ablauf der Zeit ins Ziel** oder hör nach drei Anläufen auf.",
-        "gameObjective": "Wähl in **skate. (2025) eine freigeschaltete Speedline-Challenge**. **Komm vor Ablauf der Zeit ins Ziel** oder hör nach drei Anläufen auf."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "speedlines",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Speedline Challenge unlocked",
-          "de": "Speedline-Challenge freigeschaltet",
-          "chips": {"en": ["Speedline Challenge"], "de": ["Speedline-Challenge"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-crew-page",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Ride for Your Crew",
-        "objective": "In **skate. (2025)**, select an available Crew Bounty that uses tricks you already know. **Complete its shown requirement and claim the reward** for that crew.",
-        "gameObjective": "In **skate. (2025)**, select an available Crew Bounty that uses tricks you already know. **Complete its shown requirement and claim the reward** for that crew."
-      },
-      "de": {
-        "name": "Für deine Crew fahren",
-        "objective": "Wähl in **skate. (2025)** eine verfügbare Crew-Bounty mit Tricks, die du schon kannst. **Erledige die angezeigte Bedingung und hol die Belohnung** für die Crew ab.",
-        "gameObjective": "Wähl in **skate. (2025)** eine verfügbare Crew-Bounty mit Tricks, die du schon kannst. **Erledige die angezeigte Bedingung und hol die Belohnung** für die Crew ab."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "crew-bounties",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Available Crew Bounty with familiar tricks",
-          "de": "Crew-Bounty mit vertrauten Tricks verfügbar",
-          "chips": {"en": ["Crew Bounty"], "de": ["Crew-Bounty"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-neighborhood-rep",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Rep Another Neighborhood",
-        "objective": "In **skate. (2025)**, switch the neighborhood you represent to another unlocked one. **Complete a short available non-Crew Bounty** and see where its neighborhood progress goes.",
-        "gameObjective": "In **skate. (2025)**, switch the neighborhood you represent to another unlocked one. **Complete a short available non-Crew Bounty** and see where its neighborhood progress goes."
-      },
-      "de": {
-        "name": "Ein anderes Viertel vertreten",
-        "objective": "Wechsle in **skate. (2025)** zu einem anderen freigeschalteten Viertel, das du vertreten kannst. **Erledig eine kurze Bounty, die gerade verfügbar ist und nicht zu einer Crew gehört.** Schau, welchem Viertel der Fortschritt angerechnet wird.",
-        "gameObjective": "Wechsle in **skate. (2025)** zu einem anderen freigeschalteten Viertel, das du vertreten kannst. **Erledig eine kurze Bounty, die gerade verfügbar ist und nicht zu einer Crew gehört.** Schau, welchem Viertel der Fortschritt angerechnet wird."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "neighborhood-progression",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Another neighborhood unlocked; non-Crew Bounty",
-          "de": "Weiteres Viertel frei; Bounty außerhalb der Crew",
-          "chips": {"en": ["Non-Crew Bounty"], "de": ["Bounty ohne Crew"]},
           "critical": true
         }
       ],
@@ -1345,6 +789,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "experience",
       "family": "new-skate-spots",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1358,49 +803,6 @@ export const GamesSkateQuests = defineQuests([
           "critical": true
         }
       ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-one-plaza-session",
-    "moodIds": ["relax"],
-    "type": "inspiration",
-    "tags": ["free-roam"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Stay at This Plaza",
-        "objective": "Find a plaza in **skate. (2025)** with low ledges and room to roll. Stick around and try a few different lines up to the ledges. Leave the next waypoint for another session.",
-        "gameObjective": "Find a plaza in **skate. (2025)** with low ledges and room to roll. Stick around and try a few different lines up to the ledges. Leave the next waypoint for another session."
-      },
-      "de": {
-        "name": "Auf diesem Platz bleiben",
-        "objective": "Such dir in **skate. (2025)** einen Platz mit niedrigen Kanten und genug Platz zum Rollen. Bleib dort und probier aus, aus welchen Richtungen du die Kanten gut anfahren kannst. Der nächste Wegpunkt kann warten.",
-        "gameObjective": "Such dir in **skate. (2025)** einen Platz mit niedrigen Kanten und genug Platz zum Rollen. Bleib dort und probier aus, aus welchen Richtungen du die Kanten gut anfahren kannst. Der nächste Wegpunkt kann warten."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "plaza-skating",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["free-roam", "skating"],
-      "rules": [],
-      "prerequisites": [],
       "contexts": [
         {
           "connection": "online",
@@ -1438,6 +840,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "continue",
       "family": "gentle-free-skate",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "open",
@@ -1448,56 +851,6 @@ export const GamesSkateQuests = defineQuests([
           "en": "Familiar low ledge",
           "de": "Vertraute niedrige Kante",
           "chips": {"en": ["Low ledge"], "de": ["Niedrige Kante"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-session-checklist",
-    "moodIds": ["focused", "progress"],
-    "type": "objective",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Session to Finish",
-        "objective": "Pick a **skate. (2025) Session Challenge** with reachable requirements. **Complete its base objectives and claim the result**, without requiring Shut It Down.",
-        "gameObjective": "Pick a **skate. (2025) Session Challenge** with reachable requirements. **Complete its base objectives and claim the result**, without requiring Shut It Down."
-      },
-      "de": {
-        "name": "Eine Session abschließen",
-        "objective": "Such in **skate. (2025)** eine Session-Challenge mit erreichbaren Bedingungen aus. **Erledige ihre Grundziele und hol das Ergebnis ab**. Shut It Down ist kein Muss.",
-        "gameObjective": "Such in **skate. (2025)** eine Session-Challenge mit erreichbaren Bedingungen aus. **Erledige ihre Grundziele und hol das Ergebnis ab**. Shut It Down ist kein Muss."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "session-challenges",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Reachable Session Challenge objectives",
-          "de": "Erreichbare Session-Challenge-Ziele",
-          "chips": {"en": ["Session Challenge"], "de": ["Session Challenge"]},
           "critical": true
         }
       ],
@@ -1538,6 +891,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "different-play",
       "family": "stunt-attempts",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1558,56 +912,6 @@ export const GamesSkateQuests = defineQuests([
           "participation": "solo",
           "formation": "none",
           "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-coop-challenge",
-    "moodIds": ["connect"],
-    "type": "objective",
-    "tags": ["co-op"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Share the Checklist",
-        "objective": "With a friend in **skate. (2025)**, enter a Challenge marked for co-op. Agree who will try which objective and **play until the base result can be claimed or you have each made three runs**.",
-        "gameObjective": "With a friend in **skate. (2025)**, enter a Challenge marked for co-op. Agree who will try which objective and **play until the base result can be claimed or you have each made three runs**."
-      },
-      "de": {
-        "name": "Die Ziele aufteilen",
-        "objective": "Starte mit einem Freund in **skate. (2025)** eine Koop-Challenge. Sprecht ab, wer welches Ziel versucht. **Hört auf, sobald ihr das Basisergebnis abholen könnt oder ihr beide drei Anläufe gemacht habt.**",
-        "gameObjective": "Starte mit einem Freund in **skate. (2025)** eine Koop-Challenge. Sprecht ab, wer welches Ziel versucht. **Hört auf, sobald ihr das Basisergebnis abholen könnt oder ihr beide drei Anläufe gemacht habt.**"
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "shared-challenges",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": ["co-op"] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Friend present; co-op Challenge",
-          "de": "Freund anwesend; Koop-Challenge",
-          "chips": {"en": ["Co-op Challenge"], "de": ["Koop-Challenge"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "none",
-          "mode": "co-op challenge"
         }
       ]
     }
@@ -1638,6 +942,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "project",
       "family": "replay-filming",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "outcome",
@@ -1651,149 +956,6 @@ export const GamesSkateQuests = defineQuests([
           "critical": true
         }
       ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-quickdrop-bank-in",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["building"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Bank Approach",
-        "objective": "With **Quick Drop unlocked in skate. (2025)**, place a bank to turn a quiet flat approach into a ride up a nearby ledge. **Ride your built approach onto the ledge**.",
-        "gameObjective": "With **Quick Drop unlocked in skate. (2025)**, place a bank to turn a quiet flat approach into a ride up a nearby ledge. **Ride your built approach onto the ledge**."
-      },
-      "de": {
-        "name": "Eine Schräge zum Spot",
-        "objective": "Setz in **skate. (2025) mit freigeschaltetem Quick Drop** an einer ruhigen flachen Anfahrt eine Schräge zu einer nahen Kante. **Fahr über deine gebaute Anfahrt auf die Kante**.",
-        "gameObjective": "Setz in **skate. (2025) mit freigeschaltetem Quick Drop** an einer ruhigen flachen Anfahrt eine Schräge zu einer nahen Kante. **Fahr über deine gebaute Anfahrt auf die Kante**."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "prop-approaches",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Quick Drop unlocked",
-          "de": "Quick Drop freigeschaltet",
-          "chips": {"en": ["Quick Drop"], "de": ["Quick Drop"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-quickdrop-wall-ride",
-    "moodIds": ["curious", "create"],
-    "type": "experiment",
-    "tags": ["building", "skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Move the Take-Off",
-        "objective": "With **Quick Drop unlocked in skate. (2025)**, place a kicker near a quiet wall. **Try a wallride with the kicker close to the wall and again farther away**.",
-        "gameObjective": "With **Quick Drop unlocked in skate. (2025)**, place a kicker near a quiet wall. **Try a wallride with the kicker close to the wall and again farther away**."
-      },
-      "de": {
-        "name": "Den Absprung versetzen",
-        "objective": "Stell in **skate. (2025) mit freigeschaltetem Quick Drop** einen Kicker an einer ruhigen Wand auf. **Probier einen Wallride mit dem Kicker nah an der Wand und noch einen, wenn er weiter weg steht.**",
-        "gameObjective": "Stell in **skate. (2025) mit freigeschaltetem Quick Drop** einen Kicker an einer ruhigen Wand auf. **Probier einen Wallride mit dem Kicker nah an der Wand und noch einen, wenn er weiter weg steht.**"
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "wallride-props",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["building", "skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Quick Drop unlocked",
-          "de": "Quick Drop freigeschaltet",
-          "chips": {"en": ["Quick Drop"], "de": ["Quick Drop"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-marker-two-approaches",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Two Ways In",
-        "objective": "At an **unfamiliar skate. (2025) stair set**, move your session marker from a straight run-up to a diagonal one. **Try the same ollie from both starts** and compare the space for landing.",
-        "gameObjective": "At an **unfamiliar skate. (2025) stair set**, move your session marker from a straight run-up to a diagonal one. **Try the same ollie from both starts** and compare the space for landing."
-      },
-      "de": {
-        "name": "Zwei Anfahrten",
-        "objective": "Versetz an einer **unbekannten Treppe in skate. (2025)** deine Session-Markierung von gerader zu schräger Anfahrt. **Probier denselben Ollie von beiden Starts** und vergleiche den Platz zum Landen.",
-        "gameObjective": "Versetz an einer **unbekannten Treppe in skate. (2025)** deine Session-Markierung von gerader zu schräger Anfahrt. **Probier denselben Ollie von beiden Starts** und vergleiche den Platz zum Landen."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "ollie-approaches",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [],
       "contexts": [
         {
           "connection": "online",
@@ -1831,6 +993,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "experience",
       "family": "water-edge-skating",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
       "finish": "open",
@@ -1844,99 +1007,6 @@ export const GamesSkateQuests = defineQuests([
           "participation": "solo",
           "formation": "none",
           "mode": "independent free skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-spotlight-return",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Spotlight Bonus",
-        "objective": "Choose a **skate. (2025) Spotlight Challenge you have already completed** with an available bonus objective. **Finish that bonus and claim its reward**.",
-        "gameObjective": "Choose a **skate. (2025) Spotlight Challenge you have already completed** with an available bonus objective. **Finish that bonus and claim its reward**."
-      },
-      "de": {
-        "name": "Ein Spotlight-Extra",
-        "objective": "Wähl in **skate. (2025)** eine schon abgeschlossene Spotlight-Challenge mit verfügbarem Bonusziel. **Erledige den Bonus und hol die Belohnung ab**.",
-        "gameObjective": "Wähl in **skate. (2025)** eine schon abgeschlossene Spotlight-Challenge mit verfügbarem Bonusziel. **Erledige den Bonus und hol die Belohnung ab**."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "spotlight-progression",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Completed Spotlight Challenge with available bonus",
-          "de": "Abgeschlossene Spotlight-Challenge mit offenem Bonus",
-          "chips": {"en": ["Spotlight bonus"], "de": ["Spotlight-Bonus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-grab-spin-line",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["skating", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Turn with the Grab",
-        "objective": "At a **skate. (2025) ramp with a clear landing**, **land a 180 while holding a grab and roll away**. Stop after three runs.",
-        "gameObjective": "At a **skate. (2025) ramp with a clear landing**, **land a 180 while holding a grab and roll away**. Stop after three runs."
-      },
-      "de": {
-        "name": "Mit dem Grab drehen",
-        "objective": "Such in **skate. (2025)** eine Rampe mit Platz zum Landen. **Lande einen 180er mit Grab und roll weiter.** Hör auf, sobald du den Trick so landest und weiterrollst, spätestens nach drei Anläufen.",
-        "gameObjective": "Such in **skate. (2025)** eine Rampe mit Platz zum Landen. **Lande einen 180er mit Grab und roll weiter.** Hör auf, sobald du den Trick so landest und weiterrollst, spätestens nach drei Anläufen."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "grab-spins",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": ["three-attempts"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
         }
       ]
     }
@@ -1967,6 +1037,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
+      "intent": "experience",
       "family": "shared-skate-routes",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": ["co-op"] },
       "finish": "outcome",
@@ -1987,56 +1058,6 @@ export const GamesSkateQuests = defineQuests([
           "participation": "co-op",
           "formation": "none",
           "mode": "shared street session"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-soundtrack-return",
-    "moodIds": ["nostalgic"],
-    "type": "inspiration",
-    "tags": ["free-roam"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "The Old Skate Habit",
-        "objective": "In skate. (2025), pick a San Van spot that reminds you of somewhere you skated in an earlier Skate game. **Let the shape of its rails and banks guide a session** like the ones you remember.",
-        "gameObjective": "In skate. (2025), pick a San Van spot that reminds you of somewhere you skated in an earlier Skate game. **Let the shape of its rails and banks guide a session** like the ones you remember."
-      },
-      "de": {
-        "name": "Die alte Skate-Gewohnheit",
-        "objective": "Such in skate. (2025) einen San-Van-Spot, der dich an einen Ort aus einem früheren Skate-Spiel erinnert. Lass dich von seinen Rails und Schrägen **zu einer Session wie damals** führen.",
-        "gameObjective": "Such in skate. (2025) einen San-Van-Spot, der dich an einen Ort aus einem früheren Skate-Spiel erinnert. Lass dich von seinen Rails und Schrägen **zu einer Session wie damals** führen."
-      }
-    },
-    "gameGenreIds": ["sports", "mmo"],
-    "experience": {
-      "family": "familiar-skate-routes",
-      "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["free-roam", "skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "A spot recalling an earlier Skate game",
-          "de": "Spot mit Erinnerung an ein früheres Skate-Spiel",
-          "chips": {"en": ["Familiar spot"], "de": ["Vertrauter Spot"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
         }
       ]
     }
@@ -2067,6 +1088,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "bail-scoring",
       "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
@@ -2117,6 +1139,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "darkslides",
       "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
@@ -2160,6 +1183,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "park-design",
       "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2210,6 +1234,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "trick-photography",
       "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -2223,49 +1248,6 @@ export const GamesSkateQuests = defineQuests([
           "critical": true
         }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "sandbox"]
-  },
-  {
-    "id": "skate-s3-manual-meter",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Balance Across",
-        "objective": "Choose a plaza in Port Carverton and **manual across it from one visible landmark to another without touching down**.",
-        "gameObjective": "Choose a plaza in Port Carverton and **manual across it from one visible landmark to another without touching down**."
-      },
-      "de": {
-        "name": "Balance über den Platz",
-        "objective": "Wähle einen Platz in Port Carverton und **fahr im Manual von einer sichtbaren Landmarke zur anderen, ohne abzusetzen**.",
-        "gameObjective": "Wähle einen Platz in Port Carverton und **fahr im Manual von einer sichtbaren Landmarke zur anderen, ohne abzusetzen**."
-      }
-    },
-    "experience": {
-      "family": "manuals",
-      "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [],
       "contexts": [
         {
           "connection": "offline",
@@ -2303,6 +1285,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "shared-challenges",
       "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": ["co-op"] },
       "finish": "outcome",
@@ -2323,99 +1306,6 @@ export const GamesSkateQuests = defineQuests([
           "participation": "co-op",
           "formation": "team",
           "mode": "Team Challenge"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "sandbox"]
-  },
-  {
-    "id": "skate-s3-underflip",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Try an Underflip",
-        "objective": "On flat ground, **land an underflip, then repeat it while moving toward a bank** to feel the timing change.",
-        "gameObjective": "On flat ground, **land an underflip, then repeat it while moving toward a bank** to feel the timing change."
-      },
-      "de": {
-        "name": "Ein Underflip",
-        "objective": "Lande auf ebenem Boden **einen Underflip und wiederhole ihn beim Anfahren auf eine Schräge**, um das Timing zu vergleichen.",
-        "gameObjective": "Lande auf ebenem Boden **einen Underflip und wiederhole ihn beim Anfahren auf eine Schräge**, um das Timing zu vergleichen."
-      }
-    },
-    "experience": {
-      "family": "underflip-timing",
-      "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports", "sandbox"]
-  },
-  {
-    "id": "skate-s3-film-two-spots",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["photography"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-3"]
-    },
-    "translations": {
-      "en": {
-        "name": "Keep the Line",
-        "objective": "In **Skate 3**, record a line through one street spot. **Save a replay clip showing its approach, tricks, and roll-away**.",
-        "gameObjective": "In **Skate 3**, record a line through one street spot. **Save a replay clip showing its approach, tricks, and roll-away**."
-      },
-      "de": {
-        "name": "Die Line behalten",
-        "objective": "Nimm in **Skate 3** eine Line an einem Street-Spot auf. **Speichere einen Replay-Clip mit Anfahrt, Tricks und Ausrollen**.",
-        "gameObjective": "Nimm in **Skate 3** eine Line an einem Street-Spot auf. **Speichere einen Replay-Clip mit Anfahrt, Tricks und Ausrollen**."
-      }
-    },
-    "experience": {
-      "family": "replay-filming",
-      "cardMetadata": { "genreIds": ["sports", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Replay Editor; one recorded line",
-          "de": "Replay-Editor; eine aufgenommene Line",
-          "chips": {"en": ["Replay Editor", "Recorded line"], "de": ["Replay-Editor", "Aufgenommene Line"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
         }
       ]
     },
@@ -2448,112 +1338,13 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "sandbox", "mmo"],
     "experience": {
+      "intent": "experience",
       "family": "rooftop-skating",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["traversal"],
       "rules": [],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-replay-slam",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["photography"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Keep the Slam",
-        "objective": "Use the Replay Editor to **save a short clip of a surprising bail, including the trick that caused it**.",
-        "gameObjective": "Use the Replay Editor to **save a short clip of a surprising bail, including the trick that caused it**."
-      },
-      "de": {
-        "name": "Den Sturz behalten",
-        "objective": "Speichere mit dem Replay-Editor **einen kurzen Clip eines überraschenden Sturzes samt Trick davor**.",
-        "gameObjective": "Speichere mit dem Replay-Editor **einen kurzen Clip eines überraschenden Sturzes samt Trick davor**."
-      }
-    },
-    "gameGenreIds": ["sports", "sandbox", "mmo"],
-    "experience": {
-      "family": "bail-filming",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Replay Editor; recorded bail",
-          "de": "Replay-Editor; aufgenommener Sturz",
-          "chips": {"en": ["Replay Editor", "Bail"], "de": ["Replay-Editor", "Aufgenommener Sturz"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-quickdrop-gap",
-    "moodIds": ["create"],
-    "type": "creation",
-    "tags": ["building"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Make a New Gap",
-        "objective": "Place two Quick Drop objects and **land a trick over the space you made between them**.",
-        "gameObjective": "Place two Quick Drop objects and **land a trick over the space you made between them**."
-      },
-      "de": {
-        "name": "Eine neue Lücke",
-        "objective": "Platziere zwei Quick-Drop-Objekte und **lande einen Trick über die Lücke dazwischen**.",
-        "gameObjective": "Platziere zwei Quick-Drop-Objekte und **lande einen Trick über die Lücke dazwischen**."
-      }
-    },
-    "gameGenreIds": ["sports", "sandbox", "mmo"],
-    "experience": {
-      "family": "prop-gaps",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Quick Drop unlocked",
-          "de": "Quick Drop freigeschaltet",
-          "chips": {"en": ["Quick Drop"], "de": ["Quick Drop"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "online",
@@ -2591,6 +1382,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "sandbox", "mmo"],
     "experience": {
+      "intent": "experience",
       "family": "shared-throwdown",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
       "finish": "outcome",
@@ -2611,56 +1403,6 @@ export const GamesSkateQuests = defineQuests([
           "participation": "co-op",
           "formation": "none",
           "mode": "shared street session"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-bounty-route",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["skating"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Bounty, One Route",
-        "objective": "In **skate. (2025)**, choose an available Endless Bounty. Find a San Van spot with suitable obstacles and **complete the bounty there along one connected route**.",
-        "gameObjective": "In **skate. (2025)**, choose an available Endless Bounty. Find a San Van spot with suitable obstacles and **complete the bounty there along one connected route**."
-      },
-      "de": {
-        "name": "Eine Bounty, ein Weg",
-        "objective": "Wähle in **skate. (2025)** eine verfügbare Endless Bounty. Such in San Van einen Spot mit passenden Hindernissen und **erledige die Bounty dort in einer zusammenhängenden Route**.",
-        "gameObjective": "Wähle in **skate. (2025)** eine verfügbare Endless Bounty. Such in San Van einen Spot mit passenden Hindernissen und **erledige die Bounty dort in einer zusammenhängenden Route**."
-      }
-    },
-    "gameGenreIds": ["sports", "sandbox", "mmo"],
-    "experience": {
-      "family": "bounty-routing",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Endless Bounty available",
-          "de": "Endless Bounty verfügbar",
-          "chips": {"en": ["Endless Bounty"], "de": ["Endless Bounty"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
         }
       ]
     }
@@ -2691,6 +1433,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "sandbox", "mmo"],
     "experience": {
+      "intent": "project",
       "family": "board-style",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
@@ -2701,56 +1444,6 @@ export const GamesSkateQuests = defineQuests([
           "en": "Owned board customization parts",
           "de": "Eigene Board-Anpassungsteile",
           "chips": {"en": ["Board parts"], "de": ["Board-Teile"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "independent skate"
-        }
-      ]
-    }
-  },
-  {
-    "id": "skate-s25-spot-battle",
-    "moodIds": ["challenge"],
-    "type": "challenge",
-    "tags": ["skating", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "skate",
-      "installmentIds": ["skate-2025"]
-    },
-    "translations": {
-      "en": {
-        "name": "Defend a Spot",
-        "objective": "Start or join a Spot Battle and **post one landed score on its chosen obstacle**. Stop after three runs.",
-        "gameObjective": "Start or join a Spot Battle and **post one landed score on its chosen obstacle**. Stop after three runs."
-      },
-      "de": {
-        "name": "Spot verteidigen",
-        "objective": "Starte oder betrete einen Spot Battle und **lande einen gewerteten Trick am gewählten Hindernis**. Hör nach drei Läufen auf.",
-        "gameObjective": "Starte oder betrete einen Spot Battle und **lande einen gewerteten Trick am gewählten Hindernis**. Hör nach drei Läufen auf."
-      }
-    },
-    "gameGenreIds": ["sports", "sandbox", "mmo"],
-    "experience": {
-      "family": "spot-battles",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["skating"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Spot Battle available",
-          "de": "Spot Battle verfügbar",
-          "chips": {"en": ["Spot Battle"], "de": ["Spot Battle"]},
           "critical": true
         }
       ],
@@ -2791,6 +1484,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "sandbox", "mmo"],
     "experience": {
+      "intent": "different-play",
       "family": "offboard-traversal",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "attempt",
@@ -2807,5 +1501,52 @@ export const GamesSkateQuests = defineQuests([
         }
       ]
     }
-  }
+  },
+  {
+    "id": "skate-bus-stop",
+    "moodIds": ["challenge"],
+    "type": "challenge",
+    "tags": ["skating"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "universal": false,
+    "curated": {
+      "gameId": "skate",
+      "installmentIds": ["skate-3"]
+    },
+    "translations": {
+      "en": {
+        "name": "The Floor Is Lava",
+        "objective": "Find two benches in a row. **Grind both in one line** without touching the ground in between. Give it three tries.",
+        "gameObjective": "Find two benches in a row. **Grind both in one line** without touching the ground in between. Give it three tries."
+      },
+      "de": {
+        "name": "Der Boden ist Lava",
+        "objective": "Such zwei Bänke hintereinander. **Grinde in einer Line über beide**, ohne dazwischen den Boden zu berühren. Du hast drei Versuche.",
+        "gameObjective": "Such zwei Bänke hintereinander. **Grinde in einer Line über beide**, ohne dazwischen den Boden zu berühren. Du hast drei Versuche."
+      }
+    },
+    "experience": {
+      "family": "skate-bus-stop",
+      "cardMetadata": {
+        "genreIds": ["sports"],
+        "playStyleIds": []
+      },
+      "finish": "attempt",
+      "activities": ["skating"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none",
+          "mode": "individual skate"
+        }
+      ],
+      "intent": "challenge"
+    },
+    "gameGenreIds": ["sports"]
+  },
 ]);

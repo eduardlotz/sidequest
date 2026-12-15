@@ -1,3 +1,4 @@
+import { guideGames, isGuidedGame, TEMP_GAME_ID } from "../domain/quest/guidance";
 import { useStore } from "zustand";
 import {
   createJSONStorage,
@@ -81,13 +82,13 @@ function moodExclusions(state: QuestState, moodId: MoodId) {
 const QUEST_PILOT_HANDS = {
   curious: [
     ["library", "stardew-valley-secret-note-ground-clue"],
-    ["directed", "curious-shark-in-frame"],
-    ["inspiration", "least-used-character"],
+    ["directed", "least-used-character"],
+    ["inspiration", "forgotten-install"],
   ],
   relax: [
     ["library", "stardew-valley-mill-to-kitchen"],
     ["inspiration", "scenic-drive"],
-    ["directed", "platform-next-checkpoint"],
+    ["directed", "going-fishing"],
   ],
 } as const;
 
@@ -166,6 +167,19 @@ function createQuestState(
       } });
       return true;
     },
+    startGuidedSession: (guide, selection) => {
+      const state = get();
+      if (state.currentSession) return false;
+      const game = guide.temporary ? { gameId: TEMP_GAME_ID, installmentId: null } : selection ?? null;
+      if ((guide.choice === "game") !== Boolean(game)) return false;
+      const playSession = { ...createPlaySession(game ? "game" : "mood", game), guide };
+      set({
+        gameSelection: game, playSession, selectedMoodId: null,
+        offeredQuests: sessionOffers(state, playSession),
+        offerLibraryRevision: options.getLibraryRevision(),
+      });
+      return true;
+    },
     chooseGame: (gameId, installmentId) => {
       const state = get();
       if (state.playSession) return state.setSessionGame(gameId, installmentId);
@@ -240,7 +254,7 @@ function createQuestState(
           const filter = sessionOptions.gameFilter;
           if (filter !== playSession.gameFilter) offeredQuests = [];
           playSession.gameFilter = Array.isArray(filter)
-            ? gamesMatchingSessionFilter(filter, options.getLibraryGames()).map((entry) => ({
+            ? gamesMatchingSessionFilter(filter, guideGames(playSession, options.getLibraryGames())).map((entry) => ({
               gameId: entry.id, installmentId: entry.installmentId ?? null,
             }))
             : filter;
@@ -401,9 +415,9 @@ function createQuestState(
       const state = get();
       const offerLibraryRevision = options.getLibraryRevision();
       if (state.offerLibraryRevision === offerLibraryRevision) return;
-      const games = options.getLibraryGames();
+      const games = guideGames(state.playSession, options.getLibraryGames());
       const available = (selection: QuestState["gameSelection"]) =>
-        selection && isGameSelectionAvailable(selection, games, options.getCuratedGamePreferences()) ? selection : null;
+        selection && (isGuidedGame(state.playSession, selection) || isGameSelectionAvailable(selection, games, options.getCuratedGamePreferences())) ? selection : null;
       const gameSelection = available(state.gameSelection);
       const playSession = state.playSession ? { ...state.playSession, game: available(state.playSession.game) } : null;
       const session = state.currentSession;
@@ -691,9 +705,9 @@ export function createQuestStore(
           ...migrated,
         };
         // Library edits can invalidate a selection without invalidating progress.
-        const games = options.getLibraryGames();
+        const games = guideGames(state.playSession, options.getLibraryGames());
         const valid = (game: QuestState["gameSelection"]) =>
-          game && isGameSelectionAvailable(game, games, options.getCuratedGamePreferences())
+          game && (isGuidedGame(state.playSession, game) || isGameSelectionAvailable(game, games, options.getCuratedGamePreferences()))
             ? game : null;
         state.gameSelection = valid(state.gameSelection);
         if (state.playSession) {

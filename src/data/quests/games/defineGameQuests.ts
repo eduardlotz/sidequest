@@ -6,6 +6,7 @@ import { defineQuests } from "../defineQuests";
 
 type Bilingual = readonly [en: string, de: string];
 type Entry = Pick<AuthoredQuestDefinition, "id" | "type" | "moodIds" | "repeatability" | "sourceUrl" | "rarity"> & {
+  intent: AuthoredQuestDefinition["experience"]["intent"];
   title: Bilingual;
   objective: Bilingual;
   hint?: Bilingual;
@@ -32,11 +33,11 @@ export function defineGameQuests(
   gameId: string,
   genres: readonly GameGenreId[],
   context: QuestPlayContext,
-  entries: readonly Entry[],
+  entries: readonly (Entry | AuthoredQuestDefinition)[],
   installmentId?: string,
 ) {
   const prefix = installmentId ?? gameId;
-  return defineQuests(entries.map((entry) => ({
+  return defineQuests(entries.map((entry) => "translations" in entry ? entry : ({
     id: `${prefix}-${entry.id}`,
     gameGenreIds: genres,
     moodIds: entry.moodIds,
@@ -62,6 +63,7 @@ export function defineGameQuests(
       },
     },
     experience: {
+      intent: entry.intent,
       family: `${prefix}-${entry.id}`,
       sessionArea: entry.area,
       followUpQuestIds: entry.followUps?.map((id) => `${prefix}-${id}`),

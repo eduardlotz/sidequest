@@ -112,27 +112,47 @@ export const SESSION_ACTIVITY_IDS = [
   "arcade-games",
   "archery",
   "arm-wrestling",
+  "audio-cues",
   "ball-control",
   "boost-management",
+  "bot-battles",
+  "bounty-clearing",
   "bounty-hunting",
   "character-progression",
+  "character-switching",
+  "checkpoint-progress",
+  "combat",
   "combat-distractions",
+  "control-practice",
   "difficulty-settings",
+  "emotes",
   "environmental-physics",
   "inventory-management",
+  "league-play",
+  "match-play",
+  "mechanic-discovery",
   "melee-combat",
+  "objective-tracking",
   "outpost-capture",
   "passing",
   "precision-minigames",
+  "pursuit-evasion",
   "resource-gathering",
+  "resource-management",
   "rest-and-recovery",
+  "rivalries",
   "room-clearing",
+  "route-retracing",
+  "score-attack",
   "set-pieces",
   "shared-controller",
+  "shared-decisions",
   "simulation-experiments",
+  "skill-training",
   "sports-defense",
   "sports-finishing",
   "tabletop-games",
+  "territory-defense",
   "throwable-weapons",
   "training-drills",
   "tutorials",
@@ -140,3 +160,15 @@ export const SESSION_ACTIVITY_IDS = [
 ] as const;
 
 export type QuestActivityId = QuestTagId | (typeof SESSION_ACTIVITY_IDS)[number];
+
+// Some older records put setup and rules in activities. They do not connect quests.
+const nonActivityTags = new Set<QuestActivityId>([
+  "current-save", "first-play", "new-approach", "replay", "free-roam", "on-foot",
+  "no-fast-travel", "no-timer", "full-match", "one-round", "two-rounds", "three-attempts", "one-life",
+  "no-hints", "no-detection", "no-kills", "one-weapon", "no-healing",
+  "co-op", "local-play", "vs-bots",
+]);
+
+export function isSessionActivity(tag: QuestActivityId) {
+  return !nonActivityTags.has(tag);
+}

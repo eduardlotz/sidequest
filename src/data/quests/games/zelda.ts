@@ -26,61 +26,13 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "landmark-navigation",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "outcome",
       "activities": ["exploration"],
       "rules": ["no-fast-travel"],
       "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-breath-of-the-wild-three-new-entries",
-    "moodIds": ["curious", "focused"],
-    "type": "objective",
-    "tags": ["photography", "collectibles"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Three New Entries",
-        "objective": "With the Camera Rune unlocked in **Breath of the Wild**, find an animal, a plant or material, and a weapon nearby. Pick one of each that’s missing from your Hyrule Compendium. **Photograph all three and check that they’re logged.**",
-        "gameObjective": "With the Camera Rune unlocked in **Breath of the Wild**, find an animal, a plant or material, and a weapon nearby. Pick one of each that’s missing from your Hyrule Compendium. **Photograph all three and check that they’re logged.**"
-      },
-      "de": {
-        "name": "Drei neue Einträge",
-        "objective": "Such in **Breath of the Wild** mit freigeschaltetem Kamera-Modul drei Motive, die im Hyrule-Handbuch fehlen: ein Tier, eine Pflanze oder Zutat und eine Waffe. **Fotografier alle drei und schau nach, ob sie im Handbuch stehen.**",
-        "gameObjective": "Such in **Breath of the Wild** mit freigeschaltetem Kamera-Modul drei Motive, die im Hyrule-Handbuch fehlen: ein Tier, eine Pflanze oder Zutat und eine Waffe. **Fotografier alle drei und schau nach, ob sie im Handbuch stehen.**"
-      }
-    },
-    "experience": {
-      "family": "compendium",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "outcome",
-      "activities": ["photography", "collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Camera Rune; nearby missing entries",
-          "de": "Kamera-Modul; fehlende Einträge in der Nähe",
-          "chips": {"en": ["Camera Rune", "Missing entries"], "de": ["Kamera-Modul", "Fehlende Einträge"]},
-          "critical": true
-        }
-      ],
       "contexts": [
         {
           "connection": "offline",
@@ -117,6 +69,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "shield-surf",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -166,6 +119,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "photography",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "outcome",
@@ -215,6 +169,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "wild-cooking",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "outcome",
@@ -264,6 +219,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "vehicle-crossing",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -313,6 +269,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "fused-weapon-test",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -336,56 +293,6 @@ export const GamesZeldaQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-tears-of-the-kingdom-reachable-sky-island",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["building", "traversal"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Skyward Build",
-        "objective": "In **Tears of the Kingdom**, start on an accessible sky island with room to build. Choose a visible lower island. **Build a vehicle from your available Zonai parts and use it to land on the other island**.",
-        "gameObjective": "In **Tears of the Kingdom**, start on an accessible sky island with room to build. Choose a visible lower island. **Build a vehicle from your available Zonai parts and use it to land on the other island**."
-      },
-      "de": {
-        "name": "Zur nächsten Himmelsinsel",
-        "objective": "Starte in **Tears of the Kingdom** auf einer erreichbaren Himmelsinsel mit Platz zum Bauen. Wähle eine sichtbare, tiefer gelegene Insel. **Bau aus vorhandenen Sonau-Bauteilen ein Gefährt und lande damit auf der anderen Insel**.",
-        "gameObjective": "Starte in **Tears of the Kingdom** auf einer erreichbaren Himmelsinsel mit Platz zum Bauen. Wähle eine sichtbare, tiefer gelegene Insel. **Bau aus vorhandenen Sonau-Bauteilen ein Gefährt und lande damit auf der anderen Insel**."
-      }
-    },
-    "experience": {
-      "family": "sky-vehicle",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["building", "traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Ultra-Hand; erreichbare Himmelsinsel mit Baufläche; passende Sonau-Bauteile",
-          "en": "Ultrahand; accessible sky island with building space; suitable Zonai parts",
-          "chips": {"en": ["Ultrahand", "Sky building area"], "de": ["Ultra-Hand", "Himmelsbaufläche"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"],
-    "rarity": "special"
   },
   {
     "id": "zelda-tears-of-the-kingdom-old-tool-new-use",
@@ -413,6 +320,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "recall-crossing",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -423,55 +331,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Ultrahand, Recall and movable platform",
           "de": "Ultra-Hand, Zeitumkehr und bewegliche Plattform",
           "chips": {"en": ["Ultrahand", "Recall"], "de": ["Ultra-Hand", "Zeitumkehr"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-tears-of-the-kingdom-korok-courier",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["building", "traversal"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Korok Courier",
-        "objective": "With Ultrahand unlocked, find a backpack Korok whose friend is nearby. **Build a carrier and bring the Korok to their friend**.",
-        "gameObjective": "With Ultrahand unlocked, find a backpack Korok whose friend is nearby. **Build a carrier and bring the Korok to their friend**."
-      },
-      "de": {
-        "name": "Krog-Kurier",
-        "objective": "Finde mit freigeschalteter Ultra-Hand einen Krog mit Rucksack, dessen Freund in der Nähe wartet. **Bau ein Transportmittel und bring den Krog zu seinem Freund**.",
-        "gameObjective": "Finde mit freigeschalteter Ultra-Hand einen Krog mit Rucksack, dessen Freund in der Nähe wartet. **Bau ein Transportmittel und bring den Krog zu seinem Freund**."
-      }
-    },
-    "experience": {
-      "family": "korok-delivery",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["building", "traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Ultrahand; backpack Korok and nearby friend",
-          "de": "Ultra-Hand; Rucksack-Krog mit Freund in der Nähe",
-          "chips": {"en": ["Ultrahand", "Backpack Korok"], "de": ["Ultra-Hand", "Rucksack-Krog"]},
           "critical": true
         }
       ],
@@ -511,6 +370,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "sign-support",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -521,55 +381,6 @@ export const GamesZeldaQuests = defineQuests([
           "de": "Ultra-Hand; noch nicht gestütztes Birkda-Schild",
           "en": "Ultrahand; unfinished Addison sign",
           "chips": {"en": ["Ultrahand", "Addison's sign"], "de": ["Ultra-Hand", "Birkdas Schild"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-tears-of-the-kingdom-lightroot-by-landmark",
-    "moodIds": ["explore", "focused"],
-    "type": "objective",
-    "tags": ["exploration", "no-fast-travel"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Below the Shrine",
-        "objective": "In **Tears of the Kingdom**, with the Depths accessible, choose a surface shrine above an unlit Lightroot you can reach from a known chasm. Mark its matching spot below, travel there using Brightbloom Seeds, and **activate that Lightroot**.",
-        "gameObjective": "In **Tears of the Kingdom**, with the Depths accessible, choose a surface shrine above an unlit Lightroot you can reach from a known chasm. Mark its matching spot below, travel there using Brightbloom Seeds, and **activate that Lightroot**."
-      },
-      "de": {
-        "name": "Unter dem Schrein",
-        "objective": "Such dir in **Tears of the Kingdom** einen Oberwelt-Schrein aus, unter dem eine noch dunkle Lichtwurzel liegt. Markiere die Stelle im Untergrund, erreich sie von einem bekannten Abgrund aus mit Leuchtsamen und **aktiviere die Lichtwurzel**.",
-        "gameObjective": "Such dir in **Tears of the Kingdom** einen Oberwelt-Schrein aus, unter dem eine noch dunkle Lichtwurzel liegt. Markiere die Stelle im Untergrund, erreich sie von einem bekannten Abgrund aus mit Leuchtsamen und **aktiviere die Lichtwurzel**."
-      }
-    },
-    "experience": {
-      "family": "lightroot",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["exploration"],
-      "rules": ["no-fast-travel"],
-      "prerequisites": [
-        {
-          "en": "Depths accessible; unlit reachable Lightroot; Brightblooms",
-          "de": "Untergrund zugänglich; erreichbare dunkle Lichtwurzel; Leuchtsamen",
-          "chips": {"en": ["Depths access", "Unlit Lightroot"], "de": ["Untergrund", "Dunkle Lichtwurzel"]},
           "critical": true
         }
       ],
@@ -609,6 +420,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "cryonis-climb",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -619,104 +431,6 @@ export const GamesZeldaQuests = defineQuests([
           "de": "Cryomodul; sicherer kleiner Wasserfall",
           "en": "Cryonis; safe small waterfall",
           "chips": {"en": ["Cryonis", "Small waterfall"], "de": ["Cryomodul", "Kleiner Wasserfall"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-bomb-mining",
-    "moodIds": ["progress", "curious"],
-    "type": "objective",
-    "tags": ["abilities", "collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Ore without a Pick",
-        "objective": "In **Breath of the Wild**, with Remote Bombs unlocked and an ore deposit already nearby, **break it with a bomb and collect its drops**. Keep the blast away from cliffs where the ore could fall out of reach.",
-        "gameObjective": "In **Breath of the Wild**, with Remote Bombs unlocked and an ore deposit already nearby, **break it with a bomb and collect its drops**. Keep the blast away from cliffs where the ore could fall out of reach."
-      },
-      "de": {
-        "name": "Erz ohne Spitzhacke",
-        "objective": "**Breath of the Wild**: **Sprenge mit freigeschalteten Fernbomben einen nahen Erzbrocken und sammle die Funde**. Bleib fern von Abgründen, in die das Erz fallen könnte.",
-        "gameObjective": "**Breath of the Wild**: **Sprenge mit freigeschalteten Fernbomben einen nahen Erzbrocken und sammle die Funde**. Bleib fern von Abgründen, in die das Erz fallen könnte."
-      }
-    },
-    "experience": {
-      "family": "ore-mining",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "outcome",
-      "activities": ["abilities", "collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Remote Bombs unlocked; nearby ore",
-          "de": "Fernbomben freigeschaltet; Erz in der Nähe",
-          "chips": {"en": ["Remote Bombs", "Ore"], "de": ["Fernbomben", "Erz"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-shock-disarm",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Drop the Weapon",
-        "objective": "In **Breath of the Wild**, with Shock Arrows ready, find an ordinary Bokoblin holding a weapon. **Shock it and pick up the dropped weapon before it does**, or stop after three encounters.",
-        "gameObjective": "In **Breath of the Wild**, with Shock Arrows ready, find an ordinary Bokoblin holding a weapon. **Shock it and pick up the dropped weapon before it does**, or stop after three encounters."
-      },
-      "de": {
-        "name": "Lass die Waffe fallen",
-        "objective": "**Breath of the Wild**: Such dir mit vorhandenen Elektropfeilen einen gewöhnlichen Bokblin mit Waffe. **Triff ihn elektrisch und heb seine fallengelassene Waffe vor ihm auf**, oder hör nach drei Begegnungen auf.",
-        "gameObjective": "**Breath of the Wild**: Such dir mit vorhandenen Elektropfeilen einen gewöhnlichen Bokblin mit Waffe. **Triff ihn elektrisch und heb seine fallengelassene Waffe vor ihm auf**, oder hör nach drei Begegnungen auf."
-      }
-    },
-    "experience": {
-      "family": "shock-disarm",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Bow and Shock Arrows",
-          "de": "Bogen und Elektropfeile",
-          "chips": {"en": ["Bow", "Shock Arrows"], "de": ["Bogen", "Elektropfeile"]},
           "critical": true
         }
       ],
@@ -756,6 +470,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "grass-updraft",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -766,55 +481,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Paraglider; fire weapon or Fire Arrows",
           "de": "Parasegel; Feuerwaffe oder Feuerpfeile",
           "chips": {"en": ["Paraglider", "Fire Arrows"], "de": ["Parasegel", "Feuerpfeile"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-stasis-plus-opening",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Freeze the Opening",
-        "objective": "With Stasis+ unlocked in **Breath of the Wild**, **freeze an ordinary Bokoblin, move to its side and land a hit when it releases**.",
-        "gameObjective": "With Stasis+ unlocked in **Breath of the Wild**, **freeze an ordinary Bokoblin, move to its side and land a hit when it releases**."
-      },
-      "de": {
-        "name": "Die Lücke einfrieren",
-        "objective": "**Halte in Breath of the Wild mit Stasis+ einen gewöhnlichen Bokblin an, geh an seine Seite und triff ihn nach dem Lösen der Starre**.",
-        "gameObjective": "**Halte in Breath of the Wild mit Stasis+ einen gewöhnlichen Bokblin an, geh an seine Seite und triff ihn nach dem Lösen der Starre**."
-      }
-    },
-    "experience": {
-      "family": "stasis-combat",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Stasis+ unlocked",
-          "de": "Stasis+ freigeschaltet",
-          "chips": {"en": ["Stasis+"], "de": ["Stasis+"]},
           "critical": true
         }
       ],
@@ -854,6 +520,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "beam-parry",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -864,55 +531,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Spare shields; stationary Guardian",
           "de": "Übrige Schilde; stationärer Wächter",
           "chips": {"en": ["Shields", "Stationary Guardian"], "de": ["Schilde", "Stationärer Wächter"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-bokoblin-flurry",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Dodge into the Rush",
-        "objective": "In **Breath of the Wild**, face an ordinary Bokoblin with a melee weapon ready. **Trigger a Flurry Rush from a timed dodge and land its hits**, or stop after three fights.",
-        "gameObjective": "In **Breath of the Wild**, face an ordinary Bokoblin with a melee weapon ready. **Trigger a Flurry Rush from a timed dodge and land its hits**, or stop after three fights."
-      },
-      "de": {
-        "name": "Ausweichen und kontern",
-        "objective": "**Breath of the Wild**: Stell dich mit einer Nahkampfwaffe einem gewöhnlichen Bokblin. **Löse durch richtig getimtes Ausweichen einen Zeitlupenkonter aus und triff damit**, oder hör nach drei Kämpfen auf.",
-        "gameObjective": "**Breath of the Wild**: Stell dich mit einer Nahkampfwaffe einem gewöhnlichen Bokblin. **Löse durch richtig getimtes Ausweichen einen Zeitlupenkonter aus und triff damit**, oder hör nach drei Kämpfen auf."
-      }
-    },
-    "experience": {
-      "family": "flurry-rush",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Melee weapon; ordinary Bokoblin",
-          "de": "Nahkampfwaffe; gewöhnlicher Bokblin",
-          "chips": {"en": ["Melee weapon", "Bokoblin"], "de": ["Nahkampfwaffe", "Bokblin"]},
           "critical": true
         }
       ],
@@ -952,6 +570,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "horse-registration",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "outcome",
@@ -1001,6 +620,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "dog-feeding",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -1011,153 +631,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Three portions of meat",
           "de": "Drei Fleischportionen",
           "chips": {"en": ["Meat"], "de": ["Fleisch"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-elixir-for-the-road",
-    "moodIds": ["progress", "curious"],
-    "type": "objective",
-    "tags": ["cooking"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Roadside Elixir",
-        "objective": "In **Breath of the Wild**, at a lit cooking pot with a critter and monster part already owned, read the critter’s effect. **Cook an elixir from those ingredients and use it where that effect helps**. Do not mix in ordinary food.",
-        "gameObjective": "In **Breath of the Wild**, at a lit cooking pot with a critter and monster part already owned, read the critter’s effect. **Cook an elixir from those ingredients and use it where that effect helps**. Do not mix in ordinary food."
-      },
-      "de": {
-        "name": "Eine Flasche für unterwegs",
-        "objective": "**Breath of the Wild**: Lies an einem brennenden Kochtopf die Wirkung eines vorhandenen Insekts oder einer Echse. **Koche daraus mit einem Monsterteil ein Elixier und nutze es dort, wo seine Wirkung hilft**. Misch keine gewöhnlichen Lebensmittel hinein.",
-        "gameObjective": "**Breath of the Wild**: Lies an einem brennenden Kochtopf die Wirkung eines vorhandenen Insekts oder einer Echse. **Koche daraus mit einem Monsterteil ein Elixier und nutze es dort, wo seine Wirkung hilft**. Misch keine gewöhnlichen Lebensmittel hinein."
-      }
-    },
-    "experience": {
-      "family": "elixir",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "outcome",
-      "activities": ["cooking"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Critter, monster part and lit cooking pot",
-          "de": "Insekt oder Echse, Monsterteil und brennender Topf",
-          "chips": {"en": ["Critter", "Monster part"], "de": ["Insekt oder Echse", "Monsterteil"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-fairy-armor-step",
-    "moodIds": ["progress", "overwhelmed"],
-    "type": "objective",
-    "tags": ["outfit"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Armor Upgrade",
-        "objective": "In **Breath of the Wild**, with a Great Fairy Fountain already open, choose an armor piece whose upgrade materials you own. **Have the fairy upgrade it and equip it**.",
-        "gameObjective": "In **Breath of the Wild**, with a Great Fairy Fountain already open, choose an armor piece whose upgrade materials you own. **Have the fairy upgrade it and equip it**."
-      },
-      "de": {
-        "name": "Eine Rüstung verbessern",
-        "objective": "**Breath of the Wild**: Wähle an einer schon geöffneten Quelle der Großen Fee ein Rüstungsteil, dessen Aufwertungsmaterial du besitzt. **Lass es verbessern und leg es an**.",
-        "gameObjective": "**Breath of the Wild**: Wähle an einer schon geöffneten Quelle der Großen Fee ein Rüstungsteil, dessen Aufwertungsmaterial du besitzt. **Lass es verbessern und leg es an**."
-      }
-    },
-    "experience": {
-      "family": "armor-upgrade",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "outcome",
-      "activities": ["outfit"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Great Fairy open; upgrade materials",
-          "de": "Große Fee zugänglich; Aufwertungsmaterial",
-          "chips": {"en": ["Great Fairy"], "de": ["Große Fee"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-kilton-first-exchange",
-    "moodIds": ["curious", "progress"],
-    "type": "objective",
-    "tags": ["trading"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Parts Become Mon",
-        "objective": "In **Breath of the Wild**, with Kilton’s shop unlocked and already nearby after dark, **exchange spare monster parts for Mon and buy one affordable item**. Check the stock before trading.",
-        "gameObjective": "In **Breath of the Wild**, with Kilton’s shop unlocked and already nearby after dark, **exchange spare monster parts for Mon and buy one affordable item**. Check the stock before trading."
-      },
-      "de": {
-        "name": "Monsterteile werden Mon",
-        "objective": "Wenn Kiltons Laden in **Breath of the Wild** schon freigeschaltet ist, such ihn nach Einbruch der Dunkelheit auf, wenn er schon in der Nähe ist. Schau dir erst sein Angebot an. **Tausch übrige Monsterteile gegen Mon und kauf etwas, das du dir leisten kannst.**",
-        "gameObjective": "Wenn Kiltons Laden in **Breath of the Wild** schon freigeschaltet ist, such ihn nach Einbruch der Dunkelheit auf, wenn er schon in der Nähe ist. Schau dir erst sein Angebot an. **Tausch übrige Monsterteile gegen Mon und kauf etwas, das du dir leisten kannst.**"
-      }
-    },
-    "experience": {
-      "family": "monster-trade",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "outcome",
-      "activities": ["trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Kilton unlocked and nearby at night; spare monster parts",
-          "de": "Kilton freigeschaltet und nachts in der Nähe; Monsterteile",
-          "chips": {"en": ["Kilton", "Monster parts"], "de": ["Kilton", "Monsterteile"]},
           "critical": true
         }
       ],
@@ -1197,6 +670,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "sword-trial",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -1247,6 +721,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "mounted-archery",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -1296,6 +771,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "labyrinth-roaming",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "open",
@@ -1345,6 +821,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "sleeping-giant-theft",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -1394,6 +871,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "mounted-combat",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -1404,55 +882,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Known Lynel; bow and melee weapon",
           "de": "Bekannter Leune; Bogen und Nahkampfwaffe",
           "chips": {"en": ["Lynel", "Bow"], "de": ["Leune", "Bogen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-tarrey-wood-delivery",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["story", "building"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Wood for Tarrey Town",
-        "objective": "In **Breath of the Wild**, with From the Ground Up active and Hudson currently asking for wood, **deliver the requested wood and hear his next request**. Start with the full amount already owned.",
-        "gameObjective": "In **Breath of the Wild**, with From the Ground Up active and Hudson currently asking for wood, **deliver the requested wood and hear his next request**. Start with the full amount already owned."
-      },
-      "de": {
-        "name": "Holz für Taburasa",
-        "objective": "Wenn Dumsda in **Breath of the Wild** beim Aufbauspiel gerade nach Holz fragt, nimm die gesamte Menge mit, die er verlangt. **Gib ihm das Holz und hör dir an, worum er dich als Nächstes bittet.**",
-        "gameObjective": "Wenn Dumsda in **Breath of the Wild** beim Aufbauspiel gerade nach Holz fragt, nimm die gesamte Menge mit, die er verlangt. **Gib ihm das Holz und hör dir an, worum er dich als Nächstes bittet.**"
-      }
-    },
-    "experience": {
-      "family": "town-delivery",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "outcome",
-      "activities": ["story", "building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Active From the Ground Up wood request; full wood amount",
-          "de": "Aktive Holzbitte im Aufbauspiel; ganze Holzmenge",
-          "chips": {"en": ["Tarrey Town request"], "de": ["Aufbauspiel-Auftrag"]},
           "critical": true
         }
       ],
@@ -1492,6 +921,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "dyed-outfit",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "outcome",
@@ -1541,6 +971,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-journey",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "open",
@@ -1590,6 +1021,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "autobuild",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -1639,6 +1071,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "hoverstone",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -1688,6 +1121,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "rocket-shield",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -1698,55 +1132,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Fuse, Rocket, spare shield and paraglider",
           "de": "Synthese, Rakete, übriges Schild und Parasegel",
           "chips": {"en": ["Rocket", "Spare shield"], "de": ["Rakete", "Übriges Schild"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-puffshroom-sneakstrike",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["stealth", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Smoke, Then Sneak",
-        "objective": "In **Tears of the Kingdom**, with Puffshrooms ready at an ordinary Bokoblin camp, **hide it in mushroom smoke and land one Sneakstrike**. Stop after three Puffshrooms if it does not work.",
-        "gameObjective": "In **Tears of the Kingdom**, with Puffshrooms ready at an ordinary Bokoblin camp, **hide it in mushroom smoke and land one Sneakstrike**. Stop after three Puffshrooms if it does not work."
-      },
-      "de": {
-        "name": "Rauch, dann anschleichen",
-        "objective": "**Tears of the Kingdom**: **Verhülle mit vorhandenen Qualmpilzen einen gewöhnlichen Bokblin im Lager in Rauch und lande einen Schleichangriff**. Nach drei Qualmpilzen ist Schluss, falls es nicht klappt.",
-        "gameObjective": "**Tears of the Kingdom**: **Verhülle mit vorhandenen Qualmpilzen einen gewöhnlichen Bokblin im Lager in Rauch und lande einen Schleichangriff**. Nach drei Qualmpilzen ist Schluss, falls es nicht klappt."
-      }
-    },
-    "experience": {
-      "family": "smoke-stealth",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "attempt",
-      "activities": ["stealth"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Puffshrooms; ordinary monster camp",
-          "de": "Qualmpilze; gewöhnliches Monsterlager",
-          "chips": {"en": ["Puffshrooms", "Monster camp"], "de": ["Qualmpilze", "Monsterlager"]},
           "critical": true
         }
       ],
@@ -1786,6 +1171,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "confusion-test",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -1796,300 +1182,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Bow, arrows and Muddle Bud",
           "de": "Bogen, Pfeile und Irrknospe",
           "chips": {"en": ["Bow", "Muddle Bud"], "de": ["Bogen", "Irrknospe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-freeze-and-shatter",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["crafting", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Ice, Then Impact",
-        "objective": "In **Tears of the Kingdom**, with Ice Fruit, arrows and a blunt melee weapon ready, **freeze an ordinary Bokoblin with a fused arrow and shatter the ice with a melee hit**. Stop after three fights.",
-        "gameObjective": "In **Tears of the Kingdom**, with Ice Fruit, arrows and a blunt melee weapon ready, **freeze an ordinary Bokoblin with a fused arrow and shatter the ice with a melee hit**. Stop after three fights."
-      },
-      "de": {
-        "name": "Eis, dann Einschlag",
-        "objective": "**Tears of the Kingdom**: **Friere mit einem Eisfrucht-Pfeil einen gewöhnlichen Bokblin ein und zerschlage das Eis mit einer stumpfen Nahkampfwaffe**. Halte Eisfrucht, Pfeile und Waffe bereit. Nach drei Kämpfen ist Schluss.",
-        "gameObjective": "**Tears of the Kingdom**: **Friere mit einem Eisfrucht-Pfeil einen gewöhnlichen Bokblin ein und zerschlage das Eis mit einer stumpfen Nahkampfwaffe**. Halte Eisfrucht, Pfeile und Waffe bereit. Nach drei Kämpfen ist Schluss."
-      }
-    },
-    "experience": {
-      "family": "ice-combat",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "attempt",
-      "activities": ["crafting"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Ice Fruit, arrows and blunt weapon",
-          "de": "Eisfrucht, Pfeile und stumpfe Waffe",
-          "chips": {"en": ["Ice Fruit", "Blunt weapon"], "de": ["Eisfrucht", "Stumpfe Waffe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-sundelion-recovery",
-    "moodIds": ["progress", "overwhelmed"],
-    "type": "objective",
-    "tags": ["cooking"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Hearts after the Gloom",
-        "objective": "In **Tears of the Kingdom**, with gloom-damaged hearts, Sundelions and a lit pot ready, **cook a sunny dish and eat it to restore damaged hearts**. Regular missing health can wait.",
-        "gameObjective": "In **Tears of the Kingdom**, with gloom-damaged hearts, Sundelions and a lit pot ready, **cook a sunny dish and eat it to restore damaged hearts**. Regular missing health can wait."
-      },
-      "de": {
-        "name": "Herzen nach dem Miasma",
-        "objective": "**Tears of the Kingdom**: **Koche mit vorhandenen Sonnenfleckchen an einem brennenden Topf ein Gericht gegen Miasma und iss es, um beschädigte Herzen wiederherzustellen**. Starte mit Miasma-Schaden. Gewöhnlich fehlende Gesundheit kann warten.",
-        "gameObjective": "**Tears of the Kingdom**: **Koche mit vorhandenen Sonnenfleckchen an einem brennenden Topf ein Gericht gegen Miasma und iss es, um beschädigte Herzen wiederherzustellen**. Starte mit Miasma-Schaden. Gewöhnlich fehlende Gesundheit kann warten."
-      }
-    },
-    "experience": {
-      "family": "gloom-recovery",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["cooking"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Gloom-damaged hearts; Sundelions and pot",
-          "de": "Miasma-beschädigte Herzen; Sonnenfleckchen und Topf",
-          "chips": {"en": ["Gloom damage", "Sundelions"], "de": ["Miasma-Schaden", "Sonnenfleckchen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-sludge-clearing",
-    "moodIds": ["progress", "curious"],
-    "type": "objective",
-    "tags": ["gadgets", "exploration"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Wash the Way Clear",
-        "objective": "In **Tears of the Kingdom**, before the sludge in Lanayru has been cleared through the story, find a sludge-covered object near Zora’s Domain. With Splash Fruit ready, **clean that object and inspect what was hidden**.",
-        "gameObjective": "In **Tears of the Kingdom**, before the sludge in Lanayru has been cleared through the story, find a sludge-covered object near Zora’s Domain. With Splash Fruit ready, **clean that object and inspect what was hidden**."
-      },
-      "de": {
-        "name": "Den Weg freispülen",
-        "objective": "Solange der Schlamm in Ranelle in **Tears of the Kingdom** noch nicht durch die Story verschwunden ist, such beim Dorf der Zoras etwas, das unter Schlamm steckt. **Spül es mit Wasserfrüchten frei und schau nach, was darunter war.**",
-        "gameObjective": "Solange der Schlamm in Ranelle in **Tears of the Kingdom** noch nicht durch die Story verschwunden ist, such beim Dorf der Zoras etwas, das unter Schlamm steckt. **Spül es mit Wasserfrüchten frei und schau nach, was darunter war.**"
-      }
-    },
-    "experience": {
-      "family": "sludge-cleanup",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["gadgets", "exploration"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Lanayru still sludged; Splash Fruit",
-          "de": "Schlamm noch in Lanayru; Wasserfrüchte",
-          "chips": {"en": ["Sludged Lanayru", "Splash Fruit"], "de": ["Schlamm in Lanayru", "Wasserfrüchte"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-dazzle-stal-group",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["gadgets"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Light for the Stal",
-        "objective": "In **Tears of the Kingdom**, with Dazzlefruit ready at night, find ordinary Stal enemies on the surface. **Throw one Dazzlefruit into their group and see which enemies it defeats**. Leave Stalnoxes out of this test.",
-        "gameObjective": "In **Tears of the Kingdom**, with Dazzlefruit ready at night, find ordinary Stal enemies on the surface. **Throw one Dazzlefruit into their group and see which enemies it defeats**. Leave Stalnoxes out of this test."
-      },
-      "de": {
-        "name": "Licht für die Knochen",
-        "objective": "**Tears of the Kingdom**: Such nachts mit vorhandenen Leuchtfrüchten gewöhnliche Knochengegner an der Oberfläche. **Wirf eine Leuchtfrucht in die Gruppe und schau, welche Gegner sie besiegt**. Stalhinoxe bleiben außerhalb des Tests.",
-        "gameObjective": "**Tears of the Kingdom**: Such nachts mit vorhandenen Leuchtfrüchten gewöhnliche Knochengegner an der Oberfläche. **Wirf eine Leuchtfrucht in die Gruppe und schau, welche Gegner sie besiegt**. Stalhinoxe bleiben außerhalb des Tests."
-      }
-    },
-    "experience": {
-      "family": "stal-light",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "attempt",
-      "activities": ["gadgets"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Night; Dazzlefruit; ordinary Stal enemies",
-          "de": "Nacht; Leuchtfrüchte; gewöhnliche Knochengegner",
-          "chips": {"en": ["Night", "Dazzlefruit"], "de": ["Nacht", "Leuchtfrüchte"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-frox-back-ore",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["boss", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Ore on the Frox",
-        "objective": "In **Tears of the Kingdom**, with the Depths accessible and a known Frox nearby, stun it with a bomb in its mouth or a shot to its eye. **Break one ore deposit on its back**, or stop after three approaches. Bring bombs, a bow and a hammer weapon.",
-        "gameObjective": "In **Tears of the Kingdom**, with the Depths accessible and a known Frox nearby, stun it with a bomb in its mouth or a shot to its eye. **Break one ore deposit on its back**, or stop after three approaches. Bring bombs, a bow and a hammer weapon."
-      },
-      "de": {
-        "name": "Erz auf dem Gigama",
-        "objective": "**Tears of the Kingdom**: Betäube im zugänglichen Untergrund einen bekannten Gigama mit einer Bombe im Maul oder einem Augentreffer. **Zerschlage einen Erzbrocken auf seinem Rücken**, oder hör nach drei Annäherungen auf. Bring Bomben, Bogen und Hammerwaffe mit.",
-        "gameObjective": "**Tears of the Kingdom**: Betäube im zugänglichen Untergrund einen bekannten Gigama mit einer Bombe im Maul oder einem Augentreffer. **Zerschlage einen Erzbrocken auf seinem Rücken**, oder hör nach drei Annäherungen auf. Bring Bomben, Bogen und Hammerwaffe mit."
-      }
-    },
-    "experience": {
-      "family": "frox-ore",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "attempt",
-      "activities": ["boss"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Known Frox; bombs, bow and hammer weapon",
-          "de": "Bekannter Gigama; Bomben, Bogen und Hammerwaffe",
-          "chips": {"en": ["Frox", "Hammer weapon"], "de": ["Gigama", "Hammerwaffe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-construct-core-pull",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["abilities", "boss"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Pull the Core",
-        "objective": "With Ultrahand unlocked and a Flux Construct located, **pull its glowing core free, then attack while its body is apart**.",
-        "gameObjective": "With Ultrahand unlocked and a Flux Construct located, **pull its glowing core free, then attack while its body is apart**."
-      },
-      "de": {
-        "name": "Den Kern herausziehen",
-        "objective": "Mit freigeschalteter Ultra-Hand und einem bereits gefundenen Blockgolem: **Zieh seinen leuchtenden Kern heraus und greif ihn an, während sein Körper zerlegt ist**.",
-        "gameObjective": "Mit freigeschalteter Ultra-Hand und einem bereits gefundenen Blockgolem: **Zieh seinen leuchtenden Kern heraus und greif ihn an, während sein Körper zerlegt ist**."
-      }
-    },
-    "experience": {
-      "family": "construct-core",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "attempt",
-      "activities": ["abilities", "boss"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Ultrahand; located Flux Construct",
-          "de": "Ultra-Hand; gefundener Blockgolem",
-          "chips": {"en": ["Ultrahand", "Flux Construct"], "de": ["Ultra-Hand", "Blockgolem"]},
           "critical": true
         }
       ],
@@ -2129,6 +1221,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "wind-gliding",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -2139,55 +1232,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Tulin’s ability and paraglider",
           "de": "Tulins Fähigkeit und Parasegel",
           "chips": {"en": ["Tulin's ability"], "de": ["Tulins Fähigkeit"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-yunobo-rock-cut",
-    "moodIds": ["progress", "restless"],
-    "type": "objective",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Through the Rubble",
-        "objective": "In **Tears of the Kingdom**, with Yunobo’s sage ability unlocked and a breakable cave rock wall already found, **use his charge to open the passage and enter it**.",
-        "gameObjective": "In **Tears of the Kingdom**, with Yunobo’s sage ability unlocked and a breakable cave rock wall already found, **use his charge to open the passage and enter it**."
-      },
-      "de": {
-        "name": "Durch die Felsen",
-        "objective": "**Tears of the Kingdom**: **Öffne mit Yunobos freigeschalteter Fähigkeit eine bereits gefundene zerbrechliche Felswand in einer Höhle und geh durch den Durchgang**.",
-        "gameObjective": "**Tears of the Kingdom**: **Öffne mit Yunobos freigeschalteter Fähigkeit eine bereits gefundene zerbrechliche Felswand in einer Höhle und geh durch den Durchgang**."
-      }
-    },
-    "experience": {
-      "family": "rock-passage",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Yunobo’s ability; breakable cave wall",
-          "de": "Yunobos Fähigkeit; zerbrechliche Höhlenwand",
-          "chips": {"en": ["Yunobo's ability"], "de": ["Yunobos Fähigkeit"]},
           "critical": true
         }
       ],
@@ -2227,6 +1271,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "minecart",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -2237,55 +1282,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Ultrahand; minecart, Fan and intact rail line",
           "de": "Ultra-Hand; Lore, Ventilator und intakte Schienen",
           "chips": {"en": ["Ultrahand", "Minecart"], "de": ["Ultra-Hand", "Lore"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-portable-pot-meal",
-    "moodIds": ["progress", "low-energy"],
-    "type": "objective",
-    "tags": ["cooking"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "A Pot Wherever",
-        "objective": "In **Tears of the Kingdom**, with a Portable Pot and meal ingredients already owned, stop on flat, dry ground away from a fixed cooking pot. **Deploy the device, cook one meal and eat it before moving on**.",
-        "gameObjective": "In **Tears of the Kingdom**, with a Portable Pot and meal ingredients already owned, stop on flat, dry ground away from a fixed cooking pot. **Deploy the device, cook one meal and eat it before moving on**."
-      },
-      "de": {
-        "name": "Ein Topf überall",
-        "objective": "**Tears of the Kingdom**: Halte mit vorhandenem Reisekochtopf und Mahlzeitzutaten auf flachem, trockenem Boden fern einer festen Kochstelle an. **Stell das Gerät auf, koch eine Mahlzeit und iss sie vor dem Weitergehen**.",
-        "gameObjective": "**Tears of the Kingdom**: Halte mit vorhandenem Reisekochtopf und Mahlzeitzutaten auf flachem, trockenem Boden fern einer festen Kochstelle an. **Stell das Gerät auf, koch eine Mahlzeit und iss sie vor dem Weitergehen**."
-      }
-    },
-    "experience": {
-      "family": "cooking",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["cooking"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Portable Pot and meal ingredients",
-          "de": "Reisekochtopf und Mahlzeitzutaten",
-          "chips": {"en": ["Portable Pot", "Ingredients"], "de": ["Reisekochtopf", "Zutaten"]},
           "critical": true
         }
       ],
@@ -2325,6 +1321,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "horse-upgrade",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -2335,55 +1332,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Malanya open; eligible horse and requested meals",
           "de": "Malanya zugänglich; geeignetes Pferd und gewünschte Gerichte",
           "chips": {"en": ["Malanya"], "de": ["Malanya"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-koltin-next-trade",
-    "moodIds": ["progress", "curious"],
-    "type": "objective",
-    "tags": ["trading", "collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Gems for Koltin",
-        "objective": "In **Tears of the Kingdom**, with Koltin’s night shop already located and enough Bubbul Gems for his next offer, **make that trade and inspect the reward**.",
-        "gameObjective": "In **Tears of the Kingdom**, with Koltin’s night shop already located and enough Bubbul Gems for his next offer, **make that trade and inspect the reward**."
-      },
-      "de": {
-        "name": "Kristalle für Koltin",
-        "objective": "**Tears of the Kingdom**: **Tausch in Koltins bereits gefundenem Nachtladen genügend vorhandene Mayoi-Signums für sein nächstes Angebot ein und sieh dir die Belohnung an**.",
-        "gameObjective": "**Tears of the Kingdom**: **Tausch in Koltins bereits gefundenem Nachtladen genügend vorhandene Mayoi-Signums für sein nächstes Angebot ein und sieh dir die Belohnung an**."
-      }
-    },
-    "experience": {
-      "family": "monster-trade",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["trading", "collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Koltin located at night; enough Bubbul Gems",
-          "de": "Koltin nachts gefunden; genug Mayoi-Signums",
-          "chips": {"en": ["Koltin", "Bubbul Gems"], "de": ["Koltin", "Mayoi-Signums"]},
           "critical": true
         }
       ],
@@ -2423,6 +1371,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "continue",
       "family": "cave-collectible",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -2472,6 +1421,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "crystal-carrier",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "outcome",
@@ -2522,6 +1472,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-village",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "open",
@@ -2571,6 +1522,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "metal-crossing",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -2621,6 +1573,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "stasis-launch",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -2631,55 +1584,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Stasis and strikeable movable object",
           "de": "Stasis und bewegliches schlagbares Objekt",
           "chips": {"en": ["Stasis"], "de": ["Stasis"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-shield-slope",
-    "moodIds": ["restless"],
-    "type": "objective",
-    "tags": ["traversal"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Surf the Descent",
-        "objective": "Find a long safe slope and **shield-surf from the top to a landmark at the bottom** without using the paraglider.",
-        "gameObjective": "Find a long safe slope and **shield-surf from the top to a landmark at the bottom** without using the paraglider."
-      },
-      "de": {
-        "name": "Mit dem Schild bergab",
-        "objective": "Such einen langen, sicheren Hang und **surfe auf dem Schild bis zu einer Landmarke unten**, ohne das Parasegel zu öffnen.",
-        "gameObjective": "Such einen langen, sicheren Hang und **surfe auf dem Schild bis zu einer Landmarke unten**, ohne das Parasegel zu öffnen."
-      }
-    },
-    "experience": {
-      "family": "shield-surf",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "outcome",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Spare shield; safe long slope",
-          "de": "Übriges Schild; sicherer langer Hang",
-          "chips": {"en": ["Shield", "Long slope"], "de": ["Schild", "Langer Hang"]},
           "critical": true
         }
       ],
@@ -2719,6 +1623,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "sheltered-fire",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
       "finish": "attempt",
@@ -2729,55 +1634,6 @@ export const GamesZeldaQuests = defineQuests([
           "de": "Regen; geschütztes trockenes Brennmaterial; Zündquelle und röstbare Zutat",
           "en": "Rain; sheltered dry fuel; ignition and roastable ingredient",
           "chips": {"en": ["Rain", "Dry shelter"], "de": ["Regen", "Trockener Unterstand"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-botw-master-sword-memory",
-    "moodIds": ["explore", "focused"],
-    "type": "objective",
-    "tags": ["story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["botw"]
-    },
-    "translations": {
-      "en": {
-        "name": "Follow a Memory",
-        "objective": "Use one photo in the Sheikah Slate's memory album as a clue and **find its location without looking up a map**.",
-        "gameObjective": "Use one photo in the Sheikah Slate's memory album as a clue and **find its location without looking up a map**."
-      },
-      "de": {
-        "name": "Einer Erinnerung folgen",
-        "objective": "Nimm ein Foto aus dem Erinnerungsalbum des Shiekah-Steins als Hinweis und **finde den Ort ohne externe Karte**.",
-        "gameObjective": "Nimm ein Foto aus dem Erinnerungsalbum des Shiekah-Steins als Hinweis und **finde den Ort ohne externe Karte**."
-      }
-    },
-    "experience": {
-      "family": "memory-clue",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
-      "finish": "outcome",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Memory album unlocked; unfound memory location",
-          "de": "Erinnerungsalbum freigeschaltet; unentdeckter Erinnerungsort",
-          "chips": {"en": ["Memory album"], "de": ["Erinnerungsalbum"]},
           "critical": true
         }
       ],
@@ -2817,6 +1673,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "falling-stone",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -2827,55 +1684,6 @@ export const GamesZeldaQuests = defineQuests([
           "en": "Recall; fallen sky boulder; paraglider",
           "de": "Zeitumkehr; gefallener Himmelsbrocken; Parasegel",
           "chips": {"en": ["Recall", "Sky boulder"], "de": ["Zeitumkehr", "Himmelsbrocken"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "zelda-totk-ascend-exit",
-    "moodIds": ["explore"],
-    "type": "objective",
-    "tags": ["abilities"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "zelda",
-      "installmentIds": ["totk"]
-    },
-    "translations": {
-      "en": {
-        "name": "Cave Ceiling Exit",
-        "objective": "Enter a cave and **leave through a ceiling using Ascend**, emerging somewhere other than its entrance.",
-        "gameObjective": "Enter a cave and **leave through a ceiling using Ascend**, emerging somewhere other than its entrance."
-      },
-      "de": {
-        "name": "Durch die Höhlendecke",
-        "objective": "Geh in eine Höhle und **verlass sie mit Deckensprung durch die Decke**, statt zum Eingang zurückzugehen.",
-        "gameObjective": "Geh in eine Höhle und **verlass sie mit Deckensprung durch die Decke**, statt zum Eingang zurückzugehen."
-      }
-    },
-    "experience": {
-      "family": "cave-exit",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Ascend unlocked; cave with suitable ceiling",
-          "de": "Deckensprung freigeschaltet; Höhle mit geeigneter Decke",
-          "chips": {"en": ["Ascend", "Cave"], "de": ["Deckensprung", "Höhle"]},
           "critical": true
         }
       ],
@@ -2915,6 +1723,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "recall-combat",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
       "finish": "attempt",
@@ -2938,5 +1747,146 @@ export const GamesZeldaQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["adventure", "sandbox"]
-  }
+  },
+  {
+    "id": "zelda-storm",
+    "moodIds": ["explore", "curious"],
+    "type": "inspiration",
+    "tags": ["exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 15,
+    "universal": false,
+    "curated": {
+      "gameId": "zelda",
+      "installmentIds": ["botw"]
+    },
+    "translations": {
+      "en": {
+        "name": "Storm Chaser",
+        "objective": "Climb to a lookout and **head for the worst weather you can see**. Find a dry spot to watch it roll over Hyrule.",
+        "gameObjective": "Climb to a lookout and **head for the worst weather you can see**. Find a dry spot to watch it roll over Hyrule."
+      },
+      "de": {
+        "name": "Dem Sturm entgegen",
+        "objective": "Kletter auf einen Aussichtspunkt und **zieh dorthin, wo das Wetter am schlechtesten aussieht**. Such dir einen trockenen Platz mit Blick auf Hyrule.",
+        "gameObjective": "Kletter auf einen Aussichtspunkt und **zieh dorthin, wo das Wetter am schlechtesten aussieht**. Such dir einen trockenen Platz mit Blick auf Hyrule."
+      }
+    },
+    "experience": {
+      "family": "zelda-storm",
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": [],
+        "platformIds": ["switch", "wii-u"]
+      },
+      "finish": "open",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["adventure", "sandbox"]
+  },
+  {
+    "id": "zelda-botw-peak",
+    "moodIds": ["explore", "overwhelmed"],
+    "type": "inspiration",
+    "tags": ["exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "universal": false,
+    "curated": {
+      "gameId": "zelda",
+      "installmentIds": ["botw"]
+    },
+    "translations": {
+      "en": {
+        "name": "The Next Ridge",
+        "objective": "Look up from wherever Link is standing. **Climb the first hill you see** and let the view decide where you go next.",
+        "gameObjective": "Look up from wherever Link is standing. **Climb the first hill you see** and let the view decide where you go next."
+      },
+      "de": {
+        "name": "Der nächste Kamm",
+        "objective": "Schau dich mit Link um. **Erklimm den ersten Hügel, den du siehst**, und entscheide oben, wohin es weitergeht.",
+        "gameObjective": "Schau dich mit Link um. **Erklimm den ersten Hügel, den du siehst**, und entscheide oben, wohin es weitergeht."
+      }
+    },
+    "experience": {
+      "family": "zelda-botw-peak",
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": [],
+        "platformIds": ["switch", "wii-u"]
+      },
+      "finish": "open",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["adventure", "sandbox"]
+  },
+  {
+    "id": "zelda-totk-clouds",
+    "moodIds": ["relax", "curious"],
+    "type": "inspiration",
+    "tags": ["exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 5,
+    "universal": false,
+    "curated": {
+      "gameId": "zelda",
+      "installmentIds": ["totk"]
+    },
+    "translations": {
+      "en": {
+        "name": "Cloud Atlas",
+        "objective": "Look up through the trees in Hyrule. **Find a gap that frames a sky island** and watch the clouds pass behind it.",
+        "gameObjective": "Look up through the trees in Hyrule. **Find a gap that frames a sky island** and watch the clouds pass behind it."
+      },
+      "de": {
+        "name": "Wolkenatlas",
+        "objective": "Schau in Hyrule durch die Baumkronen nach oben. **Such eine Lücke, die eine Himmelsinsel einrahmt**, und beobachte die Wolken dahinter.",
+        "gameObjective": "Schau in Hyrule durch die Baumkronen nach oben. **Such eine Lücke, die eine Himmelsinsel einrahmt**, und beobachte die Wolken dahinter."
+      }
+    },
+    "experience": {
+      "family": "zelda-totk-clouds",
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": [],
+        "platformIds": ["switch"]
+      },
+      "finish": "open",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["adventure", "sandbox"]
+  },
 ]);

@@ -100,6 +100,25 @@ export function createDefaultQuestState(): QuestState {
   };
 }
 
+// Prefer an easy way in, then change what the player would actually do.
+// These are preferences within an eligible pool, never extra requirements.
+export function handWeight(quest: QuestCoreDefinition, hand: readonly QuestOffer[]) {
+  const others = hand.map(card => QUEST_CORES_BY_ID[card.questId]);
+  const setup = quest.experience.prerequisites.some(item => item.critical);
+  const quick = quest.suggestedDurationMinutes <= 10 && !setup;
+  const newIntent = others.every(other => other.experience.intent !== quest.experience.intent);
+  const newActivity = others.every(other => !other.experience.activities.some(
+    activity => quest.experience.activities.includes(activity),
+  ));
+  const newLength = others.every(other =>
+    (other.suggestedDurationMinutes <= 10) !== (quest.suggestedDurationMinutes <= 10));
+  if (!hand.length) return quick ? 5 : setup ? 1 : 2;
+  const needsStart = !others.some(other => other.suggestedDurationMinutes <= 10
+    && !other.experience.prerequisites.some(item => item.critical));
+  return 1 + Number(newIntent) * 3 + Number(newActivity) * 2 + Number(newLength)
+    + (needsStart && quick ? 4 : 0);
+}
+
 export function generateQuestOffers(
   moodId: MoodId | null,
   libraryGames: readonly LibraryGame[] = [],
@@ -126,12 +145,16 @@ export function generateQuestOffers(
     const novel = varied.filter((offer) => !excludedOfferIds.has(offer.id) && !previousQuestIds.has(offer.questId));
     const fresh = varied.filter((offer) => !excludedOfferIds.has(offer.id));
     const candidates = novel.length ? novel : fresh.length ? fresh : varied;
-    // Choose games uniformly, then identities uniformly (not one ticket per mood).
+    // Sample a game first so large books and extra mood variants get no extra votes.
     const gameIds = Array.from(new Set(candidates.map((offer) => offer.game?.id ?? null)));
     const gameId = sampleWithoutReplacement(gameIds, 1, random)[0];
-    const gameCandidates = candidates.filter((candidate) => (candidate.game?.id ?? null) === gameId);
-    const questId = sampleWithoutReplacement(Array.from(new Set(gameCandidates.map((offer) => offer.questId))), 1, random)[0];
-    const offer = sampleWithoutReplacement(gameCandidates.filter((candidate) => candidate.questId === questId), 1, random)[0];
+    const matches = candidates.filter((candidate) => (candidate.game?.id ?? null) === gameId);
+    if (!matches.length) return false;
+    const ids = [...new Set(matches.map(offer => offer.questId))];
+    const weights = ids.map(id => handWeight(QUEST_CORES_BY_ID[id], selected));
+    let ticket = randomIndex(weights.reduce((sum, weight) => sum + weight, 0), random);
+    const questId = ids.find((_, index) => (ticket -= weights[index]) < 0);
+    const offer = sampleWithoutReplacement(matches.filter(candidate => candidate.questId === questId), 1, random)[0];
     if (!offer) return false;
     selected.push({ ...offer, role });
     selectedQuestIds.add(offer.questId);
@@ -157,7 +180,7 @@ export function generateQuestOffers(
       pick(pools.bound, role) || pick(pools.directed, role) || pick(pools.inspiration, role);
     }
   }
-  return selected;
+  return sampleWithoutReplacement(selected, selected.length, random);
 }
 
 export function generateGameQuestOffers(

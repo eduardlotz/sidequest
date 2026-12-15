@@ -10,19 +10,22 @@ export const RelaxQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "Scenic Drive",
-        "objective": "Open a **game with free driving** and take a car you know down a road you usually pass by. See where it takes you.",
-        "gameObjective": "Take a car you know out for a **free drive in {{game}}** and turn down a road you usually pass by. See where it takes you."
+        "name": "The Long Way Home",
+        "objective": "Open a game where you can drive freely. Put on a favorite song and **take the scenic route home** in a car you love.",
+        "gameObjective": "Put on a favorite song in {{game}} and **take the scenic route home** in a car you love."
       },
       "de": {
-        "name": "Ruhige Ausfahrt",
-        "objective": "Starte ein **Spiel, in dem du frei herumfahren kannst**. Nimm ein Auto, das du gut kennst, und bieg in eine Straße ab, an der du sonst vorbeifährst. Schau, wo du landest.",
-        "gameObjective": "Nimm in **{{game}}** im freien Modus ein Auto, das du gut kennst. Bieg in eine Straße ab, an der du sonst vorbeifährst, und schau, wo du landest."
+        "name": "Der lange Heimweg",
+        "objective": "Starte ein Spiel, in dem du frei herumfahren kannst. Mach deinen Lieblingssong an und **fahr mit deinem Lieblingsauto einen Umweg nach Hause**.",
+        "gameObjective": "Mach deinen Lieblingssong an und **fahr in {{game}} mit deinem Lieblingsauto einen Umweg nach Hause**."
       }
     },
     "experience": {
       "family": "driving",
-      "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["racing"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["driving"],
       "rules": [],
@@ -40,111 +43,12 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["racing"],
     "customGameCompatibility": {
       "capabilityIds": ["free-driving"]
-    }
-  },
-  {
-    "id": "space-drift",
-    "moodIds": ["relax"],
-    "type": "inspiration",
-    "tags": ["space", "free-roam"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Between the Stars",
-        "objective": "Pick a **space game where you can fly freely from a station**. Head out and drift past planets and ships for a while.",
-        "gameObjective": "Leave a station in **{{game}}** and drift past planets and ships in free flight."
-      },
-      "de": {
-        "name": "Zwischen den Sternen",
-        "objective": "Such dir ein **Weltraumspiel, in dem du von einer Station aus frei fliegen kannst**. Flieg los und treib eine Weile durchs All, vorbei an Planeten und Schiffen.",
-        "gameObjective": "Flieg in **{{game}}** von einer Station los und treib im freien Flug eine Weile durchs All, vorbei an Planeten und Schiffen."
-      }
-    },
-    "experience": {
-      "family": "space",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["space", "free-roam"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Free flight from a station available",
-          "de": "Freier Flug ab einer Station möglich",
-          "chips": {"en": ["Space station"], "de": ["Raumstation"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "simulation", "sandbox"],
-    "customGameCompatibility": {
-      "capabilityIds": ["free-space-flight"]
-    }
-  },
-  {
-    "id": "three-small-puzzles",
-    "moodIds": ["relax"],
-    "type": "objective",
-    "tags": ["puzzles", "no-timer"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Three Puzzles",
-        "objective": "Pick a **relaxed puzzle game** and a difficulty that feels right. **Solve three short puzzles.** You can use hints.",
-        "gameObjective": "Pick a difficulty that feels right in **{{game}}** and **solve three short puzzles.** You can use hints."
-      },
-      "de": {
-        "name": "Drei Rätsel",
-        "objective": "Such dir ein **ruhiges Rätselspiel** und eine Stufe, die dir liegt. **Löse drei kurze Rätsel.** Hinweise darfst du benutzen.",
-        "gameObjective": "Wähl in **{{game}}** eine Stufe, die dir liegt, und **löse drei kurze Rätsel.** Hinweise darfst du benutzen."
-      }
-    },
-    "experience": {
-      "family": "puzzle-set",
-      "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Three short puzzles with hints available",
-          "de": "Drei kurze Rätsel mit Hinweisen verfügbar",
-          "chips": {"en": ["Hints"], "de": ["Hinweise"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["puzzle"],
-    "customGameCompatibility": {
-      "capabilityIds": ["puzzles"]
     }
   },
   {
@@ -168,7 +72,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "familiar-platform-level",
-      "cardMetadata": { "genreIds": ["platformer"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["platformer"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["traversal"],
       "rules": [],
@@ -176,7 +83,10 @@ export const RelaxQuests = defineQuests([
         {
           "en": "Familiar replayable platforming level",
           "de": "Vertrautes wiederholbares Plattform-Level",
-          "chips": {"en": ["Platforming level"], "de": ["Plattform-Level"]},
+          "chips": {
+            "en": ["Platforming level"],
+            "de": ["Plattform-Level"]
+          },
           "critical": true
         }
       ],
@@ -187,64 +97,12 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["platformer"],
     "customGameCompatibility": {
       "capabilityIds": ["platforming", "missions-or-levels"]
-    }
-  },
-  {
-    "id": "small-town-routine",
-    "moodIds": ["relax"],
-    "type": "inspiration",
-    "tags": [],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Around Town",
-        "objective": "Pick a **laid-back life sim** and head to a town you know. Pop into familiar shops and say hi to the neighbors. Leave the errands for another day.",
-        "gameObjective": "Visit a town you know in **{{game}}**. Pop into familiar shops and say hi to the neighbors. Leave the errands for another day."
-      },
-      "de": {
-        "name": "Im Ort unterwegs",
-        "objective": "Starte eine **entspannte Lebenssimulation** und schau in einem Ort vorbei, den du gut kennst. Bummel durch die Läden und besuch die Nachbarn. Die Aufgabenliste hat heute Pause.",
-        "gameObjective": "Bummel in **{{game}}** durch einen vertrauten Ort. Schau in den Läden und bei den Nachbarn vorbei. Die Aufgabenliste hat heute Pause."
-      }
-    },
-    "experience": {
-      "family": "town-roaming",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["dialogue"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Familiar accessible town with shops and neighbors",
-          "de": "Vertrauter zugänglicher Ort mit Läden und Nachbarn",
-          "chips": {"en": ["Town"], "de": ["Ort"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "cozy"],
-    "customGameCompatibility": {
-      "capabilityIds": ["open-world", "choices-or-lore"]
     }
   },
   {
@@ -256,14 +114,14 @@ export const RelaxQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "A Little Walk",
-        "objective": "Pick a **game where you can explore on foot**. Go for a walk somewhere you like and see what catches your eye. Leave the objectives for later.",
-        "gameObjective": "Go for a walk somewhere you like in **{{game}}** and see what catches your eye. Leave the objectives for later."
+        "name": "An Evening Stroll",
+        "objective": "Think of a town you love in a game. **Walk through it** at the pace of the people who live there.",
+        "gameObjective": "Visit a town you love in {{game}}. **Walk through it** at the pace of the people who live there."
       },
       "de": {
-        "name": "Ein kleiner Spaziergang",
-        "objective": "Starte ein **Spiel mit offener Welt**. Geh an einen Ort, den du magst, und **schau dich dort um, statt einem Ziel zu folgen**. Lauf weiter, wenn dich etwas neugierig macht.",
-        "gameObjective": "Starte **{{game}}**. Geh an einen Ort, den du magst, und **schau dich dort um, statt einem Ziel zu folgen**. Lauf weiter, wenn dich etwas neugierig macht."
+        "name": "Abendspaziergang",
+        "objective": "In welcher Spielwelt würdest du gern wohnen? **Spazier durch deinen Lieblingsort** und geh dabei so langsam wie die Leute dort.",
+        "gameObjective": "**Spazier durch deinen Lieblingsort** in {{game}}. Geh dabei so langsam wie die Leute dort."
       }
     },
     "customGameCompatibility": {
@@ -271,7 +129,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "free-roam",
-      "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["free-roam", "traversal"],
       "rules": ["on-foot"],
@@ -289,56 +150,10 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure"]
-  },
-  {
-    "id": "puzzle-small-step",
-    "moodIds": ["relax", "low-energy", "overwhelmed"],
-    "type": "objective",
-    "tags": ["puzzles", "no-timer"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "One Puzzle",
-        "objective": "Open a **relaxed puzzle game**. Pick one untimed puzzle and **solve just that one**. Use hints whenever you like.",
-        "gameObjective": "Open **{{game}}**. Pick one untimed puzzle and **solve just that one**. Use hints whenever you like."
-      },
-      "de": {
-        "name": "Ein Rätsel",
-        "objective": "Starte ein **entspanntes Rätselspiel**. Nimm ein Rätsel ohne Zeitlimit und **löse nur dieses eine**. Nutze Hinweise, wann du möchtest.",
-        "gameObjective": "Starte **{{game}}**. Nimm ein Rätsel ohne Zeitlimit und **löse nur dieses eine**. Nutze Hinweise, wann du möchtest."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["puzzles"]
-    },
-    "experience": {
-      "family": "one-puzzle",
-      "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Ein Rätsel ohne Zeitlimit",
-          "en": "One untimed puzzle",
-          "chips": {"en": ["Untimed puzzle"], "de": ["Rätsel ohne Zeitlimit"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["puzzle"]
   },
   {
     "id": "going-fishing",
@@ -349,14 +164,14 @@ export const RelaxQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "Three Fish",
-        "objective": "Pick a **game with fishing** and bring a rod and bait if needed. Head to a fishing spot and **catch three fish of any kind**.",
-        "gameObjective": "Take a rod and bait if needed to a fishing spot in **{{game}}** and **catch three fish of any kind**."
+        "name": "Gone Fishing",
+        "objective": "Open the first game that comes to mind when you think of fishing. Settle in by the water and **catch three fish**.",
+        "gameObjective": "Find a stretch of water you like in {{game}} and **catch three fish**."
       },
       "de": {
-        "name": "Drei Fische",
-        "objective": "Such dir ein **Spiel, in dem du angeln kannst**. Geh mit deiner Angel und, falls nötig, Ködern ans Wasser und **fang drei Fische, egal welche**.",
-        "gameObjective": "Geh in **{{game}}** mit deiner Angel und, falls nötig, Ködern an eine Angelstelle und **fang drei Fische, egal welche**."
+        "name": "Bin angeln",
+        "objective": "Welches Spiel fällt dir beim Angeln zuerst ein? Mach es dir dort am Wasser gemütlich und **fang drei Fische**.",
+        "gameObjective": "Such dir in {{game}} ein schönes Plätzchen am Wasser und **fang drei Fische**."
       }
     },
     "customGameCompatibility": {
@@ -365,7 +180,10 @@ export const RelaxQuests = defineQuests([
     "experience": {
       "family": "fishing",
       "followUpQuestIds": ["minecraft-working-fishing-pier", "fish-two-waters", "fish-change-bait"],
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["simulation", "cozy"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["fishing"],
       "rules": [],
@@ -373,7 +191,10 @@ export const RelaxQuests = defineQuests([
         {
           "de": "Angel bereit, bei Bedarf Köder",
           "en": "Rod ready and bait if needed",
-          "chips": {"en": ["Rod"], "de": ["Angel"]},
+          "chips": {
+            "en": ["Rod"],
+            "de": ["Angel"]
+          },
           "critical": true
         }
       ],
@@ -390,168 +211,10 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["simulation", "cozy"]
-  },
-  {
-    "id": "first-recipe",
-    "moodIds": ["relax", "low-energy", "overwhelmed", "progress"],
-    "type": "objective",
-    "tags": ["cooking"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "From the Pantry",
-        "objective": "Load a **save where you can cook and already have ingredients for a recipe you know**. **Cook one portion of that recipe.**",
-        "gameObjective": "In **{{game}}**, pick a recipe you know and have ingredients for, then **cook one portion**."
-      },
-      "de": {
-        "name": "Aus der Vorratskammer",
-        "objective": "Lad einen **Spielstand, in dem du kochen kannst und die Zutaten für ein bekanntes Rezept hast**. **Koch davon eine Portion.**",
-        "gameObjective": "Nimm in **{{game}}** ein Rezept, das du schon kennst, und **koch eine Portion mit Zutaten, die du schon hast**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["cooking"]
-    },
-    "experience": {
-      "family": "cooking",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["cooking"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Bekanntes Rezept; Zutaten vorhanden",
-          "en": "Known recipe; ingredients owned",
-          "chips": {"en": ["Recipe", "Ingredients"], "de": ["Rezept", "Zutaten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "cozy", "survival"]
-  },
-  {
-    "id": "one-patch-at-a-time",
-    "moodIds": ["relax", "progress", "low-energy", "overwhelmed"],
-    "type": "objective",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "One Patch",
-        "objective": "Load a **farm save with a small patch of ripe crops and seeds to replant it**. **Harvest what's ripe in that patch and replant the empty spots.** The rest of the farm can wait.",
-        "gameObjective": "Load your farm in **{{game}}** and choose a small patch with ripe crops and enough seeds to replant it. **Harvest what's ripe there and replant the empty spots.** The rest of the farm can wait."
-      },
-      "de": {
-        "name": "Ein Beet",
-        "objective": "Lad einen **Spielstand mit einem kleinen Beet, in dem schon etwas reif ist und für das du Saatgut hast**. **Ernte dort alles Reife und sä die freien Stellen neu ein.** Der Rest des Hofs kann warten.",
-        "gameObjective": "Lad deinen Hof in **{{game}}** und nimm ein kleines Beet, in dem schon etwas reif ist und für das du Saatgut hast. **Ernte dort alles Reife und sä die freien Stellen neu ein.** Der Rest des Hofs kann warten."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["grow-crops"]
-    },
-    "experience": {
-      "family": "harvest-replant",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Kleines reifes Beet; Samen zum Nachsäen",
-          "en": "Small ripe plot; seeds to replant",
-          "chips": {"en": ["Ripe crops", "Seeds"], "de": ["Reife Pflanzen", "Samen"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "cozy"]
-  },
-  {
-    "id": "photo-small-detail",
-    "moodIds": ["relax", "create"],
-    "type": "creation",
-    "tags": ["photography"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "A Small Detail",
-        "objective": "Open a **game with photo mode**. Find a small detail nearby and **take a close-up that fills the frame**.",
-        "gameObjective": "Open **{{game}}**. Find a small detail nearby and **take a close-up that fills the frame**."
-      },
-      "de": {
-        "name": "Ein kleines Detail",
-        "objective": "Starte ein **Spiel mit Fotomodus**. Such dir ein kleines Detail in deiner Nähe und **mach eine Nahaufnahme, auf der es das ganze Bild füllt**.",
-        "gameObjective": "Such dir in **{{game}}** ein kleines Detail in deiner Nähe und **mach im Fotomodus eine Nahaufnahme, auf der es das ganze Bild füllt**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["photo-mode"]
-    },
-    "experience": {
-      "family": "detail-photo",
-      "cardMetadata": { "genreIds": ["sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Fotomodus verfügbar",
-          "en": "Photo mode available",
-          "chips": {"en": ["Photo mode"], "de": ["Fotomodus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["sandbox"]
   },
   {
     "id": "follow-the-water",
@@ -577,7 +240,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "waterfront-walk",
-      "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["free-roam", "traversal"],
       "rules": ["on-foot"],
@@ -585,7 +251,10 @@ export const RelaxQuests = defineQuests([
         {
           "de": "Ein Uferweg in der Nähe",
           "en": "Nearby walkable riverbank or shore",
-          "chips": {"en": ["Shore"], "de": ["Ufer"]},
+          "chips": {
+            "en": ["Shore"],
+            "de": ["Ufer"]
+          },
           "critical": true
         }
       ],
@@ -602,168 +271,10 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure"]
-  },
-  {
-    "id": "stay-on-this-planet",
-    "moodIds": ["relax", "overwhelmed"],
-    "type": "inspiration",
-    "tags": ["space", "free-roam"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Stay Planetside",
-        "objective": "Pick a **space game where you can land on planets**. Start at a safe landing spot and **explore the area**, following whatever catches your eye.",
-        "gameObjective": "Start at a safe landing spot in **{{game}}** and **explore the area**, following whatever catches your eye."
-      },
-      "de": {
-        "name": "Auf diesem Planeten",
-        "objective": "Such dir ein **Weltraumspiel, in dem du auf Planeten landen kannst**. Geh von einem sicheren Landeplatz aus **auf Erkundungstour** und schau dir an, was dich neugierig macht.",
-        "gameObjective": "Geh in **{{game}}** von einem sicheren Landeplatz aus **auf Erkundungstour** und schau dir an, was dich neugierig macht."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["space-exploration"]
-    },
-    "experience": {
-      "family": "landing-site-roam",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["space", "free-roam"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Ein begehbarer Planet mit sicherem Landeplatz",
-          "en": "Landable planet with a safe landing site",
-          "chips": {"en": ["Planet"], "de": ["Planet"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "survival", "sandbox"]
-  },
-  {
-    "id": "waterfront-break",
-    "moodIds": ["relax", "low-energy"],
-    "type": "inspiration",
-    "tags": ["diving", "free-roam"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "A Dip Nearby",
-        "objective": "Open a **freely explorable game with swimming**. Visit safe water nearby and **swim along its edge**. Stay close to places where you can climb out.",
-        "gameObjective": "Open **{{game}}**. Visit safe water nearby and **swim along its edge**. Stay close to places where you can climb out."
-      },
-      "de": {
-        "name": "Kurz ins Wasser",
-        "objective": "Such dir ein **Spiel, in dem du frei erkunden und schwimmen kannst**. Geh an eine sichere Stelle am Wasser in der Nähe und **schwimm am Rand entlang**, wo du leicht wieder rauskommst.",
-        "gameObjective": "Such in **{{game}}** eine sichere Stelle am Wasser in der Nähe und **schwimm am Rand entlang**, wo du leicht wieder rauskommst."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["swimming", "open-world"]
-    },
-    "experience": {
-      "family": "shore-swimming",
-      "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["diving", "free-roam"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Sichere Wasserstelle mit erreichbaren Ausstiegen",
-          "en": "Safe water with reachable exits",
-          "chips": {"en": ["Swimming spot"], "de": ["Badestelle"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure"]
-  },
-  {
-    "id": "favorite-dish-session",
-    "moodIds": ["relax", "nostalgic"],
-    "type": "inspiration",
-    "tags": ["cooking", "replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Back in the Kitchen",
-        "objective": "Return to a **save with a familiar kitchen and ingredients for an old favorite**. Cook what you're in the mood for from the recipes you know.",
-        "gameObjective": "Head back to a kitchen you know in **{{game}}** where you have ingredients for an old favorite. Cook what you're in the mood for from the recipes you know."
-      },
-      "de": {
-        "name": "Zurück in die Küche",
-        "objective": "Lad einen **Spielstand mit einer vertrauten Küche und Zutaten für ein Lieblingsgericht**. Koch von deinen bekannten Rezepten, worauf du gerade Lust hast.",
-        "gameObjective": "Geh in **{{game}}** zurück in eine vertraute Küche, in der du Zutaten für ein Lieblingsgericht hast. Koch von deinen bekannten Rezepten, worauf du gerade Lust hast."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["cooking"]
-    },
-    "experience": {
-      "family": "cooking",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["cooking"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Vertraute Küche; Zutaten für Lieblingsrezepte",
-          "en": "Familiar kitchen; ingredients for favorite recipes",
-          "chips": {"en": ["Kitchen", "Ingredients"], "de": ["Küche", "Zutaten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "cozy", "survival"]
   },
   {
     "id": "animals-off-the-clock",
@@ -789,7 +300,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "animals",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["simulation", "cozy"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["animals"],
       "rules": [],
@@ -797,7 +311,10 @@ export const RelaxQuests = defineQuests([
         {
           "de": "Eigene Tiere und ihre Versorgung verfügbar",
           "en": "Kept animals and their care available",
-          "chips": {"en": ["Animals"], "de": ["Tiere"]},
+          "chips": {
+            "en": ["Animals"],
+            "de": ["Tiere"]
+          },
           "critical": true
         }
       ],
@@ -814,111 +331,10 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["simulation", "cozy"]
-  },
-  {
-    "id": "collection-on-the-way",
-    "moodIds": ["relax"],
-    "type": "inspiration",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Along the Way",
-        "objective": "Open a **game with collectibles**. Play a familiar, forgiving area and **collect what you pass along the way**. Missed items can stay missed today.",
-        "gameObjective": "Open **{{game}}**. Play a familiar, forgiving area and **collect what you pass along the way**. Missed items can stay missed today."
-      },
-      "de": {
-        "name": "Am Wegesrand",
-        "objective": "Starte ein **Spiel mit Sammelobjekten**. Spiel einen leichten Abschnitt, den du gut kennst, und **nimm die Sammelobjekte mit, die dir unterwegs begegnen**. Verpasste Items bleiben heute liegen.",
-        "gameObjective": "Starte **{{game}}**. Spiel einen leichten Abschnitt, den du gut kennst, und **nimm die Sammelobjekte mit, die dir unterwegs begegnen**. Verpasste Items bleiben heute liegen."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["collectibles"]
-    },
-    "experience": {
-      "family": "collectibles",
-      "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure"]
-  },
-  {
-    "id": "sports-familiar-fixture",
-    "moodIds": ["relax", "overwhelmed"],
-    "type": "inspiration",
-    "tags": ["vs-bots"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "A Casual Match",
-        "objective": "Pick a **sports game you can play against the CPU**. Take a team you know, set the difficulty where you're comfortable and play for whatever chances come your way. Winning is optional.",
-        "gameObjective": "Take a team you know in **{{game}}** and play against the CPU on a difficulty you're comfortable with. Take your chances as they come. Winning is optional."
-      },
-      "de": {
-        "name": "Ein lockeres Spiel",
-        "objective": "Such dir ein **Sportspiel, das du gegen die CPU spielen kannst**. Nimm ein vertrautes Team, stell die Schwierigkeit so ein, wie sie dir liegt, und nutz die Chancen, die sich ergeben. Gewinnen musst du nicht.",
-        "gameObjective": "Nimm in **{{game}}** ein vertrautes Team und spiel gegen die CPU auf einer Stufe, die dir liegt. Nutz die Chancen, die sich ergeben. Gewinnen musst du nicht."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["sports-goals", "bot-modes", "whole-matches"]
-    },
-    "experience": {
-      "family": "sports-roaming",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "open",
-      "followUpQuestIds": ["sports-defend-first", "sports-answer-back"],
-      "activities": [],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "team",
-          "mode": "CPU team controlled by one human"
-        },
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "bot teammates and CPU opponents"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
   },
   {
     "id": "platform-familiar-rhythm",
@@ -944,7 +360,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "familiar-platforming",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["traversal"],
       "rules": [],
@@ -956,103 +375,10 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "platformer", "rhythm"]
-  },
-  {
-    "id": "rhythm-comfort-set",
-    "moodIds": ["relax", "low-energy"],
-    "type": "inspiration",
-    "tags": ["rhythm"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "A Comfortable Tempo",
-        "objective": "Pick a **rhythm game with difficulty settings**. Play songs you already like on easy or in no-fail mode if it has one. Enjoy the music and familiar patterns. Combos and scores can wait.",
-        "gameObjective": "Play songs you already like in **{{game}}** on easy or in no-fail mode if it has one. Enjoy the music and familiar patterns. Combos and scores can wait."
-      },
-      "de": {
-        "name": "Angenehmes Tempo",
-        "objective": "Such dir ein **Rhythmusspiel mit wählbarer Schwierigkeit**. Spiel Songs, die du magst, auf leicht oder im No-Fail-Modus, falls es einen gibt. Hör auf die Musik und spiel die Muster, die du schon kennst. Kombo und Punkte sind egal.",
-        "gameObjective": "Spiel in **{{game}}** Songs, die du magst, auf leicht oder im No-Fail-Modus, falls es einen gibt. Hör auf die Musik und spiel die Muster, die du schon kennst. Kombo und Punkte sind egal."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["rhythm-play"]
-    },
-    "experience": {
-      "family": "rhythm",
-      "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["rhythm"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rhythm"]
-  },
-  {
-    "id": "relax-road-without-warping",
-    "moodIds": ["relax"],
-    "type": "inspiration",
-    "tags": ["free-roam", "no-fast-travel"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Take the Road",
-        "objective": "Pick an **open-world game with a road you know**. Follow it on foot or in a vehicle and take in the scenery along the way. Skip fast travel.",
-        "gameObjective": "Follow a familiar road in **{{game}}**, on foot or in a vehicle. Take in the scenery as you go and skip fast travel."
-      },
-      "de": {
-        "name": "Immer der Straße nach",
-        "objective": "Such dir ein **Open-World-Spiel mit einer Strecke, die du kennst**. Folge der Straße zu Fuß oder mit einem Fahrzeug und schau, was dir unterwegs auffällt. Lass die Schnellreise aus.",
-        "gameObjective": "Folge in **{{game}}** einer vertrauten Straße zu Fuß oder mit einem Fahrzeug und schau, was dir unterwegs auffällt. Lass die Schnellreise aus."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["open-world"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "familiar-road",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["free-roam", "traversal"],
-      "rules": ["no-fast-travel"],
-      "prerequisites": [
-        {
-          "de": "Eine vertraute Straße",
-          "en": "A familiar road",
-          "chips": {"en": ["Familiar road"], "de": ["Vertraute Straße"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "sandbox"]
   },
   {
     "id": "relax-watch-the-weather",
@@ -1063,14 +389,14 @@ export const RelaxQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "Weather Watch",
-        "objective": "Pick a **game with changing weather** and wander near a safe spot. See how the wind, rain, or light makes the place feel right now.",
-        "gameObjective": "Wander near a safe spot with changing weather in **{{game}}**. See how the wind, rain, or light makes the place feel right now."
+        "name": "Shelter from the Rain",
+        "objective": "Open a game with changing weather. **Find a covered spot with a view** where you’d happily wait out a storm.",
+        "gameObjective": "In {{game}}, **find a covered spot with a view** where you’d happily wait out a storm."
       },
       "de": {
-        "name": "Wetter beobachten",
-        "objective": "Such dir ein **Spiel mit wechselndem Wetter** und geh in der Nähe eines sicheren Orts spazieren. Schau, wie der Ort bei dem Licht, Wind oder Regen gerade wirkt.",
-        "gameObjective": "Geh in **{{game}}** bei wechselndem Wetter in der Nähe eines sicheren Orts spazieren. Schau, wie der Ort bei dem Licht, Wind oder Regen gerade wirkt."
+        "name": "Im Trockenen",
+        "objective": "Starte ein Spiel mit wechselndem Wetter. **Such dir einen Unterstand mit Aussicht**, in dem du gern ein Gewitter abwarten würdest.",
+        "gameObjective": "**Such dir in {{game}} einen Unterstand mit Aussicht**, in dem du gern ein Gewitter abwarten würdest."
       }
     },
     "customGameCompatibility": {
@@ -1078,7 +404,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "weather-roam",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["free-roam", "traversal"],
       "rules": [],
@@ -1086,7 +415,10 @@ export const RelaxQuests = defineQuests([
         {
           "de": "Wechselndes Wetter; sicherer Ort zum Umhergehen",
           "en": "Changing weather; safe place to wander",
-          "chips": {"en": ["Changing weather"], "de": ["Wechselndes Wetter"]},
+          "chips": {
+            "en": ["Changing weather"],
+            "de": ["Wechselndes Wetter"]
+          },
           "critical": true
         }
       ],
@@ -1103,7 +435,8 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "simulation", "sandbox"]
   },
@@ -1132,7 +465,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "cozy-corner",
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["simulation", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["decorating"],
       "rules": [],
@@ -1140,7 +476,10 @@ export const RelaxQuests = defineQuests([
         {
           "de": "Dekorierbarer Raum; vorhandene Möbel",
           "en": "Decoratable room; owned furniture",
-          "chips": {"en": ["Furniture"], "de": ["Möbel"]},
+          "chips": {
+            "en": ["Furniture"],
+            "de": ["Möbel"]
+          },
           "critical": true
         }
       ],
@@ -1157,7 +496,8 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["simulation", "sandbox"]
   },
@@ -1186,7 +526,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "light-photo",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["photography"],
       "rules": [],
@@ -1194,7 +537,10 @@ export const RelaxQuests = defineQuests([
         {
           "de": "Fotomodus; warmes oder weiches Licht erreichbar",
           "en": "Photo mode; reachable warm or soft light",
-          "chips": {"en": ["Soft light"], "de": ["Weiches Licht"]},
+          "chips": {
+            "en": ["Soft light"],
+            "de": ["Weiches Licht"]
+          },
           "critical": true
         }
       ],
@@ -1211,7 +557,8 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["adventure", "sandbox"]
   },
@@ -1240,7 +587,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "rest-stop-building",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["building"],
       "rules": [],
@@ -1248,7 +598,10 @@ export const RelaxQuests = defineQuests([
         {
           "de": "Bauteile oder Materialien bereit",
           "en": "Building pieces or materials ready",
-          "chips": {"en": ["Building parts"], "de": ["Bauteile"]},
+          "chips": {
+            "en": ["Building parts"],
+            "de": ["Bauteile"]
+          },
           "critical": true
         }
       ],
@@ -1265,7 +618,8 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["simulation", "survival", "sandbox"]
   },
@@ -1293,7 +647,10 @@ export const RelaxQuests = defineQuests([
     },
     "experience": {
       "family": "space",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["space", "free-roam"],
       "rules": [],
@@ -1301,7 +658,10 @@ export const RelaxQuests = defineQuests([
         {
           "de": "Freier Weltraumflug möglich",
           "en": "Free space flight available",
-          "chips": {"en": ["Space flight"], "de": ["Weltraumflug"]},
+          "chips": {
+            "en": ["Space flight"],
+            "de": ["Weltraumflug"]
+          },
           "critical": true
         }
       ],
@@ -1318,8 +678,54 @@ export const RelaxQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "simulation", "sandbox"]
-  }
+  },
+  {
+    "id": "homecoming",
+    "moodIds": ["relax", "nostalgic"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "customGameOverrideOnly": true,
+    "translations": {
+      "en": {
+        "name": "Back Home",
+        "objective": "Which game has a place you still think of as home? **Go back there** and take a walk around the neighborhood."
+      },
+      "de": {
+        "name": "Wieder zu Hause",
+        "objective": "Welcher Ort in einem Spiel fühlt sich für dich immer noch wie zu Hause an? **Kehre dorthin zurück** und dreh eine Runde durch die Gegend."
+      }
+    },
+    "experience": {
+      "family": "homecoming",
+      "intent": "game-hunt",
+      "activities": ["exploration"],
+      "finish": "open",
+      "rules": [],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ]
+    }
+  },
 ]);

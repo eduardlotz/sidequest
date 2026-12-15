@@ -25,7 +25,7 @@ export const englishLibrary = {
   changeThemeTo: "Change theme to {{theme}}",
   closeInformation: "Close information",
   createLibrary: "Create your own library",
-  browseMoodsAndGames: "Browse moods and games",
+  browseMoodsAndGames: "Find a quest",
   overviewIntro: "Choose curated games or add your own",
   finishSetup: "Finish setup",
   optional: "Optional",
@@ -230,7 +230,7 @@ export const englishLibrary = {
   personalDescription:
     "Add the games you play. You can change this later from your profile.",
   devStartDescription:
-    "{{count}} games and series. Jump straight to your mood.",
+    "{{count}} games and series. Jump straight into a quest.",
   personalStartDescription:
     "Pick from the collection or add any game you like.",
   continueWithoutGames: "Start with any-game quests",
@@ -301,7 +301,7 @@ export const germanLibrary = {
   changeThemeTo: "Theme zu {{theme}} ändern",
   closeInformation: "Informationen schließen",
   createLibrary: "Eigene Bibliothek erstellen",
-  browseMoodsAndGames: "Stimmungen und Spiele entdecken",
+  browseMoodsAndGames: "Quest finden",
   overviewIntro: "Wähle kuratierte Spiele aus oder füge eigene hinzu",
   finishSetup: "Einrichtung abschließen",
   optional: "Optional",
@@ -505,7 +505,7 @@ export const germanLibrary = {
   personalDescription:
     "Füge die Spiele hinzu, die du spielst. Du kannst das später im Profil ändern.",
   devStartDescription:
-    "{{count}} Spiele und Reihen. Direkt zur Stimmungsauswahl.",
+    "{{count}} Spiele und Reihen. Direkt zur Quest-Auswahl.",
   personalStartDescription:
     "Wähle aus der Sammlung oder füge ein beliebiges Spiel hinzu.",
   continueWithoutGames: "Mit Quests für beliebige Spiele starten",

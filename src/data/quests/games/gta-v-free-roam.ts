@@ -3,7 +3,7 @@ import { defineGameQuests, questSetup, soloOffline } from "./defineGameQuests";
 export const GamesGtaVFreeRoamQuests = defineGameQuests("gta", ["adventure", "sandbox"],
   { ...soloOffline, mode: "story" }, [
     {
-      id: "pier-to-vespucci", area: "del-perro", type: "inspiration",
+      intent: "experience", id: "pier-to-vespucci", area: "del-perro", type: "inspiration",
       title: ["Down the Boardwalk", "Die Strandpromenade entlang"],
       moodIds: ["relax", "explore", "low-energy"], tags: ["on-foot", "exploration"], minutes: 5,
       followUps: ["under-the-pier", "triathlon-vespucci"],
@@ -13,7 +13,7 @@ export const GamesGtaVFreeRoamQuests = defineGameQuests("gta", ["adventure", "sa
       ],
     },
     {
-      id: "under-the-pier", area: "del-perro", type: "creation",
+      intent: "project", id: "under-the-pier", area: "del-perro", type: "creation",
       title: ["Under Del Perro Pier", "Unter dem Del Perro Pier"],
       moodIds: ["create", "relax"], tags: ["photography", "exploration"], minutes: 5,
       followUps: ["pier-rides", "pier-to-vespucci"],
@@ -23,7 +23,7 @@ export const GamesGtaVFreeRoamQuests = defineGameQuests("gta", ["adventure", "sa
       ],
     },
     {
-      id: "chiliad-trail", area: "mount-chiliad", type: "inspiration",
+      intent: "experience", id: "chiliad-trail", area: "mount-chiliad", type: "inspiration",
       title: ["A Little Further From the Cable Car", "Ein Stück weg von der Seilbahn"],
       moodIds: ["explore", "low-energy", "overwhelmed"], tags: ["on-foot", "exploration"], minutes: 5,
       setup: questSetup(["Already at the upper cable car station", "Bereits an der oberen Seilbahnstation"], ["Mount Chiliad", "Mount Chiliad"]),

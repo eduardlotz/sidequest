@@ -13,12 +13,20 @@ export function InfoLabel({ label, hint }: { label: string; hint?: string }) {
 }
 
 
-export function InfoIndicator({ label, hint, className }: { label: string; hint: string; className?: string }) {
+export function InfoIndicator({
+  label, hint, className, openOnClick = true, ariaLabel,
+}: {
+  label: string;
+  hint: string;
+  className?: string;
+  openOnClick?: boolean;
+  ariaLabel?: string;
+}) {
   const { t } = useTranslation();
   return (
-    <Tooltip content={hint} openOnClick>
+    <Tooltip content={hint} openOnClick={openOnClick}>
       <button className={[styles.trigger, className].filter(Boolean).join(" ")}
-        data-vaul-no-drag type="button" aria-label={t("ui.pool.moreAbout", { label })}>
+        data-vaul-no-drag type="button" aria-label={ariaLabel ?? t("ui.pool.moreAbout", { label })}>
         <InfoIcon weight="bold" aria-hidden="true" />
       </button>
     </Tooltip>

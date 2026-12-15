@@ -31,16 +31,19 @@ export function getArcGeometry(
   shape: ArcCardShape,
   mode: PlayLayoutMode,
   moodProgress: number,
+  moodWidth: number,
 ): ArcGeometry {
   if (shape === "portrait") return GAME_ARCS[mode];
 
   const tiltProgress = clamp((moodProgress - flatMoodProgress) / (1 - flatMoodProgress), 0, 1);
+  // Keep a peek of the neighboring cards even on narrow phones.
+  const narrowInset = moodWidth > 0 ? clamp((440 - moodWidth) / 120, 0, 1) : 0;
   // Keep the drag and wheel distance in step with the spacing of the cards.
   return {
-    radiusX: 650 + 400 * moodProgress,
+    radiusX: 650 + 400 * moodProgress - 120 * narrowInset,
     radiusY: 1000,
     angle: 26 + 2 * moodProgress,
-    cardGap: 330 + 190 * moodProgress,
+    cardGap: 330 + 190 * moodProgress - 53 * narrowInset,
     sideTilt: 35 * tiltProgress,
   };
 }

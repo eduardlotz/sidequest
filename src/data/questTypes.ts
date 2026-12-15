@@ -18,7 +18,11 @@ export type QuestPrerequisite = {
   /** Short scan labels; complete conditions stay in en/de above. */
   chips?: Readonly<Record<"en" | "de", readonly string[]>>;
 };
+export const QUEST_INTENTS = ["game-hunt", "continue", "experience", "different-play", "challenge", "project"] as const;
+export type QuestIntent = typeof QUEST_INTENTS[number];
+
 export type QuestExperience = {
+  intent: QuestIntent;
   /** Authored scan hierarchy; optional only for older saved snapshots. */
   cardMetadata?: {
     genreIds: readonly GameGenreId[];

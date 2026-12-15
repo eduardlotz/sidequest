@@ -25,7 +25,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
 import { Drawer } from "vaul";
-import { EyeSlashIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
+import { EyeSlashIcon } from "@phosphor-icons/react";
 import { QUESTS, QUEST_CORES_BY_ID } from "../../data/quests";
 import type { MoodId } from "../../data/moods";
 import type { GameGenreId } from "../../data/gameGenres";
@@ -67,7 +67,7 @@ import { Tooltip } from "../../shared/ui/Tooltip/Tooltip";
 import cardStyles from "../../shared/quest-card/QuestCard/QuestCard.module.css";
 import { SolidButton } from "../../shared/ui/SolidButton/SolidButton";
 import { BottomCloseButton } from "../../shared/ui/BottomCloseButton/BottomCloseButton";
-import buttonStyles from "../../shared/ui/SolidButton/SolidButton.module.css";
+import { SearchField } from "../../shared/ui/SearchControls/SearchControls";
 import { InfoText } from "../../shared/ui/InfoText/InfoText";
 import { visuallyHiddenClassName } from "../../shared/ui/VisuallyHidden/VisuallyHidden";
 import {
@@ -176,7 +176,6 @@ export function QuestGallery({
     height: window.innerHeight,
   }));
   const viewport = useRef<HTMLDivElement>(null);
-  const searchInput = useRef<HTMLInputElement>(null);
   const [detailsContainer, setDetailsContainer] = useState<HTMLDivElement | null>(null);
   const detailsTrigger = useRef<HTMLElement | null>(null);
 
@@ -649,34 +648,12 @@ export function QuestGallery({
       <header className={styles.header}>
         <h1 className={visuallyHiddenClassName}>{t("ui.gallery.title")}</h1>
         <div className={styles.filters}>
-          <div
-            className={`${buttonStyles.button} ${styles.search}`}
-            data-size="medium"
-            data-variant="secondary"
-          >
-            <MagnifyingGlassIcon aria-hidden weight="bold" />
-            <input
-              ref={searchInput}
-              type="search"
-              value={query}
-              placeholder={t("ui.gallery.search")}
-              aria-label={t("ui.gallery.search")}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            {query ? (
-              <SolidButton
-                size="small"
-                variant="soft"
-                className={styles.clearSearch}
-                aria-label={t("ui.gallery.clearSearch")}
-                iconLeft={<XIcon weight="bold" />}
-                onClick={() => {
-                  setQuery("");
-                  searchInput.current?.focus();
-                }}
-              />
-            ) : null}
-          </div>
+          <SearchField
+            label={t("ui.gallery.search")}
+            clearLabel={t("ui.gallery.clearSearch")}
+            value={query}
+            onChange={setQuery}
+          />
           <QuestGalleryFilters
             games={gameOptions}
             view={view}

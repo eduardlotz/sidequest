@@ -3,9 +3,9 @@ import { defineQuests } from "../defineQuests";
 export const GamesStardewValleyQuests = defineQuests([
   {
     "id": "stardew-valley-one-skill-day",
-    "moodIds": ["challenge", "focused"],
-    "type": "challenge",
-    "tags": ["new-approach"],
+    "moodIds": ["relax", "low-energy"],
+    "type": "inspiration",
+    "tags": ["fishing"],
     "minimumDurationMinutes": 2,
     "suggestedDurationMinutes": 15,
     "universal": false,
@@ -15,23 +15,36 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "translations": {
       "en": {
-        "name": "One-Skill Day",
-        "objective": "In **Stardew Valley**, choose fishing, farming, foraging, or mining when you wake up. Do any urgent animal or crop care, then spend the rest of the day on **only your chosen skill**. Sleep to finish the day.",
-        "gameObjective": "In **Stardew Valley**, choose fishing, farming, foraging, or mining when you wake up. Do any urgent animal or crop care, then spend the rest of the day on **only your chosen skill**. Sleep to finish the day."
+        "name": "Gone Fishing Today",
+        "objective": "Take care of your animals and crops in the morning. Pack a snack and **spend the rest of the day fishing** somewhere you rarely cast a line.",
+        "gameObjective": "Take care of your animals and crops in the morning. Pack a snack and **spend the rest of the day fishing** somewhere you rarely cast a line."
       },
       "de": {
-        "name": "Ein Tag, ein Talent",
-        "objective": "Such dir in **Stardew Valley** gleich nach dem Aufwachen eine Tätigkeit aus: Angeln, Feldarbeit, Sammeln oder Bergbau. Versorg zuerst Tiere und Pflanzen, die dich brauchen. **Mach den Rest des Tages nur das, was du dir ausgesucht hast**, und geh dann schlafen.",
-        "gameObjective": "Such dir in **Stardew Valley** gleich nach dem Aufwachen eine Tätigkeit aus: Angeln, Feldarbeit, Sammeln oder Bergbau. Versorg zuerst Tiere und Pflanzen, die dich brauchen. **Mach den Rest des Tages nur das, was du dir ausgesucht hast**, und geh dann schlafen."
+        "name": "Heute wird geangelt",
+        "objective": "Versorg morgens deine Tiere und Pflanzen. Pack etwas Proviant ein und **verbring den Rest des Tages beim Angeln** an einem Ort, an dem du selten die Angel auswirfst.",
+        "gameObjective": "Versorg morgens deine Tiere und Pflanzen. Pack etwas Proviant ein und **verbring den Rest des Tages beim Angeln** an einem Ort, an dem du selten die Angel auswirfst."
       }
     },
     "experience": {
-      "family": "one-skill-day",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": [],
+      "family": "fishing-day",
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["fishing"],
       "rules": [],
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "en": "Fishing rod",
+          "de": "Angel",
+          "critical": true,
+          "chips": {
+            "en": ["Fishing rod"],
+            "de": ["Angel"]
+          }
+        }
+      ],
       "contexts": [
         {
           "connection": "offline",
@@ -39,7 +52,9 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "followUpQuestIds": ["stardew-valley-smoke-a-catch"],
+      "intent": "experience"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -69,7 +84,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "town-request",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["trading"],
       "rules": [],
@@ -77,7 +95,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Doable Help Wanted request",
           "de": "Machbarer Auftrag am Schwarzen Brett",
-          "chips": {"en": ["Help Wanted"], "de": ["Schwarzes Brett"]},
+          "chips": {
+            "en": ["Help Wanted"],
+            "de": ["Schwarzes Brett"]
+          },
           "critical": true
         }
       ],
@@ -88,7 +109,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "continue"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -118,7 +140,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "decoration",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["decorating"],
       "rules": [],
@@ -126,7 +151,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Owned furniture and decorations",
           "de": "Vorhandene Möbel und Dekorationen",
-          "chips": {"en": ["Furniture"], "de": ["Möbel"]},
+          "chips": {
+            "en": ["Furniture"],
+            "de": ["Möbel"]
+          },
           "critical": true
         }
       ],
@@ -137,58 +165,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-market-morning",
-    "moodIds": ["low-energy", "progress"],
-    "type": "objective",
-    "tags": ["farming", "trading"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Market Morning",
-        "objective": "Harvest a ripe patch in **Stardew Valley**. Keep some for later and **put the portion you want to sell into the shipping bin**.",
-        "gameObjective": "Harvest a ripe patch in **Stardew Valley**. Keep some for later and **put the portion you want to sell into the shipping bin**."
-      },
-      "de": {
-        "name": "Marktmorgen",
-        "objective": "Ernte in **Stardew Valley** ein Beet, in dem die Pflanzen reif sind. Heb etwas für später auf und **leg den Teil, den du verkaufen willst, in die Versandkiste**.",
-        "gameObjective": "Ernte in **Stardew Valley** ein Beet, in dem die Pflanzen reif sind. Heb etwas für später auf und **leg den Teil, den du verkaufen willst, in die Versandkiste**."
-      }
-    },
-    "experience": {
-      "family": "crop-sale",
-      "sessionArea": "farm-crops",
-      "followUpQuestIds": ["stardew-valley-seed-maker-restart"],
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming", "trading"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "At least two ready crops",
-          "de": "Mindestens zwei reife Pflanzen",
-          "chips": {"en": ["Ripe crops"], "de": ["Reife Pflanzen"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "project"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -219,7 +197,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "tailoring",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["outfit", "crafting"],
       "rules": [],
@@ -227,7 +208,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Tailoring unlocked; cloth and spare crop",
           "de": "Schneidern freigeschaltet; Stoff und Feldfrucht",
-          "chips": {"en": ["Tailoring", "Cloth"], "de": ["Schneidern", "Stoff"]},
+          "chips": {
+            "en": ["Tailoring", "Cloth"],
+            "de": ["Schneidern", "Stoff"]
+          },
           "critical": true
         }
       ],
@@ -238,56 +222,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-pond-room-to-grow",
-    "moodIds": ["progress", "relax"],
-    "type": "objective",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Room in the Pond",
-        "objective": "Pick a Fish Pond in **Stardew Valley** that's asking for something you already have in storage. **Bring it the requested items and check how many fish it can hold now.**",
-        "gameObjective": "Pick a Fish Pond in **Stardew Valley** that's asking for something you already have in storage. **Bring it the requested items and check how many fish it can hold now.**"
-      },
-      "de": {
-        "name": "Platz im Teich",
-        "objective": "Such dir in **Stardew Valley** einen Fischteich aus, der nach etwas fragt, das du schon auf Lager hast. **Bring ihm die gewünschten Sachen und schau, wie viele Fische jetzt in den Teich passen.**",
-        "gameObjective": "Such dir in **Stardew Valley** einen Fischteich aus, der nach etwas fragt, das du schon auf Lager hast. **Bring ihm die gewünschten Sachen und schau, wie viele Fische jetzt in den Teich passen.**"
-      }
-    },
-    "experience": {
-      "family": "pond-request",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Pond request; requested items stored",
-          "de": "Teichbitte; gewünschte Gegenstände im Lager",
-          "chips": {"en": ["Pond request"], "de": ["Teichbitte"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "different-play"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -318,7 +254,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "mill-cooking",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["cooking", "farming"],
       "rules": [],
@@ -326,7 +265,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Mill, kitchen, wheat and recipe ingredients",
           "de": "Mühle, Küche, Weizen und Rezeptzutaten",
-          "chips": {"en": ["Mill", "Kitchen"], "de": ["Mühle", "Küche"]},
+          "chips": {
+            "en": ["Mill", "Kitchen"],
+            "de": ["Mühle", "Küche"]
+          },
           "critical": true
         }
       ],
@@ -337,57 +279,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-crab-pot-round",
-    "moodIds": ["low-energy", "relax"],
-    "type": "objective",
-    "tags": ["fishing"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Check the Pots",
-        "objective": "Take bait to three crab pots in **Stardew Valley** that already have a catch. **Empty all three and bait them again.** Keep whatever was in them.",
-        "gameObjective": "Take bait to three crab pots in **Stardew Valley** that already have a catch. **Empty all three and bait them again.** Keep whatever was in them."
-      },
-      "de": {
-        "name": "Reusenrunde",
-        "objective": "Nimm Köder mit zu drei Reusen in **Stardew Valley**, in denen schon etwas drin ist. **Leer die drei Reusen und leg neue Köder hinein.** Was du dabei rausholst, kannst du behalten.",
-        "gameObjective": "Nimm Köder mit zu drei Reusen in **Stardew Valley**, in denen schon etwas drin ist. **Leer die drei Reusen und leg neue Köder hinein.** Was du dabei rausholst, kannst du behalten."
-      }
-    },
-    "experience": {
-      "family": "crab-pots",
-      "followUpQuestIds": ["stardew-valley-trash-into-material"],
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["fishing"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Three full crab pots and bait",
-          "de": "Drei volle Reusen und Köder",
-          "chips": {"en": ["Crab pots", "Bait"], "de": ["Reusen", "Köder"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -417,7 +310,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "recycling",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["crafting"],
       "rules": [],
@@ -425,7 +321,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Recycling Machine, trash and recipe materials",
           "de": "Recycling-Maschine, Müll und Rezeptmaterialien",
-          "chips": {"en": ["Recycling Machine", "Trash"], "de": ["Recycling-Maschine", "Müll"]},
+          "chips": {
+            "en": ["Recycling Machine", "Trash"],
+            "de": ["Recycling-Maschine", "Müll"]
+          },
           "critical": true
         }
       ],
@@ -436,58 +335,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-seed-maker-restart",
-    "moodIds": ["curious", "progress"],
-    "type": "objective",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Harvest Becomes Seed",
-        "objective": "In **Stardew Valley**, with a Seed Maker ready, process a crop whose seeds can grow this season or in your greenhouse. **Plant the seeds that come out**. Leave room for the occasional unexpected seed.",
-        "gameObjective": "In **Stardew Valley**, with a Seed Maker ready, process a crop whose seeds can grow this season or in your greenhouse. **Plant the seeds that come out**. Leave room for the occasional unexpected seed."
-      },
-      "de": {
-        "name": "Ernte wird Saat",
-        "objective": "**Stardew Valley**: Verarbeite mit vorhandener Samenmaschine eine Feldfrucht, deren Saat gerade draußen oder im Gewächshaus wachsen kann. **Pflanze die entstandenen Samen**. Halte auch einen Platz für einen möglichen ungewöhnlichen Samen frei.",
-        "gameObjective": "**Stardew Valley**: Verarbeite mit vorhandener Samenmaschine eine Feldfrucht, deren Saat gerade draußen oder im Gewächshaus wachsen kann. **Pflanze die entstandenen Samen**. Halte auch einen Platz für einen möglichen ungewöhnlichen Samen frei."
-      }
-    },
-    "experience": {
-      "family": "seed-making",
-      "sessionArea": "farm-crops",
-      "followUpQuestIds": ["stardew-valley-sprinkler-morning-test"],
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Seed Maker; seasonal crop and planting space",
-          "de": "Samenmaschine; passende Feldfrucht und Pflanzplatz",
-          "chips": {"en": ["Seed Maker", "Seasonal crop"], "de": ["Samenmaschine", "Saisonale Feldfrucht"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -518,7 +367,10 @@ export const GamesStardewValleyQuests = defineQuests([
     "experience": {
       "family": "sprinkler-test",
       "sessionArea": "farm-crops",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["farming", "automation"],
       "rules": [],
@@ -526,7 +378,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Sprinkler and plantable seeds",
           "de": "Sprinkler und pflanzbare Saat",
-          "chips": {"en": ["Sprinkler", "Seeds"], "de": ["Sprinkler", "Saat"]},
+          "chips": {
+            "en": ["Sprinkler", "Seeds"],
+            "de": ["Sprinkler", "Saat"]
+          },
           "critical": true
         }
       ],
@@ -537,56 +392,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-slime-hutch-water",
-    "moodIds": ["low-energy", "overwhelmed"],
-    "type": "objective",
-    "tags": ["animals"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Water for the Slimes",
-        "objective": "In **Stardew Valley**, if your Slime Hutch already has fences keeping the slimes away from its four water troughs, **fill the empty troughs with your watering can**. Stay on the safe side of the fence.",
-        "gameObjective": "In **Stardew Valley**, if your Slime Hutch already has fences keeping the slimes away from its four water troughs, **fill the empty troughs with your watering can**. Stay on the safe side of the fence."
-      },
-      "de": {
-        "name": "Wasser für die Schleime",
-        "objective": "**Stardew Valley**: Wenn Zäune die Schleime in deinem Schleimstall schon von den vier Wassertrögen fernhalten, **fülle die leeren Tröge mit der Gießkanne**. Bleib auf der sicheren Seite des Zauns.",
-        "gameObjective": "**Stardew Valley**: Wenn Zäune die Schleime in deinem Schleimstall schon von den vier Wassertrögen fernhalten, **fülle die leeren Tröge mit der Gießkanne**. Bleib auf der sicheren Seite des Zauns."
-      }
-    },
-    "experience": {
-      "family": "slime-care",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["animals"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Fenced Slime Hutch; watering can",
-          "de": "Eingezäunter Schleimstall; Gießkanne",
-          "chips": {"en": ["Slime Hutch", "Watering can"], "de": ["Schleimstall", "Gießkanne"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "project"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -616,7 +423,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "bee-garden",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["farming"],
       "rules": [],
@@ -624,7 +434,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Bee House and seasonal flower seeds",
           "de": "Bienenhaus und saisonale Blumensaat",
-          "chips": {"en": ["Bee House", "Flower seeds"], "de": ["Bienenhaus", "Blumensaat"]},
+          "chips": {
+            "en": ["Bee House", "Flower seeds"],
+            "de": ["Bienenhaus", "Blumensaat"]
+          },
           "critical": true
         }
       ],
@@ -635,7 +448,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -665,7 +479,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "bridge-repair",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["exploration"],
       "rules": [],
@@ -673,7 +490,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Broken beach bridge; 300 wood",
           "de": "Kaputte Strandbrücke; 300 Holz",
-          "chips": {"en": ["Broken beach bridge", "300 wood"], "de": ["Kaputte Strandbrücke", "300 Holz"]},
+          "chips": {
+            "en": ["Broken beach bridge", "300 wood"],
+            "de": ["Kaputte Strandbrücke", "300 Holz"]
+          },
           "critical": true
         }
       ],
@@ -684,56 +504,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-spa-after-work",
-    "moodIds": ["relax", "low-energy"],
-    "type": "objective",
-    "tags": ["current-save"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Back to Full Energy",
-        "objective": "With the railroad open and some energy spent in **Stardew Valley**, visit the spa. **Rest in the pool until your energy is full**.",
-        "gameObjective": "With the railroad open and some energy spent in **Stardew Valley**, visit the spa. **Rest in the pool until your energy is full**."
-      },
-      "de": {
-        "name": "Wieder volle Energie",
-        "objective": "Wenn die Bahnstrecke in **Stardew Valley** offen ist und du schon etwas Energie verbraucht hast, geh ins Badehaus. **Bleib im Becken, bis deine Energie wieder voll ist.**",
-        "gameObjective": "Wenn die Bahnstrecke in **Stardew Valley** offen ist und du schon etwas Energie verbraucht hast, geh ins Badehaus. **Bleib im Becken, bis deine Energie wieder voll ist.**"
-      }
-    },
-    "experience": {
-      "family": "energy-recovery",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["rest-and-recovery"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Railroad open; energy missing",
-          "de": "Bahnstrecke offen; fehlende Energie",
-          "chips": {"en": ["Railroad"], "de": ["Bahnstrecke"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -763,7 +535,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "note-puzzle",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["puzzles", "collectibles"],
       "rules": [],
@@ -771,7 +546,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Readable Secret Note; hoe; reachable clue",
           "de": "Lesbare Geheimnotiz; Hacke; erreichbarer Hinweis",
-          "chips": {"en": ["Secret Note", "Hoe"], "de": ["Geheimnotiz", "Hacke"]},
+          "chips": {
+            "en": ["Secret Note", "Hoe"],
+            "de": ["Geheimnotiz", "Hacke"]
+          },
           "critical": true
         }
       ],
@@ -782,7 +560,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -812,7 +591,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "arcade",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["arcade-games"],
       "rules": ["three-attempts"],
@@ -824,7 +606,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "challenge"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -854,7 +637,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "darts",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["precision-minigames"],
       "rules": ["three-attempts"],
@@ -862,7 +648,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Pirate Cove unlocked; pirates present tonight",
           "de": "Piratenbucht freigeschaltet; Piraten heute anwesend",
-          "chips": {"en": ["Pirate Cove", "Pirates"], "de": ["Piratenbucht", "Piraten"]},
+          "chips": {
+            "en": ["Pirate Cove", "Pirates"],
+            "de": ["Piratenbucht", "Piraten"]
+          },
           "critical": true
         }
       ],
@@ -873,203 +662,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-streamside-pan",
-    "moodIds": ["relax", "explore"],
-    "type": "inspiration",
-    "tags": ["exploration"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Along the Glints",
-        "objective": "Once panning is unlocked in **Stardew Valley**, take your pan for a walk along the river. Try it wherever you see a glint on the water and keep walking as long as you like.",
-        "gameObjective": "Once panning is unlocked in **Stardew Valley**, take your pan for a walk along the river. Try it wherever you see a glint on the water and keep walking as long as you like."
-      },
-      "de": {
-        "name": "Glitzern am Fluss",
-        "objective": "Wenn du in **Stardew Valley** schon Gold waschen kannst, nimm deine Pfanne mit an den Fluss. Bleib stehen und probier sie aus, wenn du es im Wasser glitzern siehst. Dann folg dem Ufer, solange du Lust hast.",
-        "gameObjective": "Wenn du in **Stardew Valley** schon Gold waschen kannst, nimm deine Pfanne mit an den Fluss. Bleib stehen und probier sie aus, wenn du es im Wasser glitzern siehst. Dann folg dem Ufer, solange du Lust hast."
-      }
-    },
-    "experience": {
-      "family": "river-panning",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["exploration"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Panning unlocked; pan",
-          "de": "Goldwaschen freigeschaltet; Pfanne",
-          "chips": {"en": ["Panning", "Pan"], "de": ["Goldwaschen", "Pfanne"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-pet-bowl-morning",
-    "moodIds": ["low-energy", "overwhelmed"],
-    "type": "objective",
-    "tags": ["animals"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Before You Leave",
-        "objective": "On a dry morning, **pet your animal and fill its empty water bowl** before you leave the farm.",
-        "gameObjective": "On a dry morning, **pet your animal and fill its empty water bowl** before you leave the farm."
-      },
-      "de": {
-        "name": "Der volle Wassernapf",
-        "objective": "Wenn’s morgens trocken ist, **streichle dein Haustier und füll seinen leeren Wassernapf**, bevor du vom Hof gehst.",
-        "gameObjective": "Wenn’s morgens trocken ist, **streichle dein Haustier und füll seinen leeren Wassernapf**, bevor du vom Hof gehst."
-      }
-    },
-    "experience": {
-      "family": "pet-care",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["animals"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Pet; empty water bowl on a dry morning",
-          "de": "Haustier; leerer Napf an trockenem Morgen",
-          "chips": {"en": ["Pet", "Water bowl"], "de": ["Haustier", "Wassernapf"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-quarry-bomb-test",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": [],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "One Quarry Blast",
-        "objective": "In **Stardew Valley**, with the quarry unlocked and a bomb ready, choose a cluster of rocks away from anything you want to keep. **Clear it with one bomb and collect the drops**. Compare the cleared area with your usual pickaxe work.",
-        "gameObjective": "In **Stardew Valley**, with the quarry unlocked and a bomb ready, choose a cluster of rocks away from anything you want to keep. **Clear it with one bomb and collect the drops**. Compare the cleared area with your usual pickaxe work."
-      },
-      "de": {
-        "name": "Eine Sprengung im Steinbruch",
-        "objective": "**Stardew Valley**: Such im freigeschalteten Steinbruch eine Gruppe Steine fern von allem, was bleiben soll. **Sprenge sie mit einer vorhandenen Bombe und sammle die Funde**. Vergleiche die freie Fläche mit deiner üblichen Arbeit mit der Spitzhacke.",
-        "gameObjective": "**Stardew Valley**: Such im freigeschalteten Steinbruch eine Gruppe Steine fern von allem, was bleiben soll. **Sprenge sie mit einer vorhandenen Bombe und sammle die Funde**. Vergleiche die freie Fläche mit deiner üblichen Arbeit mit der Spitzhacke."
-      }
-    },
-    "experience": {
-      "family": "quarry-blast",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["resource-gathering"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Quarry unlocked; bomb",
-          "de": "Steinbruch freigeschaltet; Bombe",
-          "chips": {"en": ["Quarry", "Bomb"], "de": ["Steinbruch", "Bombe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-mushroom-log-grove",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Logs in the Grove",
-        "objective": "In **Stardew Valley**, in version 1.6 or later with the Mushroom Log recipe and materials ready, **place two logs among your wild trees and keep both reachable**. Check which tree types surround each. No harvest is needed today.",
-        "gameObjective": "In **Stardew Valley**, in version 1.6 or later with the Mushroom Log recipe and materials ready, **place two logs among your wild trees and keep both reachable**. Check which tree types surround each. No harvest is needed today."
-      },
-      "de": {
-        "name": "Stämme im Gehölz",
-        "objective": "Leg in **Stardew Valley ab Version 1.6** das Rezept und die Materialien für Pilzstämme bereit. **Stell zwei Pilzstämme zwischen deine wilden Bäume**, sodass du an beide gut rankommst. Schau, welche Bäume um jeden Stamm stehen. Ernten musst du heute noch nicht.",
-        "gameObjective": "Leg in **Stardew Valley ab Version 1.6** das Rezept und die Materialien für Pilzstämme bereit. **Stell zwei Pilzstämme zwischen deine wilden Bäume**, sodass du an beide gut rankommst. Schau, welche Bäume um jeden Stamm stehen. Ernten musst du heute noch nicht."
-      }
-    },
-    "experience": {
-      "family": "mushroom-garden",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Version 1.6+; Mushroom Log recipe and materials",
-          "de": "Version 1.6+; Pilzstamm-Rezept und Materialien",
-          "chips": {"en": ["Version 1.6+", "Mushroom Log"], "de": ["Version 1.6+", "Pilzstamm"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "challenge"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -1099,7 +693,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "fish-smoking",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["cooking"],
       "rules": [],
@@ -1107,7 +704,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Version 1.6+; Fish Smoker, fish and coal",
           "de": "Version 1.6+; Räucherofen, Fisch und Kohle",
-          "chips": {"en": ["Version 1.6+", "Fish Smoker"], "de": ["Version 1.6+", "Räucherofen"]},
+          "chips": {
+            "en": ["Version 1.6+", "Fish Smoker"],
+            "de": ["Version 1.6+", "Räucherofen"]
+          },
           "critical": true
         }
       ],
@@ -1118,7 +718,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "continue"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -1148,7 +749,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "neighbor-request",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["trading"],
       "rules": [],
@@ -1156,7 +760,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Version 1.6+; raccoon request and stored items",
           "de": "Version 1.6+; Waschbärbitte und gelagerte Gegenstände",
-          "chips": {"en": ["Version 1.6+", "Raccoon request"], "de": ["Version 1.6+", "Waschbärbitte"]},
+          "chips": {
+            "en": ["Version 1.6+", "Raccoon request"],
+            "de": ["Version 1.6+", "Waschbärbitte"]
+          },
           "critical": true
         }
       ],
@@ -1167,105 +774,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-community-center-one-slot",
-    "moodIds": ["progress"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "One Bundle Slot",
-        "objective": "Open an unfinished Community Center bundle and **deliver one item already within reach**. Let that slot, not a whole bundle, be today's finish.",
-        "gameObjective": "Open an unfinished Community Center bundle and **deliver one item already within reach**. Let that slot, not a whole bundle, be today's finish."
-      },
-      "de": {
-        "name": "Ein Platz im Bündel",
-        "objective": "Öffne ein unfertiges Bündel im Gemeindezentrum und **liefere einen Gegenstand ab, den du heute gut bekommen kannst**. Dieser eine Platz ist das Ziel.",
-        "gameObjective": "Öffne ein unfertiges Bündel im Gemeindezentrum und **liefere einen Gegenstand ab, den du heute gut bekommen kannst**. Dieser eine Platz ist das Ziel."
-      }
-    },
-    "experience": {
-      "family": "bundle-donation",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Unfinished bundle; reachable missing item",
-          "de": "Unfertiges Bündel; erreichbarer fehlender Gegenstand",
-          "chips": {"en": ["Unfinished bundle", "Missing item"], "de": ["Bündel", "Fehlender Gegenstand"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-museum-unknown",
-    "moodIds": ["progress", "curious"],
-    "type": "objective",
-    "tags": ["collectibles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A New Museum Label",
-        "objective": "Bring a mineral or artifact you already found but have not donated to the museum in **Stardew Valley**. **Give it to Gunther and choose its place in the exhibition**.",
-        "gameObjective": "Bring a mineral or artifact you already found but have not donated to the museum in **Stardew Valley**. **Give it to Gunther and choose its place in the exhibition**."
-      },
-      "de": {
-        "name": "Ein neues Museumsstück",
-        "objective": "Bring in **Stardew Valley** ein Mineral oder Artefakt zum Museum, das du schon gefunden, aber noch nicht gespendet hast. **Gib es Gunther und schau, wo dein Fund in die Ausstellung passt**.",
-        "gameObjective": "Bring in **Stardew Valley** ein Mineral oder Artefakt zum Museum, das du schon gefunden, aber noch nicht gespendet hast. **Gib es Gunther und schau, wo dein Fund in die Ausstellung passt**."
-      }
-    },
-    "experience": {
-      "family": "museum-donation",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["collectibles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Undonated mineral or artifact",
-          "de": "Noch nicht gespendetes Mineral oder Artefakt",
-          "chips": {"en": ["Mineral or artifact"], "de": ["Mineral oder Artefakt"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "continue"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -1295,7 +805,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "mine-descent",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["traversal"],
       "rules": ["no-healing", "three-attempts"],
@@ -1303,7 +816,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Mine elevator unlocked",
           "de": "Minenaufzug freigeschaltet",
-          "chips": {"en": ["Mine elevator"], "de": ["Minenaufzug"]},
+          "chips": {
+            "en": ["Mine elevator"],
+            "de": ["Minenaufzug"]
+          },
           "critical": true
         }
       ],
@@ -1314,7 +830,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "challenge"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -1344,7 +861,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "gift-clue",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["dialogue"],
       "rules": [],
@@ -1352,7 +872,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Villager taste clue and suitable gift",
           "de": "Geschmackshinweis und passendes Geschenk",
-          "chips": {"en": ["Gift", "Taste clue"], "de": ["Geschenk", "Geschmackshinweis"]},
+          "chips": {
+            "en": ["Gift", "Taste clue"],
+            "de": ["Geschenk", "Geschmackshinweis"]
+          },
           "critical": true
         }
       ],
@@ -1363,56 +886,8 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
-    },
-    "gameGenreIds": ["cozy", "simulation"]
-  },
-  {
-    "id": "stardew-valley-farm-cave-choice",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["farming"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "stardew-valley",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Use the Farm Cave",
-        "objective": "If Demetrius has set up your farm cave, **collect its fruit or mushrooms and use one result in a recipe, bundle, or sale**.",
-        "gameObjective": "If Demetrius has set up your farm cave, **collect its fruit or mushrooms and use one result in a recipe, bundle, or sale**."
-      },
-      "de": {
-        "name": "Die Farmhöhle nutzen",
-        "objective": "Wenn Demetrius deine Farmhöhle eingerichtet hat, **hol Obst oder Pilze ab und verwende einen Fund für ein Rezept, Bündel oder den Verkauf**.",
-        "gameObjective": "Wenn Demetrius deine Farmhöhle eingerichtet hat, **hol Obst oder Pilze ab und verwende einen Fund für ein Rezept, Bündel oder den Verkauf**."
-      }
-    },
-    "experience": {
-      "family": "cave-harvest",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["farming"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Farm cave set up; harvest available",
-          "de": "Farmhöhle eingerichtet; Ernte verfügbar",
-          "chips": {"en": ["Farm cave"], "de": ["Farmhöhle"]},
-          "critical": true
-        }
       ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
+      "intent": "different-play"
     },
     "gameGenreIds": ["cozy", "simulation"]
   },
@@ -1442,7 +917,10 @@ export const GamesStardewValleyQuests = defineQuests([
     },
     "experience": {
       "family": "winter-garden",
-      "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["farming"],
       "rules": [],
@@ -1450,7 +928,10 @@ export const GamesStardewValleyQuests = defineQuests([
         {
           "en": "Winter; Winter Seeds recipe and materials",
           "de": "Winter; Wintersaat-Rezept und Materialien",
-          "chips": {"en": ["Winter", "Winter Seeds"], "de": ["Winter", "Wintersaat"]},
+          "chips": {
+            "en": ["Winter", "Winter Seeds"],
+            "de": ["Winter", "Wintersaat"]
+          },
           "critical": true
         }
       ],
@@ -1461,8 +942,56 @@ export const GamesStardewValleyQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "project"
     },
     "gameGenreIds": ["cozy", "simulation"]
-  }
+  },
+  {
+    "id": "stardew-sunday",
+    "moodIds": ["relax", "curious", "overwhelmed"],
+    "type": "inspiration",
+    "tags": ["exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "universal": false,
+    "curated": {
+      "gameId": "stardew-valley",
+      "installmentIds": []
+    },
+    "translations": {
+      "en": {
+        "name": "A Day Off",
+        "objective": "Leave the tools at home after your morning chores. **Walk into town and spend the day with the first neighbor you meet.** See where their routine takes them.",
+        "gameObjective": "Leave the tools at home after your morning chores. **Walk into town and spend the day with the first neighbor you meet.** See where their routine takes them."
+      },
+      "de": {
+        "name": "Ein freier Tag",
+        "objective": "Lass nach der Morgenarbeit dein Werkzeug zu Hause. **Geh ins Dorf und begleite die erste Person, die dir begegnet.** Wo verbringt sie den Tag?",
+        "gameObjective": "Lass nach der Morgenarbeit dein Werkzeug zu Hause. **Geh ins Dorf und begleite die erste Person, die dir begegnet.** Wo verbringt sie den Tag?"
+      }
+    },
+    "experience": {
+      "family": "stardew-sunday",
+      "cardMetadata": {
+        "genreIds": ["cozy", "simulation"],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "followUpQuestIds": ["stardew-valley-one-skill-day"],
+      "intent": "experience"
+    },
+    "gameGenreIds": ["cozy", "simulation"]
+  },
 ]);

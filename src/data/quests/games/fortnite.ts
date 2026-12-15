@@ -26,6 +26,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "first-weapon",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
       "finish": "attempt",
@@ -39,92 +40,6 @@ export const GamesFortniteQuests = defineQuests([
           "participation": "solo",
           "formation": "none",
           "mode": "Solo Zero Build"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter"]
-  },
-  {
-    "id": "fortnite-overshield-reset",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Let It Recharge",
-        "objective": "In **Fortnite Solo Zero Build**, try a deliberate retreat: break line of sight after your first shield hit, **let the Overshield recharge, then rejoin the fight**. Elimination ends the attempt.",
-        "gameObjective": "In **Fortnite Solo Zero Build**, try a deliberate retreat: break line of sight after your first shield hit, **let the Overshield recharge, then rejoin the fight**. Elimination ends the attempt."
-      },
-      "de": {
-        "name": "Erst wieder aufladen",
-        "objective": "Spiel **Fortnite Solo Zero Build** und probier einen bewussten Rückzug: Brich nach dem ersten Schildtreffer den Sichtkontakt ab, **lass den Extraschild aufladen und geh dann wieder in den Kampf**. Wirst du vorher eliminiert, endet der Versuch.",
-        "gameObjective": "Spiel **Fortnite Solo Zero Build** und probier einen bewussten Rückzug: Brich nach dem ersten Schildtreffer den Sichtkontakt ab, **lass den Extraschild aufladen und geh dann wieder in den Kampf**. Wirst du vorher eliminiert, endet der Versuch."
-      }
-    },
-    "experience": {
-      "family": "overshield-reset",
-      "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Solo Zero Build"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter"]
-  },
-  {
-    "id": "fortnite-timber-cover",
-    "moodIds": ["focused", "restless"],
-    "type": "challenge",
-    "tags": ["building", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Timber Cover",
-        "objective": "In **Fortnite Solo Battle Royale with building enabled**, gather wood before fighting. After taking fire, **build a wall and ramp, land a shot from that cover, and finish the match**. Build only with wood during this attempt.",
-        "gameObjective": "In **Fortnite Solo Battle Royale with building enabled**, gather wood before fighting. After taking fire, **build a wall and ramp, land a shot from that cover, and finish the match**. Build only with wood during this attempt."
-      },
-      "de": {
-        "name": "Deckung aus Holz",
-        "objective": "Sammle in **Fortnite Solo Battle Royale mit Bauen** vor dem Kampf Holz. **Bau nach dem ersten Beschuss eine Wand und eine Rampe, treff aus dieser Deckung einen Gegner und spiel das Match zu Ende**. Für diesen Versuch baust du nur mit Holz.",
-        "gameObjective": "Sammle in **Fortnite Solo Battle Royale mit Bauen** vor dem Kampf Holz. **Bau nach dem ersten Beschuss eine Wand und eine Rampe, treff aus dieser Deckung einen Gegner und spiel das Match zu Ende**. Für diesen Versuch baust du nur mit Holz."
-      }
-    },
-    "experience": {
-      "family": "combat-building",
-      "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["building"],
-      "rules": ["full-match"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Solo Battle Royale"
         }
       ]
     },
@@ -155,6 +70,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "fishing",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "open",
@@ -205,50 +121,8 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "roof-entry",
-      "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Solo Zero Build"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "survival"]
-  },
-  {
-    "id": "fortnite-slide-reposition",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["traversal"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Slide to Another Angle",
-        "objective": "During a fight in **Fortnite Solo Zero Build**, slide down a slope. **Use it to change your angle on the opponent and try continuing the fight from there**. Elimination ends the attempt.",
-        "gameObjective": "During a fight in **Fortnite Solo Zero Build**, slide down a slope. **Use it to change your angle on the opponent and try continuing the fight from there**. Elimination ends the attempt."
-      },
-      "de": {
-        "name": "Rutsch zum neuen Winkel",
-        "objective": "Nutze in **Fortnite Solo Zero Build** während eines Kampfes einen Hang zum Rutschen. **Wechsle damit den Winkel zum Gegner und probier aus, von dort weiterzukämpfen**. Eine Eliminierung beendet den Versuch.",
-        "gameObjective": "Nutze in **Fortnite Solo Zero Build** während eines Kampfes einen Hang zum Rutschen. **Wechsle damit den Winkel zum Gegner und probier aus, von dort weiterzukämpfen**. Eine Eliminierung beendet den Versuch."
-      }
-    },
-    "experience": {
-      "family": "slide-reposition",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["traversal"],
@@ -291,6 +165,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "unfamiliar-landing",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "open",
@@ -304,56 +179,6 @@ export const GamesFortniteQuests = defineQuests([
           "participation": "solo",
           "formation": "none",
           "mode": "Solo Battle Royale"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "survival"]
-  },
-  {
-    "id": "fortnite-private-shockwave-angle",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["gadgets", "traversal"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Aim Your Own Launch",
-        "objective": "On your **own private Fortnite Creative island with Shockwave Grenades available**, start on a flat patch with room to land. **Throw one beside you and another behind you, then compare your landing points**. Reset to the same starting spot for each throw.",
-        "gameObjective": "On your **own private Fortnite Creative island with Shockwave Grenades available**, start on a flat patch with room to land. **Throw one beside you and another behind you, then compare your landing points**. Reset to the same starting spot for each throw."
-      },
-      "de": {
-        "name": "Deinen Absprung steuern",
-        "objective": "Starte auf deiner **eigenen privaten Fortnite-Creative-Insel mit verfügbaren Schockwellengranaten** auf einer ebenen Fläche mit Platz zum Landen. **Wirf eine neben dich und eine hinter dich und vergleiche deine Landepunkte**. Starte für beide Würfe an derselben Stelle.",
-        "gameObjective": "Starte auf deiner **eigenen privaten Fortnite-Creative-Insel mit verfügbaren Schockwellengranaten** auf einer ebenen Fläche mit Platz zum Landen. **Wirf eine neben dich und eine hinter dich und vergleiche deine Landepunkte**. Starte für beide Würfe an derselben Stelle."
-      }
-    },
-    "experience": {
-      "family": "shockwave-placement",
-      "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["gadgets", "traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Eigene private Creative-Insel mit Schockwellengranaten",
-          "en": "Own private Creative island with Shockwave Grenades",
-          "chips": {"en": ["Private Creative", "Shockwave Grenades"], "de": ["Private Creative-Insel", "Schockwellengranaten"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "private Creative"
         }
       ]
     },
@@ -384,6 +209,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "shield-sharing",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": ["co-op"] },
       "finish": "attempt",
@@ -397,49 +223,6 @@ export const GamesFortniteQuests = defineQuests([
           "participation": "co-op",
           "formation": "squad",
           "mode": "Duos"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "survival"]
-  },
-  {
-    "id": "fortnite-reload-second-route",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["new-approach", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Another Reboot Route",
-        "objective": "In **Fortnite Solo Reload**, if you reboot, land away from the place you were eliminated and take a new route for supplies. **Play through the match result** and compare the second start. A match without a reboot counts too.",
-        "gameObjective": "In **Fortnite Solo Reload**, if you reboot, land away from the place you were eliminated and take a new route for supplies. **Play through the match result** and compare the second start. A match without a reboot counts too."
-      },
-      "de": {
-        "name": "Nach dem Neustart anders",
-        "objective": "Lande in **Fortnite Solo Reload** nach einem Neustart abseits deines Eliminierungsorts und nimm einen neuen Weg zur Ausrüstung. **Spiel bis zum Match-Ergebnis** und vergleiche den zweiten Start. Ein Match ohne Neustart zählt ebenfalls.",
-        "gameObjective": "Lande in **Fortnite Solo Reload** nach einem Neustart abseits deines Eliminierungsorts und nimm einen neuen Weg zur Ausrüstung. **Spiel bis zum Match-Ergebnis** und vergleiche den zweiten Start. Ein Match ohne Neustart zählt ebenfalls."
-      }
-    },
-    "experience": {
-      "family": "reboot-routing",
-      "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": ["full-match"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Solo Reload"
         }
       ]
     },
@@ -470,6 +253,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "wall-edits",
       "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
       "finish": "attempt",
@@ -520,6 +304,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "rooftop-course",
       "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -547,106 +332,6 @@ export const GamesFortniteQuests = defineQuests([
     "rarity": "special"
   },
   {
-    "id": "fortnite-creative-air-vent-loop",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["level-editor"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A Vent Back Up",
-        "objective": "In your **own private Fortnite Creative island**, place an Air Vent below a platform you can land on. **Save and test a loop from the platform down to the vent and back up**.",
-        "gameObjective": "In your **own private Fortnite Creative island**, place an Air Vent below a platform you can land on. **Save and test a loop from the platform down to the vent and back up**."
-      },
-      "de": {
-        "name": "Mit dem Air Vent zurück",
-        "objective": "Platziere auf **deiner privaten Fortnite-Creative-Insel** einen Air Vent unter einer Plattform mit Platz zum Landen. **Speichere und teste eine Runde von der Plattform zum Vent und wieder hinauf**.",
-        "gameObjective": "Platziere auf **deiner privaten Fortnite-Creative-Insel** einen Air Vent unter einer Plattform mit Platz zum Landen. **Speichere und teste eine Runde von der Plattform zum Vent und wieder hinauf**."
-      }
-    },
-    "experience": {
-      "family": "vent-course",
-      "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["level-editor"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Eigene private Creative-Insel mit Air Vent und Plattformen",
-          "en": "Own private Creative island with Air Vent and platforms",
-          "chips": {"en": ["Private Creative", "Air Vent"], "de": ["Private Creative-Insel", "Air Vent"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "private Creative"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "sandbox"]
-  },
-  {
-    "id": "fortnite-private-edit-duel",
-    "moodIds": ["connect"],
-    "type": "objective",
-    "tags": ["co-op", "building"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Learn Their Edit",
-        "objective": "On a **private Fortnite Creative island with a friend**, each build and demonstrate a wall edit that creates a firing angle. **Swap places and try each other’s edit**, with no score target.",
-        "gameObjective": "On a **private Fortnite Creative island with a friend**, each build and demonstrate a wall edit that creates a firing angle. **Swap places and try each other’s edit**, with no score target."
-      },
-      "de": {
-        "name": "Ein Edit voneinander",
-        "objective": "Baut und zeigt euch auf einer **privaten Fortnite-Creative-Insel mit einem Freund** je ein Wand-Edit für einen Schusswinkel. **Tauscht die Plätze und probiert das Edit der anderen Person**, ohne Punkteziel.",
-        "gameObjective": "Baut und zeigt euch auf einer **privaten Fortnite-Creative-Insel mit einem Freund** je ein Wand-Edit für einen Schusswinkel. **Tauscht die Plätze und probiert das Edit der anderen Person**, ohne Punkteziel."
-      }
-    },
-    "experience": {
-      "family": "shared-edits",
-      "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": ["co-op"] },
-      "finish": "attempt",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Private Creative-Insel, Mitspieler und Edit-Bauteile",
-          "en": "Private Creative island, another player and editable building pieces",
-          "chips": {"en": ["Private Creative", "Editable pieces"], "de": ["Private Creative-Insel", "Edit-Bauteile"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "none",
-          "mode": "private Creative practice"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "sandbox"]
-  },
-  {
     "id": "fortnite-old-poi-creative",
     "moodIds": ["nostalgic"],
     "type": "inspiration",
@@ -671,6 +356,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-landmarks",
       "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
       "finish": "open",
@@ -722,6 +408,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "instrument-comparison",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
       "finish": "attempt",
@@ -772,6 +459,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "familiar-music",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
       "finish": "open",
@@ -822,6 +510,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "project",
       "family": "locker-style",
       "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
       "finish": "outcome",
@@ -848,242 +537,6 @@ export const GamesFortniteQuests = defineQuests([
     "gameGenreIds": ["shooter", "sandbox"]
   },
   {
-    "id": "fortnite-one-quest-landmark",
-    "moodIds": ["progress", "focused"],
-    "type": "objective",
-    "tags": ["exploration"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Follow the Quest Marker",
-        "objective": "Choose an **available Fortnite Battle Royale quest for a marked location**. Land nearby and **reach the place to complete that quest step**. Elimination ends the attempt.",
-        "gameObjective": "Choose an **available Fortnite Battle Royale quest for a marked location**. Land nearby and **reach the place to complete that quest step**. Elimination ends the attempt."
-      },
-      "de": {
-        "name": "Dem Questmarker folgen",
-        "objective": "Wähl eine **verfügbare Fortnite-Battle-Royale-Quest für einen markierten Ort**. Lande in der Nähe und **erreiche den Ort, damit der Questschritt zählt**. Eine Eliminierung beendet den Versuch.",
-        "gameObjective": "Wähl eine **verfügbare Fortnite-Battle-Royale-Quest für einen markierten Ort**. Lande in der Nähe und **erreiche den Ort, damit der Questschritt zählt**. Eine Eliminierung beendet den Versuch."
-      }
-    },
-    "experience": {
-      "family": "location-quests",
-      "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["exploration"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Available location-visit quest",
-          "de": "Verfügbarer Ortsbesuch-Auftrag",
-          "chips": {"en": ["Location-visit quest"], "de": ["Ortsbesuch-Auftrag"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Solo Battle Royale"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "survival"]
-  },
-  {
-    "id": "fortnite-private-three-materials",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["building"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Feel the Three Materials",
-        "objective": "On **your private Fortnite Creative island**, build a wood wall, a brick wall and a metal wall. Let each finish building, then **break them with the same weapon to compare their durability**.",
-        "gameObjective": "On **your private Fortnite Creative island**, build a wood wall, a brick wall and a metal wall. Let each finish building, then **break them with the same weapon to compare their durability**."
-      },
-      "de": {
-        "name": "Drei Baumaterialien",
-        "objective": "Bau auf **deiner privaten Fortnite-Creative-Insel** je eine Wand aus Holz, Stein und Metall. Warte, bis sie fertig aufgebaut sind, und **zerstör alle drei mit derselben Waffe, um ihre Haltbarkeit zu vergleichen**.",
-        "gameObjective": "Bau auf **deiner privaten Fortnite-Creative-Insel** je eine Wand aus Holz, Stein und Metall. Warte, bis sie fertig aufgebaut sind, und **zerstör alle drei mit derselben Waffe, um ihre Haltbarkeit zu vergleichen**."
-      }
-    },
-    "experience": {
-      "family": "material-durability",
-      "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Eigene private Creative-Insel, drei Baumaterialien und eine Waffe",
-          "en": "Own private Creative island, three building materials and a weapon",
-          "chips": {"en": ["Private Creative", "Weapon"], "de": ["Private Creative-Insel", "Waffe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "private Creative"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "sandbox"]
-  },
-  {
-    "id": "fortnite-storm-map-plan",
-    "moodIds": ["focused", "curious"],
-    "type": "experiment",
-    "tags": ["exploration"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Pick the Crossing",
-        "objective": "When the first circle appears in **Fortnite Solo Zero Build**, choose a route into safety using natural cover. **Try that rotation**, adapting if you meet enemies. Elimination ends the attempt.",
-        "gameObjective": "When the first circle appears in **Fortnite Solo Zero Build**, choose a route into safety using natural cover. **Try that rotation**, adapting if you meet enemies. Elimination ends the attempt."
-      },
-      "de": {
-        "name": "Den Übergang wählen",
-        "objective": "Wähl in **Fortnite Solo Zero Build** beim ersten Kreis einen Weg zur sicheren Zone, der natürliche Deckung nutzt. **Probier diese Rotation aus** und pass den Weg an, wenn du auf Gegner triffst. Eine Eliminierung beendet den Versuch.",
-        "gameObjective": "Wähl in **Fortnite Solo Zero Build** beim ersten Kreis einen Weg zur sicheren Zone, der natürliche Deckung nutzt. **Probier diese Rotation aus** und pass den Weg an, wenn du auf Gegner triffst. Eine Eliminierung beendet den Versuch."
-      }
-    },
-    "experience": {
-      "family": "storm-routing",
-      "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["exploration"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Solo Zero Build"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "survival"]
-  },
-  {
-    "id": "fortnite-private-headshot-range",
-    "moodIds": ["create", "focused"],
-    "type": "creation",
-    "tags": ["level-editor"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "A Shooting Lane",
-        "objective": "In your **own private Fortnite Creative island**, set up target devices at three distances and a weapon pickup at the start. **Save the island and test that all targets can be hit from the pickup spot**.",
-        "gameObjective": "In your **own private Fortnite Creative island**, set up target devices at three distances and a weapon pickup at the start. **Save the island and test that all targets can be hit from the pickup spot**."
-      },
-      "de": {
-        "name": "Eine Schussbahn",
-        "objective": "Stell auf **deiner privaten Fortnite-Creative-Insel** Zielgeräte in drei Entfernungen und eine Waffenaufnahme am Start auf. **Speichere die Insel und teste, ob alle Ziele vom Startpunkt getroffen werden können**.",
-        "gameObjective": "Stell auf **deiner privaten Fortnite-Creative-Insel** Zielgeräte in drei Entfernungen und eine Waffenaufnahme am Start auf. **Speichere die Insel und teste, ob alle Ziele vom Startpunkt getroffen werden können**."
-      }
-    },
-    "experience": {
-      "family": "target-range",
-      "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["level-editor"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Eigene private Creative-Insel mit Zielgeräten und Waffenaufnahme",
-          "en": "Own private Creative island with target devices and a weapon pickup",
-          "chips": {"en": ["Private Creative", "Targets"], "de": ["Private Creative-Insel", "Ziele"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "private Creative"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "sandbox"]
-  },
-  {
-    "id": "fortnite-duo-rescue-revive",
-    "moodIds": ["connect"],
-    "type": "objective",
-    "tags": ["support", "full-match"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Cover the Recovery",
-        "objective": "Play **Fortnite Zero Build Duos with a friend**. If they are knocked, try using nearby cover to revive them. Otherwise keep supplies ready to share. **Play through the match result together**, whether a revive was needed or not.",
-        "gameObjective": "Play **Fortnite Zero Build Duos with a friend**. If they are knocked, try using nearby cover to revive them. Otherwise keep supplies ready to share. **Play through the match result together**, whether a revive was needed or not."
-      },
-      "de": {
-        "name": "Deckung fürs Wiederbeleben",
-        "objective": "Spiel **Fortnite Null Bauen Duos mit einem Freund**. Geht er zu Boden, versuch ihn in Deckung in der Nähe wiederzubeleben. Halt sonst Vorräte zum Teilen bereit. **Spielt das Match zusammen zu Ende**, auch wenn keine Wiederbelebung nötig war.",
-        "gameObjective": "Spiel **Fortnite Null Bauen Duos mit einem Freund**. Geht er zu Boden, versuch ihn in Deckung in der Nähe wiederzubeleben. Halt sonst Vorräte zum Teilen bereit. **Spielt das Match zusammen zu Ende**, auch wenn keine Wiederbelebung nötig war."
-      }
-    },
-    "experience": {
-      "family": "teammate-rescue",
-      "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": ["co-op"] },
-      "finish": "attempt",
-      "activities": ["support"],
-      "rules": ["full-match"],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "others",
-          "participation": "co-op",
-          "formation": "squad",
-          "mode": "Duos"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "survival"]
-  },
-  {
     "id": "fortnite-storm-edge-walk",
     "moodIds": ["challenge"],
     "type": "challenge",
@@ -1108,6 +561,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "storm-traversal",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1121,92 +575,6 @@ export const GamesFortniteQuests = defineQuests([
           "participation": "solo",
           "formation": "none",
           "mode": "Solo Battle Royale"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "survival"]
-  },
-  {
-    "id": "fortnite-build-to-escape",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["building"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "One Useful Build",
-        "objective": "During a fight in **Fortnite Solo Battle Royale with building enabled**, build a short route out of the line of fire. **Use your structure to reach cover or a new position**. Elimination ends the attempt.",
-        "gameObjective": "During a fight in **Fortnite Solo Battle Royale with building enabled**, build a short route out of the line of fire. **Use your structure to reach cover or a new position**. Elimination ends the attempt."
-      },
-      "de": {
-        "name": "Bauen zum Entkommen",
-        "objective": "Bau in **Fortnite Solo Battle Royale mit Bauen** während eines Kampfes einen kurzen Weg aus der Schusslinie. **Nutze deine Konstruktion, um Deckung oder eine neue Position zu erreichen**. Eine Eliminierung beendet den Versuch.",
-        "gameObjective": "Bau in **Fortnite Solo Battle Royale mit Bauen** während eines Kampfes einen kurzen Weg aus der Schusslinie. **Nutze deine Konstruktion, um Deckung oder eine neue Position zu erreichen**. Eine Eliminierung beendet den Versuch."
-      }
-    },
-    "experience": {
-      "family": "escape-building",
-      "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["building"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Solo Battle Royale"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "survival"]
-  },
-  {
-    "id": "fortnite-zero-build-cover",
-    "moodIds": ["focused"],
-    "type": "objective",
-    "tags": ["traversal"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "fortnite",
-      "installmentIds": []
-    },
-    "translations": {
-      "en": {
-        "name": "Cover Without Walls",
-        "objective": "In **Fortnite Solo Zero Build**, find an exposed area between you and your next safe position. **Cross it by moving between natural cover**. Elimination ends the attempt.",
-        "gameObjective": "In **Fortnite Solo Zero Build**, find an exposed area between you and your next safe position. **Cross it by moving between natural cover**. Elimination ends the attempt."
-      },
-      "de": {
-        "name": "Deckung ohne Wände",
-        "objective": "Such in **Fortnite Solo Zero Build** ein offenes Gebiet zwischen dir und der nächsten sicheren Position. **Überquere es von natürlicher Deckung zu Deckung**. Eine Eliminierung beendet den Versuch.",
-        "gameObjective": "Such in **Fortnite Solo Zero Build** ein offenes Gebiet zwischen dir und der nächsten sicheren Position. **Überquere es von natürlicher Deckung zu Deckung**. Eine Eliminierung beendet den Versuch."
-      }
-    },
-    "experience": {
-      "family": "cover-movement",
-      "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "Solo Zero Build"
         }
       ]
     },
@@ -1237,6 +605,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "teammate-reboot",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": ["co-op"] },
       "finish": "attempt",
@@ -1287,6 +656,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "different-play",
       "family": "creative-rules",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1337,6 +707,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "challenge",
       "family": "chest-loadout",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
       "finish": "attempt",
@@ -1380,6 +751,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "intent": "experience",
       "family": "squad-navigation",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": ["co-op"] },
       "finish": "attempt",
@@ -1404,5 +776,52 @@ export const GamesFortniteQuests = defineQuests([
       ]
     },
     "gameGenreIds": ["shooter", "survival"]
-  }
+  },
+  {
+    "id": "fortnite-ride",
+    "moodIds": ["restless", "curious"],
+    "type": "objective",
+    "tags": ["exploration"],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 15,
+    "universal": false,
+    "curated": {
+      "gameId": "fortnite",
+      "installmentIds": []
+    },
+    "translations": {
+      "en": {
+        "name": "Last Stop",
+        "objective": "In Solo Zero Build, **stay on the Battle Bus until it drops you**. Land straight below and play out the match from there.",
+        "gameObjective": "In Solo Zero Build, **stay on the Battle Bus until it drops you**. Land straight below and play out the match from there."
+      },
+      "de": {
+        "name": "Endhaltestelle",
+        "objective": "**Bleib in Null Bauen (Solo) im Schlachtenbus, bis er dich abwirft.** Lande direkt unter dir und spiel die Runde von dort zu Ende.",
+        "gameObjective": "**Bleib in Null Bauen (Solo) im Schlachtenbus, bis er dich abwirft.** Lande direkt unter dir und spiel die Runde von dort zu Ende."
+      }
+    },
+    "experience": {
+      "family": "fortnite-ride",
+      "cardMetadata": {
+        "genreIds": ["shooter"],
+        "playStyleIds": []
+      },
+      "finish": "outcome",
+      "activities": ["exploration"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none",
+          "mode": "Solo Zero Build"
+        }
+      ],
+      "intent": "different-play"
+    },
+    "gameGenreIds": ["shooter"]
+  },
 ]);

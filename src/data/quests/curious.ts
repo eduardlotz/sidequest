@@ -2,75 +2,6 @@ import { defineQuests } from "./defineQuests";
 
 export const CuriousQuests = defineQuests([
   {
-    "id": "curious-shark-in-frame",
-    "moodIds": [
-      "curious"
-    ],
-    "type": "objective",
-    "tags": [
-      "photography"
-    ],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 10,
-    "translations": {
-      "en": {
-        "name": "A Shark in the Frame",
-        "objective": "Find a **game where you can get a clear view of a shark** and take a photo or screenshot. **Get one shot with the whole shark in frame.**",
-        "gameObjective": "In **{{game}}**, find a shark you can see clearly. **Get the whole shark in one photo or screenshot.**",
-        "hint": "Start with a game where you've already seen a shark. A view from the shore or a boat also works if you can see the whole shark."
-      },
-      "de": {
-        "name": "Ein Hai im Bild",
-        "objective": "Such dir ein **Spiel, in dem du freie Sicht auf einen Hai hast** und Fotos oder Screenshots machen kannst. **Mach ein Bild, auf dem der ganze Hai zu sehen ist.**",
-        "gameObjective": "Such in **{{game}}** einen Hai, den du gut sehen kannst. **Mach ein Foto oder einen Screenshot, auf dem er ganz zu sehen ist.**",
-        "hint": "Schau zuerst in einem Spiel nach, in dem du schon mal einen Hai gesehen hast. Vom Ufer oder vom Boot aus geht es auch, wenn du den ganzen Hai siehst."
-      }
-    },
-    "customGameOverrideOnly": true,
-    "experience": {
-      "family": "shark-photo-hunt",
-      "cardMetadata": {
-        "genreIds": [],
-        "playStyleIds": []
-      },
-      "finish": "outcome",
-      "activities": [
-        "photography"
-      ],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Reachable shark; ability to take a photo or screenshot",
-          "de": "Erreichbarer Hai; Foto- oder Screenshot-Funktion",
-          "chips": {
-            "en": [
-              "Shark"
-            ],
-            "de": [
-              "Hai"
-            ]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": []
-  },
-  {
     "id": "genre-swap",
     "moodIds": ["curious"],
     "type": "inspiration",
@@ -79,21 +10,24 @@ export const CuriousQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "A Different Genre",
-        "objective": "Pick an **installed game from a genre you rarely play**. Start the introduction and try whichever unfamiliar mechanic catches your interest.",
-        "gameObjective": "If **{{game}}** is installed and from a genre you rarely play, start its introduction and try whichever unfamiliar mechanic catches your interest."
+        "name": "Out of Character",
+        "objective": "Open your installed games. **Try the first one from a genre you usually skip.** Give its opening a chance.",
+        "gameObjective": "Give {{game}} a fresh start. **Try the first mechanic that feels unfamiliar.**"
       },
       "de": {
-        "name": "Ein anderes Genre",
-        "objective": "Nimm ein **installiertes Spiel aus einem Genre, das du kaum spielst**. Fang mit dem Einstieg an und probier aus, was dich an den neuen Mechaniken interessiert.",
-        "gameObjective": "Wenn **{{game}}** installiert ist und du das Genre selten spielst, fang mit dem Einstieg an und probier aus, was dich an den neuen Mechaniken interessiert."
+        "name": "Ganz ungewohnt",
+        "objective": "Geh deine installierten Spiele durch. **Starte das erste aus einem Genre, das du sonst meidest.** Spiel mal rein.",
+        "gameObjective": "Fang in {{game}} von vorn an. **Probier die erste Mechanik aus, die dir fremd vorkommt.**"
       }
     },
     "experience": {
       "family": "unfamiliar-introduction",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
-      "activities": [],
+      "activities": ["tutorials"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -103,7 +37,8 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "game-hunt"
     },
     "gameGenreIds": [],
     "customGameOverrideOnly": true
@@ -129,7 +64,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "story",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "narrative"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -137,7 +75,10 @@ export const CuriousQuests = defineQuests([
         {
           "en": "Historical setting matches a recently watched film or series",
           "de": "Historische Epoche passend zu kürzlich gesehenem Film oder Serie",
-          "chips": {"en": ["Historical setting"], "de": ["Historische Epoche"]},
+          "chips": {
+            "en": ["Historical setting"],
+            "de": ["Historische Epoche"]
+          },
           "critical": true
         }
       ],
@@ -148,7 +89,8 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "game-hunt"
     },
     "gameGenreIds": ["adventure", "narrative"],
     "customGameOverrideOnly": true
@@ -174,7 +116,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "try-unfamiliar-character",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "attempt",
       "activities": ["abilities"],
       "rules": ["one-round"],
@@ -182,7 +127,10 @@ export const CuriousQuests = defineQuests([
         {
           "de": "Freigeschaltete ungespielte Figur und kurze Solo- oder Bot-Runde",
           "en": "Unlocked unused character and a short solo or bot round",
-          "chips": {"en": ["Unused character"], "de": ["Ungespielte Figur"]},
+          "chips": {
+            "en": ["Unused character"],
+            "de": ["Ungespielte Figur"]
+          },
           "critical": true
         }
       ],
@@ -193,57 +141,13 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["shooter", "rpg", "roguelike", "fighting", "moba"],
     "customGameCompatibility": {
       "capabilityIds": ["character-abilities", "rounds-or-matches"]
     }
-  },
-  {
-    "id": "one-variable",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Change One Variable",
-        "objective": "Open **a simulation with a short replayable scenario**. Finish it, change one setting, and **replay it to compare the results**. Keep everything else the same.",
-        "gameObjective": "Finish a short replayable simulation scenario in **{{game}}**, then change just one setting. **Play the same scenario again and compare the results.**"
-      },
-      "de": {
-        "name": "Eine Variable ändern",
-        "objective": "Such dir **eine Simulation mit einem kurzen Szenario, das du wiederholen kannst**. Spiel es zu Ende und ändere genau eine Einstellung. **Spiel dasselbe Szenario noch mal und vergleich die Ergebnisse.**",
-        "gameObjective": "Spiel in **{{game}}** ein kurzes, wiederholbares Simulationsszenario zu Ende und ändere genau eine Einstellung. **Spiel dasselbe Szenario noch mal und vergleich die Ergebnisse.**"
-      }
-    },
-    "experience": {
-      "family": "simulation-comparison",
-      "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["new-approach", "simulation-experiments"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Short replayable simulation scenario with adjustable setting",
-          "de": "Kurzes wiederholbares Simulationsszenario mit veränderbarer Einstellung",
-          "chips": {"en": ["Adjustable simulation"], "de": ["Simulation einstellbar"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation"],
-    "customGameOverrideOnly": true
   },
   {
     "id": "different-viewpoint-session",
@@ -266,7 +170,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "story",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "narrative"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["story"],
       "rules": [],
@@ -274,7 +181,10 @@ export const CuriousQuests = defineQuests([
         {
           "en": "Unlocked chapter for another playable character",
           "de": "Freigeschaltetes Kapitel einer anderen spielbaren Figur",
-          "chips": {"en": ["Alternate character"], "de": ["Andere Figur"]},
+          "chips": {
+            "en": ["Alternate character"],
+            "de": ["Andere Figur"]
+          },
           "critical": true
         }
       ],
@@ -285,7 +195,8 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["adventure", "narrative"],
     "customGameOverrideOnly": true
@@ -299,21 +210,24 @@ export const CuriousQuests = defineQuests([
     "suggestedDurationMinutes": 15,
     "translations": {
       "en": {
-        "name": "Break the Seal",
-        "objective": "Choose an installed game you have never started. Begin with its default difficulty, adjust accessibility options as needed, and **spend this session discovering its introduction**. Continue only while you are curious.",
-        "gameObjective": "If you have never started **{{game}}**, begin with its default difficulty and **discover its introduction**, adjusting accessibility as needed."
+        "name": "Bought and Forgotten",
+        "objective": "Start the first **sale purchase you never opened** that’s already installed. See what made you buy it.",
+        "gameObjective": "Give **{{game}}** its first session. See what made you want it in the first place."
       },
       "de": {
-        "name": "Endlich anfangen",
-        "objective": "Wähle ein installiertes Spiel, das du noch nie gestartet hast. Starte mit dem normalen Schwierigkeitsgrad, passe Barrierefreiheitsoptionen bei Bedarf an und **spiel den Einstieg**. Mach nur weiter, solange du neugierig bist.",
-        "gameObjective": "Wenn du **{{game}}** noch nie gestartet hast, beginne mit der Standardschwierigkeit und **entdecke den Einstieg**. Passe Barrierefreiheitsoptionen bei Bedarf an."
+        "name": "Gekauft und vergessen",
+        "objective": "Starte das erste **Schnäppchen aus einem Sale**, das du installiert und nie gespielt hast. Was hat dich damals zum Kauf bewegt?",
+        "gameObjective": "**Spiel zum ersten Mal in {{game}} rein.** Was hat dich damals daran gereizt?"
       }
     },
     "experience": {
       "family": "first-introduction",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
-      "activities": [],
+      "activities": ["tutorials"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -323,7 +237,8 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "game-hunt"
     },
     "gameGenreIds": [],
     "customGameOverrideOnly": true
@@ -337,19 +252,22 @@ export const CuriousQuests = defineQuests([
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
-        "name": "Forgotten Install",
-        "objective": "Open an installed game whose title you barely remember. Skip reviews and guides, enter its first playable section, and **learn what kind of game it is by playing**.",
-        "gameObjective": "If you barely remember installing **{{game}}**, enter its first playable section and **discover what kind of game it is through play**."
+        "name": "Going in Blind",
+        "objective": "Scroll through your installed games until you hit a title you barely recognize. **Start it without looking it up.**",
+        "gameObjective": "**Start {{game}} without looking it up.** Let the opening tell you what kind of game it is."
       },
       "de": {
-        "name": "Vergessene Installation",
-        "objective": "Starte ein installiertes Spiel, an dessen Titel du dich kaum erinnerst. Lass Tests und Guides aus, beginne den ersten spielbaren Abschnitt und **finde beim Spielen heraus, was für ein Spiel es ist**.",
-        "gameObjective": "Wenn du dich kaum an die Installation von **{{game}}** erinnerst, beginne den ersten spielbaren Abschnitt und **finde beim Spielen heraus, was für ein Spiel es ist**."
+        "name": "Ins Blaue",
+        "objective": "Scroll durch deine installierten Spiele, bis dir ein Titel kaum noch etwas sagt. **Starte ihn, ohne vorher nachzuschauen, worum es geht.**",
+        "gameObjective": "**Starte {{game}}, ohne dich vorher zu informieren.** Finde beim Spielen heraus, was dich erwartet."
       }
     },
     "experience": {
       "family": "exploration",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["exploration"],
       "rules": [],
@@ -361,90 +279,11 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "game-hunt"
     },
     "gameGenreIds": [],
     "customGameOverrideOnly": true
-  },
-  {
-    "id": "one-slot-swap",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["loadout", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Weapon Swap",
-        "objective": "Pick a **combat game where you already have a usual loadout**. Swap in one weapon you rarely use, keep the rest of your gear, and **use the new weapon in one fight and play it out**.",
-        "gameObjective": "In **{{game}}**, swap one weapon in your usual loadout for one you rarely use. Keep the rest of your gear, **use the new weapon in one fight, and play it out**."
-      },
-      "de": {
-        "name": "Waffenwechsel",
-        "objective": "Nimm ein **Kampfspiel, in dem du ein gewohntes Loadout hast**. Tausch eine Waffe gegen eine, die du selten nutzt, und lass den Rest so, wie er ist. **Setz die neue Waffe in einem Kampf ein und spiel ihn zu Ende.**",
-        "gameObjective": "Tausch in deinem üblichen Loadout in **{{game}}** eine Waffe gegen eine, die du selten nutzt. Lass den Rest so, wie er ist. **Setz die neue Waffe in einem Kampf ein und spiel ihn zu Ende.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-loadouts"]
-    },
-    "experience": {
-      "family": "try-unfamiliar-weapon",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "rpg", "roguelike"]
-  },
-  {
-    "id": "spell-new-opener",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["spells", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "A Different Spell",
-        "objective": "Open a **game with damage spells**. Equip a spell you rarely use and **open the next fight with it**. Finish the fight however you like.",
-        "gameObjective": "Open **{{game}}**. Equip a spell you rarely use and **open the next fight with it**. Finish the fight however you like."
-      },
-      "de": {
-        "name": "Ein anderer Zauber",
-        "objective": "Starte ein **Spiel mit Schadenszaubern**. Rüste einen selten genutzten Zauber aus und **beginne den nächsten Kampf damit**. Beende den Kampf, wie du möchtest.",
-        "gameObjective": "Starte **{{game}}**. Rüste einen selten genutzten Zauber aus und **beginne den nächsten Kampf damit**. Beende den Kampf, wie du möchtest."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-spells"]
-    },
-    "experience": {
-      "family": "try-unfamiliar-spell",
-      "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["spells"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg"]
   },
   {
     "id": "watch-one-patrol",
@@ -470,7 +309,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "guarded-entry",
-      "cardMetadata": { "genreIds": ["stealth"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["stealth"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["stealth"],
       "rules": [],
@@ -478,7 +320,10 @@ export const CuriousQuests = defineQuests([
         {
           "en": "Moving patrol guarding an entrance",
           "de": "Bewegliche Patrouille an einem Zugang",
-          "chips": {"en": ["Patrol"], "de": ["Patrouille"]},
+          "chips": {
+            "en": ["Patrol"],
+            "de": ["Patrouille"]
+          },
           "critical": true
         }
       ],
@@ -489,62 +334,10 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["stealth"]
-  },
-  {
-    "id": "craft-unused-recipe",
-    "moodIds": ["curious", "progress"],
-    "type": "objective",
-    "tags": ["crafting", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Unused Recipe",
-        "objective": "Open a **game with crafting**. Choose an unused recipe, get missing materials nearby, and **craft it once**.",
-        "gameObjective": "Open **{{game}}**. Choose an unused recipe, get missing materials nearby, and **craft it once**."
-      },
-      "de": {
-        "name": "Neues Rezept",
-        "objective": "Such dir **ein Spiel mit Crafting** und nimm ein Rezept, das du noch nie benutzt hast. Besorg die fehlenden Materialien in der Nähe und **stell den Gegenstand einmal her**.",
-        "gameObjective": "Nimm in **{{game}}** ein Rezept, das du noch nie benutzt hast. Besorg die fehlenden Materialien in der Nähe und **stell den Gegenstand einmal her**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["crafting"]
-    },
-    "experience": {
-      "family": "new-crafting-recipe",
-      "cardMetadata": { "genreIds": ["rpg", "survival"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["crafting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Ungenutztes Rezept mit erreichbaren Materialien",
-          "en": "Unused recipe with reachable materials",
-          "chips": {"en": ["Unused recipe"], "de": ["Ungenutztes Rezept"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "survival"]
   },
   {
     "id": "cook-a-new-dish",
@@ -570,7 +363,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "new-cooking-recipe",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["simulation", "cozy"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["cooking"],
       "rules": [],
@@ -578,7 +374,10 @@ export const CuriousQuests = defineQuests([
         {
           "de": "Ungenutztes Rezept mit erreichbaren Zutaten",
           "en": "Unused recipe with reachable ingredients",
-          "chips": {"en": ["Unused recipe"], "de": ["Ungenutztes Rezept"]},
+          "chips": {
+            "en": ["Unused recipe"],
+            "de": ["Ungenutztes Rezept"]
+          },
           "critical": true
         }
       ],
@@ -595,103 +394,10 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["simulation", "cozy"]
-  },
-  {
-    "id": "weapon-distance-compare",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["loadout", "vs-bots"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Find Its Range",
-        "objective": "Open a **game with selectable weapons**. Use one owned weapon in a close fight and a distant fight against bots or solo enemies. **Finish both and compare its handling**.",
-        "gameObjective": "Open **{{game}}**. Use one owned weapon in a close fight and a distant fight against bots or solo enemies. **Finish both and compare its handling**."
-      },
-      "de": {
-        "name": "Die passende Distanz",
-        "objective": "Such dir **ein Spiel, in dem du deine Waffen selbst wählen kannst**. Nimm eine Waffe, die du schon hast, und setz sie allein oder gegen Bots in zwei Kämpfen ein. Kämpf einmal aus der Nähe und einmal auf Distanz. **Spiel beide Kämpfe zu Ende und vergleich, wie sich die Waffe auf beiden Distanzen spielt.**",
-        "gameObjective": "Nimm in **{{game}}** eine Waffe, die du schon hast, und setz sie allein oder gegen Bots in zwei Kämpfen ein. Kämpf einmal aus der Nähe und einmal auf Distanz. **Spiel beide Kämpfe zu Ende und vergleich, wie sich die Waffe auf beiden Distanzen spielt.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-loadouts"]
-    },
-    "experience": {
-      "family": "weapon-distance-comparison",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Eigene Waffe und Solo-Gegner auf zwei unterschiedlichen Distanzen",
-          "en": "Owned weapon and solo opponents at two different distances",
-          "chips": {"en": ["Weapon"], "de": ["Waffe"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "rpg", "roguelike"]
-  },
-  {
-    "id": "spell-follow-up",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["spells", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Two Spell Openers",
-        "objective": "Open a **game with damage spells**. Use two unlocked spells to open separate solo fights against the same enemy type. **Finish both and compare range or casting time**.",
-        "gameObjective": "Open **{{game}}**. Use two unlocked spells to open separate solo fights against the same enemy type. **Finish both and compare range or casting time**."
-      },
-      "de": {
-        "name": "Zwei Zauber zum Start",
-        "objective": "Such dir **ein Spiel mit Zaubern, die Schaden machen**. Kämpf zweimal solo gegen denselben Gegnertyp und eröffne jeden Kampf mit einem anderen freigeschalteten Zauber. **Spiel beide Kämpfe zu Ende und vergleich die Reichweite oder die Zauberzeit.**",
-        "gameObjective": "Kämpf in **{{game}}** zweimal solo gegen denselben Gegnertyp und eröffne jeden Kampf mit einem anderen freigeschalteten Zauber. **Spiel beide Kämpfe zu Ende und vergleich die Reichweite oder die Zauberzeit.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-spells"]
-    },
-    "experience": {
-      "family": "spell-opener-comparison",
-      "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["spells"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Zwei Schadenszauber und erreichbare Gegner desselben Typs",
-          "en": "Two damage spells and reachable enemies of the same type",
-          "chips": {"en": ["Damage spells"], "de": ["Schadenszauber"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg"]
   },
   {
     "id": "underwater-look",
@@ -717,7 +423,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "underwater-exploration",
-      "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure"],
+        "playStyleIds": []
+      },
       "finish": "open",
       "activities": ["diving", "exploration"],
       "rules": [],
@@ -725,7 +434,10 @@ export const CuriousQuests = defineQuests([
         {
           "en": "Diveable shoreline; air supply",
           "de": "Betauchbares Ufer; Luftversorgung",
-          "chips": {"en": ["Shore", "Air supply"], "de": ["Ufer", "Luftversorgung"]},
+          "chips": {
+            "en": ["Shore", "Air supply"],
+            "de": ["Ufer", "Luftversorgung"]
+          },
           "critical": true
         }
       ],
@@ -742,56 +454,10 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure"]
-  },
-  {
-    "id": "puzzle-use-the-hint",
-    "moodIds": ["curious", "progress"],
-    "type": "objective",
-    "tags": ["puzzles"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Put the Hint to Work",
-        "objective": "Go back to a **puzzle you left unsolved in a game with hints**. Read a hint and **use it to solve that puzzle**. Take more hints if you need them.",
-        "gameObjective": "Go back to a puzzle you left unsolved in **{{game}}**. Read a hint and **use it to solve that puzzle**. Take more hints if you need them."
-      },
-      "de": {
-        "name": "Den Hinweis nutzen",
-        "objective": "Geh zurück zu einem **ungelösten Rätsel in einem Spiel mit Hinweisen**. Lies einen Hinweis und **lös damit das Rätsel**. Hol dir weitere Hinweise, wenn du sie brauchst.",
-        "gameObjective": "Geh in **{{game}}** zurück zu einem Rätsel, das du offen gelassen hast. Lies einen Hinweis und **lös damit das Rätsel**. Hol dir weitere Hinweise, wenn du sie brauchst."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["puzzles"]
-    },
-    "experience": {
-      "family": "solve-with-hint",
-      "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["puzzles"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Offenes Rätsel mit Hinweisen im Spiel",
-          "en": "Unfinished puzzle with in-game hints",
-          "chips": {"en": ["In-game hints"], "de": ["Spielhinweise"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["puzzle"]
   },
   {
     "id": "fish-change-bait",
@@ -815,7 +481,10 @@ export const CuriousQuests = defineQuests([
     "customGameOverrideOnly": true,
     "experience": {
       "family": "bait-comparison",
-      "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["simulation", "cozy"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["fishing"],
       "rules": [],
@@ -823,7 +492,10 @@ export const CuriousQuests = defineQuests([
         {
           "de": "Angelstelle und zwei vorhandene Köder",
           "en": "Fishing spot and two owned bait types",
-          "chips": {"en": ["Two bait types"], "de": ["Zwei Köder"]},
+          "chips": {
+            "en": ["Two bait types"],
+            "de": ["Zwei Köder"]
+          },
           "critical": true
         }
       ],
@@ -834,56 +506,10 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["simulation", "cozy"]
-  },
-  {
-    "id": "race-another-car",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["racing", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Another Car",
-        "objective": "Open a **racing game with selectable vehicles**. Take a rarely used, unlocked vehicle to a familiar solo or CPU race. **Finish and compare your braking points**. Leave the tuning unchanged.",
-        "gameObjective": "Open **{{game}}**. Take a rarely used, unlocked vehicle to a familiar solo or CPU race. **Finish and compare your braking points**. Leave the tuning unchanged."
-      },
-      "de": {
-        "name": "Ein anderer Wagen",
-        "objective": "Starte ein **Rennspiel mit wählbaren Fahrzeugen**. Nimm ein selten genutztes, freigeschaltetes Fahrzeug in ein vertrautes Solo- oder CPU-Rennen. **Beende es und vergleiche deine Bremspunkte**. Lass das Tuning gleich.",
-        "gameObjective": "Starte **{{game}}**. Nimm ein selten genutztes, freigeschaltetes Fahrzeug in ein vertrautes Solo- oder CPU-Rennen. **Beende es und vergleiche deine Bremspunkte**. Lass das Tuning gleich."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["racing"]
-    },
-    "experience": {
-      "family": "try-unfamiliar-car",
-      "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["racing"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Selten genutztes Fahrzeug und vertraute Strecke",
-          "en": "Rarely used vehicle and familiar track",
-          "chips": {"en": ["Rarely used vehicle"], "de": ["Ungewohntes Fahrzeug"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["racing"]
   },
   {
     "id": "movement-two-approaches",
@@ -909,7 +535,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "alternate-traversal-comparison",
-      "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["traversal"],
       "rules": [],
@@ -921,395 +550,10 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["adventure"]
-  },
-  {
-    "id": "dialogue-follow-a-topic",
-    "moodIds": ["curious", "explore"],
-    "type": "objective",
-    "tags": ["dialogue"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Follow the Topic",
-        "objective": "Open a **game with optional dialogue**. Find an unread optional conversation topic. **Follow it through to the end**, including any available follow-up questions.",
-        "gameObjective": "Open **{{game}}**. Find an unread optional conversation topic. **Follow it through to the end**, including any available follow-up questions."
-      },
-      "de": {
-        "name": "Beim Thema bleiben",
-        "objective": "Such dir **ein Spiel mit optionalen Gesprächen** und nimm ein Thema, das du noch nicht angesprochen hast. **Führ das Gespräch darüber bis zum Ende** und stell die Nachfragen, die das Spiel anbietet.",
-        "gameObjective": "Such in **{{game}}** in einem optionalen Gespräch ein Thema, das du noch nicht angesprochen hast. **Führ das Gespräch darüber bis zum Ende** und stell die Nachfragen, die das Spiel anbietet."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["optional-dialogue"]
-    },
-    "experience": {
-      "family": "follow-dialogue-topic",
-      "cardMetadata": { "genreIds": ["narrative"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["dialogue"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Ungelesenes optionales Gesprächsthema",
-          "en": "Unread optional conversation topic",
-          "chips": {"en": ["Optional dialogue"], "de": ["Optionaler Dialog"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["narrative"]
-  },
-  {
-    "id": "companion-cover-the-flank",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Two Directions",
-        "objective": "Open a **game with commandable animal combat companions**. In a solo encounter, send your companion toward an enemy while you approach from another direction. **Finish the fight and observe which way the enemy turned**.",
-        "gameObjective": "In **{{game}}**: In a solo encounter, send your companion toward an enemy while you approach from another direction. **Finish the fight and observe which way the enemy turned**."
-      },
-      "de": {
-        "name": "Zwei Richtungen",
-        "objective": "Starte ein **Spiel mit befehligbaren Tierbegleitern im Kampf**. Schick deinen Tierbegleiter in einem Solo-Kampf von einer Seite auf einen Gegner zu und näher dich von der anderen. **Spiel den Kampf zu Ende und achte darauf, wen der Gegner angreift**.",
-        "gameObjective": "In **{{game}}**: Schick deinen Tierbegleiter in einem Solo-Kampf von einer Seite auf einen Gegner zu und näher dich von der anderen. **Spiel den Kampf zu Ende und achte darauf, wen der Gegner angreift**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["animal-companions"]
-    },
-    "experience": {
-      "family": "companion-flank",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["animal-companions"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Befehligbarer Tierbegleiter und Solo-Kampf",
-          "en": "Commandable animal companion and solo encounter",
-          "chips": {"en": ["Animal companion"], "de": ["Tierbegleiter"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "shooter"]
-  },
-  {
-    "id": "skate-two-approaches",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["skating", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Other Direction",
-        "objective": "Open a **skating game with grinds**. Choose a short rail you can approach from both ends. **Land a grind from each direction**, noticing how the approach changes your entry and landing.",
-        "gameObjective": "In **{{game}}**: Choose a short rail you can approach from both ends. **Land a grind from each direction**, noticing how the approach changes your entry and landing."
-      },
-      "de": {
-        "name": "Andere Richtung",
-        "objective": "Starte ein **Skatespiel mit Grinds**. Wähle ein kurzes Geländer, das du von beiden Enden anfahren kannst. **Lande aus jeder Richtung einen Grind** und achte darauf, wie sich Einstieg und Landung ändern.",
-        "gameObjective": "In **{{game}}**: Wähle ein kurzes Geländer, das du von beiden Enden anfahren kannst. **Lande aus jeder Richtung einen Grind** und achte darauf, wie sich Einstieg und Landung ändern."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["skate-tricks"]
-    },
-    "experience": {
-      "family": "grind-direction-comparison",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["skating"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "sports-play-the-pass",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["vs-bots", "new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Pass Before the Shot",
-        "objective": "Open a **sports game with controllable teammates and CPU opponents**. In a CPU match with controllable teammates, try setting up your shots with a pass. **Complete the match after using that approach**, regardless of how many shots score.",
-        "gameObjective": "In **{{game}}**: In a CPU match with controllable teammates, try setting up your shots with a pass. **Complete the match after using that approach**, regardless of how many shots score."
-      },
-      "de": {
-        "name": "Pass vor dem Schuss",
-        "objective": "Starte ein **Sportspiel mit steuerbaren Mitspielern und CPU-Gegnern**. Bereite in einer Partie gegen die CPU mindestens einen Schuss mit einem Pass vor. **Spiel das Match zu Ende**. Die Zahl der Tore ist egal.",
-        "gameObjective": "In **{{game}}**: Bereite in einer Partie gegen die CPU mindestens einen Schuss mit einem Pass vor. **Spiel das Match zu Ende**. Die Zahl der Tore ist egal."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["sports-goals", "bot-modes", "whole-matches"]
-    },
-    "experience": {
-      "family": "pass-build",
-      "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["support", "passing"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        },
-        {
-          "en": "Controllable teammates; CPU match",
-          "de": "Steuerbare Mitspieler; CPU-Match",
-          "chips": {"en": ["CPU match"], "de": ["CPU-Match"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "team",
-          "mode": "CPU team controlled by one human"
-        },
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "co-op",
-          "formation": "team",
-          "mode": "bot teammates and CPU opponents"
-        }
-      ]
-    },
-    "gameGenreIds": ["sports"]
-  },
-  {
-    "id": "platform-pick-a-landing",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["traversal", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Pick Your Landing",
-        "objective": "Open a **game with platforming obstacles**. Choose a jump you can safely repeat. Land near one edge of the destination platform, then repeat toward its middle. **Complete both landings and compare the room left for the next jump**.",
-        "gameObjective": "In **{{game}}**: Choose a jump you can safely repeat. Land near one edge of the destination platform, then repeat toward its middle. **Complete both landings and compare the room left for the next jump**."
-      },
-      "de": {
-        "name": "Den Landepunkt wählen",
-        "objective": "Starte ein **Spiel mit Sprunghindernissen**. Such dir einen Sprung, den du leicht wiederholen kannst. Lande einmal nah am Rand und einmal in der Mitte der Plattform. **Schaff beide Landungen und schau, welche dir mehr Platz für den nächsten Sprung lässt**.",
-        "gameObjective": "In **{{game}}**: Such dir einen Sprung, den du leicht wiederholen kannst. Lande einmal nah am Rand und einmal in der Mitte der Plattform. **Schaff beide Landungen und schau, welche dir mehr Platz für den nächsten Sprung lässt**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["platforming"]
-    },
-    "experience": {
-      "family": "traversal",
-      "cardMetadata": { "genreIds": ["adventure", "platformer"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "platformer"]
-  },
-  {
-    "id": "shooter-open-with-information",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["gadgets", "scouting", "vs-bots", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Look Before Breaching",
-        "objective": "Open a **shooter with scouting tools and breaching gadgets**. In solo, training, or bot play where you can scout and open a route, inspect the other side first. **Use an available breaching gadget, move through the opening, and finish the encounter**.",
-        "gameObjective": "In **{{game}}**: In solo, training, or bot play where you can scout and open a route, inspect the other side first. **Use an available breaching gadget, move through the opening, and finish the encounter**."
-      },
-      "de": {
-        "name": "Vor dem Öffnen schauen",
-        "objective": "Starte ein **Shooter mit Aufklärungswerkzeugen und Breach-Gadgets**. Späh in einem Solo-, Trainings- oder Bot-Modus erst auf die andere Seite eines Durchgangs. **Öffne ihn dann mit einem Breach-Gadget, geh hindurch und spiel den Kampf zu Ende**.",
-        "gameObjective": "In **{{game}}**: Späh in einem Solo-, Trainings- oder Bot-Modus erst auf die andere Seite eines Durchgangs. **Öffne ihn dann mit einem Breach-Gadget, geh hindurch und spiel den Kampf zu Ende**."
-      }
-    },
-    "experience": {
-      "family": "gadgets",
-      "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["gadgets", "scouting"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        },
-        {
-          "en": "Scouting tool and breaching gadget; solo, training or bot encounter",
-          "de": "Aufklärungswerkzeug und Breach-Gadget; Solo-, Trainings- oder Bot-Kampf",
-          "chips": {"en": ["Scouting tool", "Gadget"], "de": ["Aufklärungswerkzeug", "Gadget"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter"],
-    "customGameOverrideOnly": true
-  },
-  {
-    "id": "lane-watch-the-wave",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["lanes", "vs-bots", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "What Moves the Wave",
-        "objective": "Open a **MOBA with a solo practice mode**. In solo practice, watch one minion wave meet without attacking. On the next wave, help your minions attack. **Compare where each wave meets the next enemy group**.",
-        "gameObjective": "In **{{game}}**: In solo practice, watch one minion wave meet without attacking. On the next wave, help your minions attack. **Compare where each wave meets the next enemy group**."
-      },
-      "de": {
-        "name": "Was die Wave bewegt",
-        "objective": "Such dir **ein MOBA mit Solo-Übungsmodus**. Lass im Übungsmodus eine Wave auf die gegnerischen Minions treffen, ohne anzugreifen. Hilf deinen Minions bei der nächsten Wave. **Vergleich, wo die beiden Waves jeweils auf die nächste Gegnergruppe treffen.**",
-        "gameObjective": "Lass im Solo-Übungsmodus von **{{game}}** eine Wave auf die gegnerischen Minions treffen, ohne anzugreifen. Hilf deinen Minions bei der nächsten Wave. **Vergleich, wo die beiden Waves jeweils auf die nächste Gegnergruppe treffen.**"
-      }
-    },
-    "experience": {
-      "family": "lanes",
-      "cardMetadata": { "genreIds": ["moba"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["lanes"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Solo practice mode available",
-          "de": "Solo-Übungsmodus verfügbar",
-          "chips": {"en": ["Practice mode"], "de": ["Übungsmodus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "solo-practice"
-        },
-        {
-          "connection": "online",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none",
-          "mode": "solo-practice"
-        }
-      ]
-    },
-    "gameGenreIds": ["moba"],
-    "customGameOverrideOnly": true
-  },
-  {
-    "id": "time-trial-compare-a-route",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["time-trial", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Where Time Goes",
-        "objective": "Open a **game with timed routes and alternative paths**. On an unlocked short time-trial route with a branch, take one path and then the other using the same setup. **Finish both runs and compare the times**. Neither needs to set a record.",
-        "gameObjective": "In **{{game}}**: On an unlocked short time-trial route with a branch, take one path and then the other using the same setup. **Finish both runs and compare the times**. Neither needs to set a record."
-      },
-      "de": {
-        "name": "Wo die Zeit bleibt",
-        "objective": "Such dir **ein Spiel mit Zeitstrecken, auf denen du zwischen Wegen wählen kannst**. Nimm eine kurze, freigeschaltete Strecke mit einer Abzweigung. Fahr mit demselben Setup einmal den einen und einmal den anderen Weg. **Komm beide Male ins Ziel und vergleich die Zeiten.** Einen Rekord brauchst du nicht.",
-        "gameObjective": "Nimm in **{{game}}** eine kurze, freigeschaltete Zeitstrecke mit einer Abzweigung. Fahr mit demselben Setup einmal den einen und einmal den anderen Weg. **Komm beide Male ins Ziel und vergleich die Zeiten.** Einen Rekord brauchst du nicht."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["time-trials"]
-    },
-    "experience": {
-      "family": "time-trial-route-comparison",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["time-trial", "traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Kurze Zeitstrecke mit zwei spielbaren Wegen",
-          "en": "Short timed course with two playable routes",
-          "chips": {"en": ["Alternate routes"], "de": ["Alternative Wege"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "platformer", "racing", "sports"]
   },
   {
     "id": "rhythm-one-unplayed-song",
@@ -1335,7 +579,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "rhythm",
-      "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["rhythm"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["rhythm"],
       "rules": [],
@@ -1347,56 +594,10 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["rhythm"]
-  },
-  {
-    "id": "deck-one-card-swap",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["cards", "new-approach", "vs-bots"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "One Card Different",
-        "objective": "Open a **game with editable decks and card battles**. Swap one card in an existing legal deck for another available card. **Finish a solo or bot battle with the changed deck** and notice what choices the swap creates.",
-        "gameObjective": "In **{{game}}**: Swap one card in an existing legal deck for another available card. **Finish a solo or bot battle with the changed deck** and notice what choices the swap creates."
-      },
-      "de": {
-        "name": "Eine Karte anders",
-        "objective": "Starte ein **Spiel mit bearbeitbaren Decks und Kartenkämpfen**. Tausche eine Karte in einem bestehenden gültigen Deck gegen eine andere verfügbare Karte. **Beende mit dem veränderten Deck einen Solo- oder Bot-Kampf** und achte auf neue Entscheidungsmöglichkeiten.",
-        "gameObjective": "In **{{game}}**: Tausche eine Karte in einem bestehenden gültigen Deck gegen eine andere verfügbare Karte. **Beende mit dem veränderten Deck einen Solo- oder Bot-Kampf** und achte auf neue Entscheidungsmöglichkeiten."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["card-decks"]
-    },
-    "experience": {
-      "family": "single-card-swap",
-      "cardMetadata": { "genreIds": ["card"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["cards"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["card"]
   },
   {
     "id": "automation-follow-an-item",
@@ -1422,7 +623,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "trace-production-chain",
-      "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["simulation", "sandbox"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["automation"],
       "rules": [],
@@ -1430,7 +634,10 @@ export const CuriousQuests = defineQuests([
         {
           "de": "Laufende Produktionskette mit sichtbaren Verarbeitungsschritten",
           "en": "Working production line with visible processing steps",
-          "chips": {"en": ["Production steps"], "de": ["Produktionsschritte"]},
+          "chips": {
+            "en": ["Production steps"],
+            "de": ["Produktionsschritte"]
+          },
           "critical": true
         }
       ],
@@ -1441,96 +648,10 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["simulation", "sandbox"]
-  },
-  {
-    "id": "match-one-unfamiliar-option",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["abilities", "vs-bots"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 30,
-    "translations": {
-      "en": {
-        "name": "One New Choice",
-        "objective": "Open a **game with selectable characters and full bot matches**. In a full bot match, choose an unlocked character you have not used recently. **Use their abilities throughout the match and reach its final result**, noticing one decision you make differently from your usual character.",
-        "gameObjective": "In **{{game}}**: In a full bot match, choose an unlocked character you have not used recently. **Use their abilities throughout the match and reach its final result**, noticing one decision you make differently from your usual character."
-      },
-      "de": {
-        "name": "Eine neue Wahl",
-        "objective": "Starte ein **Spiel mit wählbaren Figuren und vollständigen Bot-Matches**. Nimm in einem Bot-Match eine freigeschaltete Figur, die du länger nicht gespielt hast. **Setz ihre Fähigkeiten ein und spiel bis zum Ergebnis**. Achte darauf, was du anders machst als mit deiner üblichen Figur.",
-        "gameObjective": "In **{{game}}**: Nimm in einem Bot-Match eine freigeschaltete Figur, die du länger nicht gespielt hast. **Setz ihre Fähigkeiten ein und spiel bis zum Ergebnis**. Achte darauf, was du anders machst als mit deiner üblichen Figur."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["whole-matches", "character-abilities", "bot-modes"]
-    },
-    "experience": {
-      "family": "try-unfamiliar-character",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Solo / bot mode available",
-          "de": "Solo- / Bot-Modus verfügbar",
-          "chips": {"en": ["Bot mode"], "de": ["Bot-Modus"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "rpg", "roguelike", "fighting", "moba"]
-  },
-  {
-    "id": "mission-change-the-approach",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["new-approach", "loadout"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Change the Approach",
-        "objective": "Open a **game with replayable missions and selectable equipment**. Replay a short mission with an owned weapon or tool you did not use the first time. **Finish the mission and notice which encounter changed most**.",
-        "gameObjective": "In **{{game}}**: Replay a short mission with an owned weapon or tool you did not use the first time. **Finish the mission and notice which encounter changed most**."
-      },
-      "de": {
-        "name": "Anders herangehen",
-        "objective": "Such dir **ein Spiel mit wiederholbaren Missionen und wählbarer Ausrüstung**. Spiel eine kurze Mission mit einer Waffe oder einem Werkzeug, das du schon hast, beim ersten Mal aber nicht benutzt hast. **Spiel die Mission zu Ende und schau, welche Begegnung sich am meisten verändert hat.**",
-        "gameObjective": "Spiel in **{{game}}** eine kurze Mission noch mal. Nimm eine Waffe oder ein Werkzeug, das du schon hast, beim ersten Mal aber nicht benutzt hast. **Spiel die Mission zu Ende und schau, welche Begegnung sich am meisten verändert hat.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["missions-or-levels", "replayable-encounters", "combat-loadouts"]
-    },
-    "experience": {
-      "family": "replay-mission-with-new-gear",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "shooter", "rpg", "stealth"]
   },
   {
     "id": "round-role-swap",
@@ -1556,7 +677,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "support",
-      "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": ["co-op"]
+      },
       "finish": "outcome",
       "activities": ["support"],
       "rules": [],
@@ -1568,276 +692,10 @@ export const CuriousQuests = defineQuests([
           "participation": "co-op",
           "formation": "squad"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["shooter", "moba", "fighting", "sports"]
-  },
-  {
-    "id": "loadout-opposite-range",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["loadout", "new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Opposite Range",
-        "objective": "Open a **game with selectable combat equipment**. Choose an owned weapon meant for a different range than your usual choice. In solo or bot play, **finish one encounter while adapting your position to that range**.",
-        "gameObjective": "In **{{game}}**: Choose an owned weapon meant for a different range than your usual choice. In solo or bot play, **finish one encounter while adapting your position to that range**."
-      },
-      "de": {
-        "name": "Andere Distanz",
-        "objective": "Starte ein **Spiel mit wählbarer Kampfausrüstung**. Nimm eine vorhandene Waffe für eine andere Distanz als deine übliche Wahl. **Pass deine Position an die neue Reichweite an und beende damit einen Solo- oder Bot-Kampf**.",
-        "gameObjective": "In **{{game}}**: Nimm eine vorhandene Waffe für eine andere Distanz als deine übliche Wahl. **Pass deine Position an die neue Reichweite an und beende damit einen Solo- oder Bot-Kampf**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-loadouts"]
-    },
-    "experience": {
-      "family": "try-opposite-range",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "rpg", "roguelike"]
-  },
-  {
-    "id": "boss-read-before-striking",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["boss"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Read Before Striking",
-        "objective": "Open **a game with a repeatable boss fight**. Watch an attack that often catches you, then **try a different response and play out the attempt**. You do not need to win.",
-        "gameObjective": "In a repeatable boss fight in **{{game}}**, watch an attack that often catches you, then **try a different response and play out the attempt**. You do not need to win."
-      },
-      "de": {
-        "name": "Erst beobachten",
-        "objective": "Such dir **ein Spiel mit einem wiederholbaren Bosskampf**. Beobachte einen Angriff, der dich oft erwischt. **Probier eine andere Reaktion aus und spiel den Versuch zu Ende.** Du musst den Boss nicht besiegen.",
-        "gameObjective": "Beobachte in einem wiederholbaren Bosskampf in **{{game}}** einen Angriff, der dich oft erwischt. **Probier eine andere Reaktion aus und spiel den Versuch zu Ende.** Du musst den Boss nicht besiegen."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["boss-fights", "replayable-encounters"]
-    },
-    "experience": {
-      "family": "boss-response-experiment",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "attempt",
-      "activities": ["boss"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "platformer", "roguelike", "shooter"]
-  },
-  {
-    "id": "lore-follow-a-reference",
-    "moodIds": ["curious", "explore"],
-    "type": "objective",
-    "tags": ["story", "exploration"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Follow the Reference",
-        "objective": "Pick a **save with an unlocked journal or codex entry** about a place, person, or event you can follow up on. Read it, then **visit a place or person it leads you to in the world**.",
-        "gameObjective": "Read an unlocked journal or codex entry in **{{game}}** about a place, person, or event you can follow up on. **Visit a place or person it leads you to in the world.**"
-      },
-      "de": {
-        "name": "Der Erwähnung folgen",
-        "objective": "Lad einen **Spielstand mit einem freigeschalteten Tagebuch- oder Kodexeintrag**, der von einem Ort, einer Figur oder einem Ereignis erzählt. Lies den Eintrag und **besuch einen Ort oder eine Figur, die damit zu tun haben und die du erreichen kannst**.",
-        "gameObjective": "Lies in **{{game}}** einen freigeschalteten Tagebuch- oder Kodexeintrag über einen Ort, eine Figur oder ein Ereignis. **Besuch einen Ort oder eine Figur, die damit zu tun haben und die du erreichen kannst.**"
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["readable-journal", "open-world"]
-    },
-    "experience": {
-      "family": "lore-linked-visit",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["story", "exploration"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Freigeschalteter Eintrag über einen erreichbaren Ort oder eine Figur",
-          "en": "Unlocked entry about a reachable location or character",
-          "chips": {"en": ["Codex entry"], "de": ["Kodexeintrag"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "rpg", "narrative"]
-  },
-  {
-    "id": "curious-ability-first",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["abilities", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Ability First",
-        "objective": "Open **a character game with a familiar unlocked ability**. Open one normal encounter by using that ability before your usual attack and **finish the encounter after testing the new order**.",
-        "gameObjective": "In **{{game}}**, open a normal solo encounter with a familiar unlocked ability instead of your usual attack. **Finish the encounter and notice what the different opening changes**."
-      },
-      "de": {
-        "name": "Fähigkeit zuerst",
-        "objective": "Starte **ein Spiel mit einer Figur, deren freigeschaltete Fähigkeit du gut kennst**. Beginne einen normalen Kampf mit dieser Fähigkeit statt mit deinem üblichen Angriff. **Spiel den Kampf zu Ende und achte darauf, ob dieser Einstieg etwas verändert**.",
-        "gameObjective": "Beginne in **{{game}}** einen normalen Solo-Kampf mit einer vertrauten freigeschalteten Fähigkeit statt mit deinem üblichen Angriff. **Spiel den Kampf zu Ende und achte darauf, was der andere Einstieg verändert**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["character-abilities", "missions-or-levels"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "ability-opening",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["abilities"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a character game with a familiar unlocked ability",
-          "de": "ein Spiel mit einer Figur, deren freigeschaltete Fähigkeit du gut kennst",
-          "chips": {"en": ["Character ability"], "de": ["Figurenfähigkeit"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "moba", "rpg"]
-  },
-  {
-    "id": "curious-enemy-weapon",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["loadout", "new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Borrowed Weapon",
-        "objective": "Open **a solo combat game where enemies drop usable weapons**. Take a different weapon from their loot. **Try it in the next encounter and finish that fight using it**.",
-        "gameObjective": "In solo play in **{{game}}**, take a different usable weapon dropped by a defeated enemy. **Try it in the next encounter and finish that fight using it**."
-      },
-      "de": {
-        "name": "Geliehene Waffe",
-        "objective": "Starte **ein Solo-Kampfspiel, in dem Gegner nutzbare Waffen fallen lassen**. Nimm eine andere Waffe aus der Beute. **Probier sie im nächsten Kampf aus und spiel ihn damit zu Ende**.",
-        "gameObjective": "Nimm in **{{game}}** im Solo-Spiel eine andere nutzbare Waffe, die ein besiegter Gegner fallen lässt. **Probier sie im nächsten Kampf aus und spiel ihn damit zu Ende**."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["weapon-pickups", "combat-loadouts"]
-    },
-    "experience": {
-      "family": "enemy-weapon-trial",
-      "cardMetadata": { "genreIds": ["shooter", "rpg"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["loadout"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a solo combat game where defeated enemies drop usable weapons",
-          "de": "ein Solo-Kampfspiel, in dem besiegte Gegner nutzbare Waffen fallen lassen",
-          "chips": {"en": ["Weapon drops"], "de": ["Waffenfunde"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["shooter", "rpg"]
-  },
-  {
-    "id": "curious-two-photo-lenses",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["photography", "new-approach"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "translations": {
-      "en": {
-        "name": "Two Lenses",
-        "objective": "Open **a game with photo mode and focal-length controls**. Keep one subject still, photograph it with two very different focal lengths, and **save both images for comparison**.",
-        "gameObjective": "Open **{{game}}**. Keep one subject still, photograph it with two very different focal lengths, and **save both images for comparison**."
-      },
-      "de": {
-        "name": "Zwei Brennweiten",
-        "objective": "Starte **ein Spiel mit Fotomodus und Brennweitensteuerung**. Lass ein Motiv stehen, fotografiere es mit zwei sehr unterschiedlichen Brennweiten und **speichere beide Bilder zum Vergleich**.",
-        "gameObjective": "Starte **{{game}}**. Lass ein Motiv stehen, fotografiere es mit zwei sehr unterschiedlichen Brennweiten und **speichere beide Bilder zum Vergleich**."
-      }
-    },
-    "experience": {
-      "family": "photo-focal-length-comparison",
-      "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a game with photo mode and focal-length controls",
-          "de": "ein Spiel mit Fotomodus und Brennweitensteuerung",
-          "chips": {"en": ["Focal-length controls"], "de": ["Brennweitensteuerung"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "sandbox"],
-    "customGameOverrideOnly": true
   },
   {
     "id": "curious-hud-comparison",
@@ -1860,7 +718,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "navigation-comparison",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["traversal"],
       "rules": [],
@@ -1868,7 +729,10 @@ export const CuriousQuests = defineQuests([
         {
           "en": "an open world with optional navigation UI and a short familiar route",
           "de": "eine offene Welt mit optionaler Navigationsanzeige und einer kurzen vertrauten Route",
-          "chips": {"en": ["Optional navigation"], "de": ["Wegführung optional"]},
+          "chips": {
+            "en": ["Optional navigation"],
+            "de": ["Wegführung optional"]
+          },
           "critical": true
         }
       ],
@@ -1879,107 +743,11 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": ["adventure", "rpg", "sandbox"],
     "customGameOverrideOnly": true
-  },
-  {
-    "id": "curious-reverse-spell-order",
-    "rarity": "special",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["spells", "new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Reverse the Spells",
-        "objective": "Pick a solo game with two damage spells you normally use together. Cast them in your usual order on one enemy. **Reverse the order on another of the same kind and see what changes.** Finish the fight before switching back.",
-        "gameObjective": "In {{game}}, use two damage spells in your usual order on one enemy. **Reverse the order on another of the same kind and see what changes.** Finish the fight before switching back."
-      },
-      "de": {
-        "name": "Zauberfolge umkehren",
-        "objective": "Nimm ein Solo-Spiel mit zwei Schadenszaubern, die du sonst zusammen einsetzt. Nutz sie bei einem Gegner wie gewohnt. **Tausch bei einem zweiten Gegner vom selben Typ die Reihenfolge und schau, was sich ändert.** Spiel den Kampf zu Ende, bevor du zurückwechselst.",
-        "gameObjective": "Nutz in {{game}} zwei Schadenszauber bei einem Gegner in deiner üblichen Reihenfolge. **Tausch bei einem zweiten Gegner vom selben Typ die Reihenfolge und schau, was sich ändert.** Spiel den Kampf zu Ende, bevor du zurückwechselst."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["combat-spells"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "spell-order-comparison",
-      "cardMetadata": { "genreIds": ["rpg", "roguelike"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["spells"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a solo game with two damage spells you normally combine",
-          "de": "ein Solo-Spiel mit zwei Schadenszaubern, die du normalerweise kombinierst",
-          "chips": {"en": ["Damage spells"], "de": ["Schadenszauber"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["rpg", "roguelike"]
-  },
-  {
-    "id": "curious-known-world-adaptation",
-    "moodIds": ["curious"],
-    "type": "inspiration",
-    "tags": ["first-play", "story"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Known World",
-        "objective": "Open an unstarted game based on a story or setting you already know. **Enter its introduction** and notice what becomes playable, explorable, or different in the adaptation. Guides can wait.",
-        "gameObjective": "If you know the world or story behind **{{game}}** but have not started the game, **discover its introduction** and see how it handles the original."
-      },
-      "de": {
-        "name": "Bekannte Welt",
-        "objective": "Starte ein ungestartetes Spiel zu einer Geschichte oder Welt, die du kennst. **Spiel den Einstieg** und schau, was das Spiel aus der Geschichte oder Welt macht, die du schon kennst. Guides können warten.",
-        "gameObjective": "Wenn du die Welt oder Geschichte von **{{game}}** schon kennst, das Spiel selbst aber noch nicht, **entdecke den Einstieg** und schau, wie es mit der Vorlage umgeht."
-      }
-    },
-    "customGameCompatibility": {
-      "capabilityIds": ["choices-or-lore", "missions-or-levels"],
-      "match": "all"
-    },
-    "experience": {
-      "family": "familiar-world-first-play",
-      "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
-      "finish": "open",
-      "activities": ["story"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "an unstarted game based on a story or setting you already know",
-          "de": "ein ungestartetes Spiel zu einer Geschichte oder Welt, die du kennst",
-          "chips": {"en": ["Story adaptation"], "de": ["Story-Adaption"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["adventure", "narrative"]
   },
   {
     "id": "curious-skipped-installment",
@@ -1991,13 +759,13 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Skipped Installment",
-        "objective": "Open an installed entry from a series you know but skipped. Begin with its defaults and **see which familiar ideas it keeps, changes, or abandons**. There is no need to catch up first.",
-        "gameObjective": "If you skipped **{{game}}** in a series you know, begin with its defaults. **Discover what it does with the familiar ideas**. There is no need to catch up first."
+        "objective": "Open an installed game you skipped in a series you know. Start with the defaults and **try something you remember from another entry**. What’s changed?",
+        "gameObjective": "Skipped {{game}} but know the series? Start with the defaults and **try something you remember from another entry**. What’s changed?"
       },
       "de": {
         "name": "Übersprungener Teil",
-        "objective": "Starte einen installierten Teil einer bekannten Reihe, den du ausgelassen hast. Starte mit den Standardeinstellungen und schau, **welche Ideen aus den anderen Teilen hier wieder auftauchen und was sich verändert hat**. Du musst vorher nichts nachholen.",
-        "gameObjective": "Wenn du **{{game}}** als Teil einer bekannten Reihe ausgelassen hast, fang mit den Standardeinstellungen an. **Entdecke, was es aus den vertrauten Ideen macht**. Du musst vorher nichts nachholen."
+        "objective": "Öffne einen installierten Teil einer vertrauten Reihe, den du ausgelassen hast. Bleib bei den Standardeinstellungen und **probier etwas aus, das du aus einem anderen Teil kennst**. Was hat sich verändert?",
+        "gameObjective": "Du kennst die Reihe, hast aber {{game}} ausgelassen? Bleib bei den Standardeinstellungen und **probier etwas aus, das du aus einem anderen Teil kennst**. Was hat sich verändert?"
       }
     },
     "customGameCompatibility": {
@@ -2006,15 +774,21 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "skipped-installment",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
-      "activities": [],
+      "activities": ["mechanic-discovery"],
       "rules": [],
       "prerequisites": [
         {
           "en": "an installed entry from a series you know but skipped",
           "de": "einen installierten Teil einer bekannten Reihe, den du ausgelassen hast",
-          "chips": {"en": ["Skipped series entry"], "de": ["Ausgelassener Teil"]},
+          "chips": {
+            "en": ["Skipped series entry"],
+            "de": ["Ausgelassener Teil"]
+          },
           "critical": true
         }
       ],
@@ -2025,7 +799,8 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "game-hunt"
     },
     "gameGenreIds": []
   },
@@ -2039,26 +814,32 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Forgotten Demo",
-        "objective": "Pick an **installed demo or trial you've never opened**. Try the first playable part and see what makes you want to keep going.",
-        "gameObjective": "If you've installed the demo or trial of **{{game}}** and never opened it, try the first playable part and see what makes you want to keep going."
+        "objective": "Pick an installed demo or trial you’ve never opened. **Try the first playable section.** What would make you want to keep going?",
+        "gameObjective": "Never opened the demo or trial for {{game}}? **Try the first playable section.** What would make you want to keep going?"
       },
       "de": {
         "name": "Vergessene Demo",
-        "objective": "Nimm eine **installierte Demo oder Testversion, die du noch nie geöffnet hast**. Probier den Einstieg aus und schau, was Lust aufs Weiterspielen macht.",
-        "gameObjective": "Wenn du die Demo oder Testversion von **{{game}}** schon installiert und noch nie geöffnet hast, probier den Einstieg aus. Schau, was Lust aufs Weiterspielen macht."
+        "objective": "Wähl eine installierte Demo oder Testversion, die du noch nie geöffnet hast. **Probier den ersten spielbaren Abschnitt aus.** Was macht dir Lust auf mehr?",
+        "gameObjective": "Die Demo oder Testversion von {{game}} noch nie geöffnet? **Probier den ersten spielbaren Abschnitt aus.** Was macht dir Lust auf mehr?"
       }
     },
     "experience": {
       "family": "demo",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
-      "activities": [],
+      "activities": ["mechanic-discovery"],
       "rules": [],
       "prerequisites": [
         {
           "en": "an installed demo or trial you never opened",
           "de": "eine installierte Demo oder Testversion, die du nie geöffnet hast",
-          "chips": {"en": ["Demo"], "de": ["Demo"]},
+          "chips": {
+            "en": ["Demo"],
+            "de": ["Demo"]
+          },
           "critical": true
         }
       ],
@@ -2069,54 +850,10 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "game-hunt"
     },
     "gameGenreIds": [],
-    "customGameOverrideOnly": true
-  },
-  {
-    "id": "curious-simulation-recovery",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "translations": {
-      "en": {
-        "name": "Recovery Test",
-        "objective": "Open **a simulation with a short resettable scenario**. Let one visible resource or system fall below its safe level, restore it, and **observe whether the scenario returns to stability**.",
-        "gameObjective": "Open **{{game}}**. Let one visible resource or system fall below its safe level, restore it, and **observe whether the scenario returns to stability**."
-      },
-      "de": {
-        "name": "Erholungstest",
-        "objective": "Starte **eine Simulation mit einem kurzen zurücksetzbaren Szenario**. Lass eine Ressource oder einen Wert bewusst in den kritischen Bereich fallen. Bring ihn zurück und **schau, ob sich das Szenario wieder fängt**.",
-        "gameObjective": "Starte **{{game}}**. Lass eine Ressource oder einen Wert bewusst in den kritischen Bereich fallen. Bring ihn zurück und **schau, ob sich das Szenario wieder fängt**."
-      }
-    },
-    "experience": {
-      "family": "simulation-recovery",
-      "cardMetadata": { "genreIds": ["simulation", "strategy"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["new-approach", "simulation-experiments"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "a simulation with a short resettable scenario",
-          "de": "eine Simulation mit einem kurzen zurücksetzbaren Szenario",
-          "chips": {"en": ["Resettable simulation"], "de": ["Simulation zurücksetzbar"]},
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ]
-    },
-    "gameGenreIds": ["simulation", "strategy"],
     "customGameOverrideOnly": true
   },
   {
@@ -2128,14 +865,14 @@ export const CuriousQuests = defineQuests([
     "suggestedDurationMinutes": 15,
     "translations": {
       "en": {
-        "name": "Unplayed Mode",
-        "objective": "Pick a **game you know with an unlocked mode you've never played**. Read the mode's rules, leave the settings on default, and see what plays differently once you're in.",
-        "gameObjective": "Pick an unlocked mode you've never played in **{{game}}**. Read the mode's rules, leave the settings on default, and see what plays differently once you're in."
+        "name": "The Other Button",
+        "objective": "Open a game you know by heart. **Try the first mode you always scroll past.**",
+        "gameObjective": "In the main menu of {{game}}, **try the first mode you always scroll past.**"
       },
       "de": {
-        "name": "Ungespielter Modus",
-        "objective": "Nimm ein **vertrautes Spiel mit einem freigeschalteten Modus, den du noch nie gespielt hast**. Lies die Regeln für den Modus, lass die Standardeinstellungen an und schau, was sich beim Spielen anders anfühlt.",
-        "gameObjective": "Wähl in **{{game}}** einen freigeschalteten Modus, den du noch nie gespielt hast. Lies die Regeln für den Modus, lass die Standardeinstellungen an und schau, was sich beim Spielen anders anfühlt."
+        "name": "Nebenan im Menü",
+        "objective": "Starte ein Spiel, das du in- und auswendig kennst. **Probier den ersten Modus aus, den du sonst immer überspringst.**",
+        "gameObjective": "**Probier im Hauptmenü von {{game}} den ersten Modus aus, den du sonst immer überspringst.**"
       }
     },
     "customGameCompatibility": {
@@ -2144,15 +881,21 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "new-mode",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "open",
-      "activities": [],
+      "activities": ["mechanic-discovery"],
       "rules": [],
       "prerequisites": [
         {
           "en": "a familiar game with an unlocked mode you never tried",
           "de": "ein vertrautes Spiel mit einem freigeschalteten ungespielten Modus",
-          "chips": {"en": ["Unplayed mode"], "de": ["Ungespielter Modus"]},
+          "chips": {
+            "en": ["Unplayed mode"],
+            "de": ["Ungespielter Modus"]
+          },
           "critical": true
         }
       ],
@@ -2163,7 +906,8 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "different-play"
     },
     "gameGenreIds": []
   },
@@ -2190,7 +934,10 @@ export const CuriousQuests = defineQuests([
     },
     "experience": {
       "family": "bestiary-in-play",
-      "cardMetadata": { "genreIds": ["adventure", "rpg"], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": ["adventure", "rpg"],
+        "playStyleIds": []
+      },
       "finish": "outcome",
       "activities": ["story"],
       "rules": [],
@@ -2198,7 +945,10 @@ export const CuriousQuests = defineQuests([
         {
           "de": "Bestiarium-Eintrag und erreichbarer Gegner aus dem Eintrag",
           "en": "Bestiary entry and a reachable enemy described in it",
-          "chips": {"en": ["Bestiary"], "de": ["Bestiarium"]},
+          "chips": {
+            "en": ["Bestiary"],
+            "de": ["Bestiarium"]
+          },
           "critical": true
         }
       ],
@@ -2209,151 +959,160 @@ export const CuriousQuests = defineQuests([
           "participation": "solo",
           "formation": "none"
         }
-      ]
+      ],
+      "intent": "experience"
     },
     "gameGenreIds": ["adventure", "rpg"],
     "customGameOverrideOnly": true
   },
   {
-    "id": "curious-gadget-before-weapon",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["gadgets", "new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
+    "id": "second-chance",
+    "moodIds": ["curious", "progress"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
+    "customGameOverrideOnly": true,
     "translations": {
       "en": {
-        "name": "Gadget First",
-        "objective": "Pick a **game with a solo mission and a tactical gadget you already have**. Start one encounter with the gadget before you draw your weapon. **Play the encounter out** and see what the new opening changes.",
-        "gameObjective": "In a solo mission in **{{game}}**, start one encounter with an unlocked tactical gadget before you draw your weapon. **Play the encounter out** and see what the new opening changes."
+        "name": "Second Chance",
+        "objective": "Find the first installed game you quit during the tutorial. **Give it another shot** and see what comes after the introduction."
       },
       "de": {
-        "name": "Gadget zuerst",
-        "objective": "Nimm ein **Spiel mit einer Solo-Mission und einem taktischen Gadget, das du schon hast**. Eröffne eine Begegnung mit dem Gadget, bevor du die Waffe ziehst. **Spiel die Begegnung zu Ende** und schau, was der Einstieg verändert.",
-        "gameObjective": "Eröffne in einer Solo-Mission in **{{game}}** eine Begegnung mit einem freigeschalteten taktischen Gadget, bevor du die Waffe ziehst. **Spiel die Begegnung zu Ende** und schau, was der Einstieg verändert."
+        "name": "Zweite Chance",
+        "objective": "Such das erste installierte Spiel, das du schon im Tutorial abgebrochen hast. **Gib ihm eine zweite Chance** und schau, was nach der Einführung kommt."
       }
     },
-    "customGameCompatibility": {
-      "capabilityIds": ["tactical-gadgets", "missions-or-levels"],
-      "match": "all"
-    },
     "experience": {
-      "family": "gadget-opening",
-      "cardMetadata": { "genreIds": ["shooter", "stealth"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["gadgets"],
+      "family": "second-chance",
+      "intent": "game-hunt",
+      "activities": ["mechanic-discovery"],
+      "finish": "open",
       "rules": [],
-      "prerequisites": [
-        {
-          "en": "a solo mission with an unlocked tactical gadget",
-          "de": "eine Solo-Mission mit einem freigeschalteten taktischen Gadget",
-          "chips": {"en": ["Tactical gadget"], "de": ["Taktisches Gadget"]},
-          "critical": true
-        }
-      ],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "contexts": [
         {
           "connection": "offline",
           "people": "alone",
           "participation": "solo",
           "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
         }
       ]
-    },
-    "gameGenreIds": ["shooter", "stealth"]
+    }
   },
   {
-    "id": "curious-mulligan-comparison",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["cards", "new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
+    "id": "shadow-player",
+    "moodIds": ["curious", "focused"],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 10,
     "translations": {
       "en": {
-        "name": "Mulligan Comparison",
-        "objective": "Open **a card game with a familiar deck and solo or bot matches**. Keep the first playable hand in one match, mulligan in the next, and **finish both matches to compare the openings**.",
-        "gameObjective": "Take a familiar deck into two solo or bot matches in **{{game}}**. Keep the first playable hand in one match and mulligan in the next. **Finish both matches and compare your starts.**"
+        "name": "The Understudy",
+        "objective": "Open a game with a roster of heroes. **Try the character you usually hate facing** and see where they struggle.",
+        "gameObjective": "In {{game}}, **try the character you usually hate facing** and see where they struggle."
       },
       "de": {
-        "name": "Mulligan-Vergleich",
-        "objective": "Starte **ein Kartenspiel mit vertrautem Deck und Solo- oder Bot-Matches**. Behalte im ersten Match die erste spielbare Hand und nutze im zweiten den Mulligan. **Spiel beide Matches zu Ende und vergleiche, wie du gestartet bist**.",
-        "gameObjective": "Nimm in **{{game}}** ein Deck, das du kennst, in zwei Solo- oder Bot-Matches mit. Behalt im ersten Match die erste spielbare Hand und nutz im zweiten den Mulligan. **Spiel beide Matches zu Ende und vergleich, wie du gestartet bist.**"
+        "name": "Zweitbesetzung",
+        "objective": "Starte ein Spiel mit Heldenauswahl. **Spiel die Figur, gegen die du am ungernsten antrittst.** Wo liegen ihre Schwächen?",
+        "gameObjective": "**Spiel in {{game}} die Figur, gegen die du am ungernsten antrittst.** Wo liegen ihre Schwächen?"
       }
     },
-    "customGameCompatibility": {
-      "capabilityIds": ["card-decks", "card-mulligan", "rounds-or-matches"]
-    },
     "experience": {
-      "family": "mulligan-comparison",
-      "cardMetadata": { "genreIds": ["card"], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["cards"],
+      "family": "shadow-player",
+      "intent": "different-play",
+      "activities": ["character-switching"],
+      "finish": "open",
       "rules": [],
-      "prerequisites": [
-        {
-          "de": "Vertrautes Deck, Mulligan und Solo- oder Bot-Matches",
-          "en": "Familiar deck, mulligan and solo or bot matches",
-          "chips": {"en": ["Mulligan"], "de": ["Mulligan"]},
-          "critical": true
-        }
-      ],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "contexts": [
         {
           "connection": "offline",
           "people": "alone",
           "participation": "solo",
           "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
         }
       ]
     },
-    "gameGenreIds": ["card"]
+    "customGameCompatibility": {
+      "capabilityIds": ["character-abilities"]
+    }
   },
   {
-    "id": "curious-two-difficulties",
-    "moodIds": ["curious"],
-    "type": "experiment",
-    "tags": ["replay", "new-approach"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
+    "id": "roster-neighbor",
+    "moodIds": [
+      "curious",
+      "restless"
+    ],
+    "type": "inspiration",
+    "tags": [],
+    "minimumDurationMinutes": 0,
+    "suggestedDurationMinutes": 5,
+    "customGameCompatibility": {
+      "capabilityIds": [
+        "character-abilities"
+      ]
+    },
     "translations": {
       "en": {
-        "name": "Two Difficulties",
-        "objective": "Open **a game with a short replayable checkpoint and adjustable difficulty**. Finish the section on your usual setting, move one step up or down, then **finish it again and compare what changed**.",
-        "gameObjective": "Open **{{game}}**. Finish the section on your usual setting, move one step up or down, then **finish it again and compare what changed**."
+        "name": "Next Door",
+        "objective": "Open a game with a character roster. **Pick the character right next to your usual one.** Try their signature ability the first chance you get.",
+        "gameObjective": "Open character selection in {{game}}. **Pick the character right next to your usual one.** Try their signature ability the first chance you get."
       },
       "de": {
-        "name": "Zwei Schwierigkeiten",
-        "objective": "Such dir **ein Spiel mit einem kurzen Abschnitt, den du auf verschiedenen Schwierigkeitsgraden wiederholen kannst**. Spiel ihn auf deiner üblichen Stufe zu Ende und stell dann eine Stufe höher oder tiefer. **Spiel ihn noch mal bis zum Ende und vergleich, was sich geändert hat.**",
-        "gameObjective": "Spiel in **{{game}}** einen kurzen Abschnitt auf deiner üblichen Stufe zu Ende und stell dann eine Stufe höher oder tiefer. **Spiel denselben Abschnitt noch mal bis zum Ende und vergleich, was sich geändert hat.**"
+        "name": "Direkt nebenan",
+        "objective": "Starte ein Spiel mit Charakterauswahl. **Nimm die Figur direkt neben deinem Main.** Probier bei der ersten Gelegenheit ihre Spezialfähigkeit aus.",
+        "gameObjective": "Öffne in {{game}} die Charakterauswahl. **Nimm die Figur direkt neben deinem Main.** Probier bei der ersten Gelegenheit ihre Spezialfähigkeit aus."
       }
     },
-    "customGameCompatibility": {
-      "capabilityIds": ["missions-or-levels", "replayable-encounters"]
-    },
     "experience": {
-      "family": "difficulty-comparison",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
-      "finish": "outcome",
-      "activities": ["difficulty-settings"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "de": "Kurzer wiederholbarer Abschnitt mit wechselbarer Schwierigkeit",
-          "en": "Short replayable section with adjustable difficulty",
-          "chips": {"en": ["Adjustable difficulty"], "de": ["Schwierigkeit wählbar"]},
-          "critical": true
-        }
+      "family": "roster-neighbor",
+      "intent": "different-play",
+      "activities": [
+        "abilities"
       ],
+      "finish": "open",
+      "rules": [],
+      "prerequisites": [],
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "contexts": [
         {
           "connection": "offline",
           "people": "alone",
           "participation": "solo",
           "formation": "none"
+        },
+        {
+          "connection": "online",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
         }
       ]
-    },
-    "gameGenreIds": ["adventure", "shooter", "platformer"]
-  }
+    }
+  },
 ]);

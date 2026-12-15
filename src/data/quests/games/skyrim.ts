@@ -5,7 +5,7 @@ const noFastTravel = "https://www.reddit.com/r/skyrim/comments/1tanunh/";
 
 export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"], soloOffline, [
   {
-    id: "riverwood-to-whiterun", area: firstRoad, type: "objective",
+    intent: "experience", id: "riverwood-to-whiterun", area: firstRoad, type: "objective",
     title: ["Take the Road to Whiterun", "Zu Fuß nach Weißlauf"],
     moodIds: ["relax", "overwhelmed", "explore"], tags: ["on-foot", "exploration"], minutes: 15,
     sourceUrl: noFastTravel, followUps: ["whiterun-inn", "white-river-bank"],
@@ -15,7 +15,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "white-river-bank", area: firstRoad, type: "inspiration",
+    intent: "experience", id: "white-river-bank", area: firstRoad, type: "inspiration",
     title: ["Follow the White River", "Am Weißfluss entlang"],
     moodIds: ["relax", "low-energy", "explore"], tags: ["on-foot", "exploration"], minutes: 5,
     followUps: ["guardian-stones", "riverwood-supplies"],
@@ -25,7 +25,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "guardian-stones", area: firstRoad, type: "experiment",
+    intent: "different-play", id: "guardian-stones", area: firstRoad, type: "experiment",
     title: ["Read the Guardian Stones", "Die Wächtersteine"],
     moodIds: ["curious", "explore"], tags: ["exploration", "abilities"], minutes: 5,
     followUps: ["white-river-bank"],
@@ -35,7 +35,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "riverwood-supplies", area: firstRoad, type: "objective",
+    intent: "continue", id: "riverwood-supplies", area: firstRoad, type: "objective",
     title: ["Supplies for the Road", "Proviant für unterwegs"],
     moodIds: ["low-energy", "progress"], tags: ["trading"], minutes: 5,
     setup: questSetup(["Riverwood Trader open; enough gold", "Flusswald-Handelskontor offen, genug Gold"], ["Shop open", "Laden offen"]),
@@ -46,7 +46,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "whiterun-inn", area: "whiterun", type: "inspiration",
+    intent: "experience", id: "whiterun-inn", area: "whiterun", type: "inspiration",
     title: ["Evening at the Bannered Mare", "Ein Abend in der Beflaggten Mähre"],
     moodIds: ["relax", "low-energy", "nostalgic"], tags: ["dialogue"], minutes: 5,
     followUps: ["whiterun-alchemy", "whiterun-smith"],
@@ -56,7 +56,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "whiterun-alchemy", rarity: "special", area: "whiterun", type: "experiment",
+    intent: "different-play", id: "whiterun-alchemy", rarity: "special", area: "whiterun", type: "experiment",
     title: ["A Potion From the Roadside", "Ein Trank vom Wegesrand"],
     moodIds: ["curious", "focused"], tags: ["crafting"], minutes: 5,
     setup: questSetup(["Blue Mountain Flower and Wheat owned", "Blaue Bergblume und Weizen im Inventar"], ["Flower and wheat", "Bergblume und Weizen"]),
@@ -66,7 +66,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "whiterun-smith", area: "whiterun", type: "creation",
+    intent: "project", id: "whiterun-smith", area: "whiterun", type: "creation",
     title: ["Better Than You Found It", "Besser als zuvor"],
     moodIds: ["progress", "create"], tags: ["crafting", "loadout"], minutes: 5,
     setup: questSetup(["Upgradeable gear and its material", "Verbesserbare Ausrüstung und passendes Material"], ["Upgrade materials", "Verbesserungsmaterial"]),
@@ -76,7 +76,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "embershard-first-cut", area: "riverwood-road", type: "objective",
+    intent: "continue", id: "embershard-first-cut", area: "riverwood-road", type: "objective",
     title: ["A Little Iron", "Ein bisschen Eisen"],
     moodIds: ["progress", "explore"], tags: ["exploration", "crafting"], minutes: 10,
     setup: questSetup(["A pickaxe and an unmined vein", "Spitzhacke und unverbrauchte Erzader"], ["Pickaxe", "Spitzhacke"]),
@@ -87,7 +87,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    id: "anise-letter", rarity: "special", area: firstRoad, type: "objective", repeatability: "one-time",
+    intent: "experience", id: "anise-letter", rarity: "special", area: firstRoad, type: "objective", repeatability: "one-time",
     title: ["A Letter Below the Cabin", "Ein Brief unter der Hütte"],
     moodIds: ["explore", "curious"], tags: ["exploration", "story"], minutes: 10,
     followUps: ["guardian-stones", "white-river-bank"],
@@ -98,7 +98,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     hint: ["Explore the floor of the cabin. The basement is accessed from inside.", "Schau dir den Boden der Hütte an. Der Keller ist von drinnen zugänglich."],
   },
   {
-    id: "whiterun-companions-training", area: "whiterun", type: "objective", repeatability: "one-time",
+    intent: "continue", id: "whiterun-companions-training", area: "whiterun", type: "objective", repeatability: "one-time",
     title: ["At Jorrvaskr's Training Yard", "Auf Jorrvaskrs Übungsplatz"],
     moodIds: ["progress", "focused"], tags: ["story", "abilities"], minutes: 10,
     setup: questSetup(["The Companions’ initiation is available", "Aufnahme bei den Gefährten verfügbar"], ["Initiation available", "Aufnahme verfügbar"]),
@@ -107,4 +107,4 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
       "Frag in Jorrvaskr nach der Aufnahme bei den Gefährten. **Folg Vilkas nach draußen und mach seine kurze Übung.** Hör auf, sobald er dich zur nächsten Aufgabe schickt.",
     ],
   },
-]);
+  ]);

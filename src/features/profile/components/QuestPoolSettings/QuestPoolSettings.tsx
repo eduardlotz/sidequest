@@ -16,6 +16,7 @@ import { useLibraryStore } from "../../../../stores/useLibraryStore";
 import { libraryGamesFromState } from "../../../../domain/library/rules";
 import type { PlaySession } from "../../../../domain/quest/model";
 import { POOL_OPTIONS, defaultPoolPreferences, type PoolGroup } from "../../../../domain/quest/pool";
+import { guideGames, guidePath } from "../../../../domain/quest/guidance";
 import { gameSelectionFor, sameGame, sessionOfferPools } from "../../../../domain/quest/playSession";
 import { exactLibraryGames } from "../../../../domain/quest/rules";
 import { normalizeLanguage } from "../../../../localization/i18n";
@@ -69,9 +70,10 @@ export function QuestPoolSettings() {
   const game = session?.game ?? null;
   const gameFilter = session?.gameFilter;
   const moodIds = session?.moodIds ?? (selectedMoodId ? [selectedMoodId] : ANY_MOOD);
-  const allGames = useMemo(() => libraryGamesFromState(library), [library]);
+  const allGames = useMemo(() => guideGames(session, libraryGamesFromState(library)), [library, session]);
+  const allowGameFilter = !session?.guide || guidePath(session.guide.choice) === "mix";
   const gameMoods = useMemo(() => {
-    if (!session || (!session.game && session.gameFilter === undefined)) return null;
+    if (!session || (!session.guide && !session.game && session.gameFilter === undefined)) return null;
     const pools = sessionOfferPools({ ...session, moodIds: [], originIds: undefined }, allGames, defaultPoolPreferences());
     return new Set([...pools.bound, ...pools.inspiration, ...pools.directed].map((offer) => offer.moodId));
   }, [allGames, session]);
@@ -228,7 +230,7 @@ export function QuestPoolSettings() {
             <section className={styles.section} aria-labelledby="options-content">
               <h2 id="options-content">{t("ui.pool.questFilters")}</h2>
               <div className={styles.group}>
-                <FilterAccordion title={t("ui.pool.games")} hint={t("ui.pool.gamesHint")} summary={gameSummary}>
+                {allowGameFilter && <FilterAccordion title={t("ui.pool.games")} hint={t("ui.pool.gamesHint")} summary={gameSummary}>
                   <div className={styles.filterActions}>
                     <SolidButton variant="soft" disabled={gameFilter === "all" || !availableGames.length}
                       onClick={() => setGameFilter("all")}>{t("ui.pool.includeAll")}</SolidButton>
@@ -250,7 +252,7 @@ export function QuestPoolSettings() {
                       if (entry) toggleGame(entry);
                     }}
                   />
-                </FilterAccordion>
+                </FilterAccordion>}
                 {CONTENT_GROUPS.map(filterGroup)}
               </div>
             </section>

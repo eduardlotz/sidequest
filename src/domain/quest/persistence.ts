@@ -8,6 +8,7 @@ import { historicalQuest, refreshActiveQuestTiming, sanitizeSnapshot, snapshotQu
 import { sanitizePoolPreferences } from "./pool";
 import { createDefaultQuestState } from "./rules";
 import { questCoinVariant } from "./progress";
+import { readGuide } from "./guidance";
 import { SESSION_GAME_LIMIT, sameGame } from "./playSession";
 import {
   AVATAR_THEMES,
@@ -123,7 +124,7 @@ function playSession(value: unknown): PlaySession | null {
     }
   }
   return {
-    source: value.source, game, visitedGames,
+    source: value.source, game, visitedGames, guide: readGuide(value.guide),
     gameFilter: value.gameFilter === "all" ? "all" : Array.isArray(value.gameFilter) ? gameFilter : undefined,
     originIds: Array.isArray(value.originIds)
       ? sanitizePoolPreferences({ originIds: value.originIds }).originIds : undefined,

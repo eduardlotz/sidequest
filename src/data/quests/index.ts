@@ -61,7 +61,8 @@ export const QUESTS: readonly MoodQuestDefinition[] = QUEST_CATALOG.map(
     connectionModeIds: QUEST_POOL_TRAITS[quest.id].styleIds.filter(isQuestConnectionModeId),
     playStyleIds: QUEST_POOL_TRAITS[quest.id].styleIds.filter(isQuestPlayStyleId),
     universal: quest.universal !== false,
-    gameBindable: Boolean(
+    // A library selector has already done its job once a title is chosen.
+    gameBindable: quest.experience.intent !== "game-hunt" && Boolean(
       translations.en.gameObjective && translations.de.gameObjective,
     ),
     customGameCompatibility: quest.customGameCompatibility

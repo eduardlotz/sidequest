@@ -5,7 +5,7 @@ const scanner = questSetup(["A working Scanner", "Funktionsfähiger Scanner"], [
 
 export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure", "survival"], soloOffline, [
   {
-    id: "pod-roof", area: "safe-shallows", type: "inspiration",
+    intent: "experience", id: "pod-roof", area: "safe-shallows", type: "inspiration",
     title: ["Up on the Pod", "Oben auf der Rettungskapsel"],
     moodIds: ["relax", "low-energy", "overwhelmed"], tags: ["scouting"], minutes: 5,
     followUps: ["shallows-scan", "shallows-cook"],
@@ -15,7 +15,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "shallows-scan", area: "safe-shallows", type: "objective",
+    intent: "continue", id: "shallows-scan", area: "safe-shallows", type: "objective",
     title: ["One New Scan", "Ein neuer Scan"],
     moodIds: ["progress", "curious", "overwhelmed"], tags: ["scouting", "exploration"], minutes: 5,
     setup: scanner, sourceUrl: source, followUps: ["kelp-edge", "shallows-beacon"],
@@ -30,7 +30,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "shallows-cook", area: "safe-shallows", type: "objective",
+    intent: "experience", id: "shallows-cook", area: "safe-shallows", type: "objective",
     title: ["Dinner at the Pod", "Abendessen an der Kapsel"],
     moodIds: ["low-energy", "relax"], tags: ["cooking", "fishing"], minutes: 5,
     followUps: ["pod-roof", "shallows-scan"],
@@ -40,7 +40,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "kelp-edge", area: "safe-shallows", type: "inspiration",
+    intent: "experience", id: "kelp-edge", area: "safe-shallows", type: "inspiration",
     title: ["At the Kelp Line", "Am Rand des Tangwalds"],
     moodIds: ["explore", "low-energy"], tags: ["exploration", "diving"], minutes: 5,
     followUps: ["kelp-seeds", "shallows-beacon"],
@@ -50,7 +50,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "kelp-seeds", area: "safe-shallows", type: "creation",
+    intent: "project", id: "kelp-seeds", area: "safe-shallows", type: "creation",
     title: ["Bring Back Something Bright", "Bring etwas Leuchtendes mit"],
     moodIds: ["progress", "create"], tags: ["diving", "crafting"], minutes: 10,
     followUps: ["shallows-beacon", "kelp-edge"],
@@ -60,7 +60,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "shallows-beacon", rarity: "special", area: "safe-shallows", type: "creation",
+    intent: "project", id: "shallows-beacon", rarity: "special", area: "safe-shallows", type: "creation",
     title: ["Chart a Way Back", "Eine Route zurück"],
     moodIds: ["create", "progress"], tags: ["scouting", "exploration"], minutes: 5,
     setup: questSetup(["A Beacon in your inventory", "Signalboje im Inventar"], ["Beacon", "Signalboje"]),
@@ -70,7 +70,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "shallows-first-wreck", area: "safe-shallows", type: "objective", repeatability: "one-time",
+    intent: "continue", id: "shallows-first-wreck", area: "safe-shallows", type: "objective", repeatability: "one-time",
     title: ["A First Wreck Outside the Pod", "Ein erstes Wrack vor der Kapsel"],
     moodIds: ["explore", "progress"], tags: ["exploration", "scouting"], minutes: 10,
     setup: scanner, followUps: ["shallows-beacon", "kelp-edge"],
@@ -80,7 +80,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "seaglide-map", rarity: "special", area: "safe-shallows", type: "experiment",
+    intent: "different-play", id: "seaglide-map", rarity: "special", area: "safe-shallows", type: "experiment",
     title: ["Read the Seafloor", "Den Meeresboden lesen"],
     moodIds: ["curious", "focused"], tags: ["scouting", "traversal"], minutes: 5,
     setup: questSetup(["A charged Seaglide", "Geladener Seegleiter"], ["Seaglide", "Seegleiter"]),
@@ -90,7 +90,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "repair-the-pod", area: "safe-shallows", type: "objective", repeatability: "one-time",
+    intent: "continue", id: "repair-the-pod", area: "safe-shallows", type: "objective", repeatability: "one-time",
     title: ["Lights Back On", "Licht wieder an"],
     moodIds: ["progress", "overwhelmed"], tags: ["crafting", "gadgets"], minutes: 5,
     setup: questSetup(["An unrepaired Lifepod 5 and Repair Tool", "Defekte Rettungskapsel 5 und Reparaturwerkzeug"], ["Repair Tool", "Reparaturwerkzeug"]),
@@ -101,7 +101,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    id: "water-from-a-fish", area: "safe-shallows", type: "experiment",
+    intent: "different-play", id: "water-from-a-fish", area: "safe-shallows", type: "experiment",
     title: ["Water From a Fish", "Trinkwasser aus einem Fisch"],
     moodIds: ["curious", "focused"], tags: ["fishing", "crafting"], minutes: 5,
     followUps: ["shallows-cook"],
@@ -110,4 +110,4 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
       "Fang im Überlebensmodus einen Blasenfisch bei Rettungskapsel 5. **Mach daraus im Fabrikator gefiltertes Wasser, trink es und schau, wie viel Durst es stillt.**",
     ],
   },
-]);
+  ]);

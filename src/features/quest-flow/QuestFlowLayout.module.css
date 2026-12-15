@@ -78,8 +78,8 @@
   min-height: 0;
 }
 
-.deckWrap > .selectionScreen,
-.deckWrap > .questSelectionScreen {
+.selectionScreen,
+.deckWrap .questSelectionScreen {
   position: absolute;
   width: 100%;
   height: var(--app-height);
@@ -157,6 +157,11 @@
   overflow-x: clip;
 }
 
+.selectionWithSteps {
+  --mood-step-space: calc(var(--quest-control-height) + 12px);
+  --mood-screen-top: calc(var(--quest-screen-top) + var(--mood-step-space));
+}
+
 .selectionHeader {
   position: relative;
   z-index: 60;
@@ -168,7 +173,7 @@
   text-align: center;
 }
 
-.selectionHeader > p {
+.selectionHeader > h2 {
   margin: 8px 20px 0;
   color: var(--color-muted);
   font-size: 0.875rem;
@@ -251,6 +256,52 @@
   gap: 8px;
 }
 
+.quietAction {
+  display: inline-flex;
+  min-height: var(--quest-control-height);
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-decoration: underline;
+  text-decoration-color: var(--color-faint);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.quietAction:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.quietAction:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (--hover) {
+  .quietAction:not(:disabled):hover {
+    color: var(--color-text);
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (--mobile) {
+  .quietAction {
+    min-height: 44px;
+  }
+
+  .questControls .questControlRow > button {
+    min-height: 44px;
+  }
+}
+
 .questFiltersButton {
   position: relative;
 }
@@ -275,6 +326,10 @@
 }
 
 @media (--mobile) {
+  .screen {
+    --quest-control-height: 44px;
+  }
+
   .selectionScreen {
     --mood-card-inline-size: min(
       88cqw,
@@ -289,7 +344,7 @@
     );
   }
 
-  .selectionHeader > p {
+  .selectionHeader > h2 {
     translate: 0 -16px;
   }
 }
@@ -315,7 +370,14 @@
 
 @media (max-height: 640px) {
   .screen {
+    --quest-controls-bottom: max(12px, env(safe-area-inset-bottom));
     --quest-screen-top: clamp(56px, calc(var(--app-height) - 553px), 92px);
+  }
+}
+
+@media (min-width: 821px) and (max-height: 640px) {
+  .screen {
+    --quest-screen-top: 80px;
   }
 }
 
@@ -366,4 +428,11 @@
   font-size: 0.875rem;
   font-weight: 650;
   pointer-events: none;
+}
+
+.guidedQuestScreen {
+  composes: questSelectionScreen;
+}
+.screen .deckWrap .guidedQuestScreen {
+  --quest-group-padding-top: calc(var(--quest-control-height) + 22px);
 }

@@ -1,6 +1,5 @@
 import { SolidButton } from "../../shared/ui/SolidButton/SolidButton";
 import { DESKTOP_VIEWPORT_QUERY, useMediaQuery } from "../../shared/hooks/useMediaQuery";
-import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
@@ -17,7 +16,8 @@ import { useLibraryStore } from "../../stores/useLibraryStore";
 import { libraryStore } from "../../stores/useLibraryStore";
 import { libraryGamesFromState } from "../../domain/library/rules";
 import { activePoolFilterCount, matchesPoolContext } from "../../domain/quest/pool";
-import { isSessionChangeOfPace, sessionPoolPreferences } from "../../domain/quest/playSession";
+import { questExclusions } from "../../domain/quest/progress";
+import { isSessionChangeOfPace, sessionOfferPools, sessionPoolPreferences } from "../../domain/quest/playSession";
 import type { Quest, QuestPoolPreferences } from "../../domain/quest/model";
 
 function filterPlayContexts(quest: Quest, preferences: QuestPoolPreferences): Quest {
@@ -30,7 +30,6 @@ type Props = {
   galleryOpen: boolean;
   galleryTriggerRef: RefObject<HTMLButtonElement | null>;
   onGalleryOpenChange: (open: boolean) => void;
-  onOpenLibrary: () => void;
   optionsDrawerContainer: HTMLDivElement | null;
   reduceMotion: boolean;
   onCoinCelebrationStart: () => void;
@@ -41,7 +40,6 @@ export function QuestScreen({
   galleryOpen,
   galleryTriggerRef,
   onGalleryOpenChange,
-  onOpenLibrary,
   optionsDrawerContainer,
   reduceMotion,
   onCoinCelebrationStart,
@@ -53,7 +51,7 @@ export function QuestScreen({
   const {
     completeQuest,
     recoverCurrentSession,
-    chooseGame,
+    startGuidedSession,
     currentSession,
     discardCurrentSession,
     playSession, startRandomSession, endPlaySession,
@@ -62,6 +60,7 @@ export function QuestScreen({
     editGame,
     gameSelection,
     offeredQuests,
+    blacklistedQuestIds, questProgressById, stats,
     poolPreferences,
     pauseQuest,
     refreshLibraryOffers,
@@ -69,7 +68,6 @@ export function QuestScreen({
     repeatQuest,
     returnCurrentSessionToSelection,
     resumeQuest,
-    selectMood,
     selectedMoodId,
     shuffleOffers,
     startQuest,
@@ -77,7 +75,7 @@ export function QuestScreen({
     useShallow((state) => ({
       completeQuest: state.completeQuest,
       recoverCurrentSession: state.recoverCurrentSession,
-      chooseGame: state.chooseGame,
+      startGuidedSession: state.startGuidedSession,
       currentSession: state.currentSession,
       discardCurrentSession: state.discardCurrentSession,
       playSession: state.playSession,
@@ -88,6 +86,9 @@ export function QuestScreen({
       editGame: state.editGame,
       gameSelection: state.gameSelection,
       offeredQuests: state.offeredQuests,
+      blacklistedQuestIds: state.blacklistedQuestIds,
+      questProgressById: state.questProgressById,
+      stats: state.stats,
       poolPreferences: state.poolPreferences,
       pauseQuest: state.pauseQuest,
       refreshLibraryOffers: state.refreshLibraryOffers,
@@ -95,7 +96,6 @@ export function QuestScreen({
       repeatQuest: state.repeatQuest,
       returnCurrentSessionToSelection: state.returnCurrentSessionToSelection,
       resumeQuest: state.resumeQuest,
-      selectMood: state.selectMood,
       selectedMoodId: state.selectedMoodId,
       shuffleOffers: state.shuffleOffers,
       startQuest: state.startQuest,
@@ -109,6 +109,14 @@ export function QuestScreen({
   } | null>(null);
   const libraryRevision = useLibraryStore((state) => state.revision);
   const libraryGames = useMemo(() => libraryGamesFromState(libraryStore.getState()), [libraryRevision]);
+  const canShuffle = useMemo(() => {
+    if (!playSession?.guide) return true;
+    const pools = sessionOfferPools(playSession, libraryGames, poolPreferences);
+    const unavailable = questExclusions({ blacklistedQuestIds, questProgressById, stats });
+    for (const offer of offeredQuests) unavailable.add(offer.questId);
+    return [...pools.bound, ...pools.inspiration, ...pools.directed]
+      .some(offer => !unavailable.has(offer.questId));
+  }, [playSession, libraryGames, poolPreferences, blacklistedQuestIds, questProgressById, stats, offeredQuests]);
   const hasCurrentSession = Boolean(currentSession);
   useEffect(() => {
     refreshLibraryOffers();
@@ -150,14 +158,7 @@ export function QuestScreen({
     [language, offeredQuests, playSession, poolPreferences],
   );
   return (
-    <motion.div
-      className={styles.questScreen}
-      key="tasks"
-      initial={reduceMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.18 }}
-    >
+    <div className={styles.questScreen}>
       {currentSession?.recovery && !galleryOpen ? (
         <div className={styles.sessionRecovery}>
           <div className={styles.sessionRecoveryCopy}>
@@ -170,7 +171,6 @@ export function QuestScreen({
         galleryOpen={galleryOpen}
         galleryTriggerRef={galleryTriggerRef}
         onGalleryOpenChange={onGalleryOpenChange}
-        onOpenLibrary={onOpenLibrary}
         optionsDrawerContainer={optionsDrawerContainer}
         libraryGames={libraryGames}
         gameSelection={gameSelection}
@@ -185,13 +185,13 @@ export function QuestScreen({
         onEndSession={endPlaySession}
         animateEntrance={!introReady}
         reduceMotion={reduceMotion}
-        onSelectMood={selectMood}
-        onChooseGame={chooseGame}
+        onDeal={startGuidedSession}
         onEditGame={editGame}
         onEditMood={editMood}
         onRevealQuest={revealQuest}
         onRepeatQuest={repeatQuest}
         onReturnToSelection={returnCurrentSessionToSelection}
+        canShuffle={canShuffle}
         onShuffle={shuffleOffers}
         onDiscard={discardCurrentSession}
         onRequestBan={(trigger) => {
@@ -219,6 +219,6 @@ export function QuestScreen({
           setBanPrompt(null);
         }}
       />
-    </motion.div>
+    </div>
   );
 }
