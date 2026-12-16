@@ -805,6 +805,46 @@ export const CuriousQuests = defineQuests([
     "gameGenreIds": []
   },
   {
+    "id": "curious-friend-recommendation",
+    "moodIds": ["curious", "overwhelmed"],
+    "type": "inspiration",
+    "tags": ["first-play"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "You Were Right",
+        "objective": "Which game did a friend talk you into installing? **Start it for the first time** and see if you can spot what they love about it."
+      },
+      "de": {
+        "name": "Du hattest recht",
+        "objective": "Welches Spiel hast du auf Empfehlung installiert und dann nie angerührt? **Spiel mal rein.** Was hat die Person wohl so daran begeistert?"
+      }
+    },
+    "experience": {
+      "family": "friend-recommendation",
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["mechanic-discovery"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "game-hunt"
+    },
+    "gameGenreIds": [],
+    "customGameOverrideOnly": true
+  },
+  {
     "id": "curious-neglected-demo",
     "moodIds": ["curious"],
     "type": "inspiration",

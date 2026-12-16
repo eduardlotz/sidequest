@@ -83,7 +83,7 @@ export function ArcDeck<Id extends string>({
               onSwipe={() => cycle(1, deckRef.current?.querySelector("[data-main-focus]") === document.activeElement)} />
           );
         })}
-        {docked && layerPresent && (
+        {docked && layerPresent && !isCompact && richEffects && (
           <span className={styles.backCue} aria-hidden>{backLabel}</span>
         )}
       </div>

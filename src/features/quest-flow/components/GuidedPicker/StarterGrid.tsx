@@ -25,6 +25,7 @@ export function StarterGrid({ choices, initialChoice, lang, label, reduceMotion,
         const { sticker, title, subtitle } = cards[id];
         return (
           <button key={id} type="button" className={styles.sticker}
+            data-current={id === initialChoice || undefined}
             data-main-focus={id === focused || undefined} aria-description={subtitle[lang]}
             style={{ "--stagger": index } as CSSProperties}
             onClick={(event) => {

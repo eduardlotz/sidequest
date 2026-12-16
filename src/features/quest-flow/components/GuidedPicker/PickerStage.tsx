@@ -53,7 +53,7 @@ function PickerPanel({ step, prompt, reduceMotion, search, query, children, foot
         {search}
       </motion.header>
       <FlowFrame scrollKey={query} showScrollButton={false}
-        initialScrollTop={step === "game" && !query ? currentGameOffset : 0}
+        initialScrollTop={query ? 0 : currentChoiceOffset}
         footer={<motion.div {...fade}>{footer}</motion.div>}>
         {children}
       </FlowFrame>
@@ -61,7 +61,7 @@ function PickerPanel({ step, prompt, reduceMotion, search, query, children, foot
   );
 }
 
-function currentGameOffset(viewport: HTMLDivElement) {
-  const current = viewport.querySelector<HTMLElement>("li[data-current]");
+function currentChoiceOffset(viewport: HTMLDivElement) {
+  const current = viewport.querySelector<HTMLElement>("[data-current]");
   return current ? current.offsetTop - (viewport.clientHeight - current.offsetHeight) / 2 : 0;
 }

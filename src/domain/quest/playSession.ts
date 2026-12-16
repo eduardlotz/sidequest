@@ -39,6 +39,12 @@ export function sessionPoolPreferences(preferences: QuestPoolPreferences, sessio
   return session?.originIds === undefined ? preferences : { ...preferences, originIds: session.originIds };
 }
 
+// Only completing a quest moves past the opener. Skips, edits to filters and
+// shuffles retain the choice. Switching games can clear lastQuest mid-session.
+function pastStarter(session: PlaySession) {
+  return Boolean(session.guide && session.guide.choice !== "game" && session.completedQuestIds.length);
+}
+
 export function sessionOfferPools(
   session: PlaySession, games: readonly LibraryGame[], preferences: QuestPoolPreferences, useLibrary = false,
 ) {
@@ -52,8 +58,13 @@ export function sessionOfferPools(
     ? gameFilter === "all" || gameFilter.length > 0
     : guide?.choice === "game" || Boolean(guide && session.game);
   if (!guide) return boundOnly ? { ...pools, inspiration: [], directed: [] } : pools;
-  // Keep the same answer when validating a reveal, shuffling and dealing follow-ups.
-  const matches = (offer: QuestOffer) => matchesGuide(guide.choice, offer);
+  const continuing = pastStarter(session);
+  const matches = (offer: QuestOffer) => {
+    if (!continuing) return matchesGuide(guide.choice, offer);
+    // A session already underway doesn't need another prompt to choose a title.
+    const { intent, contexts } = QUEST_CORES_BY_ID[offer.questId].experience;
+    return intent !== "game-hunt" && (guide.choice !== "together" || contexts.every(c => c.people === "others"));
+  };
   return {
     bound: pools.bound.filter(matches),
     curated: pools.curated.filter(matches),
@@ -135,12 +146,16 @@ function playCandidates(
   state: QuestState,
   session: PlaySession,
   games: readonly LibraryGame[],
+  includeHistory = false,
 ) {
   const scoped = session.gameFilter !== undefined;
   const moodStart = session.source === "mood" && !session.game && !session.lastQuest;
   const pools = sessionOfferPools(session, games, state.poolPreferences, moodStart);
   const excluded = questExclusions(state);
-  for (const id of [...session.completedQuestIds, ...session.skippedQuestIds]) excluded.add(id);
+  if (!includeHistory) {
+    for (const id of session.completedQuestIds) excluded.add(id);
+    for (const id of session.skippedQuestIds) excluded.add(id);
+  }
   const open = [...pools.inspiration, ...pools.directed];
   const candidates = scoped || moodStart ? [...pools.bound, ...open] : session.game ? pools.bound : open;
   // Keep the eligible mood variants until dealing, then use each quest ID only once.
@@ -229,14 +244,16 @@ function playOffers(
   const families = new Set<string>();
   const moods = new Set<QuestOffer["moodId"]>();
   const used = new Set<string>();
-  let hasContinuation = false;
+  const starter = pastStarter(session) ? session.guide?.choice : undefined;
+  const continuationTarget = starter ? 2 : 1;
+  let continuations = 0;
 
   function add(candidate: QuestOffer) {
     result.push(candidate);
     used.add(candidate.questId);
     families.add(QUEST_CORES_BY_ID[candidate.questId].experience.family);
     moods.add(candidate.moodId);
-    hasContinuation ||= sessionFit(anchor, candidate, state.poolPreferences) > FIT.none;
+    if (sessionFit(anchor, candidate, state.poolPreferences) > FIT.none) continuations++;
   }
 
   for (const offer of keep) {
@@ -258,6 +275,7 @@ function playOffers(
       ties.set(offer.questId, tie);
       return {
         offer, fit, tie, gentle, quest,
+        starterMatch: starter && starter !== "mix" && starter !== "find" && matchesGuide(starter, offer),
         gameSwitch: Boolean(anchor && offer.sessionAlternative),
         inPreviousHand: Boolean(avoid?.has(offer.questId)),
         family: quest.experience.family,
@@ -272,7 +290,7 @@ function playOffers(
     const leastSeen = leastShown(remaining, ({ offer }) => offer.questId, shuffleCounts);
     const fresh = shuffleCounts ? leastSeen.filter(({ inPreviousHand }) => !inPreviousHand) : [];
     const eligible = fresh.length ? fresh : leastSeen;
-    const needsContinuation = !hasContinuation && eligible.some(({ fit }) => fit > FIT.none);
+    const needsContinuation = continuations < continuationTarget && eligible.some(({ fit }) => fit > FIT.none);
     const wantLibrary = !anchor && !session.game && session.source === "mood"
       && !result.some(card => card.game);
     // A weighted draw per identity keeps variety soft. The same random value
@@ -282,6 +300,7 @@ function playOffers(
       const weight = handWeight(entry.quest, result)
         * (first && entry.gentle ? 1.5 : 1)
         * (first && isTimed(entry.offer) ? 0.4 : 1)
+        * (entry.starterMatch ? 1.5 : 1)
         * (entry.quest.curated ? 1.5 : 1);
       return { ...entry, priority: -Math.log(1 - entry.tie) / weight };
     });
@@ -315,8 +334,9 @@ function playOffers(
     const variant = ranked.find((entry) => entry.offer.questId === offer.questId
       && sameGame(entry.game, game) && !moods.has(entry.offer.moodId));
     if (!variant) continue;
-    if (variant.fit === FIT.none && sessionFit(anchor, offer, state.poolPreferences) > FIT.none
-      && !result.some((card) => card !== offer && sessionFit(anchor, card, state.poolPreferences) > FIT.none)) continue;
+    const wasContinuation = sessionFit(anchor, offer, state.poolPreferences) > FIT.none;
+    if (wasContinuation && variant.fit === FIT.none && continuations <= continuationTarget) continue;
+    continuations += Number(variant.fit > FIT.none) - Number(wasContinuation);
     result[index] = variant.offer;
     moods.add(variant.offer.moodId);
   }
@@ -459,9 +479,7 @@ export function sessionDeck(
   fill(alternatives.filter((offer) => !history.has(offer.questId)), options?.avoid);
   if (hand.length < limit) {
     // History is a preference when the filtered pool is thin. Permanent exclusions still apply.
-    const sameGameReplay = playCandidates(state, {
-      ...session, completedQuestIds: [], skippedQuestIds: [],
-    }, games);
+    const sameGameReplay = playCandidates(state, session, games, true);
     const recent = new Set(options?.avoid);
     const lastQuest = session.lastQuest;
     if (lastQuest) recent.add(lastQuest.questId);
@@ -476,9 +494,7 @@ function differentActivityHand(
 ) {
   const history = new Set([...session.completedQuestIds, ...session.skippedQuestIds]);
   const surprise = isSurpriseHand(session);
-  const candidates = surprise ? [] : playCandidates(state, {
-    ...session, completedQuestIds: [], skippedQuestIds: [],
-  }, games);
+  const candidates = surprise ? [] : playCandidates(state, session, games, true);
   if (surprise || session.gameFilter === undefined) {
     const pools = randomCandidates(state, games, session);
     for (const offer of [...pools.named, ...pools.open]) {
