@@ -8,7 +8,7 @@ import type { ArcCarouselItem } from "./ArcCarousel";
 import { loopDistance } from "./arcDeckMath";
 import type { ArcCardShape, ArcGeometry } from "./arcDeckGeometry";
 
-export type ArcCardBodyProps<Item extends ArcCarouselItem> = {
+export type ArcCardBodyProps<Item> = {
   item: Item;
   centeredTiltEffects: boolean;
   contentOpacity?: MotionValue<number>;
@@ -209,17 +209,23 @@ export function ArcCard<Item extends ArcCarouselItem>({
   );
 }
 
-type ButtonProps<Item extends ArcCarouselItem> = Pick<Props<Item>, "item" | "layerPresent" | "reduceMotion" | "renderBody">
+type ButtonProps<Item> = {
+  item: Item;
+  layerPresent: boolean;
+  reduceMotion: boolean;
+  renderBody: (props: ArcCardBodyProps<Item>) => ReactNode;
+}
   & Pick<ArcCardBodyProps<Item>, "centeredTiltEffects" | "contentOpacity">
   & Omit<HTMLMotionProps<"button">, "children" | "item">
-  & { center: boolean; visible: boolean };
+  & { center: boolean; visible: boolean; lift?: boolean };
 
-export function ArcCardButton<Item extends ArcCarouselItem>({
-  item, center, visible, layerPresent, reduceMotion, centeredTiltEffects,
+export function ArcCardButton<Item>({
+  item, center, visible, layerPresent, reduceMotion, centeredTiltEffects, lift = true,
   renderBody, contentOpacity, ...button
 }: ButtonProps<Item>) {
   const canHover = center && !reduceMotion && layerPresent;
   const canTilt = centeredTiltEffects && canHover;
+  const canLift = canHover && lift;
 
   const {
     handlePointerEnter,
@@ -263,9 +269,9 @@ export function ArcCardButton<Item extends ArcCarouselItem>({
         type="button"
         className={styles.arcCardHitArea}
         animate="rest"
-        whileHover={canHover ? "hover" : undefined}
-        whileFocus={canHover ? "focus" : undefined}
-        whileTap={reduceMotion || !center ? undefined : "pressed"}
+        whileHover={canLift ? "hover" : undefined}
+        whileFocus={canLift ? "focus" : undefined}
+        whileTap={reduceMotion || !center || !lift ? undefined : "pressed"}
         onPointerEnter={canTilt ? handlePointerEnter : undefined}
         onPointerDown={canTilt ? handlePointerDown : undefined}
         onPointerUp={canTilt ? handlePointerUp : undefined}

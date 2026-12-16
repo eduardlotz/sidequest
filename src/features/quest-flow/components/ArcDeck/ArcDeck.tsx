@@ -1,13 +1,11 @@
 import { motion, type MotionValue } from "motion/react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CaretRightIcon } from "@phosphor-icons/react";
 import type { MoodId } from "../../../../data/moods";
 import { getMoodCardStyle } from "../../../../data/questColors";
 import { playSound } from "../../../../lib/sound";
 import { VisuallyHidden } from "../../../../shared/ui/VisuallyHidden/VisuallyHidden";
 import { usePlayLayout } from "../../usePlayLayout";
-import layout from "../../QuestFlowLayout.module.css";
 import { useCardStackDrag } from "../CardStack/useCardStackDrag";
 import stackStyles from "../CardStack/CardStack.module.css";
 import { MoodIllustration } from "../MoodIllustration/MoodIllustration";
@@ -32,8 +30,6 @@ type Props<Id extends string> = {
   onSelect: (id: Id, focusNext: boolean) => void;
 };
 
-type Swipe<Id extends string> = { id: Id; returning: boolean };
-
 export function ArcDeck<Id extends string>({
   items, initialItemId, label, layerPresent, reduceMotion, onSelect,
 }: Props<Id>) {
@@ -42,7 +38,6 @@ export function ArcDeck<Id extends string>({
   const { tiltEffects, carouselDepth, richEffects } = useCardEffects("landscape", reduceMotion);
   const preferredIndex = items.findIndex((item) => item.id === initialItemId);
   const [frontIndex, setFrontIndex] = useState(Math.max(0, preferredIndex));
-  const [swipe, setSwipe] = useState<Swipe<Id> | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef(false);
   const helpId = useId();
@@ -55,7 +50,7 @@ export function ArcDeck<Id extends string>({
   }, [frontIndex]);
 
   function cycle(direction: -1 | 1, focusNext = false) {
-    if (!layerPresent || items.length < 2 || swipe) return;
+    if (!layerPresent || items.length < 2) return;
     restoreFocus.current = focusNext;
     playSound("cardHover");
     setFrontIndex((current) => (current + direction + items.length) % items.length);
@@ -74,18 +69,9 @@ export function ArcDeck<Id extends string>({
             <ChoiceCard key={item.id} item={item} center={center} mainFocus={mainFocus}
               layerPresent={layerPresent} reduceMotion={reduceMotion} isCompact={isCompact}
               tiltEffects={!isCompact && tiltEffects} stackPosition={offset === 0 ? "front" : offset === 1 ? "middle" : "back"}
-              canSwipe={items.length > 1 && !swipe}
-              swipe={swipe?.id === item.id ? swipe : null}
+              canSwipe={items.length > 1}
               onCycle={cycle} onSelect={onSelect}
-              onSwipe={(phase) => {
-                if (phase === "exit") {
-                  restoreFocus.current = deckRef.current?.querySelector("[data-main-focus]") === document.activeElement;
-                  setSwipe({ id: item.id, returning: false });
-                  cycle(1, restoreFocus.current);
-                } else {
-                  setSwipe(phase === "return" ? { id: item.id, returning: true } : null);
-                }
-              }} />
+              onSwipe={() => cycle(1, deckRef.current?.querySelector("[data-main-focus]") === document.activeElement)} />
           );
         })}
       </div>
@@ -95,10 +81,6 @@ export function ArcDeck<Id extends string>({
           <VisuallyHidden aria-live="polite">
             {t("ui.arc.status", { current: frontIndex + 1, total: items.length, title: front.title, subtitle: front.subtitle })}
           </VisuallyHidden>
-          <button type="button" className={`${layout.quietAction} ${styles.choiceBrowse}`} disabled={!layerPresent}
-            onClick={() => cycle(1)}>
-            <span>{t("ui.arc.nextCard")}</span><CaretRightIcon weight="bold" aria-hidden="true" />
-          </button>
         </>
       )}
     </div>
@@ -107,7 +89,7 @@ export function ArcDeck<Id extends string>({
 
 function ChoiceCard<Id extends string>({
   item, center, mainFocus, isCompact, tiltEffects, layerPresent, reduceMotion,
-  stackPosition, canSwipe, swipe, onSwipe, onCycle, onSelect,
+  stackPosition, canSwipe, onSwipe, onCycle, onSelect,
 }: Pick<Props<Id>, "layerPresent" | "reduceMotion" | "onSelect"> & {
   item: ArcDeckItem<Id>;
   center: boolean;
@@ -116,33 +98,33 @@ function ChoiceCard<Id extends string>({
   tiltEffects: boolean;
   stackPosition: "front" | "middle" | "back";
   canSwipe: boolean;
-  swipe: Swipe<Id> | null;
-  onSwipe: (phase: "exit" | "return" | "complete") => void;
+  onSwipe: () => void;
   onCycle: (direction: -1 | 1, focusNext?: boolean) => void;
 }) {
+  const [swipe, setSwipe] = useState<"exiting" | "returning" | null>(null);
   const drag = useCardStackDrag({
     reduceMotion,
-    onCycle: () => onSwipe("exit"),
-    onExit: () => {},
-    onReturn: () => onSwipe("return"),
-    onComplete: () => onSwipe("complete"),
+    onCycle: onSwipe,
+    onExit: () => setSwipe("exiting"),
+    onReturn: () => setSwipe("returning"),
+    onComplete: () => setSwipe(null),
   });
   return (
     <div className={`${styles.arcCardSlot} ${stackStyles.stackSlot}`}
       data-center={center || undefined} data-visible
       data-stack-position={stackPosition} data-tilt-effects={tiltEffects || undefined}
-      data-swipe-exiting={(swipe && !swipe.returning) || undefined}
-      data-swipe-returning={swipe?.returning || undefined}
+      data-swipe-exiting={swipe === "exiting" || undefined}
+      data-swipe-returning={swipe === "returning" || undefined}
       aria-hidden={(isCompact && !center) || undefined}>
       <motion.div className={styles.choiceDrag}
-        drag={isCompact && center && layerPresent && canSwipe}
+        drag={isCompact && center && layerPresent && canSwipe && !swipe}
         dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
         dragElastic={1} dragMomentum={false}
         onPointerDown={drag.onPointerDown}
-        onDrag={drag.onDrag} onDragEnd={drag.onDragEnd}
+        onDragStart={drag.onDragStart} onDragEnd={drag.onDragEnd}
         style={isCompact ? { x: drag.x, y: drag.y, rotate: drag.rotate } : undefined}>
         <ArcCardButton
-          item={item} center={center || !isCompact} visible
+          item={item} center={!isCompact} visible
           layerPresent={layerPresent} reduceMotion={reduceMotion}
           centeredTiltEffects={tiltEffects} renderBody={renderMoodCard}
           tabIndex={layerPresent && (center || !isCompact) ? 0 : -1}
@@ -150,7 +132,7 @@ function ChoiceCard<Id extends string>({
           data-sound-card
           style={getMoodCardStyle(item.moodId)}
           onClick={(event) => {
-            if (!layerPresent || (isCompact && (!center || drag.suppressClick.current))) return;
+            if (!layerPresent || (isCompact && (!center || drag.isDragClick(event)))) return;
             playSound("cardSelect");
             onSelect(item.id, event.detail === 0);
           }}

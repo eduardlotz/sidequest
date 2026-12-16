@@ -65,13 +65,12 @@
 .arcDeck.choiceDeck {
   --choice-aspect-ratio: 0.77;
   --choice-top: clamp(10px, calc(var(--app-height) - 590px), 44px);
-  --choice-browse-space: 0px;
   --choice-overhang: clamp(18px, 3cqw, 38px);
   --choice-overlap: clamp(18px, calc(7cqw - 26px), 44px);
   --choice-available-height: calc(
     var(--app-height) - var(--mood-screen-top) - var(--mood-header-height)
       - var(--quest-controls-bottom) - var(--quest-control-height) - 12px
-      - var(--choice-top) - var(--choice-overhang) - var(--choice-browse-space)
+      - var(--choice-top) - var(--choice-overhang)
   );
   --arc-card-width: min(
     344px,
@@ -181,10 +180,10 @@
 }
 
 :global([data-play-layout="compact"]) .arcDeck.choiceDeck {
-  --choice-browse-space: 40px;
-  --choice-overhang: 39px;
+  --choice-top: 8px;
+  --choice-overhang: var(--quest-deck-overhang);
   --arc-card-width: min(
-    86cqw, 344px,
+    var(--quest-stack-inline-size),
     calc(max(104px, var(--choice-available-height)) * var(--choice-aspect-ratio))
   );
 }
@@ -212,20 +211,6 @@
   :global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .moodIllustrationLayer {
     inset-inline: 12cqw;
   }
-}
-
-.choiceBrowse {
-  position: relative;
-  display: flex;
-  width: max-content;
-  min-height: 40px;
-  margin: 0 auto;
-  gap: 4px;
-}
-
-.choiceBrowse svg {
-  width: 0.8em;
-  height: 0.8em;
 }
 
 .arcDeck[data-flat-carousel] {

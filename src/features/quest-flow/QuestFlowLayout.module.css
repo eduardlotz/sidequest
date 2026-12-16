@@ -349,6 +349,7 @@
 }
 
 .screen[data-play-layout="compact"] {
+  --quest-stack-inline-size: min(calc(100cqw - 54px), 390px);
   --quest-card-inline-size: min(88cqw, 360px);
   --quest-deck-overhang: 33px;
   --quest-group-padding-top: clamp(
@@ -360,7 +361,7 @@
 
 .screen[data-play-layout="compact"] .questSelectionScreen {
   /* Leave room for the corners of the two rotated cards behind the front. */
-  --quest-card-inline-size: min(calc(100cqw - 54px), 390px);
+  --quest-card-inline-size: var(--quest-stack-inline-size);
   --quest-group-padding-top: clamp(
     28px,
     calc(var(--app-height) * 0.17 - 76px),

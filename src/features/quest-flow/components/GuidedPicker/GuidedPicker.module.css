@@ -54,7 +54,7 @@
 
 .gameResults {
   display: grid;
-  width: min(100% - 24px, 428px);
+  width: min(100% - 2 * clamp(8px, 2vw, 24px), 848px);
   grid-template-rows: minmax(0, 1fr);
   min-height: 0;
 }

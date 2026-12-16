@@ -3,9 +3,14 @@ import { defineQuests } from "./defineQuests";
 export const TimedQuests = defineQuests([
   {
     "id": "countdown-pocket-shelter",
-    "moodIds": ["create", "challenge"],
+    "moodIds": [
+      "create",
+      "challenge"
+    ],
     "type": "countdown",
-    "tags": ["building"],
+    "tags": [
+      "building"
+    ],
     "minimumDurationMinutes": 0,
     "suggestedDurationMinutes": 8,
     "maximumDurationMinutes": 8,
@@ -18,25 +23,40 @@ export const TimedQuests = defineQuests([
       },
       "de": {
         "name": "Mini-Unterschlupf",
-        "objective": "Such dir ein **Spiel, in dem du bauen kannst**, und leg die Teile für Dach, Tür und Licht bereit. Bau in acht Minuten **einen Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald er fertig ist.",
-        "gameObjective": "Leg in **{{game}}** die Teile für Dach, Tür und Licht bereit. Bau in acht Minuten **einen Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald er fertig ist."
+        "objective": "Such dir ein **Spiel, in dem du bauen kannst**. Bau **in acht Minuten**einen **Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald du fertig bist.",
+        "gameObjective": "Bau **{{game}}** innerhalb von **acht Minuten **einen **Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald du fertig bist."
       }
     },
     "customGameCompatibility": {
-      "capabilityIds": ["building", "decoration"]
+      "capabilityIds": [
+        "building",
+        "decoration"
+      ]
     },
     "experience": {
       "intent": "challenge",
       "family": "shelter-building",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "outcome",
-      "activities": ["building"],
+      "activities": [
+        "building"
+      ],
       "rules": [],
       "prerequisites": [
         {
           "en": "Roof, door and light parts ready",
           "de": "Dach-, Tür- und Lichtbauteile bereit",
-          "chips": {"en": ["Building parts"], "de": ["Bauteile"]},
+          "chips": {
+            "en": [
+              "Building parts"
+            ],
+            "de": [
+              "Bauteile"
+            ]
+          },
           "critical": true
         }
       ],
@@ -55,7 +75,11 @@ export const TimedQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["simulation", "survival", "sandbox"]
+    "gameGenreIds": [
+      "simulation",
+      "survival",
+      "sandbox"
+    ]
   },
   {
     "id": "countdown-five-colors",

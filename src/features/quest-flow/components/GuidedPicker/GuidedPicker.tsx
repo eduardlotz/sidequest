@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type KeyboardEventHandler, type MouseEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
@@ -54,7 +54,6 @@ export function GuidedPicker({
   const [caps, setCaps] = useState<GameCapabilityId[]>([]);
   const [expanded, setExpanded] = useState(false);
   const focusSource = useRef<Element | null>(null);
-  const present = useIsPresent();
   const guide = session?.guide;
   const path = ready ? guide && guidePath(guide.choice) : step === "custom" ? "game" : step;
   const showSummary = ready && Boolean(path && path !== "home");
@@ -156,8 +155,8 @@ export function GuidedPicker({
     : (de ? "Anderes Spiel" : "Another game");
 
   return (
-    <AnimatePresence mode="wait" initial={animateInitial} propagate={!hideSteps}>
-      <div key={ready ? "quests" : step} ref={focusPage} inert={!present} onKeyDown={(event) => {
+    <AnimatePresence initial={animateInitial}>
+      <PickerPage key={ready ? "quests" : step} focusPage={focusPage} onKeyDown={(event) => {
         if (event.key !== "Escape" || event.defaultPrevented || ready || step === "home") return;
         if (step === "game" && event.target instanceof HTMLInputElement && query) return;
         event.preventDefault();
@@ -208,7 +207,7 @@ export function GuidedPicker({
                       {gamesForPicker.length ? (
                         <GameSelectionStep games={gamesForPicker} initialItemId={initialGame}
                           layerPresent={layerPresent && !disabled}
-                          query={query}
+                          query={query} reduceMotion={reduceMotion}
                           onSelect={(game, keyboard) => deal({ choice: "game" }, keyboard, game)} />
                       ) : (
                         <motion.p {...fade} className={styles.noGames} role="status">{de ? "Kein Spiel gefunden." : "No matching games."}</motion.p>
@@ -269,9 +268,18 @@ export function GuidedPicker({
             )}
           </SelectionLayer>
         )}
-      </div>
+      </PickerPage>
     </AnimatePresence>
   );
+}
+
+function PickerPage({ children, focusPage, onKeyDown }: {
+  children: ReactNode;
+  focusPage: (root: HTMLDivElement | null) => void;
+  onKeyDown: KeyboardEventHandler<HTMLDivElement>;
+}) {
+  const present = useIsPresent();
+  return <div ref={present ? focusPage : null} inert={!present} onKeyDown={onKeyDown}>{children}</div>;
 }
 
 function StepNav({ label, children, disabled, hidden }: {

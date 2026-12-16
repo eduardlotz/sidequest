@@ -441,7 +441,6 @@ function QuestOfferCard({
     onComplete: () => onSwipeComplete(item.offerId),
   });
 
-  const suppressClickRef = useRef(false);
   const {
     handlePointerEnter,
     handlePointerLeave,
@@ -474,8 +473,8 @@ function QuestOfferCard({
       data-position={index === 0 ? "left" : index === 2 ? "right" : "center"}
       data-selected={selected || undefined}
       data-stack-position={stackPosition}
-      layout
-      layoutId={questCardLayoutId(layoutSessionId, item.offerId)}
+      layout={!returningToMoods}
+      layoutId={returningToMoods ? undefined : questCardLayoutId(layoutSessionId, item.offerId)}
       layoutCrossfade={false}
       transition={
         reduceMotion
@@ -538,8 +537,8 @@ function QuestOfferCard({
             if (event.target === event.currentTarget) onShuffleComplete();
           } : undefined}
           onFocus={onFocus}
-          onClick={() => {
-            if (suppressClickRef.current || (isCompact && !isTopCard)) return;
+          onClick={(event) => {
+            if (isCompact && (!isTopCard || drag.isDragClick(event))) return;
             resetTilt();
             onSelect(
               item.offerId,
@@ -595,15 +594,8 @@ function QuestOfferCard({
               dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
               dragElastic={1}
               dragMomentum={false}
-              onPointerDown={() => {
-                suppressClickRef.current = false;
-              }}
-              onDrag={(event, info) => {
-                if (Math.hypot(info.offset.x, info.offset.y) > 8) {
-                  suppressClickRef.current = true;
-                }
-                drag.onDrag(event, info);
-              }}
+              onPointerDown={drag.onPointerDown}
+              onDragStart={drag.onDragStart}
               onDragEnd={drag.onDragEnd}
               style={{
                 x: drag.x,

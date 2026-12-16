@@ -1,22 +1,25 @@
 import { useLayoutEffect, useRef } from "react";
-import { CaretRightIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import type { LibraryGame } from "../../../../domain/library/model";
 import type { GameSelection } from "../../../../domain/quest/model";
 import { playSound } from "../../../../lib/sound";
-import { GameRow } from "../../../../shared/ui/GameRow/GameRow";
+import { ArcCardButton } from "../ArcDeck/ArcCard";
+import { useCardEffects } from "../ArcDeck/ArcCarousel";
+import { GameCard } from "../GameCard/GameCard";
 import styles from "./GameSelectionStep.module.css";
 
 export function GameSelectionStep({
-  games, onSelect, layerPresent, initialItemId, query,
+  games, onSelect, layerPresent, initialItemId, query, reduceMotion,
 }: {
   games: readonly LibraryGame[];
   onSelect: (game: GameSelection, keyboard: boolean) => boolean;
   layerPresent: boolean;
   initialItemId?: string;
   query: string;
+  reduceMotion: boolean;
 }) {
   const { t } = useTranslation();
+  const { carouselDepth, tiltEffects } = useCardEffects("portrait", reduceMotion);
   const results = useRef<HTMLUListElement>(null);
 
   useLayoutEffect(() => {
@@ -33,8 +36,10 @@ export function GameSelectionStep({
         const current = id === initialItemId;
         return (
           <li key={id} data-current={current || undefined}>
-            <GameRow game={game} className={styles.game} current={current}
-              actions={<CaretRightIcon className={styles.chevron} weight="bold" aria-hidden="true" />}
+            <ArcCardButton item={game} center visible layerPresent={layerPresent} reduceMotion={reduceMotion}
+              centeredTiltEffects={carouselDepth && tiltEffects} renderBody={GameCard}
+              lift={false}
+              aria-current={current || undefined}
               onClick={(event) => {
                 if (!layerPresent) return;
                 const selected = onSelect({ gameId: game.id, installmentId: game.installmentId ?? null }, event.detail === 0);

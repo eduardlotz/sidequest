@@ -1,45 +1,31 @@
 .results {
+  --game-card-min-width: clamp(84px, 23vw, 112px);
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--game-card-min-width)), 1fr));
+  align-content: start;
+  gap: clamp(8px, 1.2vw, 12px);
   min-height: 0;
-  overflow-y: auto;
+  overflow: auto;
   overscroll-behavior: contain;
   list-style: none;
-  padding: 4px;
+  padding: 10px;
   margin: 0;
   scrollbar-width: thin;
 }
 
 .results li {
-  --game-row-padding: 7px 12px;
-  --game-title-wrap: normal;
-  border-radius: 16px;
-  background: var(--color-surface);
+  --mood-card-radius: 10px;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
 }
 
-.results li + li {
-  margin-top: 6px;
+.results li:is(:focus-within, :hover) {
+  z-index: 1;
 }
 
-.results .game {
-  border-radius: inherit;
-  background: transparent;
-  overflow-wrap: anywhere;
-}
-
-.results .game:is(:focus-visible, [aria-current]) {
+.results li button:is(:focus-visible, [aria-current]) {
   outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
-}
-
-@media (--hover) {
-  .results .game:hover {
-    background: var(--color-wash);
-  }
-}
-
-.chevron {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  color: var(--color-muted);
+  outline-offset: 3px;
 }
