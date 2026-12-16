@@ -5,6 +5,24 @@ import { RETIRED_QUEST_IDS } from "../quests/retired";
 import { validateContext } from "../quests/validation";
 import { QUEST_CORES_BY_ID } from "../quests";
 
+// Series reuse one installment's cover so both views share the same cached image.
+const SERIES_COVERS: Partial<Record<keyof typeof exclusiveQuestsByGame, string>> = {
+  "the-sims": "sims-4",
+  zelda: "totk",
+  "red-dead-redemption": "rdr-2",
+  "kingdom-come-deliverance": "kcd-2",
+  skate: "skate-2025",
+  "far-cry": "fc-5",
+  gta: "gta-v",
+  "ea-sports-fc": "fc-27",
+  "hotline-miami": "hotline-miami-2",
+  fallout: "fallout-76",
+};
+
+export function gameArtworkPath(id: string) {
+  return `games/${id}.avif`;
+}
+
 function game(
   id: keyof typeof exclusiveQuestsByGame,
   name: string,
@@ -52,7 +70,7 @@ function game(
   return {
     id,
     name,
-    artwork: `games/${id}.jpg`,
+    artwork: gameArtworkPath(SERIES_COVERS[id] ?? id),
     ...(visual ?? {}),
     isSeries: installments.length > 0,
     installments,

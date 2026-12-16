@@ -1,6 +1,6 @@
 import { CURATED_GAMES } from "./catalog";
 
-export { CURATED_GAMES } from "./catalog";
+export { CURATED_GAMES, gameArtworkPath } from "./catalog";
 export type {
   CuratedGameDefinition,
   GameCapabilityId,
