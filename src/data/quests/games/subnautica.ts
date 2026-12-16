@@ -5,6 +5,7 @@ const scanner = questSetup(["A working Scanner", "Funktionsfähiger Scanner"], [
 
 export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure", "survival"], soloOffline, [
   {
+    starters: ["explore"],
     intent: "experience", id: "pod-roof", area: "safe-shallows", type: "inspiration",
     title: ["Up on the Pod", "Oben auf der Rettungskapsel"],
     moodIds: ["relax", "low-energy", "overwhelmed"], tags: ["scouting"], minutes: 5,
@@ -15,6 +16,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: ["progress", "explore"],
     intent: "continue", id: "shallows-scan", area: "safe-shallows", type: "objective",
     title: ["One New Scan", "Ein neuer Scan"],
     moodIds: ["progress", "curious", "overwhelmed"], tags: ["scouting", "exploration"], minutes: 5,
@@ -30,6 +32,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: [],
     intent: "experience", id: "shallows-cook", area: "safe-shallows", type: "objective",
     title: ["Dinner at the Pod", "Abendessen an der Kapsel"],
     moodIds: ["low-energy", "relax"], tags: ["cooking", "fishing"], minutes: 5,
@@ -40,6 +43,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: ["explore"],
     intent: "experience", id: "kelp-edge", area: "safe-shallows", type: "inspiration",
     title: ["At the Kelp Line", "Am Rand des Tangwalds"],
     moodIds: ["explore", "low-energy"], tags: ["exploration", "diving"], minutes: 5,
@@ -50,6 +54,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: ["progress"],
     intent: "project", id: "kelp-seeds", area: "safe-shallows", type: "creation",
     title: ["Bring Back Something Bright", "Bring etwas Leuchtendes mit"],
     moodIds: ["progress", "create"], tags: ["diving", "crafting"], minutes: 10,
@@ -60,6 +65,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: ["progress", "explore"],
     intent: "project", id: "shallows-beacon", rarity: "special", area: "safe-shallows", type: "creation",
     title: ["Chart a Way Back", "Eine Route zurück"],
     moodIds: ["create", "progress"], tags: ["scouting", "exploration"], minutes: 5,
@@ -70,6 +76,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: ["progress", "explore"],
     intent: "continue", id: "shallows-first-wreck", area: "safe-shallows", type: "objective", repeatability: "one-time",
     title: ["A First Wreck Outside the Pod", "Ein erstes Wrack vor der Kapsel"],
     moodIds: ["explore", "progress"], tags: ["exploration", "scouting"], minutes: 10,
@@ -80,6 +87,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: ["different-play", "explore"],
     intent: "different-play", id: "seaglide-map", rarity: "special", area: "safe-shallows", type: "experiment",
     title: ["Read the Seafloor", "Den Meeresboden lesen"],
     moodIds: ["curious", "focused"], tags: ["scouting", "traversal"], minutes: 5,
@@ -90,6 +98,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: ["progress"],
     intent: "continue", id: "repair-the-pod", area: "safe-shallows", type: "objective", repeatability: "one-time",
     title: ["Lights Back On", "Licht wieder an"],
     moodIds: ["progress", "overwhelmed"], tags: ["crafting", "gadgets"], minutes: 5,
@@ -101,6 +110,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
+    starters: [],
     intent: "different-play", id: "water-from-a-fish", area: "safe-shallows", type: "experiment",
     title: ["Water From a Fish", "Trinkwasser aus einem Fisch"],
     moodIds: ["curious", "focused"], tags: ["fishing", "crafting"], minutes: 5,

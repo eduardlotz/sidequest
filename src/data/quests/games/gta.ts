@@ -27,6 +27,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge", "different-play"],
       "family": "road-navigation",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -83,6 +84,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "bowling",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -139,6 +141,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "taxi-work",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -195,6 +198,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "story-continuation",
       "cardMetadata": {
         "genreIds": [],
@@ -251,6 +255,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "courier",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -307,6 +312,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "burglary",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -364,6 +370,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "train-delivery",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -420,6 +427,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "valet",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -476,6 +484,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "bicycle-course",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -532,6 +541,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "arcade",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -588,6 +598,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "car-customization",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -644,6 +655,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "flight-lesson",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -700,6 +712,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "bicycle-roaming",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -756,6 +769,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "companion-combat",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -812,6 +826,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "familiar-neighborhood",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -869,6 +884,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge", "different-play"],
       "family": "metro-exploration",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -925,6 +941,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "stage-show",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -981,6 +998,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "stage-show",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1037,6 +1055,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "television",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1093,6 +1112,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "racing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1150,6 +1170,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "explore"],
       "family": "vehicle-search",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1206,6 +1227,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "gang-war",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1262,6 +1284,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "police-escape",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1318,6 +1341,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "city-news",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1374,6 +1398,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "landmark-exploration",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1430,6 +1455,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "waterfront-walk",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1476,6 +1502,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "familiar-neighborhood",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1532,6 +1559,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "cage-fight",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1588,6 +1616,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "golf",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1644,6 +1673,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "yoga",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1700,6 +1730,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "aerial-landing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1756,6 +1787,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "sessionArea": "del-perro",
       "family": "triathlon",
       "cardMetadata": {
@@ -1813,6 +1845,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "towing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1869,6 +1902,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "hunting-report",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1925,6 +1959,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "car-customization",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1982,6 +2017,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "photography",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2028,19 +2064,20 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Up by Cable Car",
-        "objective": "Ride Mount Chiliad’s cable car in GTA V story mode. **Wander the summit paths and look over Blaine County** from the station instead of planning a stunt jump.",
-        "gameObjective": "Ride Mount Chiliad’s cable car in GTA V story mode. **Wander the summit paths and look over Blaine County** from the station instead of planning a stunt jump."
+        "objective": "In GTA V story mode, **ride the cable car up Mount Chiliad**. Watch the roads shrink below you and pick out a place you recognize from ground level.",
+        "gameObjective": "In GTA V story mode, **ride the cable car up Mount Chiliad**. Watch the roads shrink below you and pick out a place you recognize from ground level."
       },
       "de": {
         "name": "Mit der Seilbahn hoch",
-        "objective": "Fahr im Storymodus von GTA V mit der Seilbahn auf den Mount Chiliad. **Schlendere über die Gipfelwege** und schau von der Station auf Blaine County.",
-        "gameObjective": "Fahr im Storymodus von GTA V mit der Seilbahn auf den Mount Chiliad. **Schlendere über die Gipfelwege** und schau von der Station auf Blaine County."
+        "objective": "Fahr im Storymodus von GTA V **mit der Seilbahn auf den Mount Chiliad**. Schau, wie die Straßen unter dir immer kleiner werden. Welchen Ort erkennst du von hier oben wieder?",
+        "gameObjective": "Fahr im Storymodus von GTA V **mit der Seilbahn auf den Mount Chiliad**. Schau, wie die Straßen unter dir immer kleiner werden. Welchen Ort erkennst du von hier oben wieder?"
       }
     },
     "experience": {
+      "starters": ["explore"],
       "sessionArea": "mount-chiliad",
       "followUpQuestIds": ["gta-v-chiliad-trail"],
-      "family": "cable-car",
+      "family": "chiliad-summit",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
         "playStyleIds": []
@@ -2086,6 +2123,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "sessionArea": "del-perro",
       "followUpQuestIds": ["gta-v-pier-to-vespucci", "gta-v-under-the-pier"],
       "family": "fairground",
@@ -2134,6 +2172,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "cinema",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2190,6 +2229,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "lowrider-rhythm",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2246,6 +2286,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "firefighting",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2302,6 +2343,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress", "project"],
       "family": "photography",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2358,6 +2400,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "police-job",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2414,6 +2457,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "taxi-roaming",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2460,6 +2504,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "stunt-jump",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2516,6 +2561,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "friend-outing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2572,6 +2618,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "aerial-sightseeing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2629,6 +2676,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "character-activities",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2685,6 +2733,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "side-mission",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2741,6 +2790,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "family": "tennis",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2799,6 +2849,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "family": "diving-exploration",
       "sessionArea": "paleto-cove",
       "cardMetadata": {
@@ -2856,6 +2907,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "street-racing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2912,6 +2964,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "gta-v-commute",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2959,6 +3012,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "gta-sa-radio",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],

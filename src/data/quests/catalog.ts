@@ -1,3 +1,4 @@
+import { DiscoveryQuests } from "./discovery";
 import { LowEnergyQuests } from "./low-energy";
 import { RelaxQuests } from "./relax";
 import { ExploreQuests } from "./explore";
@@ -50,6 +51,7 @@ export const AUTHORED_QUESTS = [
   ...CreateQuests,
   ...OverwhelmedQuests,
   ...CuriousQuests,
+  ...DiscoveryQuests,
   ...GamesNoMansSkyQuests,
   ...GamesMinecraftQuests,
   ...GamesCyberpunk2077Quests,

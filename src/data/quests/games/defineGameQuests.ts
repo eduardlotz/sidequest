@@ -6,6 +6,7 @@ import { defineQuests } from "../defineQuests";
 
 type Bilingual = readonly [en: string, de: string];
 type Entry = Pick<AuthoredQuestDefinition, "id" | "type" | "moodIds" | "repeatability" | "sourceUrl" | "rarity"> & {
+  starters: NonNullable<AuthoredQuestDefinition["experience"]["starters"]>;
   intent: AuthoredQuestDefinition["experience"]["intent"];
   title: Bilingual;
   objective: Bilingual;
@@ -63,6 +64,7 @@ export function defineGameQuests(
       },
     },
     experience: {
+      starters: entry.starters,
       intent: entry.intent,
       family: `${prefix}-${entry.id}`,
       sessionArea: entry.area,

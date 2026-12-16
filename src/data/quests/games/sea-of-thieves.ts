@@ -6,6 +6,7 @@ const rowboat = questSetup(["A working rowboat already found", "Ruderboot bereit
 
 export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adventure", "sandbox"], saferSeas, [
   {
+    starters: ["explore"],
     intent: "experience", id: "table-to-island", area: "safer-seas-voyage", type: "objective",
     title: ["One Island Is Enough", "Eine Insel reicht"],
     moodIds: ["explore", "overwhelmed"], tags: ["exploration", "traversal"], minutes: 15,
@@ -16,6 +17,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
+    starters: ["progress", "explore"],
     intent: "continue", id: "one-chest", area: "safer-seas-voyage", type: "objective",
     title: ["One X on the Map", "Ein X auf der Karte"],
     moodIds: ["progress", "explore"], tags: ["puzzles", "exploration"], minutes: 10,
@@ -27,6 +29,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
+    starters: ["explore"],
     intent: "experience", id: "one-turn-around-island", area: "safer-seas-voyage", type: "inspiration",
     title: ["Around the Island", "Ein Stück um die Insel"],
     moodIds: ["relax", "low-energy"], tags: ["on-foot", "exploration"], minutes: 5,
@@ -37,6 +40,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
+    starters: ["different-play", "explore"],
     intent: "different-play", id: "short-row", area: "safer-seas-voyage", type: "experiment",
     title: ["Take the Little Boat", "Nimm das kleine Boot"],
     moodIds: ["curious", "explore"], tags: ["traversal", "exploration"], minutes: 5,
@@ -49,6 +53,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     hint: ["Pick a sheltered stretch where you can still see your sloop.", "Such einen geschützten Abschnitt, von dem aus du deine Schaluppe noch siehst."],
   },
   {
+    starters: ["progress", "challenge", "different-play"],
     intent: "continue", id: "rowboat-cargo", rarity: "special", area: "safer-seas-voyage", type: "objective",
     title: ["The Shallows Delivery", "Die Lieferung durchs Flachwasser"],
     moodIds: ["progress", "restless"], tags: ["traversal", "exploration"], minutes: 10,
@@ -60,6 +65,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
+    starters: ["progress"],
     intent: "continue", id: "easy-cash-in", area: "safer-seas-voyage", type: "objective",
     title: ["Unload at the Outpost", "Am Außenposten ausladen"],
     moodIds: ["progress", "overwhelmed"], tags: ["trading", "traversal"], minutes: 10,
@@ -70,6 +76,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
+    starters: [],
     intent: "experience", id: "splashtail-break", area: "safer-seas-sloop", type: "objective",
     title: ["A Splashtail Break", "Eine Platschwedel-Pause"],
     moodIds: ["relax", "low-energy"], tags: ["fishing"], minutes: 5,
@@ -80,6 +87,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
+    starters: [],
     intent: "different-play", id: "fish-in-the-pan", area: "safer-seas-sloop", type: "experiment",
     title: ["Watch the Pan", "Schau auf die Pfanne"],
     moodIds: ["curious", "focused"], tags: ["cooking", "fishing"], minutes: 5,
@@ -90,6 +98,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
+    starters: ["different-play"],
     intent: "different-play", id: "watch-the-sail", area: "safer-seas-sloop", type: "experiment",
     title: ["See the Wind Take It", "Wenn der Wind das Segel füllt"],
     moodIds: ["curious", "focused"], tags: ["traversal"], minutes: 5,
@@ -100,6 +109,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
+    starters: ["explore"],
     intent: "experience", id: "maiden-voyage-journal", rarity: "special", area: "old-sailor-isle", type: "objective", repeatability: "one-time",
     title: ["A Page on Old Sailor Isle", "Eine Seite auf Old Sailor Isle"],
     moodIds: ["explore", "nostalgic", "curious"], tags: ["story", "exploration"], minutes: 10,

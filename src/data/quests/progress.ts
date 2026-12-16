@@ -21,6 +21,8 @@ export const ProgressQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume", "progress"],
+      "followUpQuestIds": ["story-without-rushing", "low-energy-one-conversation"],
       "family": "resume-old-story",
       "cardMetadata": {
         "genreIds": ["rpg", "narrative"],
@@ -75,6 +77,8 @@ export const ProgressQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume", "progress"],
+      "followUpQuestIds": ["follow-current-thread"],
       "intent": "continue",
       "family": "side-story-roaming",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -123,13 +127,14 @@ export const ProgressQuests = defineQuests([
       }
     },
     "experience": {
-      "family": "second-first-impression",
+      "starters": ["resume"],
+      "family": "checkpoint-progress",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "outcome",
-      "followUpQuestIds": ["overwhelmed-checkpoint-and-decide"],
+      "followUpQuestIds": ["follow-current-thread"],
       "activities": ["checkpoint-progress", "objective-tracking"],
       "rules": [],
       "prerequisites": [
@@ -176,6 +181,8 @@ export const ProgressQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume", "progress"],
+      "followUpQuestIds": ["next-scene"],
       "intent": "continue",
       "family": "finish-short-chapter",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -233,6 +240,7 @@ export const ProgressQuests = defineQuests([
       "capabilityIds": ["missions-or-levels"]
     },
     "experience": {
+      "starters": ["resume", "progress"],
       "intent": "continue",
       "family": "main-mission",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -281,6 +289,7 @@ export const ProgressQuests = defineQuests([
       "capabilityIds": ["cooking"]
     },
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "cook-and-use-food",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
@@ -336,8 +345,9 @@ export const ProgressQuests = defineQuests([
       "genreIds": ["platformer"]
     },
     "experience": {
+      "starters": ["resume", "progress"],
       "intent": "continue",
-      "family": "platform-checkpoint",
+      "family": "checkpoint-progress",
       "cardMetadata": { "genreIds": ["platformer"], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["traversal"],
@@ -384,6 +394,7 @@ export const ProgressQuests = defineQuests([
       "capabilityIds": ["whole-matches"]
     },
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "finish-full-match",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -428,6 +439,7 @@ export const ProgressQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "relationship-step",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -478,6 +490,7 @@ export const ProgressQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["resume", "progress"],
       "intent": "continue",
       "family": "reach-boss-entrance",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -526,6 +539,7 @@ export const ProgressQuests = defineQuests([
       "capabilityIds": ["tactical-gadgets", "equipment-upgrades", "combat-loadouts"]
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "upgrade-and-use-gadget",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -575,6 +589,7 @@ export const ProgressQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "postgame-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -623,6 +638,7 @@ export const ProgressQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "enter-newly-purchased-home",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -665,16 +681,18 @@ export const ProgressQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Picking Up the Trail",
-        "objective": "Check your latest story achievement. **Continue that game** and see what happens next."
+        "objective": "Check your **latest story achievement from an unfinished game**. Load that save and follow the next story beat."
       },
       "de": {
         "name": "Die letzte Spur",
-        "objective": "Schau nach deinem letzten Story-Erfolg. **Spiel genau dieses Spiel weiter** und finde heraus, wie es weitergeht."
+        "objective": "Schau nach deinem **letzten Story-Erfolg aus einem Spiel, das du noch nicht durch hast**. Lad den Spielstand und schau, wie es weitergeht."
       }
     },
     "experience": {
-      "family": "last-achievement",
-      "intent": "continue",
+      "starters": ["resume"],
+      "followUpQuestIds": ["story-without-rushing"],
+      "family": "achievement-history",
+      "intent": "game-hunt",
       "activities": ["objective-tracking"],
       "finish": "open",
       "rules": [],

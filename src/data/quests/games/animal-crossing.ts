@@ -26,6 +26,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "path-building",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -76,6 +77,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "island-exploration",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -126,6 +128,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "flag-design",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -176,6 +179,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "tripod-photo",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -226,6 +230,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "challenge",
       "family": "rock-harvest",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -276,6 +281,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "waterfall",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -327,6 +333,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "bait-fishing",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -377,6 +384,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "bulletin-sketch",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -420,6 +428,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "experience",
       "family": "resident-letter",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -470,6 +479,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "treasure-clue",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": ["co-op"], "platformIds": ["switch"] },
@@ -526,6 +536,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "continue",
       "family": "garden-cooking",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -576,6 +587,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "vacation-home",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -626,6 +638,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "familiar-home",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -676,6 +689,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "different-play",
       "family": "outfit-test",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -727,6 +741,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "gyroid-music",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -777,6 +792,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "boat-exploration",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -827,6 +843,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "cafe",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -877,6 +894,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "project", "explore"],
       "intent": "different-play",
       "family": "dream-design",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -927,6 +945,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "sea-donation",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -977,6 +996,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "island-music",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1027,6 +1047,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "animal-crossing-cafe",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],

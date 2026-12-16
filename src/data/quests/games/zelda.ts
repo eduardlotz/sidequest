@@ -26,6 +26,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge", "different-play"],
       "intent": "experience",
       "family": "landmark-navigation",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -69,6 +70,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "shield-surf",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -119,6 +121,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "photography",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -169,6 +172,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "experience",
       "family": "wild-cooking",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -219,6 +223,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "challenge", "project"],
       "intent": "different-play",
       "family": "vehicle-crossing",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -269,6 +274,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "fused-weapon-test",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -320,6 +326,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "recall-crossing",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -370,6 +377,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "different-play",
       "family": "sign-support",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -420,6 +428,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "cryonis-climb",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -470,6 +479,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "grass-updraft",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -520,6 +530,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "challenge",
       "family": "beam-parry",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -570,6 +581,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "horse-registration",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -620,6 +632,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "different-play",
       "family": "dog-feeding",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -670,6 +683,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "challenge",
       "family": "sword-trial",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -721,6 +735,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "mounted-archery",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -771,6 +786,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "labyrinth-roaming",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -821,6 +837,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       "family": "sleeping-giant-theft",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -871,6 +888,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "mounted-combat",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -921,6 +939,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "dyed-outfit",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -971,6 +990,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "familiar-journey",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -1021,6 +1041,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "autobuild",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1071,6 +1092,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "hoverstone",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1121,6 +1143,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "rocket-shield",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1171,6 +1194,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "challenge"],
       "intent": "different-play",
       "family": "confusion-test",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1221,6 +1245,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "wind-gliding",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1271,6 +1296,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "minecart",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1321,6 +1347,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "horse-upgrade",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1371,6 +1398,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "explore"],
       "intent": "continue",
       "family": "cave-collectible",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1421,6 +1449,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "crystal-carrier",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1472,6 +1501,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "familiar-village",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1522,6 +1552,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "challenge", "project"],
       "intent": "different-play",
       "family": "metal-crossing",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -1573,6 +1604,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "challenge",
       "family": "stasis-launch",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -1623,6 +1655,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "sheltered-fire",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch", "wii-u"] },
@@ -1673,6 +1706,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "explore"],
       "intent": "different-play",
       "family": "falling-stone",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1723,6 +1757,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "challenge",
       "family": "recall-combat",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -1773,6 +1808,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "zelda-storm",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1820,6 +1856,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "zelda-botw-peak",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1867,6 +1904,7 @@ export const GamesZeldaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "zelda-totk-clouds",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],

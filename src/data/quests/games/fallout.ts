@@ -26,6 +26,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "supply-line",
       "cardMetadata": { "genreIds": ["rpg", "simulation"], "playStyleIds": [] },
@@ -76,6 +77,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "companion-dialogue",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -126,6 +128,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "together"],
       "intent": "experience",
       "family": "public-event",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": ["co-op"] },
@@ -177,6 +180,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "camp-vendor",
       "cardMetadata": { "genreIds": ["rpg", "simulation"], "playStyleIds": [] },
@@ -227,6 +231,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "adhesive",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -277,6 +282,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "interview",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -327,6 +333,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "soda-station",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -377,6 +384,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "different-play",
       "family": "nuka-mix",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -427,6 +435,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "abandoned-building",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -477,6 +486,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "familiar-radio",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -527,6 +537,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "settlement-bell",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -577,6 +588,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "settlement-shop",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -627,6 +639,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "companion-gear",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -677,6 +690,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "collectible-display",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -727,6 +741,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "donation-box",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -777,6 +792,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together", "project"],
       "intent": "experience",
       "family": "shared-camp",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
@@ -828,6 +844,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "music-bonus",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -878,6 +895,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "brewing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -928,6 +946,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "experience",
       "family": "camera-name",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -979,6 +998,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge", "progress"],
       "intent": "experience",
       "family": "map-treasure",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1029,6 +1049,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together", "progress"],
       "intent": "experience",
       "family": "expedition",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
@@ -1080,6 +1101,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "different-play",
       "family": "tasting-test",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1130,6 +1152,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "mannequin",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1180,6 +1203,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "camp-tour",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1230,6 +1254,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "familiar-route",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1281,6 +1306,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge"],
       "intent": "experience",
       "family": "freedom-trail",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1324,6 +1350,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "holotape",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1374,6 +1401,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "different-play",
       "family": "radstorm",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1424,6 +1452,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "dog-search",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1474,6 +1503,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "photography",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1517,6 +1547,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "lookout-survey",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1567,6 +1598,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "fallout-motel",
       "cardMetadata": {
         "genreIds": [],
@@ -1613,6 +1645,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "fallout-lost-and-found",
       "cardMetadata": {
         "genreIds": [],

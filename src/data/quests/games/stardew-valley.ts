@@ -26,6 +26,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "fishing-day",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -83,6 +84,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "town-request",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -139,6 +141,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "decoration",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -196,6 +199,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "tailoring",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -253,6 +257,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "mill-cooking",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -309,6 +314,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "recycling",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -365,6 +371,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "family": "sprinkler-test",
       "sessionArea": "farm-crops",
       "cardMetadata": {
@@ -422,6 +429,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "bee-garden",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -478,6 +486,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "project", "explore"],
       "family": "bridge-repair",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -534,6 +543,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge", "progress"],
       "family": "note-puzzle",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -590,6 +600,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "arcade",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -636,6 +647,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "darts",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -692,6 +704,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "fish-smoking",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -748,6 +761,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "neighbor-request",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -804,6 +818,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "progress"],
       "family": "mine-descent",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -860,6 +875,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "challenge"],
       "family": "gift-clue",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -916,6 +932,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "winter-garden",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -972,6 +989,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "explore"],
       "family": "stardew-sunday",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],

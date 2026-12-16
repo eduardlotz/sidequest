@@ -21,7 +21,13 @@ export type QuestPrerequisite = {
 export const QUEST_INTENTS = ["game-hunt", "continue", "experience", "different-play", "challenge", "project"] as const;
 export type QuestIntent = typeof QUEST_INTENTS[number];
 
+export const FIND_STARTERS = ["familiar", "unplayed", "resume", "unexpected"] as const;
+export const MIX_STARTERS = ["challenge", "different-play", "project", "explore", "together", "progress"] as const;
+export type QuestStarter = typeof FIND_STARTERS[number] | typeof MIX_STARTERS[number];
+
 export type QuestExperience = {
+  /** Opening promises only. Older snapshots and new editor drafts may omit them. */
+  starters?: readonly QuestStarter[];
   intent: QuestIntent;
   /** Authored scan hierarchy; optional only for older saved snapshots. */
   cardMetadata?: {

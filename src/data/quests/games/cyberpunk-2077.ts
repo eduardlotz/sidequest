@@ -27,6 +27,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       "family": "camera-heist",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -77,6 +78,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "city-wandering",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -127,6 +129,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "place-themed-outfit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -177,6 +180,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "cyberpsycho-investigation",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -227,6 +231,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "city-wandering",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -277,6 +282,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "partner-hangout",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -327,6 +333,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "skyline-viewing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -377,6 +384,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "street-racing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -427,6 +435,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "photo-display",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -477,6 +486,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "pet-portrait",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -528,6 +538,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "coaster-ride",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -571,6 +582,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "arcade-platforming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -614,6 +626,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "arcade-combat",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -664,6 +677,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "progress"],
       "intent": "experience",
       "family": "gig-story",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -714,6 +728,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "explore"],
       "intent": "continue",
       "family": "relic-terminal",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -764,6 +779,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "market-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -814,6 +830,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "bar-evening",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -864,6 +881,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "tarot",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -914,6 +932,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "cab-quest",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -964,6 +983,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "cyberpunk-2077-night-shift",
       "cardMetadata": {
         "genreIds": [],

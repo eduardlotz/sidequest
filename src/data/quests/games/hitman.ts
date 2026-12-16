@@ -5,6 +5,7 @@ const story = (name: string, de = name) => questSetup([`Access to ${name} in the
 export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "sandbox"],
   { connection: "online", people: "alone", participation: "solo", formation: "none", mode: "campaign" }, [
     {
+      starters: ["different-play", "challenge"],
       intent: "different-play", id: "guest", area: "public", type: "inspiration",
       title: ["Just Visiting", "Nur zu Besuch"],
       moodIds: ["curious", "explore"], tags: ["scouting"], minutes: 5,
@@ -14,6 +15,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["explore"],
       intent: "experience", id: "paris-public-floor", area: "paris", type: "inspiration",
       title: ["An Invitation to Paris", "Eine Einladung nach Paris"],
       moodIds: ["low-energy", "explore", "overwhelmed"], tags: ["scouting", "on-foot"], minutes: 5,
@@ -24,6 +26,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["different-play"],
       intent: "different-play", id: "paris-staff-disguise", area: "paris", type: "experiment",
       title: ["Behind the Show", "Hinter der Modenschau"],
       moodIds: ["curious", "focused"], tags: ["stealth", "outfit"], minutes: 10,
@@ -34,6 +37,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["progress", "challenge"],
       intent: "continue", id: "paris-meeting", rarity: "special", area: "paris", type: "objective",
       title: ["The Runway Alibi", "Das Laufsteg-Alibi"],
       moodIds: ["progress", "curious"], tags: ["story", "outfit"], minutes: 15,
@@ -44,6 +48,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["challenge"],
       intent: "challenge", id: "paris-one-route", area: "paris", type: "challenge",
       title: ["Back Out the Way You Came", "Auf demselben Weg zurück"],
       moodIds: ["challenge", "focused"], tags: ["stealth", "replay"], minutes: 10,
@@ -55,6 +60,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       hint: ["Use a room you already know, then vary the disguise or door on another replay.", "Nimm einen Raum, den du schon kennst, und variiere bei einer späteren Runde die Verkleidung oder den Zugang."],
     },
     {
+      starters: ["explore"],
       intent: "experience", id: "sapienza-town", area: "sapienza", type: "inspiration",
       title: ["A Walk Down to the Sea", "Ein Spaziergang ans Meer"],
       moodIds: ["relax", "low-energy", "explore"], tags: ["on-foot", "exploration"], minutes: 5,
@@ -65,6 +71,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["different-play"],
       intent: "different-play", id: "sapienza-villa", area: "sapienza", type: "experiment",
       title: ["A Gate You Can Walk Through", "Ein Tor, durch das du einfach gehst"],
       moodIds: ["curious", "focused"], tags: ["outfit", "stealth"], minutes: 10,
@@ -75,6 +82,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["different-play"],
       intent: "different-play", id: "sapienza-coin", area: "sapienza", type: "experiment",
       title: ["Follow the Sound", "Immer dem Geräusch nach"],
       moodIds: ["curious", "focused"], tags: ["stealth", "gadgets"], minutes: 5,
@@ -85,6 +93,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["progress"],
       intent: "continue", id: "sapienza-kitchen", area: "sapienza", type: "objective",
       title: ["Report to the Kitchen", "Ab in die Küche"],
       moodIds: ["progress", "focused"], tags: ["story", "outfit"], minutes: 10,
@@ -95,6 +104,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["explore", "progress"],
       intent: "experience", id: "dartmoor-investigation", rarity: "special", area: "dartmoor", type: "objective",
       title: ["The Detective’s First Theory", "Die erste Theorie des Detektivs"],
       moodIds: ["explore", "curious"], tags: ["story", "puzzles"], minutes: 10,
@@ -105,6 +115,7 @@ export const GamesHitmanQuests = defineGameQuests("hitman-woa", ["stealth", "san
       ],
     },
     {
+      starters: ["different-play", "explore"],
       intent: "different-play", id: "dartmoor-service-passage", area: "dartmoor", type: "experiment",
       title: ["The Other Stairs", "Die andere Treppe"],
       moodIds: ["curious", "explore"], tags: ["stealth", "on-foot"], minutes: 10,

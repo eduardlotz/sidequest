@@ -21,8 +21,10 @@ export const ConnectQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together", "resume"],
       "intent": "experience",
       "family": "shared-save",
+      "followUpQuestIds": ["trade-discoveries"],
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
       "finish": "open",
       "activities": ["shared-decisions"],
@@ -73,6 +75,8 @@ export const ConnectQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
+      "followUpQuestIds": ["couch-commentary"],
       "intent": "experience",
       "family": "controller-sharing",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["local-play"] },
@@ -126,6 +130,7 @@ export const ConnectQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "support",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
@@ -172,6 +177,7 @@ export const ConnectQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "shared-puzzle",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": ["local-play"] },
@@ -224,6 +230,7 @@ export const ConnectQuests = defineQuests([
       "capabilityIds": ["local-multiplayer"]
     },
     "experience": {
+      "starters": ["together", "challenge"],
       "family": "controller-sharing",
       "cardMetadata": {
         "genreIds": [],
@@ -279,6 +286,7 @@ export const ConnectQuests = defineQuests([
       "capabilityIds": ["local-multiplayer"]
     },
     "experience": {
+      "starters": ["together", "familiar"],
       "family": "old-local-rivalry",
       "cardMetadata": {
         "genreIds": [],
@@ -331,6 +339,7 @@ export const ConnectQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "teammate-resupply",
       "cardMetadata": { "genreIds": ["shooter", "rpg"], "playStyleIds": ["co-op"] },
@@ -377,6 +386,8 @@ export const ConnectQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together", "explore"],
+      "followUpQuestIds": ["switch-drivers"],
       "intent": "experience",
       "family": "shared-vehicle-trip",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": ["co-op"] },
@@ -427,6 +438,7 @@ export const ConnectQuests = defineQuests([
       "capabilityIds": ["open-world"]
     },
     "experience": {
+      "starters": ["together", "explore"],
       "intent": "experience",
       "family": "couch-navigation",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": ["local-play"] },
@@ -477,6 +489,7 @@ export const ConnectQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["together", "different-play"],
       "intent": "different-play",
       "family": "shared-role-swap",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
@@ -526,6 +539,7 @@ export const ConnectQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "exploration",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": ["co-op"] },
@@ -575,6 +589,7 @@ export const ConnectQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["together", "different-play"],
       "intent": "different-play",
       "family": "learn-friend-trick",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
@@ -624,6 +639,7 @@ export const ConnectQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["together", "project"],
       "intent": "experience",
       "family": "photography",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": ["co-op"] },
@@ -672,6 +688,7 @@ export const ConnectQuests = defineQuests([
       "capabilityIds": ["online-teamplay", "combat-loadouts", "rounds-or-matches"]
     },
     "experience": {
+      "starters": ["together", "challenge", "different-play"],
       "intent": "experience",
       "family": "teammate-loadout-choice",
       "cardMetadata": { "genreIds": ["shooter", "rpg"], "playStyleIds": ["co-op"] },
@@ -718,6 +735,8 @@ export const ConnectQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["together", "resume", "progress"],
+      "followUpQuestIds": ["trade-discoveries"],
       "intent": "continue",
       "family": "shared-campaign-resume",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
@@ -772,6 +791,8 @@ export const ConnectQuests = defineQuests([
       "capabilityIds": ["building", "online-teamplay"]
     },
     "experience": {
+      "starters": ["together", "different-play", "project"],
+      "followUpQuestIds": ["shared-addition"],
       "intent": "different-play",
       "family": "paired-mirror-building",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
@@ -818,6 +839,7 @@ export const ConnectQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "shared-hub-emote-exchange",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -878,6 +900,8 @@ export const ConnectQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together", "different-play"],
+      "followUpQuestIds": ["pass-the-controller"],
       "family": "couch-commentary",
       "intent": "different-play",
       "activities": [

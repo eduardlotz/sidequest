@@ -21,6 +21,7 @@ export const LowEnergyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume"],
       "intent": "experience",
       "family": "dialogue",
       "cardMetadata": { "genreIds": ["narrative"], "playStyleIds": [] },
@@ -67,6 +68,7 @@ export const LowEnergyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "museum-browsing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -113,6 +115,7 @@ export const LowEnergyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "solitaire",
       "cardMetadata": { "genreIds": ["card"], "playStyleIds": [] },
@@ -163,6 +166,8 @@ export const LowEnergyQuests = defineQuests([
       "genreIds": ["adventure", "rpg", "narrative"]
     },
     "experience": {
+      "starters": [],
+      "followUpQuestIds": ["next-scene"],
       "intent": "continue",
       "family": "story",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -211,6 +216,7 @@ export const LowEnergyQuests = defineQuests([
       "capabilityIds": ["optional-dialogue"]
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "nearby-conversation",
       "cardMetadata": { "genreIds": ["narrative", "rpg"], "playStyleIds": [] },
@@ -259,6 +265,7 @@ export const LowEnergyQuests = defineQuests([
       "capabilityIds": ["rounds-or-matches", "bot-modes"]
     },
     "experience": {
+      "starters": [],
       "family": "bot-round",
       "cardMetadata": {
         "genreIds": [],
@@ -315,6 +322,7 @@ export const LowEnergyQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "nearby-drive",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
@@ -369,6 +377,7 @@ export const LowEnergyQuests = defineQuests([
       "capabilityIds": ["readable-journal"]
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "lore-reading",
       "cardMetadata": { "genreIds": ["narrative", "rpg"], "playStyleIds": [] },
@@ -418,6 +427,7 @@ export const LowEnergyQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "rhythm",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -464,6 +474,7 @@ export const LowEnergyQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "collect-one-delivered-mail-item",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -516,6 +527,7 @@ export const LowEnergyQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": [],
       "family": "sit-on-a-nearby-bench",
       "cardMetadata": {
         "genreIds": [],
@@ -576,6 +588,7 @@ export const LowEnergyQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "pet-a-known-cat",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -626,7 +639,9 @@ export const LowEnergyQuests = defineQuests([
       }
     },
     "experience": {
-      "family": "title-music",
+      "starters": ["familiar", "unexpected"],
+      "followUpQuestIds": ["opening-sound", "memory-test"],
+      "family": "music-memory",
       "intent": "game-hunt",
       "activities": ["audio-cues"],
       "finish": "open",

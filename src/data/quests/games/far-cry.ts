@@ -26,6 +26,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       "family": "owl-outpost",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -76,6 +77,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge", "progress"],
       "intent": "experience",
       "family": "tower-navigation",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -126,6 +128,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       "family": "outpost-replay",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -176,6 +179,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "different-play", "progress"],
       "intent": "experience",
       "family": "tower-climb",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -226,6 +230,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "elephant-combat",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -276,6 +281,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "arena-scavenger",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -326,6 +332,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "challenge"],
       "intent": "different-play",
       "family": "companion-recon",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -376,6 +383,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "grapple-crossing",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -426,6 +434,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "northern-roaming",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -476,6 +485,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "mammoth-crossing",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -526,6 +536,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "different-play"],
       "intent": "experience",
       "family": "beast-roaming",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -576,6 +587,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "different-play",
       "family": "bear-foraging",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -626,6 +638,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "different-play",
       "family": "fire-spread",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -669,6 +682,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "project",
       "family": "hut-upgrade",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -719,6 +733,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "rescue-trail",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -770,6 +785,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "different-play"],
       "intent": "experience",
       "family": "vision",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -820,6 +836,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "village-roaming",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -871,6 +888,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "lost-letter",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -921,6 +939,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "aerial-takedown",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -971,6 +990,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "water-takedown",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1021,6 +1041,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "chain-takedown",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1071,6 +1092,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "underwater-loot",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1121,6 +1143,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "hunting-syringe",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1171,6 +1194,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "familiar-temple",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1221,6 +1245,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "boat-roaming",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1264,6 +1289,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "poker",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1307,6 +1333,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "truck-escort",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1357,6 +1384,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "challenge",
       "family": "rare-hunt",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1408,6 +1436,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "stunt-course",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1458,6 +1487,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "autodrive-combat",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1508,6 +1538,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "explore"],
       "intent": "different-play",
       "family": "grapple-crossing",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1558,6 +1589,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       "family": "fortress-capture",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1608,6 +1640,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "altered-mission",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1658,6 +1691,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "journal",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1708,6 +1742,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "familiar-village",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1758,6 +1793,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "buzzer-roaming",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1808,6 +1844,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together", "explore"],
       "intent": "experience",
       "family": "shared-ride",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": ["co-op"] },
@@ -1859,6 +1896,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "challenge",
       "family": "stunt-course",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1909,6 +1947,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "animal-recruitment",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1959,6 +1998,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "animal-recruitment",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2009,6 +2049,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "fishing-lures",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2059,6 +2100,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "explore"],
       "intent": "different-play",
       "family": "optical-scouting",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2102,6 +2144,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "vehicle-paint",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2152,6 +2195,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "player-map-exploration",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2203,6 +2247,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "editor-vistas",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2253,6 +2298,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "shared-fishing",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": ["co-op"] },
@@ -2304,6 +2350,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "shared-flight",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": ["co-op"] },
@@ -2355,6 +2402,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "familiar-town",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2405,6 +2453,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "firelit-travel",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2455,6 +2504,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "cave-markings",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2498,6 +2548,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "companion-distraction",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2548,6 +2599,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "swarm-entry",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2598,6 +2650,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "alarm-control",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2648,6 +2701,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "cave-relics",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2699,6 +2753,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "explore"],
       "intent": "experience",
       "family": "glider-landings",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2749,6 +2804,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "animal-distraction",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2800,6 +2856,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "spirit-missions",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2851,6 +2908,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "stash-puzzle",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2901,6 +2959,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "aerial-landing",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -2951,6 +3010,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "map-editing",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -3002,6 +3062,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "bait-observation",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -3052,6 +3113,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "far-cry-river",
       "cardMetadata": {
         "genreIds": ["shooter", "adventure"],
@@ -3098,6 +3160,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "far-cry-fc3-lookout",
       "cardMetadata": {
         "genreIds": ["shooter", "adventure"],
@@ -3144,6 +3207,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge"],
       "family": "far-cry-fc4-river",
       "cardMetadata": {
         "genreIds": ["shooter", "adventure"],

@@ -30,6 +30,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       family: "boost-management",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -85,6 +86,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["different-play"],
       "intent": "challenge",
       family: "wall-shots",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -133,6 +135,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": [],
       "intent": "challenge",
       family: "backboard-defense",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -188,6 +191,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["different-play"],
       "intent": "different-play",
       family: "car-handling",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -240,6 +244,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       family: "ground-only",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -295,6 +300,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": [],
       "intent": "challenge",
       family: "dribble-flick",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -343,6 +349,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["project"],
       "intent": "project",
       family: "training-editor",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -392,6 +399,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["together"],
       "intent": "experience",
       family: "shared-passing",
       cardMetadata: {
@@ -450,6 +458,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["different-play"],
       "intent": "different-play",
       family: "powerup-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -498,6 +507,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["different-play"],
       "intent": "experience",
       family: "hoop-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -546,6 +556,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["different-play"],
       "intent": "different-play",
       family: "puck-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -594,6 +605,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["different-play"],
       "intent": "different-play",
       family: "aerial-gravity",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -642,6 +654,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["different-play"],
       "intent": "different-play",
       family: "replay-analysis",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -697,6 +710,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       family: "reverse-defense",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -745,6 +759,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["progress"],
       "intent": "continue",
       family: "season-play",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -800,6 +815,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
+      "starters": ["project"],
       "intent": "project",
       family: "car-style",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -854,6 +870,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "family": "rocket-league-own-half",
       "cardMetadata": {
         "genreIds": ["sports"],

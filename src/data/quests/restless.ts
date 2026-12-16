@@ -21,6 +21,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "traversal",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
@@ -68,6 +69,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -109,6 +111,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "three-songs",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -150,6 +153,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "brawler-roaming",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
@@ -199,6 +203,7 @@ export const RestlessQuests = defineQuests([
       "capabilityIds": ["rounds-or-matches"]
     },
     "experience": {
+      "starters": [],
       "family": "standalone-round",
       "cardMetadata": {
         "genreIds": [],
@@ -250,6 +255,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -295,6 +301,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "horde-wave",
       "cardMetadata": { "genreIds": ["shooter", "fighting"], "playStyleIds": [] },
@@ -345,6 +352,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "direct-action",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -393,6 +401,7 @@ export const RestlessQuests = defineQuests([
       "capabilityIds": ["boss-fights", "replayable-encounters"]
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "boss",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -442,6 +451,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "driving",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
@@ -496,6 +506,7 @@ export const RestlessQuests = defineQuests([
       "capabilityIds": ["combat-loadouts", "rounds-or-matches", "weapon-pickups"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "experience",
       "family": "pickup-round",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
@@ -544,6 +555,7 @@ export const RestlessQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "downhill-slide-to-bottom",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -586,14 +598,15 @@ export const RestlessQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Instant Replay",
-        "objective": "What game gets you from the menu into a match fastest? **Launch it and hit quick play.**"
+        "objective": "Find **the last match clip you saved**. Launch that game and queue for the mode in the clip."
       },
       "de": {
         "name": "Sofort wieder drin",
-        "objective": "Bei welchem Spiel bist du am schnellsten mitten im Match? **Starte es und geh direkt in die Schnellsuche.**"
+        "objective": "Schau nach, **aus welchem Match dein letzter gespeicherter Clip stammt**. Starte das Spiel und such dir eine Runde im selben Modus."
       }
     },
     "experience": {
+      "starters": ["unexpected"],
       "family": "instant-replay",
       "intent": "game-hunt",
       "activities": ["match-play"],
@@ -605,12 +618,6 @@ export const RestlessQuests = defineQuests([
         "playStyleIds": []
       },
       "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        },
         {
           "connection": "online",
           "people": "alone",

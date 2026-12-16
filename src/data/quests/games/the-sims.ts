@@ -26,6 +26,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "wish",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -76,6 +77,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "public-lot",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -127,6 +129,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "style-matching",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
@@ -177,6 +180,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "room-build",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
@@ -226,6 +230,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "favorite-meal",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -276,6 +281,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "novel",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -328,6 +334,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "portrait",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
@@ -377,6 +384,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "street-music",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -427,6 +435,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "bait-test",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -477,6 +486,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "tomb-puzzle",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -527,6 +537,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "nectar",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -578,6 +589,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "toy-build",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -628,6 +640,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "family-photo",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -678,6 +691,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "different-play",
       "family": "elixir",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -728,6 +742,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "diving-roaming",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -779,6 +794,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "mural",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
@@ -828,6 +844,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "different-play",
       "family": "grafting",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -880,6 +897,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "painting",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
@@ -929,6 +947,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "comedy",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -979,6 +998,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "experience",
       "family": "skywatching",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1029,6 +1049,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "cooking-club",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1080,6 +1101,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "recipe-learning",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1131,6 +1153,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "flower-arrangement",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
@@ -1180,6 +1203,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "toy-build",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1230,6 +1254,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "intent": "continue",
       "family": "animal-feed",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1280,6 +1305,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "neighbor-visit",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1323,6 +1349,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "cemetery-roaming",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1367,6 +1394,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "emotion-corner",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
@@ -1416,6 +1444,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "outfit",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1459,6 +1488,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "neighbor-news",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1509,6 +1539,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "social-event",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1560,6 +1591,7 @@ export const GamesTheSimsQuests = defineQuests([
     },
     "gameGenreIds": ["simulation", "management"],
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "room-remix",
       "cardMetadata": { "genreIds": ["simulation", "management"], "playStyleIds": [] },
@@ -1616,6 +1648,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "challenge"],
       "family": "the-sims-bad-decisions",
       "cardMetadata": {
         "genreIds": ["simulation"],

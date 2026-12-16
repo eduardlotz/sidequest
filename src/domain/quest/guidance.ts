@@ -3,26 +3,11 @@ import { QUEST_CORES_BY_ID } from "../../data/quests";
 import { libraryGamesFromState, customGameQuestIds } from "../library/rules";
 import type { LibraryGame } from "../library/model";
 import type { GameSelection, PlaySession, QuestOffer } from "./model";
+import { FIND_STARTERS, MIX_STARTERS, type QuestStarter } from "../../data/questTypes";
 
-const discoveries = {
-  familiar: [
-    "title-music", "homecoming", "back-then", "hand-me-down", "nostalgic-save-date",
-    "childhood-save", "return-to-old-main", "nostalgic-family-game",
-  ],
-  unplayed: [
-    "overwhelmed-defaults-only", "break-the-seal", "forgotten-install", "curious-neglected-demo",
-    "curious-skipped-installment", "curious-friend-recommendation",
-  ],
-  resume: [
-    "oldest-unfinished", "second-session", "last-achievement", "ten-minute-save", "chapter-left-open",
-    "second-chance", "smallest-quest", "overwhelmed-checkpoint-and-decide",
-  ],
-  unexpected: ["postcard-cover", "instant-replay", "next-door", "genre-swap", "same-era", "screenshot-return"],
-};
-const discoveryIds = new Set(Object.values(discoveries).flat());
-export const mixStarters = ["challenge", "different-play", "project", "explore", "together", "progress"] as const;
+export const mixStarters = MIX_STARTERS;
 export type GuidePath = "find" | "game" | "mix";
-export type GuideChoice = GuidePath | keyof typeof discoveries | typeof mixStarters[number];
+export type GuideChoice = GuidePath | QuestStarter;
 export type Guide = {
   choice: GuideChoice;
   temporary?: { name: string; capabilities: GameCapabilityId[] };
@@ -30,14 +15,14 @@ export type Guide = {
 export const TEMP_GAME_ID = "session-only";
 export function guidePath(choice: GuideChoice): GuidePath {
   if (choice === "game") return "game";
-  return choice === "find" || Object.hasOwn(discoveries, choice) ? "find" : "mix";
+  return choice === "find" || FIND_STARTERS.some(id => id === choice) ? "find" : "mix";
 }
 
 export function readGuide(raw: unknown): Guide | undefined {
   if (!raw || typeof raw !== "object" || !("choice" in raw)) return;
   const choice = raw.choice;
   if (typeof choice !== "string" ||
-    !["find", "game", "mix", ...Object.keys(discoveries), ...mixStarters].includes(choice)) return;
+    !["find", "game", "mix", ...FIND_STARTERS, ...mixStarters].includes(choice)) return;
   if (choice === "game" && "temporary" in raw) {
     const value = raw.temporary;
     if (!value || typeof value !== "object" || !("name" in value) || typeof value.name !== "string"
@@ -49,25 +34,11 @@ export function readGuide(raw: unknown): Guide | undefined {
   return { choice: choice as GuideChoice };
 }
 
-function matchesMixStarter(choice: typeof mixStarters[number], offer: QuestOffer) {
-  const { intent } = QUEST_CORES_BY_ID[offer.questId].experience;
-  switch (choice) {
-    case "explore": return intent === "experience" && offer.moodId === "explore";
-    case "together": return offer.moodId === "connect";
-    case "progress": return intent === "continue" && offer.moodId === "progress";
-    default: return intent === choice;
-  }
-}
-
 export function matchesGuide(choice: GuideChoice, offer: QuestOffer): boolean {
-  switch (choice) {
-    case "game": return true;
-    case "find": return discoveryIds.has(offer.questId) || QUEST_CORES_BY_ID[offer.questId].experience.intent === "game-hunt";
-    case "mix": return mixStarters.some(starter => matchesMixStarter(starter, offer));
-    case "familiar": case "unplayed": case "resume": case "unexpected":
-      return discoveries[choice].includes(offer.questId);
-    default: return matchesMixStarter(choice, offer);
-  }
+  if (choice === "game") return true;
+  const starters = QUEST_CORES_BY_ID[offer.questId].experience.starters ?? [];
+  if (choice === "find" || choice === "mix") return starters.some(id => guidePath(id) === choice);
+  return starters.includes(choice);
 }
 
 // Browsing the complete catalog never opts a title into the saved library.

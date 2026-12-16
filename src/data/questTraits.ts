@@ -107,6 +107,7 @@ export type QuestTagId = keyof typeof QUEST_TAGS;
 
 // Activity tags used by session matching without adding gallery filters.
 export const SESSION_ACTIVITY_IDS = [
+  "first-impressions",
   "aiming-practice",
   "animal-companions",
   "arcade-games",

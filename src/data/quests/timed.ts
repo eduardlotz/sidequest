@@ -34,6 +34,7 @@ export const TimedQuests = defineQuests([
       ]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "challenge",
       "family": "shelter-building",
       "cardMetadata": {
@@ -106,6 +107,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["photo-mode"]
     },
     "experience": {
+      "starters": ["challenge", "project"],
       "intent": "challenge",
       "family": "color-photography",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -162,6 +164,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["puzzles"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "puzzle-solving",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
@@ -212,6 +215,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["fishing"]
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "fishing",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
@@ -268,6 +272,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["advanced-traversal", "open-world"]
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "rooftop-traversal",
       "cardMetadata": { "genreIds": ["adventure", "platformer"], "playStyleIds": [] },
@@ -324,6 +329,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["cooking"]
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "recipe-cooking",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -380,6 +386,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["stealth", "theft-or-loot"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "stealth-theft",
       "cardMetadata": { "genreIds": ["stealth"], "playStyleIds": [] },
@@ -429,6 +436,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["platforming", "missions-or-levels", "replayable-encounters"]
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "platform-level",
       "cardMetadata": { "genreIds": ["platformer"], "playStyleIds": [] },
@@ -478,6 +486,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["racing", "time-trials"]
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "race-lap",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -533,6 +542,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["boss-fights", "replayable-encounters"]
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "boss-rematch",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -582,6 +592,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["time-trials", "advanced-traversal"]
     },
     "experience": {
+      "starters": [],
       "intent": "challenge",
       "family": "movement-course",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },

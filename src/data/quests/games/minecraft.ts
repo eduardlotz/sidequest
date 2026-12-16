@@ -28,6 +28,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "fishing-pier",
       "sessionArea": "minecraft-home-shore",
       "followUpQuestIds": ["minecraft-shore"],
@@ -93,6 +94,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "challenge"],
       "family": "village-trading",
       "cardMetadata": {
         "genreIds": ["survival", "sandbox"],
@@ -156,6 +158,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "food-automation",
       "cardMetadata": {
         "genreIds": ["survival", "sandbox"],
@@ -220,6 +223,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "project"],
       "family": "musical-building",
       "cardMetadata": {
         "genreIds": ["survival", "sandbox"],
@@ -283,6 +287,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "beekeeping",
       "cardMetadata": {
         "genreIds": ["survival", "sandbox"],
@@ -346,6 +351,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "family": "map-exploration",
       "cardMetadata": {
         "genreIds": ["survival", "sandbox"],
@@ -409,6 +415,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "banner-design",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -472,6 +479,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "archaeology",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -535,6 +543,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "keepsake-decoration",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -598,6 +607,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "vertical-transport",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -661,6 +671,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "rail-transport",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -725,6 +736,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "family": "portal-shelter",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -788,6 +800,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "different-play"],
       "family": "compass-navigation",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -851,6 +864,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "musical-building",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -914,6 +928,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "firework-design",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -977,6 +992,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "lava-production",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -1040,6 +1056,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "project"],
       "family": "redstone-signals",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -1103,6 +1120,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "allay-delivery",
       "cardMetadata": {
         "genreIds": ["sandbox", "survival"],
@@ -1166,6 +1184,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "explore"],
       "family": "minecraft-cabin",
       "cardMetadata": {
         "genreIds": ["survival", "sandbox"],
@@ -1230,6 +1249,7 @@ export const GamesMinecraftQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "minecraft-shore",
       "cardMetadata": {
         "genreIds": ["survival", "sandbox"],

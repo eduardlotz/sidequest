@@ -21,6 +21,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "experience",
       "family": "building",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
@@ -71,6 +72,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["level-editors"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "playable-obstacle-course",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
@@ -122,6 +124,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "compose-eight-bars",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -171,8 +174,9 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "starters": ["project", "challenge"],
       "intent": "project",
-      "family": "three-material-shelter",
+      "family": "shelter-building",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["building"],
@@ -225,6 +229,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "starters": ["project"],
       "family": "room-from-memory",
       "cardMetadata": {
         "genreIds": ["simulation", "sandbox"],
@@ -275,6 +280,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["customization"]
     },
     "experience": {
+      "starters": ["project", "challenge"],
       "intent": "project",
       "family": "outfit",
       "cardMetadata": { "genreIds": ["sandbox"], "playStyleIds": [] },
@@ -322,6 +328,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "build-waymarker",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
@@ -369,6 +376,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["grow-crops"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "crop-pattern",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
@@ -423,6 +431,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["customization"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "place-themed-outfit",
       "cardMetadata": { "genreIds": ["sandbox"], "playStyleIds": [] },
@@ -470,6 +479,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["character-abilities"]
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "ability-sequence",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -518,6 +528,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["automation"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "working-production-chain",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
@@ -572,6 +583,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "add-upper-floor",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -628,6 +640,7 @@ export const CreateQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "staged-photo-story",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
@@ -679,6 +692,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "vehicle-look",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
@@ -734,6 +748,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["level-editors"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "playable-shortcut-level",
       "cardMetadata": { "genreIds": ["platformer", "racing"], "playStyleIds": [] },
@@ -789,6 +804,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building", "decoration"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "build-scenic-overlook",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -841,6 +857,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "compose-call-response",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -890,6 +907,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "garden-path",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -945,6 +963,7 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["level-editors", "puzzles"]
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "build-playable-puzzle",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
@@ -990,6 +1009,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "banner",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1046,6 +1066,7 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "experience",
       "family": "neighborhood-decoration",
       "cardMetadata": { "genreIds": ["management"], "playStyleIds": [] },
@@ -1100,6 +1121,7 @@ export const CreateQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "subject-and-reflection-photo",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1154,8 +1176,9 @@ export const CreateQuests = defineQuests([
       "capabilityIds": ["building", "open-world"]
     },
     "experience": {
+      "starters": ["project", "resume", "progress"],
       "intent": "project",
-      "family": "finish-and-cross-existing-bridge",
+      "family": "bridge-building",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["building"],
@@ -1206,6 +1229,7 @@ export const CreateQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "room-lighting-position-comparison",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1247,17 +1271,18 @@ export const CreateQuests = defineQuests([
     "translations": {
       "en": {
         "name": "One Good Wall",
-        "objective": "Open a game where you can decorate a room. **Give one blank wall your full attention** and see how much it changes the room.",
-        "gameObjective": "In {{game}}, **give one blank wall your full attention**. Decorate it until it changes the whole room."
+        "objective": "In a game with room decoration, find **one empty wall**. Put up something your character would want to see every morning and arrange the space around it.",
+        "gameObjective": "Find **one empty wall** in {{game}}. Put up something your character would want to see every morning and arrange the space around it."
       },
       "de": {
         "name": "Die schönste Wand",
-        "objective": "Starte ein Spiel, in dem du Zimmer einrichten kannst. **Gestalte nur eine kahle Wand** und schau, wie sich der Raum verändert.",
-        "gameObjective": "**Gestalte in {{game}} eine kahle Wand** und schau, wie sich der ganze Raum verändert."
+        "objective": "Such dir in einem Spiel mit einrichtbaren Zimmern **eine leere Wand**. Häng etwas auf, das deine Figur jeden Morgen gerne sehen würde, und gestalte den Platz drumherum.",
+        "gameObjective": "Such dir in {{game}} **eine leere Wand**. Häng etwas auf, das deine Figur jeden Morgen gerne sehen würde, und gestalte den Platz drumherum."
       }
     },
     "experience": {
-      "family": "blank-wall",
+      "starters": ["project"],
+      "family": "room-decoration",
       "intent": "project",
       "activities": ["decorating"],
       "finish": "open",
@@ -1314,7 +1339,9 @@ export const CreateQuests = defineQuests([
       }
     },
     "experience": {
-      "family": "room-for-a-guest",
+      "starters": ["project"],
+      "followUpQuestIds": ["blank-wall"],
+      "family": "room-decoration",
       "intent": "project",
       "activities": [
         "decorating"

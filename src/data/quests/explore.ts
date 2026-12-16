@@ -21,6 +21,7 @@ export const ExploreQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "city-side-streets",
       "cardMetadata": {
         "genreIds": ["adventure"],
@@ -81,8 +82,9 @@ export const ExploreQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
-      "family": "diving",
+      "family": "underwater-roaming",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
       "finish": "open",
       "activities": ["diving", "exploration"],
@@ -135,6 +137,7 @@ export const ExploreQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "unmapped-room",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
@@ -181,6 +184,7 @@ export const ExploreQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "rooftop-crossing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -235,6 +239,7 @@ export const ExploreQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "transit-roaming",
       "cardMetadata": { "genreIds": ["adventure", "simulation"], "playStyleIds": [] },
@@ -290,6 +295,7 @@ export const ExploreQuests = defineQuests([
       "capabilityIds": ["open-world"]
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "world-navigation",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
@@ -344,6 +350,7 @@ export const ExploreQuests = defineQuests([
       "capabilityIds": ["fishing"]
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "new-fishing-spot",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -398,6 +405,7 @@ export const ExploreQuests = defineQuests([
       "capabilityIds": ["space-exploration"]
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "landing-site-roam",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -452,6 +460,7 @@ export const ExploreQuests = defineQuests([
       "capabilityIds": ["free-driving"]
     },
     "experience": {
+      "starters": ["challenge", "different-play", "explore"],
       "intent": "experience",
       "family": "driving-navigation",
       "cardMetadata": { "genreIds": ["adventure", "racing"], "playStyleIds": [] },
@@ -506,6 +515,8 @@ export const ExploreQuests = defineQuests([
       "capabilityIds": ["skate-tricks"]
     },
     "experience": {
+      "starters": ["explore"],
+      "followUpQuestIds": ["skate-flip-into-grind"],
       "intent": "experience",
       "family": "skating",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -553,6 +564,7 @@ export const ExploreQuests = defineQuests([
       "capabilityIds": ["open-world"]
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "edge-led-route",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -608,6 +620,7 @@ export const ExploreQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "headland-swim",
       "cardMetadata": { "genreIds": ["adventure", "survival"], "playStyleIds": [] },
@@ -663,6 +676,7 @@ export const ExploreQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "rail-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -718,6 +732,7 @@ export const ExploreQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "cave-chamber",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -773,6 +788,7 @@ export const ExploreQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "new-space-destination",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -828,6 +844,8 @@ export const ExploreQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["different-play", "explore"],
+      "followUpQuestIds": ["drive-with-landmarks"],
       "intent": "experience",
       "family": "unfamiliar-road",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
@@ -883,6 +901,7 @@ export const ExploreQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["project", "explore"],
       "intent": "project",
       "family": "place-character-photo",
       "cardMetadata": { "genreIds": ["adventure", "sandbox"], "playStyleIds": [] },
@@ -937,6 +956,7 @@ export const ExploreQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "water-crossing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -991,6 +1011,7 @@ export const ExploreQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "waterfall-passage",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1043,6 +1064,7 @@ export const ExploreQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "in-world-signpost-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1093,7 +1115,8 @@ export const ExploreQuests = defineQuests([
       }
     },
     "experience": {
-      "family": "postcard-cover",
+      "starters": ["unexpected"],
+      "family": "cover-art",
       "intent": "game-hunt",
       "activities": ["exploration"],
       "finish": "open",
@@ -1139,6 +1162,7 @@ export const ExploreQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "explore"],
       "family": "walk-the-line",
       "intent": "experience",
       "activities": ["traversal"],

@@ -21,6 +21,8 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["familiar"],
+      "followUpQuestIds": ["familiar-detour"],
       "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -57,16 +59,16 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Back Then",
-        "objective": "Open a game that reminds you of an old friend. **Bring back your usual map, mode or character** and retrace your first few moves, even if you’re playing alone today.",
-        "gameObjective": "Does {{game}} remind you of an old friend? **Bring back your usual map, mode or character** and retrace your first few moves, even if you’re playing alone today."
+        "objective": "Open a game that reminds you of an old friend. **Bring back your usual map, mode or character** and retrace your first few moves, even if you’re playing alone today."
       },
       "de": {
         "name": "Weißt du noch",
-        "objective": "Starte ein Spiel, das dich an jemanden von früher erinnert. **Wähl eure alte Karte, euren Modus oder deine Figur von damals.** Wie habt ihr immer angefangen? Probier’s ruhig allein aus.",
-        "gameObjective": "Erinnert dich {{game}} an jemanden von früher? **Wähl eure alte Karte, euren Modus oder deine Figur von damals.** Wie habt ihr immer angefangen? Probier’s ruhig allein aus."
+        "objective": "Starte ein Spiel, das dich an jemanden von früher erinnert. **Wähl eure alte Karte, euren Modus oder deine Figur von damals.** Wie habt ihr immer angefangen? Probier’s ruhig allein aus."
       }
     },
     "experience": {
+      "starters": ["familiar"],
+      "followUpQuestIds": ["memory-test"],
       "intent": "game-hunt",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -113,6 +115,7 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unexpected", "project"],
       "intent": "experience",
       "family": "recreate-old-screenshot",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -165,6 +168,8 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["familiar"],
+      "followUpQuestIds": ["familiar-detour"],
       "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -214,6 +219,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["missions-or-levels", "replayable-encounters"]
     },
     "experience": {
+      "starters": ["familiar"],
       "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -255,16 +261,18 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["whole-matches", "character-abilities"]
     },
     "experience": {
-      "family": "abilities",
+      "starters": ["familiar"],
+      "family": "comfort-character",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "outcome",
-      "activities": ["abilities"],
+      "activities": ["match-play", "character-switching"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
+        { "connection": "online", "people": "alone", "participation": "solo", "formation": "none" },
         {
           "connection": "offline",
           "people": "alone",
@@ -299,6 +307,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["stealth"]
     },
     "experience": {
+      "starters": ["familiar"],
       "intent": "experience",
       "family": "stealth",
       "cardMetadata": { "genreIds": ["stealth"], "playStyleIds": [] },
@@ -340,6 +349,8 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["free-driving"]
     },
     "experience": {
+      "starters": ["familiar"],
+      "followUpQuestIds": ["explore-deliberate-wrong-turn", "drive-with-landmarks"],
       "intent": "experience",
       "family": "driving",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -387,6 +398,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["choices-or-lore"]
     },
     "experience": {
+      "starters": ["familiar"],
       "intent": "experience",
       "family": "story",
       "cardMetadata": { "genreIds": ["narrative"], "playStyleIds": [] },
@@ -428,6 +440,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["animal-companions"]
     },
     "experience": {
+      "starters": ["familiar"],
       "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -469,6 +482,7 @@ export const NostalgicQuests = defineQuests([
       "capabilityIds": ["rhythm-play"]
     },
     "experience": {
+      "starters": ["familiar"],
       "intent": "experience",
       "family": "rhythm",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -507,6 +521,8 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["familiar"],
+      "followUpQuestIds": ["memory-test"],
       "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -543,21 +559,20 @@ export const NostalgicQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Save-Date Snapshot",
-        "objective": "Open **a game with an old save whose date you recognize**. Load it without overwriting, inspect the location and equipment, and **save one screenshot of the unchanged scene**.",
-        "gameObjective": "Open **{{game}}**. Load it without overwriting, inspect the location and equipment, and **save one screenshot of the unchanged scene**."
+        "objective": "Open **a game with an old save whose date you recognize**. Load it without overwriting, inspect the location and equipment, and **save one screenshot of the unchanged scene**."
       },
       "de": {
         "name": "Alter Spielstand",
-        "objective": "Starte **ein Spiel mit einem alten Spielstand, dessen Datum dir etwas sagt**. Lade den alten Spielstand, ohne ihn zu überschreiben. Schau dir Ort und Ausrüstung an und **mach einen Screenshot, bevor du etwas veränderst**.",
-        "gameObjective": "Starte **{{game}}**. Lade den alten Spielstand, ohne ihn zu überschreiben. Schau dir Ort und Ausrüstung an und **mach einen Screenshot, bevor du etwas veränderst**."
+        "objective": "Starte **ein Spiel mit einem alten Spielstand, dessen Datum dir etwas sagt**. Lade den alten Spielstand, ohne ihn zu überschreiben. Schau dir Ort und Ausrüstung an und **mach einen Screenshot, bevor du etwas veränderst**."
       }
     },
     "experience": {
+      "starters": ["familiar", "unexpected"],
       "intent": "game-hunt",
       "family": "story",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
-      "activities": ["photography"],
+      "activities": ["route-retracing"],
       "rules": [],
       "prerequisites": [
         {
@@ -609,11 +624,12 @@ export const NostalgicQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["familiar"],
       "intent": "experience",
-      "family": "story",
+      "family": "music-memory",
       "cardMetadata": { "genreIds": ["adventure", "rpg"], "playStyleIds": [] },
       "finish": "open",
-      "activities": ["story"],
+      "activities": ["audio-cues", "route-retracing"],
       "rules": [],
       "prerequisites": [
         {
@@ -660,6 +676,7 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "revisit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -706,6 +723,7 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "story",
       "cardMetadata": { "genreIds": ["narrative", "rpg"], "playStyleIds": [] },
@@ -753,6 +771,7 @@ export const NostalgicQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "revisit-favorite-level-different-character",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -803,6 +822,8 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["familiar"],
+      "followUpQuestIds": ["memory-test"],
       "family": "hand-me-down",
       "intent": "game-hunt",
       "activities": ["route-retracing"],
@@ -857,6 +878,7 @@ export const NostalgicQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "first-day-look",
       "intent": "experience",
       "activities": [

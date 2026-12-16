@@ -21,6 +21,7 @@ export const RelaxQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "driving",
       "cardMetadata": {
         "genreIds": ["racing"],
@@ -71,6 +72,7 @@ export const RelaxQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["familiar"],
       "family": "familiar-platform-level",
       "cardMetadata": {
         "genreIds": ["platformer"],
@@ -128,6 +130,7 @@ export const RelaxQuests = defineQuests([
       "capabilityIds": ["open-world"]
     },
     "experience": {
+      "starters": [],
       "family": "free-roam",
       "cardMetadata": {
         "genreIds": ["adventure"],
@@ -178,6 +181,7 @@ export const RelaxQuests = defineQuests([
       "capabilityIds": ["fishing"]
     },
     "experience": {
+      "starters": [],
       "family": "fishing",
       "followUpQuestIds": ["minecraft-working-fishing-pier", "fish-two-waters", "fish-change-bait"],
       "cardMetadata": {
@@ -239,6 +243,7 @@ export const RelaxQuests = defineQuests([
       "capabilityIds": ["open-world"]
     },
     "experience": {
+      "starters": ["explore"],
       "family": "waterfront-walk",
       "cardMetadata": {
         "genreIds": ["adventure"],
@@ -299,6 +304,7 @@ export const RelaxQuests = defineQuests([
       "capabilityIds": ["animal-care"]
     },
     "experience": {
+      "starters": [],
       "family": "animals",
       "cardMetadata": {
         "genreIds": ["simulation", "cozy"],
@@ -359,6 +365,7 @@ export const RelaxQuests = defineQuests([
       "capabilityIds": ["platforming"]
     },
     "experience": {
+      "starters": [],
       "family": "familiar-platforming",
       "cardMetadata": {
         "genreIds": [],
@@ -403,6 +410,7 @@ export const RelaxQuests = defineQuests([
       "capabilityIds": ["open-world", "dynamic-weather"]
     },
     "experience": {
+      "starters": [],
       "family": "weather-roam",
       "cardMetadata": {
         "genreIds": [],
@@ -464,7 +472,8 @@ export const RelaxQuests = defineQuests([
       "match": "all"
     },
     "experience": {
-      "family": "cozy-corner",
+      "starters": ["project"],
+      "family": "room-decoration",
       "cardMetadata": {
         "genreIds": ["simulation", "sandbox"],
         "playStyleIds": []
@@ -525,6 +534,7 @@ export const RelaxQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["project"],
       "family": "light-photo",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -586,6 +596,7 @@ export const RelaxQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["project"],
       "family": "rest-stop-building",
       "cardMetadata": {
         "genreIds": [],
@@ -646,6 +657,7 @@ export const RelaxQuests = defineQuests([
       "capabilityIds": ["free-space-flight"]
     },
     "experience": {
+      "starters": ["explore"],
       "family": "space",
       "cardMetadata": {
         "genreIds": [],
@@ -702,9 +714,11 @@ export const RelaxQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["familiar"],
+      "followUpQuestIds": ["a-little-walk", "familiar-detour"],
       "family": "homecoming",
       "intent": "game-hunt",
-      "activities": ["exploration"],
+      "activities": ["route-retracing"],
       "finish": "open",
       "rules": [],
       "prerequisites": [],

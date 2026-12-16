@@ -21,6 +21,8 @@ export const OverwhelmedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume"],
+      "followUpQuestIds": ["follow-current-thread"],
       "family": "story",
       "cardMetadata": {
         "genreIds": [],
@@ -73,6 +75,7 @@ export const OverwhelmedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": [],
       "family": "puzzles",
       "cardMetadata": {
         "genreIds": ["puzzle"],
@@ -128,6 +131,7 @@ export const OverwhelmedQuests = defineQuests([
       "capabilityIds": ["rounds-or-matches"]
     },
     "experience": {
+      "starters": [],
       "family": "standalone-round",
       "cardMetadata": {
         "genreIds": [],
@@ -178,13 +182,15 @@ export const OverwhelmedQuests = defineQuests([
       "capabilityIds": ["character-abilities", "whole-matches"]
     },
     "experience": {
-      "family": "abilities",
+      "starters": ["familiar"],
+      "followUpQuestIds": ["roster-neighbor"],
+      "family": "comfort-character",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "open",
-      "activities": ["abilities"],
+      "activities": ["character-switching", "abilities"],
       "rules": [],
       "prerequisites": [
         {
@@ -219,23 +225,23 @@ export const OverwhelmedQuests = defineQuests([
     "translations": {
       "en": {
         "name": "First in Line",
-        "objective": "Open the **first unplayed game** in your installed list. Take the suggested settings and let the intro lead you in.",
-        "gameObjective": "Start {{game}} with the suggested settings. **Follow the first prompt** and see where it takes you."
+        "objective": "Open the **first unplayed game** in your installed list. Take the suggested settings and let the intro lead you in."
       },
       "de": {
         "name": "Der Reihe nach",
-        "objective": "Starte das **erste ungespielte Spiel** in deiner Liste installierter Spiele. Übernimm die Voreinstellungen und lass dich vom Intro ins Spiel führen.",
-        "gameObjective": "Starte {{game}} mit den Voreinstellungen. **Folge dem ersten Hinweis** und schau, wo du landest."
+        "objective": "Starte das **erste ungespielte Spiel** in deiner Liste installierter Spiele. Übernimm die Voreinstellungen und lass dich vom Intro ins Spiel führen."
       }
     },
     "experience": {
+      "starters": ["unplayed"],
+      "followUpQuestIds": ["second-use", "opening-sound"],
       "family": "first-introduction",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "open",
-      "activities": ["tutorials"],
+      "activities": ["first-impressions"],
       "rules": [],
       "prerequisites": [
         {
@@ -285,6 +291,7 @@ export const OverwhelmedQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["resume", "progress"],
       "family": "nearby-side-activity",
       "cardMetadata": {
         "genreIds": [],
@@ -340,13 +347,14 @@ export const OverwhelmedQuests = defineQuests([
       "match": "all"
     },
     "experience": {
-      "family": "frequent-checkpoint-play",
+      "starters": ["resume", "progress"],
+      "family": "checkpoint-progress",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "open",
-      "followUpQuestIds": ["one-level-no-detours"],
+      "followUpQuestIds": ["follow-current-thread"],
       "activities": ["checkpoint-progress"],
       "rules": [],
       "prerequisites": [
@@ -391,9 +399,11 @@ export const OverwhelmedQuests = defineQuests([
       }
     },
     "experience": {
-      "family": "next-door",
+      "starters": ["unexpected"],
+      "followUpQuestIds": ["first-favorite", "opening-sound"],
+      "family": "list-position",
       "intent": "game-hunt",
-      "activities": ["mechanic-discovery"],
+      "activities": ["first-impressions"],
       "finish": "open",
       "rules": [],
       "prerequisites": [],
