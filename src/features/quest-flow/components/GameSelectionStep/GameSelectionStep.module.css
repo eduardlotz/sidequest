@@ -1,17 +1,16 @@
 .results {
-  --game-card-min-width: clamp(84px, 23vw, 112px);
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--game-card-min-width)), 1fr));
-  align-content: start;
-  gap: clamp(8px, 1.2vw, 12px);
-  min-height: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
   list-style: none;
-  padding: 10px;
+  padding: 0;
   margin: 0;
-  scrollbar-width: thin;
+}
+
+@container (width < 400px) {
+  .results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .results li {

@@ -1,4 +1,3 @@
-import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import type { LibraryGame } from "../../../../domain/library/model";
 import type { GameSelection } from "../../../../domain/quest/model";
@@ -9,28 +8,18 @@ import { GameCard } from "../GameCard/GameCard";
 import styles from "./GameSelectionStep.module.css";
 
 export function GameSelectionStep({
-  games, onSelect, layerPresent, initialItemId, query, reduceMotion,
+  games, onSelect, layerPresent, initialItemId, reduceMotion,
 }: {
   games: readonly LibraryGame[];
   onSelect: (game: GameSelection, keyboard: boolean) => boolean;
   layerPresent: boolean;
   initialItemId?: string;
-  query: string;
   reduceMotion: boolean;
 }) {
   const { t } = useTranslation();
   const { carouselDepth, tiltEffects } = useCardEffects("portrait", reduceMotion);
-  const results = useRef<HTMLUListElement>(null);
-
-  useLayoutEffect(() => {
-    const list = results.current;
-    if (!list) return;
-    list.scrollTop = query ? 0
-      : list.querySelector<HTMLLIElement>("li[data-current]")?.offsetTop ?? 0;
-  }, [initialItemId, query]);
-
   return (
-    <ul className={styles.results} aria-label={t("ui.arc.gameList")} ref={results}>
+    <ul className={styles.results} aria-label={t("ui.arc.gameList")}>
       {games.map((game) => {
         const id = gamePickerItemId(game.id, game.installmentId);
         const current = id === initialItemId;

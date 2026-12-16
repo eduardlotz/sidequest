@@ -20,7 +20,8 @@ type Props = {
   footer?: ReactNode;
   floating?: ReactNode;
   identityRef?: RefObject<HTMLElement | null>;
-  initialScrollTop?: number;
+  initialScrollTop?: number | ((viewport: HTMLDivElement) => number);
+  showScrollButton?: boolean;
   scrollKey?: string;
   selectionIndicator?: ReactNode;
   scrollElementRef?: RefObject<HTMLDivElement | null>;
@@ -37,6 +38,7 @@ export function FlowFrame({
   floating,
   identityRef,
   initialScrollTop = 0,
+  showScrollButton = true,
   scrollKey,
   selectionIndicator,
   scrollElementRef,
@@ -57,10 +59,11 @@ export function FlowFrame({
   );
   useLayoutEffect(() => {
     const node = scrollRef.current!;
-    node.scrollTop = initialScrollTop;
-    const frame = window.requestAnimationFrame(() => {
-      node.scrollTop = initialScrollTop;
-    });
+    const restoreScroll = () => {
+      node.scrollTop = typeof initialScrollTop === "function" ? initialScrollTop(node) : initialScrollTop;
+    };
+    restoreScroll();
+    const frame = window.requestAnimationFrame(restoreScroll);
     return () => window.cancelAnimationFrame(frame);
   }, [initialScrollTop, scrollKey]);
   useEffect(() => {
@@ -166,7 +169,7 @@ export function FlowFrame({
               {selectionIndicator}
             </motion.output>
           ) : null}
-          {edges.bottom && (
+          {showScrollButton && edges.bottom && (
             <motion.button
               key="scroll"
               type="button"

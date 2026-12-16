@@ -1,34 +1,44 @@
 import type { MoodId } from "../../../../data/moods";
 import type { GameCapabilityId } from "../../../../data/gameTypes";
 import type { GuideChoice, GuidePath } from "../../../../domain/quest/guidance";
+import favorite from "../../../../assets/mood-stickers/nostalgic.svg";
+import explore from "../../../../assets/mood-stickers/explore.svg";
+import progress from "../../../../assets/mood-stickers/progress.svg";
+import challenge from "../../../../assets/mood-stickers/challenge.svg";
+import differentPlay from "../../../../assets/mood-stickers/different-play.svg";
+import create from "../../../../assets/mood-stickers/create.svg";
 
 type Label = readonly [en: string, de: string];
-type Card = { art: MoodId; title: Label; subtitle: Label };
-export const cards: Record<GuideChoice, Card> = {
-  find: { art: "curious", title: ["Find me a game", "Spiel finden"],
+type Card = { title: Label; subtitle: Label };
+export type Starter = Exclude<GuideChoice, GuidePath>;
+type Cards = Record<GuidePath, Card & { moodId: MoodId }>
+  & Record<Starter, Card & { sticker: string }>;
+
+export const cards: Cards = {
+  find: { moodId: "curious", title: ["Find me a game", "Spiel finden"],
     subtitle: ["Not sure what to play? Start here.", "Keine Ahnung, was du spielen sollst?"] },
-  game: { art: "focused", title: ["I have a game", "Ich hab schon ein Spiel"],
+  game: { moodId: "focused", title: ["I have a game", "Ich hab schon ein Spiel"],
     subtitle: ["Got a game in mind but don’t know what to do?", "Du weißt schon, was du spielst, aber noch nicht, was du darin machen willst?"] },
-  mix: { art: "create", title: ["Mix it up", "Mal anders spielen"],
+  mix: { moodId: "create", title: ["Mix it up", "Mal anders spielen"],
     subtitle: ["Try a new way to play a game you know.", "Probier was Neues in einem Spiel, das du schon kennst."] },
-  familiar: { art: "nostalgic", title: ["Revisit a favorite", "Zurück zum Lieblingsspiel"],
+  familiar: { sticker: favorite, title: ["Revisit a favorite", "Zurück zum Lieblingsspiel"],
     subtitle: ["Open a game you used to play a lot.", "Starte eins, das du früher oft gespielt hast."] },
-  unplayed: { art: "explore", title: ["Try something new", "Ein neues Spiel"],
+  unplayed: { sticker: explore, title: ["Try something new", "Ein neues Spiel"],
     subtitle: ["Pick one you own but haven’t started.", "Starte eins, das du noch nie gespielt hast."] },
-  resume: { art: "progress", title: ["Continue a game", "Weiterspielen"],
+  resume: { sticker: progress, title: ["Continue a game", "Weiterspielen"],
     subtitle: ["Load a save and pick up where you left off.", "Lad einen Spielstand und mach dort weiter."] },
-  challenge: { art: "challenge", title: ["Set a rule", "Setz dir eine Regel"],
+  challenge: { sticker: challenge, title: ["Set a rule", "Setz dir eine Regel"],
     subtitle: ["See what happens when you play with one restriction.", "Schau, was sich ändert, wenn du dir eine Sache verbietest."] },
-  "different-play": { art: "restless", title: ["Try another approach", "Mal was anderes ausprobieren"],
+  "different-play": { sticker: differentPlay, title: ["Try another approach", "Mal was anderes ausprobieren"],
     subtitle: ["Use a character, route or move you usually skip.", "Nimm eine Figur, einen Weg oder einen Trick, den du sonst links liegen lässt."] },
-  project: { art: "connect", title: ["Make something", "Etwas gestalten"],
+  project: { sticker: create, title: ["Make something", "Etwas gestalten"],
     subtitle: ["Build, decorate or take a photo.", "Bau, dekorier oder mach ein Foto."] },
 };
-export const groups: Record<"home" | Exclude<GuidePath, "game">, GuideChoice[]> = {
+export const groups = {
   home: ["find", "game", "mix"],
   find: ["familiar", "unplayed", "resume"],
   mix: ["challenge", "different-play", "project"],
-};
+} satisfies { home: GuidePath[] } & Record<Exclude<GuidePath, "game">, Starter[]>;
 export const prompts = {
   home: ["Where should we start?", "Womit fangen wir an?"],
   find: ["What kind of game?", "Was für ein Spiel?"],

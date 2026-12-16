@@ -519,7 +519,6 @@ export function QuestScreenContent({
                 ready={questReady}
                 reduceMotion={reduceMotion}
                 disabled={dealing || isReturning || questSelectionClosing}
-                hideSteps={isReturning || questSelectionClosing}
                 onEdit={editSelection}
                 onDeal={(guide, game) => {
                   const selected = onDeal(guide, game);
@@ -532,19 +531,22 @@ export function QuestScreenContent({
                   return selected;
                 }}
               >
-                {(onBack) => (
+                {({ sessionLabel, onBack, onEditSession }) => (
                   <SelectionLayer
-                    className={playSession?.guide ? styles.guidedQuestScreen : styles.questSelectionScreen}
+                    className={playSession ? styles.sessionScreen : styles.questSelectionScreen}
                     key={`quests-${questDeckGeneration}`}
                     hidden={selectionControlsExiting}
                   >
                     {(present) => (
                       <>
-                        {!playSession?.guide && selectedGame && !selectionControlsExiting && (
-                          <motion.p {...controlFade(reduceMotion)} className={styles.sessionGameName}
-                            key={selectedGame.installmentId ?? selectedGame.id}>
-                            {selectedGame.name}
-                          </motion.p>
+                        {playSession && (
+                          <motion.header {...controlFade(reduceMotion)} className={styles.sessionHeading}
+                            animate={{ opacity: selectionControlsExiting || isReturning || !present ? 0 : 1 }}>
+                            <h2>{sessionLabel ?? selectedGame?.name ?? selectedMood?.title ?? t("ui.session.random")}</h2>
+                            <button className={styles.quietAction} type="button" onClick={onBack} disabled={dealing || isReturning}>
+                              {t("ui.session.end")}
+                            </button>
+                          </motion.header>
                         )}
                         <div className={styles.questDeckGroup}>
                           <div className={styles.questDeckArea}>
@@ -641,16 +643,21 @@ export function QuestScreenContent({
                                 <QuestPoolSettings />
                               </ResponsiveDrawer>
                             </div>
-                            <div className={styles.questControlRow}>
-                              {showSkipSuggestions && (
-                                <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => shuffleQuests("different")}>
-                                  {t("ui.session.different")}
-                                </SolidButton>
-                              )}
-                              <button className={styles.quietAction} type="button" onClick={onBack} disabled={dealing}>
-                                {t(surpriseHand ? "ui.session.backToPicker" : playSession ? "ui.session.end" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
-                              </button>
-                            </div>
+                            {(showSkipSuggestions || onEditSession || !playSession) && (
+                              <div className={styles.questControlRow}>
+                                {showSkipSuggestions && (
+                                  <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => shuffleQuests("different")}>
+                                    {t("ui.session.different")}
+                                  </SolidButton>
+                                )}
+                                {(onEditSession || !playSession) && (
+                                  <SolidButton size="medium" variant="secondary" disabled={dealing || isReturning}
+                                    onClick={onEditSession ?? onBack}>
+                                    {t(onEditSession ? "ui.session.edit" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
+                                  </SolidButton>
+                                )}
+                              </div>
+                            )}
                           </motion.div>
                         </div>
                       </>

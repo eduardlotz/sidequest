@@ -74,7 +74,7 @@
   );
   --arc-card-width: min(
     344px,
-    calc((100% - 32px + 2 * var(--choice-overlap)) / 3),
+    calc((100cqw - 32px + 2 * var(--choice-overlap)) / 3),
     calc(max(104px, var(--choice-available-height)) * var(--choice-aspect-ratio))
   );
   cursor: auto;
@@ -87,7 +87,7 @@
     --choice-aspect-ratio: 0.84;
     --arc-card-width: min(
       clamp(360px, 30cqw, 424px),
-      calc((100% - 32px + 2 * var(--choice-overlap)) / 3),
+      calc((100cqw - 32px + 2 * var(--choice-overlap)) / 3),
       calc(max(104px, var(--choice-available-height)) * var(--choice-aspect-ratio))
     );
   }
@@ -107,7 +107,7 @@
   --mood-card-radius: 10cqw;
 }
 
-:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .arcCardSlot {
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked]) .arcCardSlot {
   position: relative;
   inset: auto;
   z-index: 1;
@@ -115,39 +115,39 @@
   margin: 0;
 }
 
-:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .arcCardSlot + .arcCardSlot {
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked]) .arcCardSlot + .arcCardSlot {
   margin-inline-start: calc(-1 * var(--choice-overlap));
 }
 
-:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .arcCardSlot[data-center] {
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked]) .arcCardSlot[data-center] {
   z-index: 2;
 }
 
-:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck .arcCardSlot:not([data-center]) {
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked]) .arcCardSlot:not([data-center]) .choicePose {
   transform: translateY(clamp(10px, 2.8cqw, 30px)) rotateZ(var(--fan-angle));
 }
 
-:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-flat-carousel]) .arcCardSlot:not([data-center]) {
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked]):not([data-flat-carousel]) .arcCardSlot:not([data-center]) .choicePose {
   transform: translate3d(0, clamp(10px, 2.8cqw, 30px), -12px)
     rotateZ(var(--fan-angle)) rotateY(var(--fan-tilt));
 }
 
-.choiceDeck .arcCardSlot:first-child {
+.choiceDeck:not([data-docked]) .arcCardSlot:first-child {
   --fan-angle: -9deg;
   --fan-tilt: 10deg;
 }
 
-.choiceDeck .arcCardSlot:last-child {
+.choiceDeck:not([data-docked]) .arcCardSlot:last-child {
   --fan-angle: 9deg;
   --fan-tilt: -10deg;
 }
 
-:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked])
   .arcCardSlot:first-child:not([data-center]) .arcCardContent {
   inset-inline-end: max(8cqw, calc(var(--choice-overlap) + var(--choice-copy-clearance, 10px)));
 }
 
-:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked])
   .arcCardSlot:last-child:not([data-center]) .arcCardContent {
   inset-inline-start: max(8cqw, calc(var(--choice-overlap) + var(--choice-copy-clearance, 10px)));
 }
@@ -174,6 +174,7 @@
   inset: auto 4cqw 1cqw;
 }
 
+.choicePose,
 .choiceDrag {
   width: 100%;
   height: 100%;
@@ -199,6 +200,144 @@
 :global([data-play-layout="compact"]) .choiceDeck .arcCardSlot:not([data-center]) .moodSelectionCardBody {
   outline: 1px solid color-mix(in srgb, var(--mood-card-accent) 46%, transparent);
   outline-offset: -1px;
+}
+
+/* Keep the layout bounds separate from fan rotation, drag and hover. */
+.choicePose {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.backCue {
+  composes: bubble from "../../../../shared/ui/Tooltip/Tooltip.module.css";
+}
+
+.choiceDeck .backCue {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: #000;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(6px) scale(0.82);
+  transform-origin: bottom center;
+  transition: opacity 120ms ease-out, transform 140ms ease-out;
+}
+
+.choiceCards:has(:where(.arcCardSlot[data-center] .arcCardHitArea:is(:hover, :focus-visible))) .backCue {
+  opacity: 1;
+  transform: none;
+  transition: opacity 120ms ease-out, transform 260ms cubic-bezier(0.2, 1.65, 0.42, 1);
+}
+
+.compactTitle {
+  display: none;
+}
+
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck[data-docked] {
+  height: auto;
+
+  /* Size the pile from the same frame as the fan. Its layers never size a grid row. */
+  .choiceCards {
+    width: min(100%, var(--arc-card-width));
+    aspect-ratio: var(--choice-aspect-ratio);
+    margin: 0 auto;
+  }
+
+  .arcCardSlot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    z-index: 3;
+  }
+
+  .arcCardSlot[data-stack-position="middle"] {
+    z-index: 2;
+
+    .choicePose {
+      transform: translateX(-6%) rotate(-3.5deg) scale(0.96);
+    }
+  }
+
+  .arcCardSlot[data-stack-position="back"] {
+    z-index: 1;
+
+    .choicePose {
+      transform: translateX(-12%) rotate(-7deg) scale(0.92);
+    }
+  }
+
+  .arcCardSlot[data-center] .arcCardHitArea::after {
+    position: absolute;
+    inset: 0 0 0 -12%;
+    content: "";
+  }
+}
+
+.choiceDeck .arcCardContent,
+.choiceDeck .moodIllustrationLayer {
+  transition: opacity 160ms ease;
+}
+
+.choiceDeck[data-docked] .arcCardSlot:not([data-center]) :is(.arcCardContent, .moodIllustrationLayer) {
+  opacity: 0;
+}
+
+:global([data-play-layout="compact"]) .choiceDeck[data-docked] {
+  --arc-card-width: var(--quest-stack-inline-size);
+  height: var(--stack-peek);
+
+  .choiceCards {
+    margin: 0;
+  }
+
+  .arcCardSlot[data-stack-position="middle"] .choicePose {
+    transform: translateY(-33px);
+  }
+
+  .arcCardSlot[data-stack-position="back"] .choicePose {
+    transform: translateY(-62px);
+  }
+
+  .arcCardSlot[data-center] .arcCardHitArea::after {
+    position: absolute;
+    inset: -36px 0 0;
+    content: "";
+  }
+
+  .arcCardContent {
+    opacity: 0;
+  }
+
+  .arcCardSlot[data-center] .compactTitle {
+    position: absolute;
+    inset: 0 6cqw auto;
+    display: grid;
+    place-items: center;
+    height: min(60px, var(--stack-peek));
+    color: var(--mood-card-title);
+    font-size: clamp(16px, 6.3cqw, 23px);
+    font-weight: 750;
+    letter-spacing: -0.05em;
+  }
+}
+
+@media (--reduced-motion) {
+  .choiceDeck .choiceCards .backCue {
+    transition: none;
+    transform: none;
+  }
+
+  .choicePose,
+  .choiceDeck .arcCardContent,
+  .choiceDeck .moodIllustrationLayer {
+    transition: none;
+  }
 }
 
 @media (max-height: 480px) {

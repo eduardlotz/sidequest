@@ -1,108 +1,92 @@
-.steps {
-  position: absolute;
-  z-index: 20;
-  inset: var(--quest-screen-top) 16px auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--quest-controls-gap);
-  pointer-events: none;
-}
-
-.steps > * {
-  pointer-events: auto;
-}
-
-.stepLink {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 16rem;
-}
-
-.stepLink > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.gameScreen {
+.stage.stage {
+  --stage-width: min(100% - 64px, 1120px);
+  --stack-peek: calc(clamp(48px, var(--app-height) * 0.1, 68px) + env(safe-area-inset-bottom));
+  --stage-gap: clamp(8px, var(--app-height) * 0.02, 18px);
+  overflow: clip;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   justify-items: center;
   align-items: stretch;
-  padding-top: var(--quest-screen-top);
-  padding-bottom: var(--quest-controls-bottom);
-  gap: clamp(8px, 2cqh, 16px);
+  padding: 0;
 }
 
-.gameScreen .gameHeader {
-  width: min(100% - 32px, 420px);
+.home {
+  display: contents;
+}
+
+.home > header {
+  grid-area: 1 / 1;
+  align-self: start;
+  margin-top: var(--mood-screen-top);
+}
+
+.deck {
+  grid-area: 1 / 1;
+  width: 100%;
+  margin-top: calc(var(--mood-screen-top) + var(--mood-header-height));
+  z-index: 2;
+}
+
+.deck[data-docked] {
+  width: min(33%, 388px);
+  justify-self: start;
+  align-self: center;
+  margin: 0 0 0 max(9%, calc((100% - 960px) / 2));
+}
+
+.panel {
+  position: absolute;
+  inset: var(--quest-screen-top) max(3%, calc((100% - var(--stage-width)) / 2)) var(--quest-controls-bottom) auto;
+  width: min(49%, 552px);
+  container: picker / size;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--stage-gap);
+  --flow-frame-content-padding: 12px;
+  --flow-frame-footer-padding: var(--stage-gap) 0 0;
+}
+
+.panel > header {
   min-height: 0;
-  justify-content: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.gameScreen .gameHeader > h2 {
+.panel > header > h2 {
   margin: 0;
   translate: none;
 }
 
 .search {
   display: flex;
-  width: 100%;
+  width: min(100% - 24px, 400px);
 }
 
-.gameResults {
-  display: grid;
-  width: min(100% - 2 * clamp(8px, 2vw, 24px), 848px);
-  grid-template-rows: minmax(0, 1fr);
-  min-height: 0;
-}
-
-.gameFooter {
-  position: relative;
-  z-index: 70;
-}
-
-.gameFooter,
-.bottomActions.bottomActions {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.gameFooter button,
-.bottomActions button {
+.panel [data-flow-part="footer"] button,
+.home button {
   min-height: var(--quest-control-height);
 }
 
-.noGames,
-.activityList {
-  margin: auto;
-  text-align: center;
+.panel:not([data-step="game"]) [data-flow-part="content"] {
+  min-height: 100%;
+  display: grid;
+  align-items: center;
 }
 
 .noGames {
+  margin: 12px 0;
+  text-align: center;
   color: var(--color-muted);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
-.activityScreen {
-  padding-bottom: calc(var(--quest-controls-bottom) + var(--quest-control-height) + 16px);
-}
-
 .activityList {
   display: grid;
-  width: min(100%, 464px);
-  min-height: 0;
   justify-items: center;
   gap: 12px;
-  overflow: auto;
-  padding: 8px 16px;
-  overscroll-behavior: contain;
+  max-width: 464px;
+  margin: auto;
 }
 
 .activities {
@@ -112,12 +96,111 @@
   gap: var(--quest-controls-gap);
 }
 
+.starters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: clamp(12px, 6cqh, 56px);
+  column-gap: 4cqw;
+}
+
+.sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(8px, 3cqw, 18px);
+  padding: 6px;
+  background: none;
+  border-radius: 20px;
+  color: var(--color-text);
+  font-size: clamp(0.875rem, 3.8cqw, 1.25rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+/* Let the whole grid fade out from its current pose, even midway through the stagger. */
+.starters:not([data-reduced]) .sticker {
+  animation: stickerEnter 260ms cubic-bezier(0.2, 1.65, 0.42, 1) calc(80ms + var(--stagger) * 45ms) backwards;
+  transition: scale 100ms ease-out;
+}
+
+.panel[inert] .starters .sticker {
+  animation-play-state: paused;
+}
+
+.starters:not([data-reduced]) .sticker:active {
+  scale: 0.96;
+}
+
+@keyframes stickerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sticker:last-child:nth-child(odd) {
+  grid-column: span 2;
+  width: 48%;
+  justify-self: center;
+}
+
+.art {
+  width: min(100%, max(96px, 30cqh));
+  height: auto;
+  pointer-events: none;
+  transition: transform 230ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.sticker:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (--hover) and (prefers-reduced-motion: no-preference) {
+  .sticker:hover .art {
+    transform: translateY(-5px) rotate(-4deg) scale(1.06);
+  }
+
+  .sticker:nth-child(even):hover .art {
+    transform: translateY(-5px) rotate(4deg) scale(1.06);
+  }
+}
+
+:global([data-play-layout="compact"]) .deck[data-docked] {
+  align-self: end;
+  width: 100%;
+  margin: 0;
+}
+
+:global([data-play-layout="compact"]) .panel {
+  inset: var(--quest-screen-top) 0 calc(var(--stack-peek) + 52px);
+  width: min(100% - 16px, 520px);
+  margin-inline: auto;
+}
+
+/* Leave the field and the action visible above a compact software keyboard. */
+@container picker (height < 260px) {
+  .panel[data-step="game"] > header > h2 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
 @media (max-height: 480px) {
-  :global([data-play-layout]:not([data-play-layout="compact"])) .choiceScreen {
+  :global([data-play-layout]:not([data-play-layout="compact"])) .stage.stage {
     --mood-header-height: 32px;
   }
 
-  :global([data-play-layout]:not([data-play-layout="compact"])) .choiceScreen > header > h2 {
+  .home > header > h2 {
     translate: none;
   }
 }
