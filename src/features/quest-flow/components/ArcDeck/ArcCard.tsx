@@ -217,11 +217,11 @@ type ButtonProps<Item> = {
 }
   & Pick<ArcCardBodyProps<Item>, "centeredTiltEffects" | "contentOpacity">
   & Omit<HTMLMotionProps<"button">, "children" | "item">
-  & { center: boolean; visible: boolean; lift?: boolean };
+  & { center: boolean; visible: boolean; lift?: boolean; animatePresence?: boolean };
 
 export function ArcCardButton<Item>({
   item, center, visible, layerPresent, reduceMotion, centeredTiltEffects, lift = true,
-  renderBody, contentOpacity, ...button
+  renderBody, contentOpacity, animatePresence = true, ...button
 }: ButtonProps<Item>) {
   const canHover = center && !reduceMotion && layerPresent;
   const canTilt = centeredTiltEffects && canHover;
@@ -259,10 +259,10 @@ export function ArcCardButton<Item>({
   return (
     <motion.div
       className={styles.moodCardExit}
-      initial={reduceMotion || !visible ? false : { opacity: 0, scale: 0.9 }}
+      initial={!animatePresence || reduceMotion || !visible ? false : { opacity: 0, scale: 0.9 }}
       animate={{ opacity: visible ? 1 : 0, scale: 1 }}
       transition={reduceMotion ? { duration: 0 } : CARD_ENTER}
-      exit={visible && !reduceMotion ? CARD_EXIT : undefined}
+      exit={animatePresence && visible && !reduceMotion ? CARD_EXIT : undefined}
     >
       <motion.button
         {...button}

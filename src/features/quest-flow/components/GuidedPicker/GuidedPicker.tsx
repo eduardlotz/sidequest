@@ -1,16 +1,18 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, type KeyboardEventHandler, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEventHandler, type MouseEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
-import { CaretRightIcon } from "@phosphor-icons/react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
 import { sortGamesByName } from "../../../../data/games/sort";
+import type { GameGenreId } from "../../../../data/gameGenres";
 import type { GameCapabilityId } from "../../../../data/gameTypes";
 import { normalizeLanguage } from "../../../../localization/i18n";
 import type { LibraryGame } from "../../../../domain/library/model";
 import type { GameSelection, PlaySession } from "../../../../domain/quest/model";
 import { exactLibraryGames } from "../../../../domain/quest/rules";
 import { browseGames, guidePath, type Guide, type GuideChoice, type GuidePath } from "../../../../domain/quest/guidance";
-import { FilterChoiceGroup } from "../../../../shared/ui/FilterChoiceGroup/FilterChoiceGroup";
+import { GameActivities } from "./GameActivities";
 import { SearchField } from "../../../../shared/ui/SearchControls/SearchControls";
+import { LIBRARY_LAYOUT_SPRING, LIBRARY_SELECTION_SPRING } from "../../../../shared/motion/transitions";
 import { SolidButton } from "../../../../shared/ui/SolidButton/SolidButton";
 import layout from "../../QuestFlowLayout.module.css";
 import { ArcDeck, type ArcDeckItem } from "../ArcDeck/ArcDeck";
@@ -19,7 +21,7 @@ import { controlFade } from "../SelectionLayer/selectionMotion";
 import { SelectionLayer } from "../SelectionLayer/SelectionLayer";
 import { PickerStage } from "./PickerStage";
 import { StarterGrid } from "./StarterGrid";
-import { activities, cards, groups, prompts } from "./choices";
+import { cards, groups, prompts } from "./choices";
 import styles from "./GuidedPicker.module.css";
 
 type Step = keyof typeof prompts;
@@ -41,7 +43,6 @@ type Props = {
   onRandom: () => boolean;
 };
 
-const VISIBLE_ACTIVITIES = 9;
 const catalog = exactLibraryGames(browseGames);
 const gameKey = (game: LibraryGame) => gamePickerItemId(game.id, game.installmentId);
 
@@ -56,23 +57,26 @@ export function GuidedPicker({
   const [initialChoice, setInitialChoice] = useState<GuideChoice>();
   const [initialGame, setInitialGame] = useState<string>();
   const [query, setQuery] = useState("");
+  const [gameName, setGameName] = useState("");
   const [caps, setCaps] = useState<GameCapabilityId[]>([]);
-  const [expanded, setExpanded] = useState(false);
+  const [genres, setGenres] = useState<GameGenreId[]>([]);
+  const pickerActionId = useId();
   const focusSource = useRef<Element | null>(null);
   const guide = session?.guide;
+  const temporary = guide?.temporary;
   const selectedPath = step === "custom" ? "game" : step === "home" ? undefined : step;
   const path = ready ? guide && guidePath(guide.choice) : selectedPath;
-  const name = query.trim() || (de ? "dein Spiel" : "your game");
-  const gamesForPicker = useMemo(() => {
-    if (step !== "game") return [];
+  const name = gameName.trim();
+  const sortedGames = useMemo(() => {
     const saved = exactLibraryGames(games);
     const savedIds = new Set(saved.map(gameKey));
-    const search = query.trim().toLocaleLowerCase(language);
-    return [
-      ...sortGamesByName(saved, language, (game) => game.name),
-      ...sortGamesByName(catalog.filter((game) => !savedIds.has(gameKey(game))), language, (game) => game.name),
-    ].filter((game) => game.name.toLocaleLowerCase(language).includes(search));
-  }, [games, language, query, step]);
+    const combined = [...saved, ...catalog.filter(game => !savedIds.has(gameKey(game)))];
+    return sortGamesByName(combined, language, game => game.name);
+  }, [games, language]);
+  const search = query.trim().toLocaleLowerCase(language);
+  const gamesForPicker = step === "game" && search
+    ? sortedGames.filter(game => game.name.toLocaleLowerCase(language).includes(search))
+    : sortedGames;
 
   const focusPage = useCallback((root: HTMLDivElement | null) => {
     if (!root) return;
@@ -87,15 +91,21 @@ export function GuidedPicker({
     focusSource.current = keyboard ? document.activeElement : null;
     setInitialChoice(next === "home" ? path : guide?.choice);
     setInitialGame(next === "game" && selectedGame ? gameKey(selectedGame) : undefined);
+    setQuery("");
     if (next === "home") {
-      setQuery("");
+      setGameName("");
       setCaps([]);
-      setExpanded(false);
-    } else if (ready && guide?.temporary) {
-      const temporary = guide.temporary;
-      setQuery(temporary.name === "your game" || temporary.name === "dein Spiel" ? "" : temporary.name);
+      setGenres([]);
+    } else if (ready && temporary) {
+      setGameName(temporary.name);
       setCaps(temporary.capabilities);
-      setExpanded(activities.slice(VISIBLE_ACTIVITIES).some(([id]) => temporary.capabilities.includes(id)));
+      setGenres(temporary.genres ?? []);
+    } else if (next === "custom" && query.trim() && query.trim() !== name) {
+      setGameName(query.trim());
+      if (name) {
+        setCaps([]);
+        setGenres([]);
+      }
     }
     setStep(next);
     return true;
@@ -108,8 +118,9 @@ export function GuidedPicker({
     setInitialChoice(undefined);
     setInitialGame(undefined);
     setQuery("");
+    setGameName("");
     setCaps([]);
-    setExpanded(false);
+    setGenres([]);
     return true;
   }
 
@@ -123,12 +134,13 @@ export function GuidedPicker({
   }
 
   const fade = controlFade(reduceMotion);
-  const previousStep = step === "custom" ? "game" : "home";
-  const prompt = prompts[step][lang];
+  const prompt = step === "custom" && name
+    ? (de ? `Was kannst du in ${name} machen?` : `What can you do in ${name}?`)
+    : prompts[step][lang];
   const sessionLabel = guide?.choice === "game"
-    ? selectedGame?.name ?? guide.temporary?.name ?? cards.game.title[lang]
+    ? (selectedGame?.name || temporary?.name || t("ui.library.customGame"))
     : guide && cards[guide.choice].title[lang];
-  const editStep = guide?.temporary ? "custom" : path;
+  const editStep = temporary ? "custom" : path;
   const decideLabel = de ? "Entscheide für mich" : "You decide";
   const alternativeLabel = query.trim()
     ? (de ? "Flexible Quests nutzen" : "Use flexible quests")
@@ -138,9 +150,9 @@ export function GuidedPicker({
     <AnimatePresence initial={animateInitial}>
       <PickerPage key={ready ? "quests" : "picker"} step={step} focusPage={focusPage} onKeyDown={(event) => {
         if (event.key !== "Escape" || event.defaultPrevented || ready || step === "home") return;
-        if (step === "game" && event.target instanceof HTMLInputElement && query) return;
         event.preventDefault();
-        change(previousStep, true);
+        if (query) setQuery("");
+        else change("home", true);
       }}>
         {ready ? children({
           sessionLabel,
@@ -154,33 +166,55 @@ export function GuidedPicker({
                   <ArcDeck items={groups.home.map(moodItem)} initialItemId={selectedPath ?? initialChoice}
                     label={prompts.home[lang]} backLabel={selectedPath && t("ui.session.backToSelection")}
                     layerPresent={layerPresent && !disabled} reduceMotion={reduceMotion}
-                    onSelect={(id, keyboard) => change(selectedPath ? previousStep : guidePath(id), keyboard)} />
+                    onSelect={(id, keyboard) => change(selectedPath ? "home" : guidePath(id), keyboard)} />
                 }
-                query={step === "game" ? query : undefined}
-                search={step === "game" && (
+                query={query}
+                search={(step === "game" || step === "custom") && (
                   <div className={styles.search}>
-                    <SearchField mainFocus value={query} onChange={(value) => {
-                      setQuery(value.slice(0, 80));
-                      setCaps([]);
-                      setExpanded(false);
-                    }} label={de ? "Spiel suchen oder eingeben" : "Search or type any game"}
-                      clearLabel={de ? "Löschen" : "Clear"} />
+                    <SearchField mainFocus value={query} onChange={value => setQuery(step === "game" ? value.slice(0, 80) : value)}
+                      label={step === "custom" ? (de ? "Features suchen" : "Search features")
+                        : (de ? "Spiel suchen oder eingeben" : "Search or type any game")}
+                      clearLabel={de ? "Suche löschen" : "Clear search"} />
                   </div>
                 )}
                 footer={step === "home" ? (
                   <SolidButton variant="shimmerBlue" size="medium" onClick={random}>
                     {t("ui.session.random")}
                   </SolidButton>
-                ) : step === "game" ? (
-                  <SolidButton variant="secondary" size="medium" iconRight={<CaretRightIcon weight="bold" />}
-                    onClick={(event) => change("custom", event.detail === 0)}>
-                    {alternativeLabel}
-                  </SolidButton>
-                ) : step === "custom" ? (
-                  <SolidButton variant="primary" size="medium" disabled={!caps.length}
-                    onClick={(event) => deal({ choice: "game", temporary: { name, capabilities: caps } }, event.detail === 0)}>
-                    {de ? "Quests zeigen" : "Show quests"}
-                  </SolidButton>
+                ) : step === "game" || step === "custom" ? (
+                  <div className={styles.featureActions}>
+                    <motion.div
+                      layoutId={reduceMotion ? undefined : pickerActionId}
+                      layout={reduceMotion ? false : "position"}
+                      {...fade}
+                      transition={{ ...fade.transition, layout: LIBRARY_LAYOUT_SPRING }}
+                    >
+                      {step === "game" ? (
+                        <SolidButton variant="secondary" size="medium" iconRight={<CaretRightIcon weight="bold" />}
+                          onClick={event => change("custom", event.detail === 0)}>
+                          {alternativeLabel}
+                        </SolidButton>
+                      ) : (
+                        <SolidButton variant="secondary" size="medium" iconLeft={<CaretLeftIcon weight="bold" />}
+                          onClick={event => change("game", event.detail === 0)}>
+                          {de ? "Kuratiertes Spiel wählen" : "Pick curated game"}
+                        </SolidButton>
+                      )}
+                    </motion.div>
+                    {step === "custom" && (
+                      <motion.div
+                        initial={reduceMotion ? false : { opacity: 0, scale: 0.88, x: 18 }}
+                        animate={{ opacity: 1, scale: 1, x: 0 }}
+                        transition={{ ...LIBRARY_SELECTION_SPRING, delay: 0.16, opacity: { delay: 0.16, duration: 0.12 } }}
+                        exit={reduceMotion ? undefined : { opacity: 0, scale: 0.9, x: 16, transition: { duration: 0.11 } }}
+                      >
+                        <SolidButton variant="shimmerBlue" size="medium" disabled={!caps.length}
+                          onClick={event => deal({ choice: "game", temporary: { name, capabilities: caps, genres } }, event.detail === 0)}>
+                          {de ? "Quests zeigen" : "Show quests"}
+                        </SolidButton>
+                      </motion.div>
+                    )}
+                  </div>
                 ) : (
                   <SolidButton variant="soft" size="medium" onClick={(event) => deal({ choice: step }, event.detail === 0)}>
                     {decideLabel}
@@ -195,19 +229,10 @@ export function GuidedPicker({
                     <motion.p {...fade} className={styles.noGames} role="status">{de ? "Kein Spiel gefunden." : "No matching games."}</motion.p>
                   )
                 ) : step === "custom" ? (
-                  <motion.div {...fade} className={styles.activityList}>
-                    <FilterChoiceGroup className={styles.activities} label={prompt} mainFocus mode="toggle"
-                      choices={activities.slice(0, expanded ? activities.length : VISIBLE_ACTIVITIES)
-                        .map(([id, en, german]) => ({ id, label: de ? german : en, selected: caps.includes(id) }))}
-                      onChange={(id) => setCaps((current) => current.includes(id)
-                        ? current.filter((entry) => entry !== id) : [...current, id])} />
-                    {!expanded && <SolidButton onClick={(event) => {
-                      if (event.detail === 0) {
-                        event.currentTarget.parentElement?.querySelector<HTMLElement>("[data-main-focus]")?.focus();
-                      }
-                      setExpanded(true);
-                    }}>{de ? "Mehr" : "More"}</SolidButton>}
-                  </motion.div>
+                  <div className={styles.activityList}>
+                    <GameActivities language={language} query={query} capabilities={caps} genres={genres}
+                      onCapabilities={setCaps} onGenres={setGenres} />
+                  </div>
                 ) : step !== "home" && (
                   <StarterGrid choices={groups[step]} initialChoice={initialChoice} lang={lang}
                     label={prompt} reduceMotion={reduceMotion}

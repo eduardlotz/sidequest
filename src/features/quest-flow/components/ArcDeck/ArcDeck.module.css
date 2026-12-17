@@ -123,6 +123,10 @@
   z-index: 2;
 }
 
+:global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked]) .arcCardSlot:has(:focus-visible) {
+  z-index: 3;
+}
+
 :global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck:not([data-docked]) .arcCardSlot:not([data-center]) .choicePose {
   transform: translateY(clamp(10px, 2.8cqw, 30px)) rotateZ(var(--fan-angle));
 }
@@ -218,22 +222,39 @@
   top: 0;
   left: 50%;
   translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   pointer-events: none;
-  padding: 10px 12px;
+  padding: 6px 11px 6px 8px;
   border-radius: 999px;
   background: #000;
   color: #fff;
   font-weight: 700;
-  opacity: 0;
-  transform: translateY(6px) scale(0.82);
   transform-origin: bottom center;
-  transition: opacity 80ms ease-out, transform 95ms ease-out;
+  transition: none;
 }
 
-.choiceCards:has(:where(.arcCardSlot[data-center] .arcCardHitArea:hover)) .backCue {
-  opacity: 1;
-  transform: none;
-  transition: opacity 85ms ease-out, transform 180ms cubic-bezier(0.2, 1.65, 0.42, 1);
+@media (--hover) {
+  :global([data-play-layout]:not([data-play-layout="compact"])) .choiceDeck {
+    .backCue {
+      opacity: 0;
+      transform: translateY(6px) scale(0.82);
+    }
+
+    .arcCardSlot:has(.arcCardHitArea:is(:hover, :focus-visible)) .backCue {
+      opacity: 1;
+      transform: none;
+    }
+
+    &:not([data-reduced]) .backCue {
+      transition: opacity 80ms ease-out, transform 95ms ease-out;
+    }
+
+    &:not([data-reduced]) .arcCardSlot:has(.arcCardHitArea:is(:hover, :focus-visible)) .backCue {
+      transition: opacity 85ms ease-out, transform 180ms cubic-bezier(0.2, 1.65, 0.42, 1);
+    }
+  }
 }
 
 .compactTitle {
@@ -277,7 +298,7 @@
 
   .arcCardSlot[data-center] .arcCardHitArea::after {
     position: absolute;
-    inset: 0 0 0 -12%;
+    inset: -16px 0 0 -12%;
     content: "";
   }
 }
@@ -320,8 +341,9 @@
   .arcCardSlot[data-center] .compactTitle {
     position: absolute;
     inset: 0 6cqw auto;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: min(60px, var(--stack-peek));
     color: var(--mood-card-title);
     font-size: clamp(16px, 6.3cqw, 23px);
@@ -331,11 +353,6 @@
 }
 
 @media (--reduced-motion) {
-  .choiceDeck .choiceCards .backCue {
-    transition: none;
-    transform: none;
-  }
-
   .choicePose,
   .choiceDeck .arcCardContent,
   .choiceDeck .moodIllustrationLayer {

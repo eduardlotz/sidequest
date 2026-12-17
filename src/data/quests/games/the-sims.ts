@@ -77,7 +77,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["explore"],
       "intent": "continue",
       "family": "public-lot",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -230,7 +230,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "favorite-meal",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -384,7 +384,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "street-music",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -691,7 +691,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "elixir",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -998,7 +998,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "skywatching",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },
@@ -1254,7 +1254,7 @@ export const GamesTheSimsQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "continue",
       "family": "animal-feed",
       "cardMetadata": { "genreIds": ["simulation"], "playStyleIds": [] },

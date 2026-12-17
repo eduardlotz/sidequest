@@ -393,7 +393,7 @@ export function QuestScreenContent({
           : showActive
             ? t("ui.task.currentQuest")
             : playSession
-              ? (selectedGame ? t("ui.task.chooseGameQuest", { game: selectedGame.name }) : surpriseHand ? t("ui.session.surpriseHand") : t("ui.session.options"))
+              ? (selectedGame ? t("ui.task.chooseGameQuest", { game: selectedGame.name || t("ui.library.customGame") }) : surpriseHand ? t("ui.session.surpriseHand") : t("ui.session.options"))
               : selectedMood
                 ? t("ui.task.chooseMoodQuest", { mood: selectedMood.title })
                 : gameReady

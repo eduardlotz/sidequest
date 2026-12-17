@@ -368,15 +368,17 @@ export function QuestOfferDeck({
     <div
       className={styles.deck}
       data-quick-scan={quickScan || undefined}
-      role="group"
-      aria-label={t("ui.offers.deckLabel")}
-      aria-describedby={items.length > 1 ? keyboardHelpId : undefined}
+      role={isCompact ? "group" : undefined}
+      aria-label={isCompact ? t("ui.offers.deckLabel") : undefined}
+      aria-describedby={isCompact && items.length > 1 ? keyboardHelpId : undefined}
       aria-busy={dealing || undefined}
       ref={deckRef}
       style={dealing ? { "--shuffle-card-duration": `${SHUFFLE_CARD_DURATION_MS}ms` } as CSSProperties : undefined}
     >
       {renderHand()}
-      <VisuallyHidden id={keyboardHelpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
+      {isCompact && items.length > 1 && (
+        <VisuallyHidden id={keyboardHelpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
+      )}
 
       <VisuallyHidden aria-live="polite">
         {!dealing && isCompact && items[activeCardIndex]
@@ -531,7 +533,7 @@ function QuestOfferCard({
           data-returning={(returning && returnPose !== undefined) || undefined}
           type="button"
           disabled={returning || dealing}
-          tabIndex={isTopCard ? 0 : -1}
+          tabIndex={!isCompact || isTopCard ? 0 : -1}
           style={getMoodAccentStyle(shownItem.mood.id)}
           onAnimationEnd={onShuffleComplete ? (event) => {
             if (event.target === event.currentTarget) onShuffleComplete();
@@ -546,7 +548,7 @@ function QuestOfferCard({
             );
           }}
           onKeyDown={(event) => {
-            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (!isCompact || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
               event.preventDefault();
               onCycle(event.key === "ArrowRight" ? 1 : -1, true);

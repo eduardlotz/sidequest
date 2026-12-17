@@ -71,7 +71,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["explore"],
       "intent": "experience",
       "family": "fishing",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
@@ -468,7 +468,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "familiar-music",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },

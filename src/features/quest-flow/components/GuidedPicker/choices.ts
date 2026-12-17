@@ -1,6 +1,6 @@
 import type { MoodId } from "../../../../data/moods";
-import type { GameCapabilityId } from "../../../../data/gameTypes";
-import { mixStarters, type GuideChoice, type GuidePath } from "../../../../domain/quest/guidance";
+import { FIND_STARTERS, MIX_STARTERS } from "../../../../data/questTypes";
+import type { GuideChoice, GuidePath } from "../../../../domain/quest/guidance";
 import favorite from "../../../../assets/mood-stickers/nostalgic.svg";
 import explore from "../../../../assets/mood-stickers/explore.svg";
 import progress from "../../../../assets/mood-stickers/progress.svg";
@@ -10,6 +10,9 @@ import create from "../../../../assets/mood-stickers/create.svg";
 import unexpected from "../../../../assets/mood-stickers/mix.svg";
 import curious from "../../../../assets/mood-stickers/curious.svg";
 import together from "../../../../assets/mood-stickers/connect.svg";
+import unwind from "../../../../assets/mood-stickers/low-energy.svg";
+import quick from "../../../../assets/mood-stickers/relax.svg";
+import timed from "../../../../assets/mood-stickers/restless.svg";
 import focused from "../../../../assets/mood-stickers/focused.svg";
 
 type Label = readonly [en: string, de: string];
@@ -27,54 +30,42 @@ export const cards: Cards = {
     subtitle: ["Try a new way to play a game you know.", "Probier was Neues in einem Spiel, das du schon kennst."] },
   familiar: { sticker: favorite, title: ["Revisit a favorite", "Zurück zum Lieblingsspiel"],
     subtitle: ["Open a game you used to play a lot.", "Starte eins, das du früher oft gespielt hast."] },
-  unplayed: { sticker: explore, title: ["Try something new", "Ein neues Spiel"],
+  unplayed: { sticker: explore, title: ["Try a new game", "Ein neues Spiel"],
     subtitle: ["Pick one you own but haven’t started.", "Starte eins, das du noch nie gespielt hast."] },
   resume: { sticker: progress, title: ["Continue a game", "Weiterspielen"],
     subtitle: ["Load a save and pick up where you left off.", "Lad einen Spielstand und mach dort weiter."] },
-  unexpected: { sticker: unexpected, title: ["Pick something unexpected", "Etwas Unerwartetes"],
+  unexpected: { sticker: unexpected, title: ["Something unexpected", "Etwas Unerwartetes"],
     subtitle: ["Let a cover, a screenshot or a simple rule pick the game.", "Lass ein Cover, einen Screenshot oder eine einfache Regel entscheiden."] },
   challenge: { sticker: challenge, title: ["Set a rule", "Setz dir eine Regel"],
     subtitle: ["See what happens when you play with one restriction.", "Schau, was sich ändert, wenn du dir eine Sache verbietest."] },
-  "different-play": { sticker: differentPlay, title: ["Try another approach", "Mal was anderes ausprobieren"],
-    subtitle: ["Use a character, route or move you usually skip.", "Nimm eine Figur, einen Weg oder einen Trick, den du sonst links liegen lässt."] },
+  "different-play": { sticker: differentPlay, title: ["Try another approach", "Anders vorgehen"],
+    subtitle: ["Try a different approach or see how a mechanic works.", "Probier einen anderen Weg aus oder finde heraus, wie etwas funktioniert."] },
   project: { sticker: create, title: ["Make something", "Etwas gestalten"],
     subtitle: ["Build, decorate or take a photo.", "Bau, dekorier oder mach ein Foto."] },
   explore: { sticker: curious, title: ["Explore a world", "In eine Welt eintauchen"],
     subtitle: ["Follow a path or look for a place you’ve never seen.", "Folg einem Weg oder such dir einen Ort, an dem du noch nie warst."] },
   together: { sticker: together, title: ["Play together", "Zusammen spielen"],
     subtitle: ["Team up online or take turns on the couch.", "Spielt online zusammen oder wechselt euch auf dem Sofa ab."] },
-  progress: { sticker: focused, title: ["Work toward a goal", "Auf ein Ziel hinarbeiten"],
+  progress: { sticker: progress, title: ["Work toward a goal", "Auf ein Ziel hinarbeiten"],
     subtitle: ["Take the next step on a mission, an upgrade or a save.", "Bring eine Mission, ein Upgrade oder einen Spielstand voran."] },
+  unwind: { sticker: unwind, title: ["Something relaxing", "Etwas zum Abschalten"],
+    subtitle: ["Pick a game where you can take it easy.", "Such dir ein Spiel, bei dem du zur Ruhe kommst."] },
+  "jump-in": { sticker: quick, title: ["Jump right in", "Direkt loslegen"],
+    subtitle: ["Pick a game you can start playing with little setup.", "Wähl ein Spiel, bei dem du ohne viel Vorbereitung loslegen kannst."] },
+  skill: { sticker: focused, title: ["Test your skills", "Zeig, was du kannst"],
+    subtitle: ["Land a trick, nail a combo or beat your best.", "Lande einen Trick, schaff eine Kombo oder knack deinen Rekord."] },
+  timed: { sticker: timed, title: ["Race the clock", "Gegen die Uhr"],
+    subtitle: ["Beat a countdown or time a speedrun.", "Schlag den Countdown oder stopp deine Zeit beim Speedrun."] },
 };
 export const groups = {
   home: ["find", "game", "mix"],
-  find: ["familiar", "unplayed", "resume", "unexpected"],
-  mix: mixStarters,
+  find: FIND_STARTERS,
+  mix: MIX_STARTERS,
 } satisfies { home: GuidePath[] } & Record<Exclude<GuidePath, "game">, readonly Starter[]>;
 export const prompts = {
   home: ["Where should we start?", "Womit fangen wir an?"],
-  find: ["What kind of game?", "Was für ein Spiel?"],
+  find: ["What sounds good?", "Wonach ist dir?"],
   game: ["What are you playing?", "Was spielst du?"],
   custom: ["What can you do in it?", "Was kannst du darin machen?"],
-  mix: ["What would you like to try?", "Was möchtest du ausprobieren?"],
+  mix: ["What do you want to do?", "Was möchtest du machen?"],
 } as const;
-export const activities: readonly [GameCapabilityId, string, string][] = [
-  ["open-world", "Explore", "Erkunden"],
-  ["missions-or-levels", "Missions & levels", "Missionen & Level"],
-  ["rounds-or-matches", "Short rounds", "Kurze Runden"],
-  ["free-driving", "Free driving", "Frei fahren"],
-  ["building", "Build", "Bauen"],
-  ["racing", "Race", "Rennen fahren"],
-  ["photo-mode", "Photo mode", "Fotomodus"],
-  ["fishing", "Fish", "Angeln"],
-  ["puzzles", "Puzzles", "Rätsel"],
-  ["cooking", "Cook", "Kochen"],
-  ["automation", "Automate", "Automatisieren"],
-  ["rhythm-play", "Play songs", "Songs spielen"],
-  ["advanced-traversal", "Parkour", "Parkour"],
-  ["customization", "Customize", "Anpassen"],
-  ["decoration", "Decorate", "Dekorieren"],
-  ["platforming", "Platforming", "Jump ’n’ Run"],
-  ["local-multiplayer", "Couch multiplayer", "Lokaler Multiplayer"],
-  ["character-abilities", "Character abilities", "Charakterfähigkeiten"],
-];

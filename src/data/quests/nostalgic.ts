@@ -428,7 +428,7 @@ export const NostalgicQuests = defineQuests([
       "en": {
         "name": "Your Old Companion",
         "objective": "Open a **game with an animal combat companion you have used before**. Bring that already available companion back into your party. **Return to ordinary encounters together** and use the commands you remember.",
-        "gameObjective": "In **{{game}}**: Bring that already available companion back into your party. **Return to ordinary encounters together** and use the commands you remember."
+        "gameObjective": "Bring a familiar animal companion back into your party in **{{game}}**. **Return to ordinary encounters together** and use the commands you remember."
       },
       "de": {
         "name": "Dein alter Begleiter",
@@ -714,12 +714,12 @@ export const NostalgicQuests = defineQuests([
       "en": {
         "name": "Old Choice",
         "objective": "Open a story game with a remembered decision point. Replay or revisit that scene and **listen to the alternatives you once ignored**. Choose only if the game naturally asks again.",
-        "gameObjective": "Open {{game}}. Replay or revisit that scene and **listen to the alternatives you once ignored**. Choose only if the game naturally asks again."
+        "gameObjective": "Revisit a scene in {{game}} where you once made a choice and **listen to the alternatives you once ignored**. Choose only if the game naturally asks again."
       },
       "de": {
         "name": "Alte Entscheidung",
         "objective": "Starte ein Storyspiel mit einem erinnerten Entscheidungspunkt. Spiele oder besuche diese Szene erneut und **hör dir die früher ignorierten Alternativen an**. Entscheide nur, wenn das Spiel wieder danach fragt.",
-        "gameObjective": "Starte {{game}}. Spiele oder besuche diese Szene erneut und **hör dir die früher ignorierten Alternativen an**. Entscheide nur, wenn das Spiel wieder danach fragt."
+        "gameObjective": "Kehre in {{game}} zu einer früheren Entscheidung zurück und **hör dir die früher ignorierten Alternativen an**. Entscheide nur, wenn das Spiel wieder danach fragt."
       }
     },
     "experience": {

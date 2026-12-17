@@ -26,7 +26,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "family": "fishing-day",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -647,7 +647,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "family": "darts",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],
@@ -704,7 +704,7 @@ export const GamesStardewValleyQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "family": "fish-smoking",
       "cardMetadata": {
         "genreIds": ["cozy", "simulation"],

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import type { ReactNode } from "react";
+import { usePickerStagger } from "./usePickerStagger";
 import { FlowFrame } from "../../../../shared/ui/FlowFrame/FlowFrame";
 import layout from "../../QuestFlowLayout.module.css";
 import { controlFade } from "../SelectionLayer/selectionMotion";
@@ -33,7 +34,8 @@ export function PickerStage({ deck, ...props }: Props) {
 }
 
 function PickerPanel({ step, prompt, reduceMotion, search, query, children, footer }: Omit<Props, "deck">) {
-  const present = useIsPresent();
+  const gamePicker = step === "game" || step === "custom";
+  const { present, scrollRef } = usePickerStagger(gamePicker, reduceMotion);
   const fade = controlFade(reduceMotion);
   if (step === "home") {
     return (
@@ -52,9 +54,9 @@ function PickerPanel({ step, prompt, reduceMotion, search, query, children, foot
         <h2>{prompt}</h2>
         {search}
       </motion.header>
-      <FlowFrame scrollKey={query} showScrollButton={false}
+      <FlowFrame scrollElementRef={scrollRef} scrollKey={query} showScrollButton={false}
         initialScrollTop={query ? 0 : currentChoiceOffset}
-        footer={<motion.div {...fade}>{footer}</motion.div>}>
+        footer={gamePicker ? footer : <motion.div {...fade}>{footer}</motion.div>}>
         {children}
       </FlowFrame>
     </div>

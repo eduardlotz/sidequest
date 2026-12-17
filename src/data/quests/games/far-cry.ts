@@ -587,7 +587,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "bear-foraging",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -638,7 +638,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "fire-spread",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -836,7 +836,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "village-roaming",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -939,7 +939,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "aerial-takedown",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1436,7 +1436,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "stunt-course",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -1742,7 +1742,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "familiar-village",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2402,7 +2402,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "familiar-town",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -2959,7 +2959,7 @@ export const GamesFarCryQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "aerial-landing",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },

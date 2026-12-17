@@ -185,6 +185,54 @@ export const DiscoveryQuests = defineQuests([
     },
     experience: { ...open, intent: "game-hunt", starters: ["unexpected"], family: "cover-art", activities: ["first-impressions"], followUpQuestIds: ["first-favorite"] },
   },
+  {
+    ...inspiration, id: "pause-anywhere", moodIds: ["relax", "overwhelmed"],
+    translations: {
+      en: { name: "Room to Breathe", objective: "Open **the first game you think of that lets you pause anywhere**. Settle into a familiar activity and take breaks whenever you feel like it." },
+      de: { name: "Zeit zum Durchatmen", objective: "Welches Spiel fällt dir ein, **bei dem du mitten im Geschehen pausieren kannst**? Starte es und mach in deinem Tempo etwas, das du schon kennst." },
+    },
+    experience: { ...open, intent: "game-hunt", starters: ["unwind"], family: "pause-anywhere", activities: ["rest-and-recovery"] },
+  },
+  {
+    ...inspiration, id: "somewhere-to-stay", moodIds: ["relax", "nostalgic"],
+    translations: {
+      en: { name: "An Afternoon Off", objective: "Picture **a place in a game where you’d happily spend a quiet afternoon**. Open that game and head straight there. What would you do with the afternoon?" },
+      de: { name: "Ein freier Nachmittag", objective: "An welchem **Ort in einem Spiel würdest du gern einen ruhigen Nachmittag verbringen**? Starte das Spiel und geh direkt dorthin. Worauf hast du jetzt Lust?" },
+    },
+    experience: { ...open, intent: "game-hunt", starters: ["unwind"], family: "quiet-place", activities: ["route-retracing", "rest-and-recovery"] },
+  },
+  {
+    ...inspiration, id: "nothing-to-lose", moodIds: ["low-energy", "relax"],
+    translations: {
+      en: { name: "Nothing to Lose", objective: "Look through your installed games for **one with a mode where you can’t lose**. Open that mode and play around with whatever catches your eye." },
+      de: { name: "Nichts zu verlieren", objective: "Such in deinen installierten Spielen **eins mit einem Modus, in dem du nicht verlieren kannst**. Starte den Modus und probier aus, was dir ins Auge fällt." },
+    },
+    experience: { ...open, intent: "game-hunt", starters: ["unwind"], family: "no-failure", activities: ["mechanic-discovery"] },
+  },
+  {
+    ...inspiration, id: "hands-remember", moodIds: ["restless", "overwhelmed"],
+    translations: {
+      en: { name: "Without Looking Down", objective: "Think of **a game you could play without looking down at the controls**. Start it with your usual setup and let your hands take over." },
+      de: { name: "Wie von selbst", objective: "Bei welchem Spiel weißt du **blind, wo jede Taste ist**? Starte es mit deinen gewohnten Einstellungen und spiel einfach drauflos." },
+    },
+    experience: { ...open, intent: "game-hunt", starters: ["jump-in"], family: "muscle-memory", activities: ["control-practice"] },
+  },
+  {
+    ...inspiration, id: "one-button-retry", moodIds: ["restless"],
+    translations: {
+      en: { name: "Instant Retry", objective: "Open **a game where one button puts you back at the start**. Go straight into a run and hit retry while the last attempt is still fresh." },
+      de: { name: "Gleich noch mal", objective: "Starte **ein Spiel, in dem du mit einem Tastendruck wieder am Start bist**. Leg direkt los und versuch’s noch mal, solange du den letzten Lauf im Kopf hast." },
+    },
+    experience: { ...open, intent: "game-hunt", starters: ["jump-in"], family: "instant-retry", activities: ["skill-training"] },
+  },
+  {
+    ...inspiration, id: "ready-on-resume", moodIds: ["overwhelmed", "low-energy"],
+    translations: {
+      en: { name: "Straight Back In", objective: "Scan your recently played games. Open **the first one where Continue drops you straight into play** and pick up whatever’s in front of you." },
+      de: { name: "Schon mittendrin", objective: "Schau nach, was du zuletzt gespielt hast. Öffne **das erste Spiel, bei dem du mit „Fortsetzen“ direkt loslegen kannst**. Mach mit dem weiter, was du vor dir hast." },
+    },
+    experience: { ...open, intent: "game-hunt", starters: ["jump-in"], family: "instant-resume", activities: ["objective-tracking"] },
+  },
   // These also work as standalone inspirations. No game-specific system is inferred.
   {
     ...inspiration, id: "first-favorite", moodIds: ["curious", "low-energy"],

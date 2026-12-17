@@ -182,7 +182,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "family": "dice-roaming",
       "cardMetadata": {
         "genreIds": ["rpg"],
@@ -229,7 +229,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "experience",
       "family": "river-archery",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -879,7 +879,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "popinjay",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -930,7 +930,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "food-smoking",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -1032,7 +1032,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "laundry",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },

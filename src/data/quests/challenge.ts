@@ -74,7 +74,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "experience",
       "family": "rhythm",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -116,7 +116,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "improve-lap-time",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -165,7 +165,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "combo-trial",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
@@ -348,7 +348,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["puzzles"]
     },
     "experience": {
-      "starters": ["challenge"],
+      "starters": ["challenge", "skill"],
       "intent": "challenge",
       "family": "puzzles",
       "cardMetadata": { "genreIds": ["puzzle", "narrative"], "playStyleIds": [] },
@@ -479,7 +479,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["skate-tricks"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "skating",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -521,7 +521,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["advanced-traversal"]
     },
     "experience": {
-      "starters": ["challenge"],
+      "starters": ["challenge", "skill"],
       "intent": "challenge",
       "family": "traversal",
       "cardMetadata": { "genreIds": ["adventure", "platformer"], "playStyleIds": [] },
@@ -607,7 +607,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "parry",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },

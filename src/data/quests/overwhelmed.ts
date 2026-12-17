@@ -75,7 +75,7 @@ export const OverwhelmedQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "family": "puzzles",
       "cardMetadata": {
         "genreIds": ["puzzle"],
@@ -131,7 +131,7 @@ export const OverwhelmedQuests = defineQuests([
       "capabilityIds": ["rounds-or-matches"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "family": "standalone-round",
       "cardMetadata": {
         "genreIds": [],

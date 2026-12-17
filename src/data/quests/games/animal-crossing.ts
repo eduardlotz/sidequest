@@ -333,7 +333,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "bait-fishing",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -638,7 +638,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "familiar-home",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },
@@ -843,7 +843,7 @@ export const GamesAnimalCrossingQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "cafe",
       "cardMetadata": { "genreIds": ["cozy", "simulation"], "playStyleIds": [], "platformIds": ["switch"] },

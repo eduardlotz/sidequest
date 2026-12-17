@@ -78,7 +78,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "cross-finish",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -781,7 +781,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "manager-comparison",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
@@ -1146,7 +1146,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "familiar-home",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
@@ -1250,7 +1250,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "ball-race",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -1621,7 +1621,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "shortlist",
       "cardMetadata": { "genreIds": ["sports", "simulation"], "playStyleIds": [] },
@@ -1673,7 +1673,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "familiar-hunter",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -1770,7 +1770,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "rush-overlap",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -2120,7 +2120,7 @@ export const GamesEaSportsFcQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "street-duel",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },

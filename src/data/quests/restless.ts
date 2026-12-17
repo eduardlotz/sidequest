@@ -21,7 +21,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "traversal",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
@@ -69,7 +69,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -111,7 +111,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "three-songs",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -153,7 +153,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "brawler-roaming",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
@@ -203,7 +203,7 @@ export const RestlessQuests = defineQuests([
       "capabilityIds": ["rounds-or-matches"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "family": "standalone-round",
       "cardMetadata": {
         "genreIds": [],
@@ -255,7 +255,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -301,7 +301,7 @@ export const RestlessQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "horde-wave",
       "cardMetadata": { "genreIds": ["shooter", "fighting"], "playStyleIds": [] },
@@ -352,7 +352,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "direct-action",
       "cardMetadata": { "genreIds": ["shooter", "adventure"], "playStyleIds": [] },
@@ -401,7 +401,7 @@ export const RestlessQuests = defineQuests([
       "capabilityIds": ["boss-fights", "replayable-encounters"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in", "skill"],
       "intent": "experience",
       "family": "boss",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -451,7 +451,7 @@ export const RestlessQuests = defineQuests([
       "match": "all"
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "driving",
       "cardMetadata": { "genreIds": ["racing", "sandbox"], "playStyleIds": [] },
@@ -555,7 +555,7 @@ export const RestlessQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "downhill-slide-to-bottom",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },

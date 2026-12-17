@@ -77,7 +77,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "combo-clear",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
@@ -383,7 +383,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "hard-mode",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
@@ -691,7 +691,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "multi-hit-throw",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
@@ -742,7 +742,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "familiar-chapter",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
@@ -1504,7 +1504,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "family": "hotline-miami-mixtape",
       "cardMetadata": {
         "genreIds": ["shooter"],
@@ -1551,7 +1551,7 @@ export const GamesHotlineMiamiQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "family": "hotline-miami-2-opening",
       "cardMetadata": {
         "genreIds": ["shooter"],

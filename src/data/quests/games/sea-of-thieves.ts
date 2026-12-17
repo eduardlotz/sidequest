@@ -76,7 +76,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    starters: [],
+    starters: ["unwind"],
     intent: "experience", id: "splashtail-break", area: "safer-seas-sloop", type: "objective",
     title: ["A Splashtail Break", "Eine Platschwedel-Pause"],
     moodIds: ["relax", "low-energy"], tags: ["fishing"], minutes: 5,
@@ -87,7 +87,7 @@ export const GamesSeaOfThievesQuests = defineGameQuests("sea-of-thieves", ["adve
     ],
   },
   {
-    starters: [],
+    starters: ["different-play"],
     intent: "different-play", id: "fish-in-the-pan", area: "safer-seas-sloop", type: "experiment",
     title: ["Watch the Pan", "Schau auf die Pfanne"],
     moodIds: ["curious", "focused"], tags: ["cooking", "fishing"], minutes: 5,

@@ -289,7 +289,7 @@ export const ProgressQuests = defineQuests([
       "capabilityIds": ["cooking"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "cook-and-use-food",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
@@ -394,7 +394,7 @@ export const ProgressQuests = defineQuests([
       "capabilityIds": ["whole-matches"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "continue",
       "family": "finish-full-match",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -589,7 +589,7 @@ export const ProgressQuests = defineQuests([
       "match": "all"
     },
     "experience": {
-      "starters": [],
+      "starters": ["progress"],
       "intent": "continue",
       "family": "postgame-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },

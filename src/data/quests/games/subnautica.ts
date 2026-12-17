@@ -32,7 +32,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    starters: [],
+    starters: ["unwind"],
     intent: "experience", id: "shallows-cook", area: "safe-shallows", type: "objective",
     title: ["Dinner at the Pod", "Abendessen an der Kapsel"],
     moodIds: ["low-energy", "relax"], tags: ["cooking", "fishing"], minutes: 5,
@@ -110,7 +110,7 @@ export const GamesSubnauticaQuests = defineGameQuests("subnautica", ["adventure"
     ],
   },
   {
-    starters: [],
+    starters: ["different-play"],
     intent: "different-play", id: "water-from-a-fish", area: "safe-shallows", type: "experiment",
     title: ["Water From a Fish", "Trinkwasser aus einem Fisch"],
     moodIds: ["curious", "focused"], tags: ["fishing", "crafting"], minutes: 5,

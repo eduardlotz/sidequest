@@ -663,7 +663,7 @@ export const ExploreQuests = defineQuests([
       "en": {
         "name": "Follow the Rails",
         "objective": "Open a freely explorable world with tracks or a transit line. **Follow the line in either direction** and inspect what the normal route passes by. No destination is required.",
-        "gameObjective": "Open {{game}}. **Follow the line in either direction** and inspect what the normal route passes by. No destination is required."
+        "gameObjective": "Find a railway in {{game}}. **Follow the tracks in either direction** and inspect what the normal route passes by. No destination is required."
       },
       "de": {
         "name": "Den Schienen folgen",

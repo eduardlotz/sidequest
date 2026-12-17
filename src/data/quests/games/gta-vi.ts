@@ -75,7 +75,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Look along the highway for a billboard that reads like a warning.", "Halt am Highway nach einer Werbetafel Ausschau, die wie eine Warnung klingt."],
     },
     {
-      starters: [],
+      starters: ["unwind"],
       intent: "experience", id: "keys-podcast-walk", area: "key-lento", type: "inspiration",
       title: ["A Jog With a Podcast", "Eine Runde mit Podcast"],
       moodIds: ["relax", "low-energy", "restless"], tags: ["on-foot", "traversal"], minutes: 5,
@@ -160,7 +160,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       hint: ["Look for a post asking for help and see whether it adds a marker.", "Schau nach einem Post, in dem jemand um Hilfe bittet, und prüfe, ob er einen Ort markiert."],
     },
     {
-      starters: [],
+      starters: ["unwind"],
       intent: "experience", id: "lento-dock-catch", area: "key-lento", type: "objective",
       title: ["A Bite Behind the House", "Ein Biss hinterm Haus"],
       moodIds: ["relax", "low-energy"], tags: ["fishing"], minutes: 5,
@@ -172,7 +172,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["unwind"],
       intent: "experience", id: "dock-meditation", area: "key-lento", type: "objective",
       title: ["A Quiet Minute at Home", "Eine ruhige Minute zu Hause"],
       moodIds: ["low-energy", "relax", "overwhelmed"], tags: ["abilities", "free-roam"], minutes: 5,
@@ -196,7 +196,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["different-play"],
       intent: "continue", id: "lento-lure-shop", area: "key-lento", type: "objective",
       title: ["Chuck’s Pick", "Chucks Köder"],
       moodIds: ["curious", "progress"], tags: ["fishing", "trading"], minutes: 10,
@@ -208,7 +208,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["skill"],
       intent: "challenge", id: "cal-parrotfish", area: "key-lento", type: "challenge",
       title: ["Cal's Two-Pound Dare", "Cals Zwei-Pfund-Wette"],
       moodIds: ["challenge", "focused"], tags: ["fishing"], minutes: 15,
@@ -220,7 +220,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["unwind"],
       intent: "experience", id: "keys-boat-radio", area: "leonida-keys", type: "inspiration",
       title: ["A Podcast on the Water", "Ein Podcast auf dem Wasser"],
       moodIds: ["relax", "low-energy"], tags: ["traversal", "exploration"], minutes: 10,
@@ -308,7 +308,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["different-play"],
       intent: "different-play", id: "animal-approach", area: "leonida-routine", type: "experiment",
       title: ["Let It Come to You", "Lass es zu dir kommen"],
       moodIds: ["curious", "focused"], tags: ["animals", "abilities"], minutes: 5,
@@ -320,7 +320,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["unwind"],
       intent: "experience", id: "pet-a-local", area: "leonida-routine", type: "objective",
       title: ["A Moment With a Local", "Einmal streicheln"],
       moodIds: ["relax", "low-energy"], tags: ["animals"], minutes: 5,
@@ -355,7 +355,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["unwind"],
       intent: "experience", id: "hand-in-hand", area: "vice-city", type: "inspiration",
       title: ["A Date on the Boardwalk", "Zu zweit auf der Promenade"],
       moodIds: ["relax", "low-energy"], tags: ["on-foot", "free-roam"], minutes: 5,
@@ -368,7 +368,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["unwind"],
       intent: "experience", id: "food-court-stop", area: "vice-city", type: "objective",
       title: ["The Food Court Special", "Einmal die Spezialität"],
       moodIds: ["relax", "low-energy", "overwhelmed"], tags: ["trading", "on-foot"], minutes: 10,
@@ -380,7 +380,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["jump-in"],
       intent: "experience", id: "home-joysystem-first-go", area: "vice-city", type: "objective",
       title: ["A Game Inside the Game", "Ein Spiel im Spiel"],
       moodIds: ["low-energy", "nostalgic"], tags: ["one-round", "replay"], minutes: 5,
@@ -417,7 +417,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["skill"],
       intent: "challenge", id: "king-gator-clean-round", area: "indoor-leisure", type: "challenge", rarity: "special",
       title: ["Two Strokes at King Gator", "Mit zwei Schlägen bei King Gator"],
       moodIds: ["challenge", "focused"], tags: ["full-match", "one-round"], minutes: 15,
@@ -466,7 +466,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["unwind"],
       intent: "experience", id: "cassette-radio-stop", area: "leonida-routine", type: "inspiration",
       title: ["Stay for the Song", "Bleib für den Song"],
       moodIds: ["relax", "nostalgic"], tags: ["free-roam", "driving"], minutes: 5,
@@ -536,7 +536,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["skill"],
       intent: "challenge", id: "bmx-one-run", area: "leonida-routine", type: "challenge",
       title: ["Stick the Landing", "Sauber aufkommen"],
       moodIds: ["restless", "focused"], tags: ["traversal", "racing"], minutes: 10,
@@ -571,7 +571,7 @@ export const GamesGtaViQuests = defineGameQuests("gta", ["adventure", "sandbox"]
       ],
     },
     {
-      starters: [],
+      starters: ["skill"],
       intent: "challenge", id: "ambrosia-derby", area: "ambrosia", type: "challenge",
       title: ["Keep It Rolling", "Die Kiste muss rollen"],
       moodIds: ["challenge", "restless"], tags: ["driving", "racing"], minutes: 15,

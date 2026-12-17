@@ -282,7 +282,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "partner-hangout",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -582,7 +582,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "arcade-platforming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -830,7 +830,7 @@ export const GamesCyberpunk2077Quests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "bar-evening",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },

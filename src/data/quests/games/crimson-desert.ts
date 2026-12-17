@@ -580,7 +580,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "arm-wrestling",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -822,7 +822,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "camp-cooking",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },

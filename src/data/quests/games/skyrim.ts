@@ -27,7 +27,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    starters: [],
+    starters: ["different-play"],
     intent: "different-play", id: "guardian-stones", area: firstRoad, type: "experiment",
     title: ["Read the Guardian Stones", "Die Wächtersteine"],
     moodIds: ["curious", "explore"], tags: ["exploration", "abilities"], minutes: 5,
@@ -38,7 +38,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    starters: [],
+    starters: ["unwind"],
     intent: "continue", id: "riverwood-supplies", area: firstRoad, type: "objective",
     title: ["Supplies for the Road", "Proviant für unterwegs"],
     moodIds: ["low-energy", "progress"], tags: ["trading"], minutes: 5,
@@ -50,7 +50,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    starters: [],
+    starters: ["unwind"],
     intent: "experience", id: "whiterun-inn", area: "whiterun", type: "inspiration",
     title: ["Evening at the Bannered Mare", "Ein Abend in der Beflaggten Mähre"],
     moodIds: ["relax", "low-energy", "nostalgic"], tags: ["dialogue"], minutes: 5,
@@ -61,7 +61,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    starters: [],
+    starters: ["different-play"],
     intent: "different-play", id: "whiterun-alchemy", rarity: "special", area: "whiterun", type: "experiment",
     title: ["A Potion From the Roadside", "Ein Trank vom Wegesrand"],
     moodIds: ["curious", "focused"], tags: ["crafting"], minutes: 5,
@@ -83,7 +83,7 @@ export const GamesSkyrimQuests = defineGameQuests("skyrim", ["adventure", "rpg"]
     ],
   },
   {
-    starters: [],
+    starters: ["progress"],
     intent: "continue", id: "embershard-first-cut", area: "riverwood-road", type: "objective",
     title: ["A Little Iron", "Ein bisschen Eisen"],
     moodIds: ["progress", "explore"], tags: ["exploration", "crafting"], minutes: 10,

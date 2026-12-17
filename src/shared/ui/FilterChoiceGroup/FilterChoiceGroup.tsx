@@ -109,6 +109,9 @@ export function FilterChoiceGroup<Id extends string>({
           <SolidButton
             key={choice.id}
             {...buttonProps}
+            iconLeft={choice.icon}
+            title={choice.description}
+            aria-description={choice.description}
             size="medium"
             variant={choice.selected ? "primary" : "soft"}
             role={radio ? "radio" : undefined}

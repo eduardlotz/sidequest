@@ -135,7 +135,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       family: "backboard-defense",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },
@@ -300,7 +300,7 @@ export const GamesRocketLeagueQuests = defineQuests([
       },
     },
     experience: {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       family: "dribble-flick",
       cardMetadata: { genreIds: ["sports"], playStyleIds: [] },

@@ -364,7 +364,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["cooking"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "family": "new-cooking-recipe",
       "cardMetadata": {
         "genreIds": ["simulation", "cozy"],
@@ -584,7 +584,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["rhythm-play"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "family": "rhythm",
       "cardMetadata": {
         "genreIds": ["rhythm"],
@@ -629,7 +629,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["automation"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "family": "trace-production-chain",
       "cardMetadata": {
         "genreIds": ["simulation", "sandbox"],
@@ -983,7 +983,7 @@ export const CuriousQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "family": "bestiary-in-play",
       "cardMetadata": {
         "genreIds": ["adventure", "rpg"],

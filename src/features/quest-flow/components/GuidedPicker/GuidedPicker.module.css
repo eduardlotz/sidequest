@@ -1,4 +1,5 @@
 .stage.stage {
+  --color-muted: color-mix(in srgb, var(--color-text) 72%, var(--color-canvas));
   --stage-width: min(100% - 64px, 1120px);
   --stack-peek: calc(clamp(48px, var(--app-height) * 0.1, 68px) + env(safe-area-inset-bottom));
   --stage-gap: clamp(8px, var(--app-height) * 0.02, 18px);
@@ -53,6 +54,8 @@
 }
 
 .panel > header > h2 {
+  max-width: calc(100% - 24px);
+  overflow-wrap: anywhere;
   margin: 0;
   translate: none;
 }
@@ -60,6 +63,11 @@
 .search {
   display: flex;
   width: min(100% - 24px, 400px);
+}
+
+.panel .search input::placeholder,
+.panel .search svg {
+  opacity: 1;
 }
 
 .panel [data-flow-part="footer"] button,
@@ -81,19 +89,114 @@
   font-weight: 600;
 }
 
+.featureActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--quest-controls-gap);
+}
+
+/* Keep the blue shimmer behind white text, even at its brightest point. */
+.featureActions button[data-variant="shimmerBlue"] {
+  --button-shade-top: #2754b4;
+}
+
+.featureActions button[data-variant="shimmerBlue"]:not(:disabled)::before {
+  opacity: 0.55;
+}
+
+.featureActions button[data-variant="shimmerBlue"]:disabled {
+  opacity: 1;
+  background: color-mix(in srgb, #5075bb 16%, var(--color-canvas));
+  color: color-mix(in srgb, var(--color-text) 78%, var(--color-canvas));
+  box-shadow: none;
+}
+
+.panel[data-step="custom"] {
+  /* Limit the scroll fade to the padding, clear of the option labels. */
+  --flow-frame-fade-limit: 6px;
+}
+
+.panel[data-step="custom"] [data-flow-part="content"] {
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.activityList section {
+  min-width: 0;
+  width: 100%;
+}
+
+.activityList h3 {
+  margin: 0 0 10px;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
 .activityList {
   display: grid;
-  justify-items: center;
-  gap: 12px;
-  max-width: 464px;
-  margin: auto;
+  gap: 24px;
+  width: min(100%, 480px);
+  margin-inline: auto;
 }
 
 .activities {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--quest-controls-gap);
+}
+
+.activities button {
+  /* Change the fill and text together when a selection is cleared. */
+  transition-property: box-shadow, filter, transform;
+  scroll-margin-block: 14px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.activities button[aria-pressed="true"] {
+  position: relative;
+}
+
+/* Leave the outer outline available for keyboard focus. */
+.activities button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  padding: 1px;
+  border-radius: calc(var(--button-radius) - 3px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 62%, white),
+    var(--accent) 44%,
+    color-mix(in srgb, var(--accent) 78%, #11121a)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .activities button[aria-pressed="true"]::after {
+    background: none;
+    mask: none;
+    border: 1px solid ButtonText;
+  }
+}
+
+.activities button[aria-pressed] svg {
+  color: var(--accent);
+}
+
+:global(:root:not([data-theme="dark"])) .activities button[aria-pressed="false"] svg {
+  color: color-mix(in srgb, var(--accent) 53%, #15132d);
 }
 
 .starters {
@@ -168,6 +271,23 @@
   }
 }
 
+.starters:has(.sticker:nth-child(7)) {
+  width: min(100%, 476px);
+  margin-inline: auto;
+  row-gap: clamp(6px, 1.4cqh, 14px);
+  column-gap: 12px;
+
+  .sticker {
+    padding: 2px;
+    gap: 4px;
+    font-size: clamp(0.875rem, 3.2cqw, 1.125rem);
+  }
+
+  .art {
+    width: min(100%, clamp(104px, 36cqh - 84px, 180px));
+  }
+}
+
 .sticker:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
@@ -197,7 +317,7 @@
 
 /* Leave the field and the action visible above a compact software keyboard. */
 @container picker (height < 260px) {
-  .panel[data-step="game"] > header > h2 {
+  .panel:is([data-step="game"], [data-step="custom"]) > header > h2 {
     position: absolute;
     clip-path: inset(50%);
   }
@@ -205,6 +325,7 @@
 
 @media (max-height: 480px) {
   :global([data-play-layout]:not([data-play-layout="compact"])) .stage.stage {
+  --color-muted: color-mix(in srgb, var(--color-text) 72%, var(--color-canvas));
     --mood-header-height: 32px;
   }
 

@@ -44,6 +44,10 @@
   margin-left: clamp(-60px, calc(15cqw - 180px), -40px);
 }
 
+:global([data-play-layout]:not([data-play-layout="compact"])) .previewCardSlot:has(:focus-visible) {
+  z-index: 1;
+}
+
 .previewCardSlot::before {
   position: absolute;
   z-index: 0;
@@ -155,9 +159,19 @@
   translate: -50% 0;
 }
 
+.previewCardHitArea:focus-visible {
+  --quest-card-content-opacity: 1;
+  --quest-card-brand-opacity: 0.42;
+  outline: none;
+}
+
+.previewCardHitArea:focus-visible .questSelectionCard {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 6px;
+}
+
 @media (--hover) {
-  .previewCardHitArea:not([data-selected]):hover,
-  .previewCardHitArea:focus-visible {
+  .previewCardHitArea:not([data-selected]):hover {
     --quest-card-content-opacity: 1;
     --quest-card-brand-opacity: 0.42;
   }

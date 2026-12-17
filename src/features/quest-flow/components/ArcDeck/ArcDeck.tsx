@@ -1,4 +1,5 @@
-import { motion, type MotionValue } from "motion/react";
+import { CaretLeftIcon } from "@phosphor-icons/react";
+import { arc, motion, type MotionValue } from "motion/react";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CARD_LAYOUT_TRANSITION, CARD_RETURN_LAYOUT_TRANSITION } from "../../../../lib/cardMotion";
@@ -14,6 +15,10 @@ import { SelectionCardBody } from "../SelectionCard/SelectionCard";
 import { useCardEffects } from "./ArcCarousel";
 import { ArcCardButton, type ArcCardBodyProps } from "./ArcCard";
 import styles from "./ArcDeck.module.css";
+
+// The compact deck travels vertically across most of the viewport.
+const compactDockPath = arc({ strength: 0.1, peak: 0.52, direction: "cw" });
+const compactReturnPath = arc({ strength: 0.1, peak: 0.48, direction: "ccw" });
 
 export type ArcDeckItem<Id extends string = string> = {
   id: Id;
@@ -39,6 +44,7 @@ export function ArcDeck<Id extends string>({
   const { isCompact } = usePlayLayout();
   const { tiltEffects, carouselDepth, richEffects } = useCardEffects("landscape", reduceMotion);
   const docked = backLabel !== undefined;
+  const stacked = isCompact && !docked && items.length > 1;
   const [frontIndex, setFrontIndex] = useState(() => {
     const preferred = items.findIndex((item) => item.id === initialItemId);
     if (preferred >= 0) return preferred;
@@ -63,9 +69,10 @@ export function ArcDeck<Id extends string>({
   }
 
   return (
-    <div className={`${styles.arcDeck} ${styles.choiceDeck}`} data-card-shape="landscape" data-docked={docked || undefined}
+    <div className={`${styles.arcDeck} ${styles.choiceDeck}`} data-card-shape="landscape" data-docked={docked || undefined} data-reduced={reduceMotion || undefined}
       data-flat-carousel={isCompact || !carouselDepth || undefined} data-rich-effects={richEffects || undefined}
-      role="group" aria-label={docked ? backLabel : label} aria-describedby={isCompact && !docked ? helpId : undefined} ref={deckRef}>
+      role={stacked ? "group" : undefined} aria-label={stacked ? label : undefined}
+      aria-describedby={stacked ? helpId : undefined} ref={deckRef}>
       <div className={styles.choiceCards}>
         {items.map((item, index) => {
           const offset = (index - frontIndex + items.length) % items.length;
@@ -83,11 +90,8 @@ export function ArcDeck<Id extends string>({
               onSwipe={() => cycle(1, deckRef.current?.querySelector("[data-main-focus]") === document.activeElement)} />
           );
         })}
-        {docked && layerPresent && !isCompact && richEffects && (
-          <span className={styles.backCue} aria-hidden>{backLabel}</span>
-        )}
       </div>
-      {!docked && isCompact && front && items.length > 1 && (
+      {stacked && front && (
         <>
           <VisuallyHidden id={helpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
           <VisuallyHidden aria-live="polite">
@@ -114,6 +118,7 @@ function ChoiceCard<Id extends string>({
   onSwipe: () => void;
   onCycle: (direction: -1 | 1, focusNext?: boolean) => void;
 }) {
+  const { t } = useTranslation();
   const docked = backLabel !== undefined;
   const interactive = layerPresent && (center || (!isCompact && !docked));
   const [swipe, setSwipe] = useState<"exiting" | "returning" | null>(null);
@@ -128,14 +133,22 @@ function ChoiceCard<Id extends string>({
     <motion.div className={`${styles.arcCardSlot} ${stackStyles.stackSlot}`}
       layout={!reduceMotion}
       layoutDependency={docked}
-      transition={{ layout: docked
-        ? { ...CARD_LAYOUT_TRANSITION, stiffness: 190, damping: 26 }
-        : { ...CARD_RETURN_LAYOUT_TRANSITION, duration: 0.55 } }}
+      transition={{ layout: {
+        ...(docked
+          ? { ...CARD_LAYOUT_TRANSITION, stiffness: 190, damping: 26 }
+          : { ...CARD_RETURN_LAYOUT_TRANSITION, duration: 0.55 }),
+        ...(isCompact && { path: docked ? compactDockPath : compactReturnPath }),
+      } }}
       data-center={center || undefined} data-visible
       data-stack-position={stackPosition} data-tilt-effects={tiltEffects || undefined}
       data-swipe-exiting={swipe === "exiting" || undefined}
       data-swipe-returning={swipe === "returning" || undefined}
       aria-hidden={!interactive || undefined} inert={!interactive}>
+      {docked && interactive && (
+        <span className={styles.backCue} aria-hidden>
+          <CaretLeftIcon weight="bold" />{t("ui.library.back")}
+        </span>
+      )}
       <div className={styles.choicePose}>
         <motion.div className={styles.choiceDrag}
           drag={isCompact && center && layerPresent && canSwipe && !swipe}

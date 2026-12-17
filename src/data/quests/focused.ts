@@ -21,7 +21,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "puzzles",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
@@ -278,7 +278,7 @@ export const FocusedQuests = defineQuests([
       "capabilityIds": ["racing"]
     },
     "experience": {
-      "starters": ["challenge"],
+      "starters": ["challenge", "skill"],
       "intent": "challenge",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -320,7 +320,7 @@ export const FocusedQuests = defineQuests([
       "capabilityIds": ["extraction-runs"]
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "continue",
       "family": "known-extraction-route",
       "cardMetadata": { "genreIds": ["survival", "shooter"], "playStyleIds": [] },
@@ -660,12 +660,12 @@ export const FocusedQuests = defineQuests([
       "en": {
         "name": "One Deep Puzzle",
         "objective": "Open **a puzzle game with a substantial unsolved stage**. Choose that single stage, keep notes if useful, and **solve it or reach its built-in save point**. Do not switch puzzles.",
-        "gameObjective": "Open **{{game}}**. Choose that single stage, keep notes if useful, and **solve it or reach its built-in save point**. Do not switch puzzles."
+        "gameObjective": "Pick one substantial unsolved puzzle in **{{game}}**. Keep notes if useful and **solve it or reach its built-in save point**. Stick with that puzzle."
       },
       "de": {
         "name": "Ein großes Rätsel",
         "objective": "Starte **ein Rätselspiel mit einem größeren Rätsel, das du noch nicht gelöst hast**. Bleib bei diesem einen Rätsel und mach dir bei Bedarf Notizen. **Löse es oder erreiche seinen Speicherpunkt**. Fang kein anderes an.",
-        "gameObjective": "Starte **{{game}}**. Bleib bei diesem einen Rätsel und mach dir bei Bedarf Notizen. **Löse es oder erreiche seinen Speicherpunkt**. Fang kein anderes an."
+        "gameObjective": "Such dir in **{{game}}** ein größeres ungelöstes Rätsel aus und mach dir bei Bedarf Notizen. **Löse es oder erreiche seinen Speicherpunkt**. Fang kein anderes an."
       }
     },
     "customGameCompatibility": {
@@ -710,7 +710,7 @@ export const FocusedQuests = defineQuests([
       "en": {
         "name": "Working Bridge",
         "objective": "Open **a building game with a gap that matters**. Build a bridge across that gap and **cross it from end to end in normal play**. Decoration is optional.",
-        "gameObjective": "Open **{{game}}**. Build a bridge across that gap and **cross it from end to end in normal play**. Decoration is optional."
+        "gameObjective": "Pick a gap that blocks your path in **{{game}}**. Build a bridge across it and **cross it from end to end in normal play**. Decoration is optional."
       },
       "de": {
         "name": "Funktionierende Brücke",
@@ -826,7 +826,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "fighting-counter",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
@@ -926,7 +926,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "patrol-theft",
       "cardMetadata": { "genreIds": ["stealth", "rpg"], "playStyleIds": [] },

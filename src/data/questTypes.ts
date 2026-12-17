@@ -21,8 +21,14 @@ export type QuestPrerequisite = {
 export const QUEST_INTENTS = ["game-hunt", "continue", "experience", "different-play", "challenge", "project"] as const;
 export type QuestIntent = typeof QUEST_INTENTS[number];
 
-export const FIND_STARTERS = ["familiar", "unplayed", "resume", "unexpected"] as const;
-export const MIX_STARTERS = ["challenge", "different-play", "project", "explore", "together", "progress"] as const;
+// Only title selectors require unbound copy. Pace can also suggest a saved game.
+export const TITLE_STARTERS = ["familiar", "unplayed", "resume", "unexpected"] as const;
+export const PACE_STARTERS = ["unwind", "jump-in"] as const;
+export const FIND_STARTERS = [...TITLE_STARTERS, ...PACE_STARTERS] as const;
+export const MIX_STARTERS = [
+  "different-play", "challenge", "project", "explore",
+  "together", "progress", "skill", "timed",
+] as const;
 export type QuestStarter = typeof FIND_STARTERS[number] | typeof MIX_STARTERS[number];
 
 export type QuestExperience = {

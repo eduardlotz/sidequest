@@ -135,7 +135,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "companion-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -186,7 +186,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "catch-cooking",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -463,7 +463,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "egg-size",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },

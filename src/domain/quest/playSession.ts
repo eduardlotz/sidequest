@@ -1,4 +1,4 @@
-import { guideGames, guidePath, matchesGuide } from "./guidance";
+import { allowsSavedGames, guideGames, guidePath, matchesGuide } from "./guidance";
 import { QUEST_CORES_BY_ID } from "../../data/quests";
 import { flexibleGameContexts } from "../../data/games/questCompatibility";
 import type { GameReference } from "../../data/gameTypes";
@@ -50,7 +50,7 @@ export function sessionOfferPools(
 ) {
   const { gameFilter, guide } = session;
   const scopedGames = guideGames(session, games);
-  const allowLibrary = guide ? guidePath(guide.choice) === "mix" && !session.game : useLibrary;
+  const allowLibrary = guide ? allowsSavedGames(guide.choice) && !session.game : useLibrary;
   const available = gameFilter !== undefined ? gamesMatchingSessionFilter(gameFilter, scopedGames)
     : allowLibrary ? scopedGames : questGamesForSelection(session.game, scopedGames);
   const pools = questOfferPools(session.moodIds, available, sessionPoolPreferences(preferences, session));
@@ -66,7 +66,7 @@ export function sessionOfferPools(
     if (intent === "game-hunt") return false;
     // Unbound discovery-only copy asks the player to choose or reopen a title.
     // The bound version can still be useful inside an explicitly chosen game.
-    if (!offer.game && starters?.length && starters.every(id => guidePath(id) === "find")) return false;
+    if (!offer.game && starters?.length && starters.every(id => !allowsSavedGames(id))) return false;
     if (guide.choice === "together" && !offerContexts(offer).every(c => c.people === "others")) return false;
     return true;
   };
@@ -263,7 +263,9 @@ function playOffers(
   const starterWeight = session.completedQuestIds.length === 1 ? 1.35
     : session.completedQuestIds.length === 2 ? 1.2 : 1.1;
   const choice = session.guide?.choice;
+  const findingGame = choice && guidePath(choice) === "find" && !pastStarter(session);
   const spreadStarters = !pastStarter(session) && (choice === "find" || choice === "mix");
+  const spreadTimers = choice === "timed" && !pastStarter(session);
   const covered = new Set<string>();
   const previousFamily = anchor && QUEST_CORES_BY_ID[anchor.questId].experience.family;
   let continuations = 0;
@@ -274,6 +276,7 @@ function playOffers(
     const experience = QUEST_CORES_BY_ID[candidate.questId].experience;
     families.add(experience.family);
     if (spreadStarters) experience.starters?.forEach(id => covered.add(id));
+    if (spreadTimers) covered.add(QUEST_CORES_BY_ID[candidate.questId].type);
     moods.add(candidate.moodId);
     if (sessionFit(anchor, candidate, state.poolPreferences) > FIT.none) continuations++;
   }
@@ -323,6 +326,9 @@ function playOffers(
     // Without a title, an approachable invitation is a better fallback than
     // assuming a specific game system, unlock or advanced save.
     const preferOpen = anchor && !anchor.game && !needsContinuation;
+    // Leave room for a title-picking prompt alongside playable suggestions.
+    const wantSelector = findingGame && !result.some(card =>
+      QUEST_CORES_BY_ID[card.questId].experience.intent === "game-hunt");
     const wantLibrary = !anchor && !session.game && session.source === "mood"
       && !result.some(card => card.game);
     const preferStandard = previousHadSpecial || result.some(({ questId }) => isSpecial(questId));
@@ -337,14 +343,15 @@ function playOffers(
         * (anchor && !anchor.game && entry.fit > FIT.none ? 2 : 1)
         * (family === previousFamily ? 0.35 : 1)
         * (quest.curated ? 1.5 : 1);
-      const newStarter = spreadStarters && quest.experience.starters?.some(id =>
-        guidePath(id) === choice && !covered.has(id));
+      // Prefer both timer formats within the least-shown candidates.
+      const addsVariety = spreadTimers ? !covered.has(quest.type)
+        : spreadStarters && quest.experience.starters?.some(id => guidePath(id) === choice && !covered.has(id));
       return {
         ...entry,
         approachable: preferOpen && quest.type === "inspiration"
           && !quest.experience.prerequisites.some(item => item.critical)
           ? (entry.fit > FIT.none ? 2 : 1) : 0,
-        newStarter: Boolean(newStarter),
+        addsVariety: Boolean(addsVariety),
         repeatGame: preferDistinctGames && offer.game && result.some(card =>
           sameGame(entry.game, gameSelectionFor(card.game))),
         priority: -Math.log(1 - entry.tie) / weight,
@@ -359,7 +366,8 @@ function playOffers(
       || (preferStandard ? Number(isSpecial(a.offer.questId)) - Number(isSpecial(b.offer.questId)) : 0)
       || (needsContinuation ? b.fit - a.fit : 0)
       || b.approachable - a.approachable
-      || Number(b.newStarter) - Number(a.newStarter)
+      || (wantSelector ? Number(b.quest.experience.intent === "game-hunt") - Number(a.quest.experience.intent === "game-hunt") : 0)
+      || Number(b.addsVariety) - Number(a.addsVariety)
       || (wantLibrary ? Number(Boolean(b.game)) - Number(Boolean(a.game)) : 0)
       || Number(a.repeatGame) - Number(b.repeatGame)
       || Number(moods.has(a.offer.moodId)) - Number(moods.has(b.offer.moodId))

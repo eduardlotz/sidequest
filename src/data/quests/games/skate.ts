@@ -26,7 +26,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "street-lines",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -228,7 +228,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "footplants",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -363,7 +363,7 @@ export const GamesSkateQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "bowl-transfers",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -857,7 +857,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "gentle-free-skate",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },
@@ -909,7 +909,7 @@ export const GamesSkateQuests = defineQuests([
     },
     "gameGenreIds": ["sports", "mmo"],
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "stunt-attempts",
       "cardMetadata": { "genreIds": ["sports", "mmo"], "playStyleIds": [] },

@@ -231,7 +231,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "adhesive",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -741,7 +741,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "donation-box",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1254,7 +1254,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "familiar-route",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1401,7 +1401,7 @@ export const GamesFalloutQuests = defineQuests([
       }
     },
     "experience": {
-      "starters": [],
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "radstorm",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
