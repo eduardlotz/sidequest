@@ -81,12 +81,12 @@ function moodExclusions(state: QuestState, moodId: MoodId) {
 // Local editorial preview: stage only already-eligible offers.
 const QUEST_PILOT_HANDS = {
   curious: [
-    ["library", "stardew-valley-secret-note-ground-clue"],
+    ["library", "minecraft-brush-known-ruin"],
     ["directed", "least-used-character"],
     ["inspiration", "forgotten-install"],
   ],
   relax: [
-    ["library", "stardew-valley-mill-to-kitchen"],
+    ["library", "minecraft-working-fishing-pier"],
     ["inspiration", "scenic-drive"],
     ["directed", "going-fishing"],
   ],

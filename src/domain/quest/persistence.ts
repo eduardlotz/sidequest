@@ -207,12 +207,7 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
   if (!record(value)) return defaults;
   const savedProfile = record(value.profile) ? value.profile : {};
   const savedStats = record(value.stats) ? value.stats : {};
-  const savedSelection = normalizedSelection(value.gameSelection);
-  // New Horizons is now the standalone Animal Crossing entry. Keep a saved
-  // selection of that installment instead of clearing it during hydration.
-  const selection = savedSelection?.gameId === "animal-crossing"
-    && savedSelection.installmentId === "new-horizons"
-    ? { ...savedSelection, installmentId: null } : savedSelection;
+  const selection = normalizedSelection(value.gameSelection);
   const blacklistedQuestIds = Array.isArray(value.blacklistedQuestIds)
     ? [...new Set(value.blacklistedQuestIds.filter((id): id is string => typeof id === "string" && !!id))] : [];
   const blacklist = new Set(blacklistedQuestIds);

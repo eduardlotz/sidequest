@@ -28,6 +28,7 @@ type Step = keyof typeof prompts;
 type Props = {
   children: (actions: {
     sessionLabel?: string;
+    sessionSticker?: string;
     onBack: (event: MouseEvent<HTMLButtonElement>) => void;
     onEditSession?: (event: MouseEvent<HTMLButtonElement>) => void;
   }) => ReactNode;
@@ -137,9 +138,10 @@ export function GuidedPicker({
   const prompt = step === "custom" && name
     ? (de ? `Was kannst du in ${name} machen?` : `What can you do in ${name}?`)
     : prompts[step][lang];
+  const sessionCard = guide && cards[guide.choice];
   const sessionLabel = guide?.choice === "game"
     ? (selectedGame?.name || temporary?.name || t("ui.library.customGame"))
-    : guide && cards[guide.choice].title[lang];
+    : sessionCard?.title[lang];
   const editStep = temporary ? "custom" : path;
   const decideLabel = de ? "Entscheide für mich" : "You decide";
   const alternativeLabel = query.trim()
@@ -156,6 +158,7 @@ export function GuidedPicker({
       }}>
         {ready ? children({
           sessionLabel,
+          sessionSticker: sessionCard && "sticker" in sessionCard ? sessionCard.sticker : undefined,
           onBack: (event) => change("home", event.detail === 0),
           onEditSession: editStep ? (event) => change(editStep, event.detail === 0) : undefined,
         }) : (
