@@ -5,6 +5,7 @@ import {
   type QuestDefinition,
 } from "../data/quests";
 import { flexibleGameContexts } from "../data/games/questCompatibility";
+import { TEMP_GAME_ID, temporaryGameName } from "../domain/quest/guidance";
 import { historicalQuest } from "../domain/quest/snapshot";
 import type { QuestSnapshot } from "../domain/quest/model";
 import type { Quest } from "../domain/quest/model";
@@ -59,15 +60,16 @@ export function hydrateQuest(
   const mood = localizeMood(moodId, language);
   if (!mood) return null;
   if (game && !quest.gameObjective) return null;
+  const unnamed = game?.id === TEMP_GAME_ID && !temporaryGameName(game.name);
 
   return {
     ...quest,
     experience: game?.source === "curated" && !quest.curated && !snapshot
       ? { ...quest.experience, contexts: flexibleGameContexts(game.id, questId, game.installmentId ? [game.installmentId] : game.installmentIds ?? []) } : quest.experience,
-    objective: game
+    objective: game && !unnamed
       ? quest.gameObjective!.replaceAll("{{game}}", () => game.name)
       : quest.objective,
     mood,
-    game,
+    game: unnamed ? { ...game, name: translator(language)("ui.library.customGame") } : game,
   };
 }

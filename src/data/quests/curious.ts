@@ -11,23 +11,23 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Out of Character",
-        "objective": "Open your installed games. **Try the first one from a genre you usually skip.** Give its opening a chance.",
-        "gameObjective": "Give {{game}} a fresh start. **Try the first mechanic that feels unfamiliar.**"
+        "objective": "Open the **first unplayed game from a genre you usually skip** in your installed list. Give the opening a chance."
       },
       "de": {
         "name": "Ganz ungewohnt",
-        "objective": "Geh deine installierten Spiele durch. **Starte das erste aus einem Genre, das du sonst meidest.** Spiel mal rein.",
-        "gameObjective": "Fang in {{game}} von vorn an. **Probier die erste Mechanik aus, die dir fremd vorkommt.**"
+        "objective": "Geh deine installierten Spiele durch. Starte das **erste ungespielte aus einem Genre, das du sonst meidest**, und spiel mal rein."
       }
     },
     "experience": {
+      "starters": ["unexpected", "unplayed"],
+      "followUpQuestIds": ["second-use", "first-favorite"],
       "family": "unfamiliar-introduction",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "open",
-      "activities": ["tutorials"],
+      "activities": ["first-impressions"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -53,16 +53,15 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "The Same Era",
-        "objective": "Choose **a historical game** from the era of a film or series you watched recently. **Explore its streets, clothing, and daily life**.",
-        "gameObjective": "If **{{game}}** shares the historical era of a film or series you watched recently, **explore its streets, clothes and daily life**."
+        "objective": "Choose **a historical game** from the era of a film or series you watched recently. **Explore its streets, clothing, and daily life**."
       },
       "de": {
         "name": "Dieselbe Epoche",
-        "objective": "Such dir **ein historisches Spiel**, das in derselben Epoche spielt wie ein Film oder eine Serie, die du vor Kurzem gesehen hast. **Schau dir die Straßen, die Kleidung und den Alltag im Spiel an.**",
-        "gameObjective": "Wenn **{{game}}** in derselben Epoche spielt wie ein Film oder eine Serie, die du vor Kurzem gesehen hast, **schau dir die Straßen, die Kleidung und den Alltag im Spiel an**."
+        "objective": "Such dir **ein historisches Spiel**, das in derselben Epoche spielt wie ein Film oder eine Serie, die du vor Kurzem gesehen hast. **Schau dir die Straßen, die Kleidung und den Alltag im Spiel an.**"
       }
     },
     "experience": {
+      "starters": ["unexpected"],
       "family": "story",
       "cardMetadata": {
         "genreIds": ["adventure", "narrative"],
@@ -115,13 +114,14 @@ export const CuriousQuests = defineQuests([
       }
     },
     "experience": {
-      "family": "try-unfamiliar-character",
+      "starters": ["different-play"],
+      "family": "character-switch",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "attempt",
-      "activities": ["abilities"],
+      "activities": ["character-switching", "abilities"],
       "rules": ["one-round"],
       "prerequisites": [
         {
@@ -169,6 +169,7 @@ export const CuriousQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "story",
       "cardMetadata": {
         "genreIds": ["adventure", "narrative"],
@@ -211,23 +212,23 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Bought and Forgotten",
-        "objective": "Start the first **sale purchase you never opened** that’s already installed. See what made you buy it.",
-        "gameObjective": "Give **{{game}}** its first session. See what made you want it in the first place."
+        "objective": "Start the first **sale purchase you never opened** that’s already installed. See what made you buy it."
       },
       "de": {
         "name": "Gekauft und vergessen",
-        "objective": "Starte das erste **Schnäppchen aus einem Sale**, das du installiert und nie gespielt hast. Was hat dich damals zum Kauf bewegt?",
-        "gameObjective": "**Spiel zum ersten Mal in {{game}} rein.** Was hat dich damals daran gereizt?"
+        "objective": "Starte das erste **Schnäppchen aus einem Sale**, das du installiert und nie gespielt hast. Was hat dich damals zum Kauf bewegt?"
       }
     },
     "experience": {
-      "family": "first-introduction",
+      "starters": ["unplayed"],
+      "followUpQuestIds": ["first-favorite", "second-use"],
+      "family": "purchase-history",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "open",
-      "activities": ["tutorials"],
+      "activities": ["first-impressions"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -247,29 +248,29 @@ export const CuriousQuests = defineQuests([
     "id": "forgotten-install",
     "moodIds": ["curious"],
     "type": "inspiration",
-    "tags": ["first-play", "exploration"],
+    "tags": ["first-play"],
     "minimumDurationMinutes": 1,
     "suggestedDurationMinutes": 5,
     "translations": {
       "en": {
         "name": "Going in Blind",
-        "objective": "Scroll through your installed games until you hit a title you barely recognize. **Start it without looking it up.**",
-        "gameObjective": "**Start {{game}} without looking it up.** Let the opening tell you what kind of game it is."
+        "objective": "Scroll through your **unplayed installs** until you hit a title you barely recognize. Skip the store page and see how the game introduces itself."
       },
       "de": {
         "name": "Ins Blaue",
-        "objective": "Scroll durch deine installierten Spiele, bis dir ein Titel kaum noch etwas sagt. **Starte ihn, ohne vorher nachzuschauen, worum es geht.**",
-        "gameObjective": "**Starte {{game}}, ohne dich vorher zu informieren.** Finde beim Spielen heraus, was dich erwartet."
+        "objective": "Geh deine **installierten, ungespielten Spiele** durch. Beim ersten Titel, der dir kaum was sagt, drück auf Start. Lass dich vom Einstieg überraschen."
       }
     },
     "experience": {
-      "family": "exploration",
+      "starters": ["unplayed"],
+      "followUpQuestIds": ["first-favorite", "opening-sound"],
+      "family": "blind-start",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "open",
-      "activities": ["exploration"],
+      "activities": ["first-impressions"],
       "rules": [],
       "prerequisites": [],
       "contexts": [
@@ -308,6 +309,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["moving-patrols", "stealth"]
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "guarded-entry",
       "cardMetadata": {
         "genreIds": ["stealth"],
@@ -362,6 +364,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["cooking"]
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "new-cooking-recipe",
       "cardMetadata": {
         "genreIds": ["simulation", "cozy"],
@@ -422,7 +425,8 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["diving", "open-world"]
     },
     "experience": {
-      "family": "underwater-exploration",
+      "starters": ["explore"],
+      "family": "underwater-roaming",
       "cardMetadata": {
         "genreIds": ["adventure"],
         "playStyleIds": []
@@ -480,6 +484,7 @@ export const CuriousQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["different-play"],
       "family": "bait-comparison",
       "cardMetadata": {
         "genreIds": ["simulation", "cozy"],
@@ -534,6 +539,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["advanced-traversal"]
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "alternate-traversal-comparison",
       "cardMetadata": {
         "genreIds": ["adventure"],
@@ -578,6 +584,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["rhythm-play"]
     },
     "experience": {
+      "starters": ["jump-in"],
       "family": "rhythm",
       "cardMetadata": {
         "genreIds": ["rhythm"],
@@ -622,6 +629,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["automation"]
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "trace-production-chain",
       "cardMetadata": {
         "genreIds": ["simulation", "sandbox"],
@@ -676,6 +684,7 @@ export const CuriousQuests = defineQuests([
       "capabilityIds": ["online-teamplay", "rounds-or-matches"]
     },
     "experience": {
+      "starters": ["together", "different-play"],
       "family": "support",
       "cardMetadata": {
         "genreIds": [],
@@ -717,6 +726,7 @@ export const CuriousQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "navigation-comparison",
       "cardMetadata": {
         "genreIds": [],
@@ -759,27 +769,24 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Skipped Installment",
-        "objective": "Open an installed game you skipped in a series you know. Start with the defaults and **try something you remember from another entry**. What’s changed?",
-        "gameObjective": "Skipped {{game}} but know the series? Start with the defaults and **try something you remember from another entry**. What’s changed?"
+        "objective": "Start an **installed entry you’ve never played** in a series you know. Try a move you remember from another game in the series. What’s changed?"
       },
       "de": {
         "name": "Übersprungener Teil",
-        "objective": "Öffne einen installierten Teil einer vertrauten Reihe, den du ausgelassen hast. Bleib bei den Standardeinstellungen und **probier etwas aus, das du aus einem anderen Teil kennst**. Was hat sich verändert?",
-        "gameObjective": "Du kennst die Reihe, hast aber {{game}} ausgelassen? Bleib bei den Standardeinstellungen und **probier etwas aus, das du aus einem anderen Teil kennst**. Was hat sich verändert?"
+        "objective": "Starte einen **installierten Teil einer vertrauten Reihe, den du noch nie gespielt hast**. Probier einen Trick von früher aus. Klappt er hier auch?"
       }
     },
-    "customGameCompatibility": {
-      "capabilityIds": ["missions-or-levels"],
-      "match": "all"
-    },
+    "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["unplayed"],
+      "followUpQuestIds": ["old-habit-new-game", "second-use"],
       "family": "skipped-installment",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "open",
-      "activities": ["mechanic-discovery"],
+      "activities": ["first-impressions"],
       "rules": [],
       "prerequisites": [
         {
@@ -805,6 +812,48 @@ export const CuriousQuests = defineQuests([
     "gameGenreIds": []
   },
   {
+    "id": "curious-friend-recommendation",
+    "moodIds": ["curious", "overwhelmed"],
+    "type": "inspiration",
+    "tags": ["first-play"],
+    "minimumDurationMinutes": 1,
+    "suggestedDurationMinutes": 10,
+    "translations": {
+      "en": {
+        "name": "You Were Right",
+        "objective": "Which game did a friend talk you into installing? **Start it for the first time** and see if you can spot what they love about it."
+      },
+      "de": {
+        "name": "Du hattest recht",
+        "objective": "Welches Spiel hast du auf Empfehlung installiert und dann nie angerührt? **Spiel mal rein.** Was hat die Person wohl so daran begeistert?"
+      }
+    },
+    "experience": {
+      "starters": ["unplayed"],
+      "followUpQuestIds": ["first-favorite", "second-use"],
+      "family": "friend-recommendation",
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
+      "finish": "open",
+      "activities": ["first-impressions"],
+      "rules": [],
+      "prerequisites": [],
+      "contexts": [
+        {
+          "connection": "offline",
+          "people": "alone",
+          "participation": "solo",
+          "formation": "none"
+        }
+      ],
+      "intent": "game-hunt"
+    },
+    "gameGenreIds": [],
+    "customGameOverrideOnly": true
+  },
+  {
     "id": "curious-neglected-demo",
     "moodIds": ["curious"],
     "type": "inspiration",
@@ -814,23 +863,23 @@ export const CuriousQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Forgotten Demo",
-        "objective": "Pick an installed demo or trial you’ve never opened. **Try the first playable section.** What would make you want to keep going?",
-        "gameObjective": "Never opened the demo or trial for {{game}}? **Try the first playable section.** What would make you want to keep going?"
+        "objective": "Pick an installed demo or trial you’ve never opened. **Try the first playable section.** What would make you want to keep going?"
       },
       "de": {
         "name": "Vergessene Demo",
-        "objective": "Wähl eine installierte Demo oder Testversion, die du noch nie geöffnet hast. **Probier den ersten spielbaren Abschnitt aus.** Was macht dir Lust auf mehr?",
-        "gameObjective": "Die Demo oder Testversion von {{game}} noch nie geöffnet? **Probier den ersten spielbaren Abschnitt aus.** Was macht dir Lust auf mehr?"
+        "objective": "Wähl eine installierte Demo oder Testversion, die du noch nie geöffnet hast. **Probier den ersten spielbaren Abschnitt aus.** Was macht dir Lust auf mehr?"
       }
     },
     "experience": {
+      "starters": ["unplayed"],
+      "followUpQuestIds": ["second-use", "opening-sound"],
       "family": "demo",
       "cardMetadata": {
         "genreIds": [],
         "playStyleIds": []
       },
       "finish": "open",
-      "activities": ["mechanic-discovery"],
+      "activities": ["first-impressions"],
       "rules": [],
       "prerequisites": [
         {
@@ -880,6 +929,7 @@ export const CuriousQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "new-mode",
       "cardMetadata": {
         "genreIds": [],
@@ -933,6 +983,7 @@ export const CuriousQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "bestiary-in-play",
       "cardMetadata": {
         "genreIds": ["adventure", "rpg"],
@@ -984,9 +1035,11 @@ export const CuriousQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume"],
+      "followUpQuestIds": ["second-use", "first-favorite"],
       "family": "second-chance",
       "intent": "game-hunt",
-      "activities": ["mechanic-discovery"],
+      "activities": ["first-impressions"],
       "finish": "open",
       "rules": [],
       "prerequisites": [],
@@ -1030,7 +1083,8 @@ export const CuriousQuests = defineQuests([
       }
     },
     "experience": {
-      "family": "shadow-player",
+      "starters": ["different-play"],
+      "family": "character-switch",
       "intent": "different-play",
       "activities": ["character-switching"],
       "finish": "open",
@@ -1087,11 +1141,10 @@ export const CuriousQuests = defineQuests([
       }
     },
     "experience": {
-      "family": "roster-neighbor",
+      "starters": ["different-play"],
+      "family": "character-switch",
       "intent": "different-play",
-      "activities": [
-        "abilities"
-      ],
+      "activities": ["character-switching", "abilities"],
       "finish": "open",
       "rules": [],
       "prerequisites": [],

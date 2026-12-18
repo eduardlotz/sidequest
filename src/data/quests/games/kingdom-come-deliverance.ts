@@ -26,6 +26,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "challenge", "different-play"],
       "intent": "continue",
       "family": "night-lodging",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -77,6 +78,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "treasure-clue",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -128,6 +130,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "sword-forging",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -179,6 +182,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "dice-roaming",
       "cardMetadata": {
         "genreIds": ["rpg"],
@@ -225,6 +229,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "experience",
       "family": "river-archery",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -268,6 +273,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "bath-outfit",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -318,6 +324,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "armor-noise",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -368,6 +375,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "reading",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -418,6 +426,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "different-play"],
       "intent": "experience",
       "family": "night-potion",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -468,6 +477,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "haggling",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -511,6 +521,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "challenge",
       "family": "tournament",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -561,6 +572,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "experience",
       "family": "monastery",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -611,6 +623,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "settlement-build",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -661,6 +674,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "town-judgment",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -711,6 +725,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "dog-fetch",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -761,6 +776,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "explore"],
       "intent": "experience",
       "family": "alternate-story",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -811,6 +827,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "outfit",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -862,6 +879,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "popinjay",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -912,6 +930,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "food-smoking",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -962,6 +981,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "mine-roaming",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -1012,6 +1032,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "laundry",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -1062,6 +1083,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "dog-roaming",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -1112,6 +1134,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "familiar-horse",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -1162,6 +1185,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "city-night",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -1212,6 +1236,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "project"],
       "intent": "continue",
       "family": "forge-commission",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -1262,6 +1287,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "treasure-riddle",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -1312,6 +1338,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "skill-book",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1362,6 +1389,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "dialogue-first",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1412,6 +1440,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "potion-quality",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1462,6 +1491,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "progress"],
       "intent": "experience",
       "family": "investigation-evidence",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1512,6 +1542,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "different-play"],
       "intent": "experience",
       "family": "backroad-riding",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1562,6 +1593,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "rumor-investigation",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -1612,6 +1644,7 @@ export const GamesKingdomComeDeliveranceQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "kingdom-come-deliverance-pilgrim",
       "cardMetadata": {
         "genreIds": ["rpg"],

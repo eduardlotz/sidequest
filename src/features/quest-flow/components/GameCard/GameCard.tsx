@@ -1,51 +1,48 @@
-import { motion } from "motion/react";
-import { useTranslation } from "react-i18next";
+import { motion, useTransform } from "motion/react";
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
+import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus";
+import { useId } from "react";
 import { resolveGameVisual } from "../../../../data/gameVisuals";
-import { GameVisual } from "../../../../shared/ui/GameVisual/GameVisual";
 import type { LibraryGame } from "../../../../domain/library/model";
+import { GameIcon } from "../../../../shared/ui/Icons/GameIcon";
 import type { ArcCardBodyProps } from "../ArcDeck/ArcCard";
 import { SelectionCardBody } from "../SelectionCard/SelectionCard";
 import styles from "./GameCard.module.css";
-import arcStyles from "../ArcDeck/ArcDeck.module.css";
-
-export type GameCardItem = {
-  id: string;
-  game: LibraryGame;
-  title: string;
-  subtitle: string;
-  curated: number;
-  flexible: number;
-};
 
 export function GameCard({
-  item, contentOpacity,
-  centeredTiltEffects, illustrationX, illustrationY,
-}: ArcCardBodyProps<GameCardItem>) {
-  const { t } = useTranslation();
-  const visual = resolveGameVisual(item.game, item.game.installmentId);
+  item: game, selected,
+  centeredTiltEffects, illustrationX,
+}: ArcCardBodyProps<LibraryGame> & { selected?: boolean }) {
+  const visual = resolveGameVisual(game, game.installmentId);
+  const patternId = useId();
+  const coverX = useTransform(illustrationX, (x) => x * 0.3);
   return (
-    <SelectionCardBody
-      className={`${arcStyles.moodSelectionCardBody} ${styles.body}`}
-    >
-      {visual.kind === "artwork" && (
-        <span className={styles.coverClip}>
-          <motion.span className={styles.cover} style={{
-            opacity: contentOpacity,
-            x: centeredTiltEffects ? illustrationX : 0,
-            y: centeredTiltEffects ? illustrationY : 0,
-          }}>
+    <SelectionCardBody className={styles.body}>
+      <span className={styles.coverClip}>
+        <motion.span className={styles.cover} style={{ x: centeredTiltEffects ? coverX : 0 }}>
+          {visual.kind === "artwork" ? (
             <img src={visual.src} alt="" draggable={false} decoding="async" loading="lazy" />
-          </motion.span>
+          ) : (
+            <svg aria-hidden="true" style={{ backgroundColor: visual.color, color: visual.foreground }}>
+              <defs>
+                <pattern id={patternId} width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+                  <GameIcon icon={visual.iconId} size={19} x={8} y={8} opacity={0.36} />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+            </svg>
+          )}
+        </motion.span>
+      </span>
+      <span className={styles.gradient} />
+      <span className={styles.content}>
+        <strong className={styles.title}>{game.name}</strong>
+      </span>
+      {selected !== undefined && (
+        <span className={styles.selection} aria-hidden="true">
+          {selected ? <CheckIcon weight="bold" /> : <PlusIcon weight="bold" />}
         </span>
       )}
-      <span className={styles.gradient} />
-      {visual.kind === "icon" && <GameVisual game={item.game} size="hero" className={styles.gameIcon} />}
-      <motion.span className={styles.content}
-        style={{ opacity: contentOpacity, z: centeredTiltEffects ? 24 : 0 }}>
-        <strong className={styles.title}>{item.title}</strong>
-        <span className={styles.count}>{t("ui.arc.curatedQuests", { count: item.curated })}</span>
-        <span className={styles.total}>{t("ui.arc.flexibleQuests", { count: item.flexible })}</span>
-      </motion.span>
     </SelectionCardBody>
   );
 }

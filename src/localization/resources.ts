@@ -85,7 +85,6 @@ export const englishUi = {
   session: {
     random: "Surprise me",
     surpriseHand: "Choose a surprise quest",
-    backToPicker: "Back to picker",
     directionChange: "Change of pace",
     randomAlternative: "Change of pace, may switch games",
     fewMatches_one: "Only {{count}} quest matches. Try broadening your filters.",
@@ -96,7 +95,8 @@ export const englishUi = {
     options: "Session options",
     switchGame: "Switch game",
     nameGame: "What did you open?",
-    end: "End session",
+    end: "Stop session",
+    backToSelection: "Back to selection",
     completed: "Completed",
     coinAlreadyCollected: "Coin already collected",
     oneTime: "One-time",
@@ -295,7 +295,6 @@ export const germanUi = {
   session: {
     random: "Überrasch mich",
     surpriseHand: "Wähle eine Überraschungsquest",
-    backToPicker: "Zurück zur Auswahl",
     directionChange: "Abwechslung",
     randomAlternative: "Abwechslung, ggf. in einem anderen Spiel",
     fewMatches_one: "Nur {{count}} Quest passt. Wähle mehr Filteroptionen.",
@@ -307,6 +306,7 @@ export const germanUi = {
     switchGame: "Spiel wechseln",
     nameGame: "Was hast du gespielt?",
     end: "Session beenden",
+    backToSelection: "Zurück zur Auswahl",
     completed: "Abgeschlossen",
     coinAlreadyCollected: "Münze bereits gesammelt",
     oneTime: "Einmalig",

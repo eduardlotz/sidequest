@@ -1,33 +1,24 @@
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Drawer } from "vaul";
-import { useStore } from "zustand";
 import { shallow } from "zustand/shallow";
-import { useShallow } from "zustand/react/shallow";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { CURATED_GAMES } from "../../../../data/games";
 import { sortGamesByName } from "../../../../data/games/sort";
-import { normalizeLanguage } from "../../../../localization/i18n";
 import { DEFAULT_CURATED_PREFERENCES } from "../../../../domain/library/model";
-import {
-  createLibraryStore,
-  LibraryStoreContext,
-} from "../../../../stores/useLibraryStore";
-import {
-  LIBRARY_LAYOUT_SPRING,
-  LIBRARY_SELECTION_SPRING,
-} from "../../../../shared/motion/transitions";
+import { browseGames } from "../../../../domain/quest/guidance";
+import { exactLibraryGames } from "../../../../domain/quest/rules";
+import { normalizeLanguage } from "../../../../localization/i18n";
+import { LibraryStoreContext } from "../../../../stores/useLibraryStore";
 import { FlowFrame } from "../../../../shared/ui/FlowFrame/FlowFrame";
-import { GameVisual } from "../../../../shared/ui/GameVisual/GameVisual";
-import { InfoLabel } from "../../../../shared/ui/InfoLabel/InfoLabel";
 import { SolidButton } from "../../../../shared/ui/SolidButton/SolidButton";
-import { CuratedSelectionMark } from "../CuratedSelectionMark/CuratedSelectionMark";
+import {
+  GameSelectionStep,
+  gamePickerItemId,
+} from "../../../quest-flow/components/GameSelectionStep/GameSelectionStep";
 import styles from "./CuratedGameEditor.module.css";
+
+const titles = exactLibraryGames(browseGames);
 
 export function CuratedGameEditor({
   onClose,
@@ -38,54 +29,41 @@ export function CuratedGameEditor({
 }) {
   const { i18n, t } = useTranslation();
   const language = normalizeLanguage(i18n.resolvedLanguage ?? i18n.language);
-  const sortedCuratedGames = sortGamesByName(
-    CURATED_GAMES,
-    language,
-    (game) => game.name,
-  );
+  const games = sortGamesByName(titles, language, (game) => game.name);
   const reduced = useReducedMotion();
   const collectionStore = useContext(LibraryStoreContext);
-  // Keep this step's changes separate from the surrounding library draft.
-  const [draftStore] = useState(() => {
-    const draft = createLibraryStore();
-    const { selectedCuratedGameIds, curatedGamePreferences } =
-      collectionStore.getState();
-    draft.setState({ selectedCuratedGameIds, curatedGamePreferences });
-    return draft;
+  const [selected, setSelected] = useState(() => {
+    const { selectedCuratedGameIds, curatedGamePreferences } = collectionStore.getState();
+    return new Set(titles
+      .filter(({ id, installmentId }) => selectedCuratedGameIds.includes(id)
+        && (!installmentId || curatedGamePreferences[id]?.installmentIds.includes(installmentId)))
+      .map(({ id, installmentId }) => gamePickerItemId(id, installmentId)));
   });
-  const {
-    selectedCuratedGameIds,
-    curatedGamePreferences,
-    toggleCuratedGame,
-    toggleCuratedInstallment,
-  } = useStore(
-    draftStore,
-    useShallow((state) => ({
-      selectedCuratedGameIds: state.selectedCuratedGameIds,
-      curatedGamePreferences: state.curatedGamePreferences,
-      toggleCuratedGame: state.toggleCuratedGame,
-      toggleCuratedInstallment: state.toggleCuratedInstallment,
-    })),
-  );
 
   function saveSelection() {
-    const draft = draftStore.getState();
+    // The picker shows individual titles. The library stores series and their installments together.
     const saved = collectionStore.getState();
-    const unchanged =
-      shallow(
-        new Set(draft.selectedCuratedGameIds),
-        new Set(saved.selectedCuratedGameIds),
-      ) &&
-      CURATED_GAMES.every(({ id }) =>
-        shallow(
-          new Set(draft.curatedGamePreferences[id]?.installmentIds),
-          new Set(saved.curatedGamePreferences[id]?.installmentIds),
-        ),
-      );
-    if (!unchanged) {
+    const selectedCuratedGameIds: string[] = [];
+    const curatedGamePreferences = { ...saved.curatedGamePreferences };
+    for (const game of CURATED_GAMES) {
+      if (!game.isSeries) {
+        if (selected.has(gamePickerItemId(game.id))) selectedCuratedGameIds.push(game.id);
+        continue;
+      }
+      const installmentIds = game.installments
+        .filter(({ id }) => selected.has(gamePickerItemId(game.id, id)))
+        .map(({ id }) => id);
+      if (installmentIds.length) selectedCuratedGameIds.push(game.id);
+      const previous = curatedGamePreferences[game.id] ?? DEFAULT_CURATED_PREFERENCES;
+      if (!shallow(new Set(previous.installmentIds), new Set(installmentIds))) {
+        curatedGamePreferences[game.id] = { ...previous, installmentIds };
+      }
+    }
+    if (!shallow(new Set(selectedCuratedGameIds), new Set(saved.selectedCuratedGameIds))
+      || !shallow(curatedGamePreferences, saved.curatedGamePreferences)) {
       collectionStore.setState({
-        selectedCuratedGameIds: draft.selectedCuratedGameIds,
-        curatedGamePreferences: draft.curatedGamePreferences,
+        selectedCuratedGameIds,
+        curatedGamePreferences,
         revision: saved.revision + 1,
       });
     }
@@ -102,168 +80,45 @@ export function CuratedGameEditor({
       {t("ui.library.cancel")}
     </SolidButton>
   );
+  const drawer = presentation === "drawer";
 
   return (
-    <FlowFrame
-      title={
-        presentation === "page" ? t("ui.library.curatedHeading") : undefined
-      }
-      footer={
-        <>
-          {presentation === "drawer" ? (
-            <Drawer.Close asChild>{saveButton}</Drawer.Close>
-          ) : (
-            saveButton
-          )}
-          {presentation === "drawer" ? (
-            <Drawer.Close asChild>{cancelButton}</Drawer.Close>
-          ) : (
-            cancelButton
-          )}
-        </>
-      }
-    >
-      <div className={styles.editor}>
-        <section className={styles.collectionSection}>
-          <div className={styles.sectionHeader}>
-            <h3 data-main-focus={presentation === "page" || undefined} tabIndex={presentation === "page" ? -1 : undefined}>
-              <InfoLabel
-                label={t("ui.library.supportedGames")}
-                hint={t("ui.library.collectionHint")}
-              />
-            </h3>
-            <span className={styles.optional}>
-              {`${selectedCuratedGameIds.length}/${CURATED_GAMES.length}`}
-            </span>
-          </div>
-          <LayoutGroup id="curated-library-games">
-            <div className={styles.curatedList}>
-              {sortedCuratedGames.map((game, index) => {
-                const selected = selectedCuratedGameIds.includes(game.id);
-                const previousSelected = selectedCuratedGameIds.includes(
-                  sortedCuratedGames[index - 1]?.id ?? "",
-                );
-                const nextSelected = selectedCuratedGameIds.includes(
-                  sortedCuratedGames[index + 1]?.id ?? "",
-                );
-                const preferences =
-                  curatedGamePreferences[game.id] ??
-                  DEFAULT_CURATED_PREFERENCES;
-                return (
-                  <motion.div
-                    className={styles.curatedEntry}
-                    data-selected={selected || undefined}
-                    data-previous-selected={previousSelected || undefined}
-                    data-next-selected={nextSelected || undefined}
-                    key={game.id}
-                    layout
-                    transition={{
-                      layout: reduced ? { duration: 0 } : LIBRARY_LAYOUT_SPRING,
-                    }}
-                  >
-                    <button
-                      className={styles.curatedGame}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => toggleCuratedGame(game.id)}
-                    >
-                      <span className={styles.curatedVisualFrame}>
-                        <motion.span
-                          className={styles.curatedVisualScale}
-                          initial={false}
-                          animate={{ scale: selected ? 0.82 : 1 }}
-                          transition={
-                            reduced ? { duration: 0 } : LIBRARY_SELECTION_SPRING
-                          }
-                        >
-                          <GameVisual
-                            className={styles.curatedVisual}
-                            game={{
-                              id: game.id,
-                              name: game.name,
-                              source: "curated",
-                            }}
-                          />
-                        </motion.span>
-                      </span>
-                      <span className={styles.gameName}>
-                        {game.name}
-                        <span className={styles.gameKind}>
-                          {t(
-                            game.isSeries
-                              ? "ui.library.series"
-                              : "ui.library.game",
-                          )}
-                        </span>
-                      </span>
-                      <CuratedSelectionMark
-                        appearance="drawer"
-                        pending={
-                          selected &&
-                          game.isSeries &&
-                          preferences.installmentIds.length === 0
-                        }
-                        selected={selected}
-                      />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {selected && game.installments.length ? (
-                        <motion.div
-                          className={styles.curatedOptionsClip}
-                          initial={reduced ? false : { height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={
-                            reduced
-                              ? { duration: 0 }
-                              : {
-                                  height: LIBRARY_LAYOUT_SPRING,
-                                  opacity: { duration: 0.16 },
-                                }
-                          }
-                        >
-                          <div className={styles.curatedOptions}>
-                            <span>{t("ui.library.installments")}</span>
-                            <div className={styles.installmentChips}>
-                              {sortGamesByName(
-                                game.installments,
-                                language,
-                                (entry) => entry.name,
-                              ).map((entry) => {
-                                const installmentSelected =
-                                  preferences.installmentIds.includes(entry.id);
-                                return (
-                                  <SolidButton
-                                    key={entry.id}
-                                    type="button"
-                                    aria-pressed={installmentSelected}
-                                    size="small"
-                                    variant={
-                                      installmentSelected ? "primary" : "soft"
-                                    }
-                                    onClick={() =>
-                                      toggleCuratedInstallment(
-                                        game.id,
-                                        entry.id,
-                                      )
-                                    }
-                                  >
-                                    {entry.name}
-                                  </SolidButton>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        </motion.div>
-                      ) : null}
-                    </AnimatePresence>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </LayoutGroup>
-        </section>
-      </div>
-    </FlowFrame>
+    <div className={styles.editor} data-presentation={presentation}>
+      <FlowFrame
+        titleInContent
+        title={t("ui.library.collectionHint")}
+        footer={
+          <>
+            {drawer ? <Drawer.Close asChild>{saveButton}</Drawer.Close> : saveButton}
+            {drawer ? <Drawer.Close asChild>{cancelButton}</Drawer.Close> : cancelButton}
+          </>
+        }
+      >
+        <div className={styles.sectionHeader}>
+          <h3 data-main-focus={!drawer || undefined} tabIndex={drawer ? undefined : -1}>
+            {t("ui.library.supportedGames")}
+          </h3>
+          <span className={styles.count} aria-live="polite">
+            {selected.size}/{games.length}
+          </span>
+        </div>
+        <GameSelectionStep
+          games={games}
+          layerPresent
+          reduceMotion={!!reduced}
+          multiSelect={{ columns: drawer ? 2 : 4, selected }}
+          onSelect={({ gameId, installmentId }) => {
+            const id = gamePickerItemId(gameId, installmentId);
+            setSelected((previous) => {
+              const next = new Set(previous);
+              if (next.has(id)) next.delete(id);
+              else next.add(id);
+              return next;
+            });
+            return true;
+          }}
+        />
+      </FlowFrame>
+    </div>
   );
 }

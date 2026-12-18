@@ -572,6 +572,7 @@ export function QuestGallery({
     (id: string) => {
       if (suppressClick.current || !isPresent || returning || selectedId)
         return;
+      playSound("cardSelect");
       setFocusedId((current) => (current === id ? current : id));
     },
     [isPresent, returning, selectedId, setFocusedId],
@@ -819,6 +820,7 @@ export function QuestGallery({
             start.moved = true;
 
             if (start.axis === "x") {
+              playSound("cardLift");
               suppressClick.current = true;
             }
           }
@@ -1369,7 +1371,7 @@ function QuestInfo({
           <span className={styles.oneTimeLabel}>{t("ui.session.oneTime")}</span>
         )}
         {completed && !once && (
-          <SolidButton size="medium" variant="highlighted" disabled={!canPlay} onClick={onRepeat}>
+          <SolidButton size="medium" variant="highlighted" disabled={!canPlay} data-sound-click-skip onClick={onRepeat}>
             {t("ui.gallery.repeat")}
           </SolidButton>
         )}
@@ -1392,7 +1394,7 @@ function QuestInfo({
             <p>
               {t(progress ? "ui.gallery.unfinishedDescription" : "ui.gallery.unknownCard")}
             </p>
-            <SolidButton size="medium" variant="highlighted" disabled={!canPlay} onClick={onRepeat}>
+            <SolidButton size="medium" variant="highlighted" disabled={!canPlay} data-sound-click-skip onClick={onRepeat}>
               {t("ui.gallery.start")}
             </SolidButton>
           </div>
@@ -1432,10 +1434,14 @@ function QuestInfo({
               aria-label={t("ui.gallery.flipCoin", { coin: t(`ui.session.coins.${coin}`) })}
               aria-pressed={coinTurn.reverse}
               data-vaul-no-drag
-              onClick={() => setCoinTurn((current) => ({
-                reverse: !current.reverse,
-                turning: !reduceMotion,
-              }))}
+              data-sound-click-skip
+              onClick={() => {
+                playSound("coinTurn");
+                setCoinTurn((current) => ({
+                  reverse: !current.reverse,
+                  turning: !reduceMotion,
+                }));
+              }}
             >
               <span
                 className={styles.trophyTurn}

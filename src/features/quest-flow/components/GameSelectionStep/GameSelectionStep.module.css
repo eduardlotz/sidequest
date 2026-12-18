@@ -1,45 +1,55 @@
 .results {
-  position: relative;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  list-style: none;
-  padding: 4px;
-  margin: 0;
-  scrollbar-width: thin;
+  --game-columns: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--game-columns), minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
 }
 
-.results li {
-  --game-row-padding: 7px 12px;
-  --game-title-wrap: normal;
-  border-radius: 16px;
-  background: var(--color-surface);
-}
-
-.results li + li {
-  margin-top: 6px;
-}
-
-.results .game {
-  border-radius: inherit;
-  background: transparent;
-  overflow-wrap: anywhere;
-}
-
-.results .game:is(:focus-visible, [aria-current]) {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
-}
-
-@media (--hover) {
-  .results .game:hover {
-    background: var(--color-wash);
+@container (width < 400px) {
+  .results {
+    --game-columns: 3;
   }
 }
 
-.chevron {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  color: var(--color-muted);
+.results [data-game-option] {
+  --mood-card-radius: 10px;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+}
+
+.results [data-game-option]:is(:focus-within, :hover) {
+  z-index: 1;
+}
+
+.results button {
+  scroll-margin-block: min(72px, 12cqh);
+}
+
+.results [data-game-option] button:focus-visible,
+.results:not(:has(:focus-visible)) [data-game-option] button[aria-current] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.results[data-columns="2"] {
+  --game-columns: 2;
+}
+
+.results[data-columns="4"] {
+  --game-columns: 4;
+}
+
+.results[data-columns] {
+  gap: 12px;
+}
+
+.results[data-columns] [data-game-option] button {
+  scroll-margin-block: 64px;
+}
+
+@media (--mobile) {
+  .results[data-columns="4"] {
+    gap: 8px;
+  }
 }

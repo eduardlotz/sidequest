@@ -393,7 +393,7 @@ export function QuestScreenContent({
           : showActive
             ? t("ui.task.currentQuest")
             : playSession
-              ? (selectedGame ? t("ui.task.chooseGameQuest", { game: selectedGame.name }) : surpriseHand ? t("ui.session.surpriseHand") : t("ui.session.options"))
+              ? (selectedGame ? t("ui.task.chooseGameQuest", { game: selectedGame.name || t("ui.library.customGame") }) : surpriseHand ? t("ui.session.surpriseHand") : t("ui.session.options"))
               : selectedMood
                 ? t("ui.task.chooseMoodQuest", { mood: selectedMood.title })
                 : gameReady
@@ -519,7 +519,6 @@ export function QuestScreenContent({
                 ready={questReady}
                 reduceMotion={reduceMotion}
                 disabled={dealing || isReturning || questSelectionClosing}
-                hideSteps={isReturning || questSelectionClosing}
                 onEdit={editSelection}
                 onDeal={(guide, game) => {
                   const selected = onDeal(guide, game);
@@ -532,19 +531,22 @@ export function QuestScreenContent({
                   return selected;
                 }}
               >
-                {(onBack) => (
+                {({ sessionLabel, sessionSticker, onBack, onEditSession }) => (
                   <SelectionLayer
-                    className={playSession?.guide ? styles.guidedQuestScreen : styles.questSelectionScreen}
+                    className={playSession ? styles.sessionScreen : styles.questSelectionScreen}
                     key={`quests-${questDeckGeneration}`}
                     hidden={selectionControlsExiting}
                   >
                     {(present) => (
                       <>
-                        {!playSession?.guide && selectedGame && !selectionControlsExiting && (
-                          <motion.p {...controlFade(reduceMotion)} className={styles.sessionGameName}
-                            key={selectedGame.installmentId ?? selectedGame.id}>
-                            {selectedGame.name}
-                          </motion.p>
+                        {playSession && (
+                          <motion.header {...controlFade(reduceMotion)} className={styles.sessionHeading}
+                            animate={{ opacity: selectionControlsExiting || isReturning || !present ? 0 : 1 }}>
+                            <h2>
+                              {sessionSticker && <img src={sessionSticker} alt="" draggable={false} width={34} height={26} />}
+                              <span>{sessionLabel ?? selectedGame?.name ?? selectedMood?.title ?? t("ui.session.random")}</span>
+                            </h2>
+                          </motion.header>
                         )}
                         <div className={styles.questDeckGroup}>
                           <div className={styles.questDeckArea}>
@@ -614,6 +616,17 @@ export function QuestScreenContent({
                               >
                                 {t("ui.session.shuffle")}
                               </SolidButton>
+                              {showSkipSuggestions && (
+                                <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => shuffleQuests("different")}>
+                                  {t("ui.session.different")}
+                                </SolidButton>
+                              )}
+                            </div>
+                            <div className={styles.questControlRow}>
+                              <SolidButton size="medium" variant="secondary" disabled={dealing || isReturning}
+                                onClick={onEditSession ?? onBack}>
+                                {t(playSession ? "ui.session.end" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
+                              </SolidButton>
                               <ResponsiveDrawer
                                 desktopDirection="right"
                                 mobileContainer={optionsDrawerContainer}
@@ -625,7 +638,7 @@ export function QuestScreenContent({
                                     ref={optionsTriggerRef}
                                     className={styles.questFiltersButton}
                                     size="medium"
-                                    variant="raised"
+                                    variant="ghost"
                                     aria-label={activeFilterCount ? t("ui.pool.activeFilters", { count: activeFilterCount }) : undefined}
                                     iconLeft={<SlidersHorizontalIcon aria-hidden="true" weight="fill" />}
                                     data-sound-click-skip
@@ -640,16 +653,6 @@ export function QuestScreenContent({
                               >
                                 <QuestPoolSettings />
                               </ResponsiveDrawer>
-                            </div>
-                            <div className={styles.questControlRow}>
-                              {showSkipSuggestions && (
-                                <SolidButton size="small" variant="soft" disabled={dealing} onClick={() => shuffleQuests("different")}>
-                                  {t("ui.session.different")}
-                                </SolidButton>
-                              )}
-                              <button className={styles.quietAction} type="button" onClick={onBack} disabled={dealing}>
-                                {t(surpriseHand ? "ui.session.backToPicker" : playSession ? "ui.session.end" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
-                              </button>
                             </div>
                           </motion.div>
                         </div>

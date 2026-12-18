@@ -26,6 +26,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "explore"],
       "intent": "project",
       "family": "field-photo",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -76,6 +77,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "challenge"],
       "intent": "continue",
       "family": "ship-repair",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -133,6 +135,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "companion-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -183,6 +186,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "catch-cooking",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -233,6 +237,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "project"],
       "intent": "different-play",
       "family": "music-loop",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -283,6 +288,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "teleporter-link",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -340,6 +346,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "ship-fabrication",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -398,6 +405,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "submarine-roaming",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -455,6 +463,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "egg-size",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -512,6 +521,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project", "progress"],
       "intent": "project",
       "family": "animal-production",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -562,6 +572,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "economy-trade",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -614,6 +625,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "stellar-travel",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -671,6 +683,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "lookout-building",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -728,6 +741,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together", "progress"],
       "intent": "continue",
       "family": "shared-missions",
       "cardMetadata": { "genreIds": [], "playStyleIds": ["co-op"] },
@@ -779,6 +793,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "ruin-excavation",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -836,6 +851,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "intent": "experience",
       "family": "wreck-investigation",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -894,6 +910,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "derelict-exploration",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -951,6 +968,7 @@ export const GamesNoMansSkyQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "no-mans-sky-frontier",
       "cardMetadata": {
         "genreIds": [],

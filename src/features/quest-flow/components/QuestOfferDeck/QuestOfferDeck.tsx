@@ -255,10 +255,10 @@ export function QuestOfferDeck({
 
   function cycleCard(direction: -1 | 1, focusNext = false) {
     if (selectedId || returning || dealing || items.length < 2) return;
-    playSound("cardHover");
     const next = (activeCardIndex + direction + items.length) % items.length;
     setActiveCardIndex(next);
     if (focusNext) {
+      playSound("cardSwipe");
       deckRef.current
         ?.querySelectorAll<HTMLButtonElement>("button[data-offer-id]")
         .item(next)?.focus({ preventScroll: true });
@@ -368,15 +368,17 @@ export function QuestOfferDeck({
     <div
       className={styles.deck}
       data-quick-scan={quickScan || undefined}
-      role="group"
-      aria-label={t("ui.offers.deckLabel")}
-      aria-describedby={items.length > 1 ? keyboardHelpId : undefined}
+      role={isCompact ? "group" : undefined}
+      aria-label={isCompact ? t("ui.offers.deckLabel") : undefined}
+      aria-describedby={isCompact && items.length > 1 ? keyboardHelpId : undefined}
       aria-busy={dealing || undefined}
       ref={deckRef}
       style={dealing ? { "--shuffle-card-duration": `${SHUFFLE_CARD_DURATION_MS}ms` } as CSSProperties : undefined}
     >
       {renderHand()}
-      <VisuallyHidden id={keyboardHelpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
+      {isCompact && items.length > 1 && (
+        <VisuallyHidden id={keyboardHelpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
+      )}
 
       <VisuallyHidden aria-live="polite">
         {!dealing && isCompact && items[activeCardIndex]
@@ -441,7 +443,6 @@ function QuestOfferCard({
     onComplete: () => onSwipeComplete(item.offerId),
   });
 
-  const suppressClickRef = useRef(false);
   const {
     handlePointerEnter,
     handlePointerLeave,
@@ -474,8 +475,8 @@ function QuestOfferCard({
       data-position={index === 0 ? "left" : index === 2 ? "right" : "center"}
       data-selected={selected || undefined}
       data-stack-position={stackPosition}
-      layout
-      layoutId={questCardLayoutId(layoutSessionId, item.offerId)}
+      layout={!returningToMoods}
+      layoutId={returningToMoods ? undefined : questCardLayoutId(layoutSessionId, item.offerId)}
       layoutCrossfade={false}
       transition={
         reduceMotion
@@ -532,14 +533,14 @@ function QuestOfferCard({
           data-returning={(returning && returnPose !== undefined) || undefined}
           type="button"
           disabled={returning || dealing}
-          tabIndex={isTopCard ? 0 : -1}
+          tabIndex={!isCompact || isTopCard ? 0 : -1}
           style={getMoodAccentStyle(shownItem.mood.id)}
           onAnimationEnd={onShuffleComplete ? (event) => {
             if (event.target === event.currentTarget) onShuffleComplete();
           } : undefined}
           onFocus={onFocus}
-          onClick={() => {
-            if (suppressClickRef.current || (isCompact && !isTopCard)) return;
+          onClick={(event) => {
+            if (isCompact && (!isTopCard || drag.isDragClick(event))) return;
             resetTilt();
             onSelect(
               item.offerId,
@@ -547,7 +548,7 @@ function QuestOfferCard({
             );
           }}
           onKeyDown={(event) => {
-            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (!isCompact || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
               event.preventDefault();
               onCycle(event.key === "ArrowRight" ? 1 : -1, true);
@@ -595,15 +596,8 @@ function QuestOfferCard({
               dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
               dragElastic={1}
               dragMomentum={false}
-              onPointerDown={() => {
-                suppressClickRef.current = false;
-              }}
-              onDrag={(event, info) => {
-                if (Math.hypot(info.offset.x, info.offset.y) > 8) {
-                  suppressClickRef.current = true;
-                }
-                drag.onDrag(event, info);
-              }}
+              onPointerDown={drag.onPointerDown}
+              onDragStart={drag.onDragStart}
               onDragEnd={drag.onDragEnd}
               style={{
                 x: drag.x,
@@ -618,7 +612,9 @@ function QuestOfferCard({
                 className={styles.previewCardSurface}
                 data-shuffle-face={shuffling ? (shuffled ? "incoming" : "outgoing") : undefined}
                 onAnimationEnd={shuffling && !shuffled ? (event) => {
-                  if (event.target === event.currentTarget) setShuffled(true);
+                  if (event.target !== event.currentTarget) return;
+                  playSound("cardDeal", { detune: (index - 1) * 130 });
+                  setShuffled(true);
                 } : undefined}
                 initial={
                   reduceMotion || !returnPose ? false : returnPose.surface

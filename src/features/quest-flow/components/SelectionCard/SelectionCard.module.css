@@ -1,4 +1,5 @@
-.selectionCardBody {
+/* Card variants must win even when the library loads the picker first. */
+:where(.selectionCardBody) {
   -webkit-user-select: none;
   user-select: none;
   position: absolute;
@@ -18,7 +19,7 @@
   -webkit-backface-visibility: hidden;
 }
 
-.selectionCardContent {
+:where(.selectionCardContent) {
   position: absolute;
   z-index: 2;
   display: block;
@@ -31,8 +32,7 @@
 }
 
 @media (--mobile) {
-  .selectionCardBody,
-  .selectionCardContent {
+  :where(.selectionCardBody, .selectionCardContent) {
     border-radius: var(--selection-card-radius, 28px);
   }
 }

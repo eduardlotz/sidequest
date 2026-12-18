@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { InfoIcon } from "@phosphor-icons/react/dist/csr/Info";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown";
 import styles from "./FlowFrame.module.css";
 
@@ -20,7 +21,8 @@ type Props = {
   footer?: ReactNode;
   floating?: ReactNode;
   identityRef?: RefObject<HTMLElement | null>;
-  initialScrollTop?: number;
+  initialScrollTop?: number | ((viewport: HTMLDivElement) => number);
+  showScrollButton?: boolean;
   scrollKey?: string;
   selectionIndicator?: ReactNode;
   scrollElementRef?: RefObject<HTMLDivElement | null>;
@@ -37,6 +39,7 @@ export function FlowFrame({
   floating,
   identityRef,
   initialScrollTop = 0,
+  showScrollButton = true,
   scrollKey,
   selectionIndicator,
   scrollElementRef,
@@ -57,10 +60,11 @@ export function FlowFrame({
   );
   useLayoutEffect(() => {
     const node = scrollRef.current!;
-    node.scrollTop = initialScrollTop;
-    const frame = window.requestAnimationFrame(() => {
-      node.scrollTop = initialScrollTop;
-    });
+    const restoreScroll = () => {
+      node.scrollTop = typeof initialScrollTop === "function" ? initialScrollTop(node) : initialScrollTop;
+    };
+    restoreScroll();
+    const frame = window.requestAnimationFrame(restoreScroll);
     return () => window.cancelAnimationFrame(frame);
   }, [initialScrollTop, scrollKey]);
   useEffect(() => {
@@ -147,7 +151,12 @@ export function FlowFrame({
           transition={transition}
         >
           <div className={styles.content} data-flow-part="content" ref={contentRef}>
-            {titleInContent && title && <div data-library-part="intro"><span data-library-part="infoIcon" aria-hidden>i</span>{title}</div>}
+            {titleInContent && title && (
+              <div data-library-part="intro">
+                <InfoIcon weight="fill" aria-hidden="true" />
+                <span>{title}</span>
+              </div>
+            )}
             {children}
           </div>
         </motion.div>
@@ -166,7 +175,7 @@ export function FlowFrame({
               {selectionIndicator}
             </motion.output>
           ) : null}
-          {edges.bottom && (
+          {showScrollButton && edges.bottom && (
             <motion.button
               key="scroll"
               type="button"

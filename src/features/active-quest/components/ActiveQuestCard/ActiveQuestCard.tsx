@@ -558,7 +558,7 @@ export function ActiveQuestCard({
 
     const revealResult = () => {
       setFinishedFaceVisible(true);
-      playSound("completion");
+      playSound(variant === "special" ? "specialCompletion" : "completion");
       if (variant && !reduceMotion) cardInteractionRef.current?.wobble();
       if (!reward) {
         window.clearTimeout(completionFinalizeTimeoutRef.current ?? undefined);
@@ -590,6 +590,7 @@ export function ActiveQuestCard({
       finishCelebration({ variant, impact: { xVelocity: 0, yVelocity: 0 } });
       return;
     }
+    playSound("coinFlight");
     setCompletionCoin({ variant, flight: { from, to } });
   }
 
@@ -1067,7 +1068,10 @@ export function ActiveQuestCard({
                     aria-label={t("ui.quest.focusCard", {
                       title: quest.name,
                     })}
-                    onClick={cardFocus.open}
+                    onClick={() => {
+                      playSound("cardTap");
+                      cardFocus.open();
+                    }}
                   />
                 )
               }
@@ -1267,6 +1271,7 @@ export function ActiveQuestCard({
 
         <SolidButton
           className={styles.ropeCancel}
+          data-sound-click-skip
           variant="secondary"
           onClick={cutRopeFromKeyboard}
         >

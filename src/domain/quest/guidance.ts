@@ -1,52 +1,58 @@
 import { CURATED_GAMES, GAME_CAPABILITY_IDS, type GameCapabilityId } from "../../data/games";
+import { GAME_GENRE_IDS, type GameGenreId } from "../../data/gameGenres";
 import { QUEST_CORES_BY_ID } from "../../data/quests";
 import { libraryGamesFromState, customGameQuestIds } from "../library/rules";
 import type { LibraryGame } from "../library/model";
 import type { GameSelection, PlaySession, QuestOffer } from "./model";
+import { FIND_STARTERS, PACE_STARTERS, MIX_STARTERS, type QuestStarter } from "../../data/questTypes";
 
-const discoveries = {
-  familiar: ["title-music", "homecoming", "back-then", "hand-me-down", "nostalgic-save-date"],
-  unplayed: ["overwhelmed-defaults-only", "break-the-seal", "forgotten-install", "curious-neglected-demo"],
-  resume: ["oldest-unfinished", "second-session", "last-achievement", "ten-minute-save", "chapter-left-open", "second-chance"],
-};
-const twists = ["challenge", "different-play", "project"] as const;
 export type GuidePath = "find" | "game" | "mix";
-export type GuideChoice = GuidePath | keyof typeof discoveries | typeof twists[number];
+export type GuideChoice = GuidePath | QuestStarter;
 export type Guide = {
   choice: GuideChoice;
-  temporary?: { name: string; capabilities: GameCapabilityId[] };
+  temporary?: { name: string; capabilities: GameCapabilityId[]; genres?: GameGenreId[] };
 };
 export const TEMP_GAME_ID = "session-only";
+// Older sessions stored a translated placeholder when no title was supplied.
+export function temporaryGameName(name: string) {
+  const title = name.trim().slice(0, 80);
+  return title === "your game" || title === "dein Spiel" ? "" : title;
+}
+
 export function guidePath(choice: GuideChoice): GuidePath {
   if (choice === "game") return "game";
-  return choice === "find" || Object.hasOwn(discoveries, choice) ? "find" : "mix";
+  return choice === "find" || FIND_STARTERS.some(id => id === choice) ? "find" : "mix";
+}
+
+// Find's "You decide" still draws unbound suggestions across all six choices.
+export function allowsSavedGames(choice: GuideChoice) {
+  return guidePath(choice) === "mix" || PACE_STARTERS.some(id => id === choice);
 }
 
 export function readGuide(raw: unknown): Guide | undefined {
   if (!raw || typeof raw !== "object" || !("choice" in raw)) return;
   const choice = raw.choice;
   if (typeof choice !== "string" ||
-    !["find", "game", "mix", ...Object.keys(discoveries), ...twists].includes(choice)) return;
+    !["find", "game", "mix", ...FIND_STARTERS, ...MIX_STARTERS].includes(choice)) return;
   if (choice === "game" && "temporary" in raw) {
     const value = raw.temporary;
     if (!value || typeof value !== "object" || !("name" in value) || typeof value.name !== "string"
-      || !value.name.trim() || !("capabilities" in value) || !Array.isArray(value.capabilities)) return;
+      || !("capabilities" in value) || !Array.isArray(value.capabilities)) return;
     const selected = new Set(value.capabilities);
     const capabilities = GAME_CAPABILITY_IDS.filter(id => selected.has(id));
-    return { choice, temporary: { name: value.name.trim().slice(0, 80), capabilities } };
+    const genres = new Set("genres" in value && Array.isArray(value.genres) ? value.genres : []);
+    return { choice, temporary: {
+      name: temporaryGameName(value.name), capabilities, genres: GAME_GENRE_IDS.filter(id => genres.has(id)),
+    } };
   }
   return { choice: choice as GuideChoice };
 }
 
-export function matchesGuide(choice: GuideChoice, { questId }: QuestOffer) {
-  const { intent } = QUEST_CORES_BY_ID[questId].experience;
-  switch (choice) {
-    case "game": return true;
-    case "find": return intent === "game-hunt" || discoveries.resume.includes(questId);
-    case "mix": return twists.some(twist => twist === intent);
-    case "challenge": case "project": case "different-play": return intent === choice;
-    default: return discoveries[choice].includes(questId);
-  }
+export function matchesGuide(choice: GuideChoice, offer: QuestOffer): boolean {
+  if (choice === "game") return true;
+  const starters = QUEST_CORES_BY_ID[offer.questId].experience.starters ?? [];
+  if (choice === "find" || choice === "mix") return starters.some(id => guidePath(id) === choice);
+  return starters.includes(choice);
 }
 
 // Browsing the complete catalog never opts a title into the saved library.
@@ -63,7 +69,7 @@ export function guideGames(session: PlaySession | null, games: readonly LibraryG
   const { temporary } = session.guide;
   const chosen: LibraryGame | undefined = temporary && session.game.gameId === TEMP_GAME_ID
     ? { id: TEMP_GAME_ID, name: temporary.name, source: "custom",
-        questIds: customGameQuestIds({ capabilityIds: temporary.capabilities, genreIds: [], questOverrides: {} }) }
+        questIds: customGameQuestIds({ capabilityIds: temporary.capabilities, genreIds: temporary.genres ?? [], questOverrides: {} }) }
     : browseGames.find(game => game.id === session.game?.gameId);
   return chosen ? [chosen, ...games.filter(game => game.id !== chosen.id)] : games;
 }

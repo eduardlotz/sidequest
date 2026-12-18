@@ -16,7 +16,7 @@ import { useLibraryStore } from "../../../../stores/useLibraryStore";
 import { libraryGamesFromState } from "../../../../domain/library/rules";
 import type { PlaySession } from "../../../../domain/quest/model";
 import { POOL_OPTIONS, defaultPoolPreferences, type PoolGroup } from "../../../../domain/quest/pool";
-import { guideGames, guidePath } from "../../../../domain/quest/guidance";
+import { allowsSavedGames, guideGames } from "../../../../domain/quest/guidance";
 import { gameSelectionFor, sameGame, sessionOfferPools } from "../../../../domain/quest/playSession";
 import { exactLibraryGames } from "../../../../domain/quest/rules";
 import { normalizeLanguage } from "../../../../localization/i18n";
@@ -71,7 +71,7 @@ export function QuestPoolSettings() {
   const gameFilter = session?.gameFilter;
   const moodIds = session?.moodIds ?? (selectedMoodId ? [selectedMoodId] : ANY_MOOD);
   const allGames = useMemo(() => guideGames(session, libraryGamesFromState(library)), [library, session]);
-  const allowGameFilter = !session?.guide || guidePath(session.guide.choice) === "mix";
+  const allowGameFilter = !session?.guide || allowsSavedGames(session.guide.choice);
   const gameMoods = useMemo(() => {
     if (!session || (!session.guide && !session.game && session.gameFilter === undefined)) return null;
     const pools = sessionOfferPools({ ...session, moodIds: [], originIds: undefined }, allGames, defaultPoolPreferences());

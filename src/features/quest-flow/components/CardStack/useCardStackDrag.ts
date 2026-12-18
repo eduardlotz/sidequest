@@ -4,7 +4,13 @@ import {
   useTransform,
   type PanInfo,
 } from "motion/react";
-import { useEffect, useRef } from "react";
+import {
+  useEffect,
+  useRef,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import { playSound } from "../../../../lib/sound";
 
 const clamp = (value: number, limit: number) =>
   Math.max(-limit, Math.min(limit, value));
@@ -30,17 +36,15 @@ export function useCardStackDrag({
     reduceMotion ? 0 : clamp(value * 0.08, 10),
   );
   const suppressClick = useRef(false);
+  const pointerStart = useRef<{ x: number; y: number; width: number; height: number } | null>(null);
   const animation = useRef<ReturnType<typeof animate> | null>(null);
   const returnFrame = useRef<number | null>(null);
-  const resetClickTimer = useRef<number | null>(null);
 
   useEffect(
     () => () => {
       animation.current?.stop();
       if (returnFrame.current !== null)
         window.cancelAnimationFrame(returnFrame.current);
-      if (resetClickTimer.current !== null)
-        window.clearTimeout(resetClickTimer.current);
     },
     [],
   );
@@ -74,17 +78,16 @@ export function useCardStackDrag({
   }
 
   function finish(
-    _event: MouseEvent | TouchEvent | PointerEvent,
+    event: MouseEvent | TouchEvent | PointerEvent,
     info: PanInfo,
   ) {
     const offsetDistance = Math.hypot(info.offset.x, info.offset.y);
     const velocity = Math.hypot(info.velocity.x, info.velocity.y);
 
-    const flicked = offsetDistance > 58 || velocity > 520;
+    const flicked = event.type !== "pointercancel" && (offsetDistance > 58 || velocity > 520);
+    suppressClick.current = true;
 
     if (flicked) {
-      suppressClick.current = true;
-
       const directionX = info.offset.x + info.velocity.x * 0.12;
       const directionY = info.offset.y + info.velocity.y * 0.12;
       const directionLength = Math.hypot(directionX, directionY) || 1;
@@ -92,25 +95,16 @@ export function useCardStackDrag({
       const unitX = directionX / directionLength;
       const unitY = directionY / directionLength;
 
-      // Same size assumption as the previous implementation.
-      const cardWidth = Math.min(window.innerWidth * 0.8, 300);
-      const cardExtent = cardWidth / 2 + 12;
-
-      // Distance from viewport center until the card has cleared an edge.
-      // For a purely horizontal swipe this resolves to:
-      //
-      // (window.innerWidth + cardWidth) / 2 + 12
-      //
-      // which is the same as the previous implementation.
+      const { width, height } = pointerStart.current ?? { width: 0, height: 0 };
       const exitX =
         Math.abs(unitX) < 0.001
           ? Infinity
-          : (window.innerWidth / 2 + cardExtent) / Math.abs(unitX);
+          : ((window.innerWidth + width) / 2 + 12) / Math.abs(unitX);
 
       const exitY =
         Math.abs(unitY) < 0.001
           ? Infinity
-          : (window.innerHeight / 2 + cardExtent) / Math.abs(unitY);
+          : ((window.innerHeight + height) / 2 + 12) / Math.abs(unitY);
 
       const exitDistance = Math.max(
         Math.min(exitX, exitY),
@@ -137,24 +131,29 @@ export function useCardStackDrag({
     } else {
       moveTo(0, 0, true, () => {});
     }
-
-    resetClickTimer.current = window.setTimeout(() => {
-      suppressClick.current = false;
-      resetClickTimer.current = null;
-    }, 0);
   }
 
   return {
     x,
     y,
     rotate,
-    suppressClick,
-    onPointerDown: () => {
+    onPointerDown: (event: ReactPointerEvent<HTMLElement>) => {
+      pointerStart.current = {
+        x: event.clientX,
+        y: event.clientY,
+        width: event.currentTarget.clientWidth,
+        height: event.currentTarget.clientHeight,
+      };
       suppressClick.current = false;
     },
-    onDrag: (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-      if (Math.hypot(info.offset.x, info.offset.y) > 8)
-        suppressClick.current = true;
+    isDragClick: (event: ReactMouseEvent) => {
+      if (event.detail === 0) return false;
+      const start = pointerStart.current;
+      return suppressClick.current || Boolean(start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8);
+    },
+    onDragStart: () => {
+      suppressClick.current = true;
+      playSound("cardLift");
     },
     onDragEnd: finish,
   };

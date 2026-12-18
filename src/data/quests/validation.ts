@@ -3,7 +3,7 @@ import { GAME_GENRE_IDS } from "../gameGenres";
 import { GAME_PLATFORMS } from "../gamePlatforms";
 import { QUEST_TYPES, QUEST_TAGS, SESSION_ACTIVITY_IDS, isSessionActivity, isQuestTypeAllowed } from "../questTraits";
 import { QUEST_PEOPLE, QUEST_PARTICIPATION, QUEST_FORMATIONS, type QuestPlayContext } from "../questContexts";
-import { QUEST_INTENTS, MOOD_IDS, type AuthoredQuestDefinition } from "../questTypes";
+import { FIND_STARTERS, TITLE_STARTERS, MIX_STARTERS, QUEST_INTENTS, MOOD_IDS, type AuthoredQuestDefinition } from "../questTypes";
 import type { CapabilityRequirement } from "../gameCompatibility";
 
 export function validateContext(context: QuestPlayContext, identity: string) {
@@ -37,6 +37,20 @@ export function validateQuest(quest: AuthoredQuestDefinition) {
   const experience = quest.experience;
   if (!experience) throw new Error(`Quest ${quest.id}: missing authored experience/context`);
   if (!QUEST_INTENTS.includes(experience.intent)) fail("missing or invalid editorial intent");
+  const starters = experience.starters ?? [];
+  if (!Array.isArray(starters) || new Set(starters).size !== starters.length
+    || starters.some(id => ![...FIND_STARTERS, ...MIX_STARTERS].includes(id))) fail("unknown or duplicate starter");
+  const discovery = FIND_STARTERS.some(id => starters.includes(id));
+  if (TITLE_STARTERS.some(id => starters.includes(id)) && (quest.curated || quest.universal === false)) fail("title selection requires an unbound objective");
+  if (experience.intent === "game-hunt" && (!discovery || MIX_STARTERS.some(id => starters.includes(id))
+    || quest.customGameCompatibility || quest.translations.en.gameObjective || quest.translations.de.gameObjective))
+    fail("game hunts require a discovery starter and cannot be game-bound");
+  if (starters.includes("timed") && quest.type !== "countdown" && quest.type !== "speedrun")
+    fail("Race the clock requires a countdown or speedrun");
+  if (starters.includes("together") && experience.contexts.some(c => c.people !== "others"))
+    fail("Play together requires human players");
+  if (experience.followUpQuestIds && new Set(experience.followUpQuestIds).size !== experience.followUpQuestIds.length)
+    fail("duplicate follow-up");
   if (!experience.cardMetadata) fail("missing card scan metadata");
   if (experience.cardMetadata) {
     const { genreIds, playStyleIds, platformIds = [] } = experience.cardMetadata;

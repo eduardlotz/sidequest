@@ -26,6 +26,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "abyss-gate",
       "cardMetadata": { "genreIds": ["adventure", "puzzle"], "playStyleIds": [] },
@@ -76,6 +77,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "fish-pond",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -126,6 +128,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "pet-roaming",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
@@ -176,6 +179,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "abyss-puzzle",
       "cardMetadata": { "genreIds": ["adventure", "puzzle"], "playStyleIds": [] },
@@ -226,6 +230,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "experience",
       "family": "pinball",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
@@ -276,6 +281,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "photography",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
@@ -319,6 +325,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "home-layout",
       "cardMetadata": { "genreIds": ["rpg", "simulation"], "playStyleIds": [] },
@@ -369,6 +376,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "armor-dye",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -419,6 +427,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "exterior-lighting",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -469,6 +478,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "skill-observation",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -519,6 +529,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "gliding-roaming",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -569,6 +580,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["jump-in"],
       "intent": "experience",
       "family": "arm-wrestling",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -613,6 +625,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "ranged-mining",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -663,6 +676,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "fountain-building",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -713,6 +727,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "different-play"],
       "intent": "experience",
       "family": "alternate-character",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -763,6 +778,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "rooftop-navigation",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },
@@ -806,6 +822,7 @@ export const GamesCrimsonDesertQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "camp-cooking",
       "cardMetadata": { "genreIds": ["rpg", "adventure"], "playStyleIds": [] },

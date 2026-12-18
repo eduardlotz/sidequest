@@ -3,9 +3,14 @@ import { defineQuests } from "./defineQuests";
 export const TimedQuests = defineQuests([
   {
     "id": "countdown-pocket-shelter",
-    "moodIds": ["create", "challenge"],
+    "moodIds": [
+      "create",
+      "challenge"
+    ],
     "type": "countdown",
-    "tags": ["building"],
+    "tags": [
+      "building"
+    ],
     "minimumDurationMinutes": 0,
     "suggestedDurationMinutes": 8,
     "maximumDurationMinutes": 8,
@@ -18,25 +23,41 @@ export const TimedQuests = defineQuests([
       },
       "de": {
         "name": "Mini-Unterschlupf",
-        "objective": "Such dir ein **Spiel, in dem du bauen kannst**, und leg die Teile für Dach, Tür und Licht bereit. Bau in acht Minuten **einen Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald er fertig ist.",
-        "gameObjective": "Leg in **{{game}}** die Teile für Dach, Tür und Licht bereit. Bau in acht Minuten **einen Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald er fertig ist."
+        "objective": "Öffne ein **Spiel mit Baumodus**. Leg die Bauteile bereit und bau **in acht Minuten einen Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald er steht.",
+        "gameObjective": "Leg in **{{game}}** die Bauteile bereit und bau **in acht Minuten einen Unterschlupf mit Dach, Tür und Licht**. Stopp den Timer, sobald er steht."
       }
     },
     "customGameCompatibility": {
-      "capabilityIds": ["building", "decoration"]
+      "capabilityIds": [
+        "building",
+        "decoration"
+      ]
     },
     "experience": {
+      "starters": ["project", "timed"],
       "intent": "challenge",
       "family": "shelter-building",
-      "cardMetadata": { "genreIds": [], "playStyleIds": [] },
+      "cardMetadata": {
+        "genreIds": [],
+        "playStyleIds": []
+      },
       "finish": "outcome",
-      "activities": ["building"],
+      "activities": [
+        "building"
+      ],
       "rules": [],
       "prerequisites": [
         {
           "en": "Roof, door and light parts ready",
           "de": "Dach-, Tür- und Lichtbauteile bereit",
-          "chips": {"en": ["Building parts"], "de": ["Bauteile"]},
+          "chips": {
+            "en": [
+              "Building parts"
+            ],
+            "de": [
+              "Bauteile"
+            ]
+          },
           "critical": true
         }
       ],
@@ -55,7 +76,11 @@ export const TimedQuests = defineQuests([
         }
       ]
     },
-    "gameGenreIds": ["simulation", "survival", "sandbox"]
+    "gameGenreIds": [
+      "simulation",
+      "survival",
+      "sandbox"
+    ]
   },
   {
     "id": "countdown-five-colors",
@@ -82,6 +107,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["photo-mode"]
     },
     "experience": {
+      "starters": ["challenge", "project", "timed"],
       "intent": "challenge",
       "family": "color-photography",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -138,6 +164,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["puzzles"]
     },
     "experience": {
+      "starters": ["challenge", "timed"],
       "intent": "challenge",
       "family": "puzzle-solving",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
@@ -188,6 +215,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["fishing"]
     },
     "experience": {
+      "starters": ["timed"],
       "intent": "challenge",
       "family": "fishing",
       "cardMetadata": { "genreIds": ["simulation", "cozy"], "playStyleIds": [] },
@@ -244,6 +272,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["advanced-traversal", "open-world"]
     },
     "experience": {
+      "starters": ["timed"],
       "intent": "challenge",
       "family": "rooftop-traversal",
       "cardMetadata": { "genreIds": ["adventure", "platformer"], "playStyleIds": [] },
@@ -300,6 +329,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["cooking"]
     },
     "experience": {
+      "starters": ["timed"],
       "intent": "challenge",
       "family": "recipe-cooking",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -356,6 +386,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["stealth", "theft-or-loot"]
     },
     "experience": {
+      "starters": ["challenge", "timed"],
       "intent": "challenge",
       "family": "stealth-theft",
       "cardMetadata": { "genreIds": ["stealth"], "playStyleIds": [] },
@@ -405,6 +436,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["platforming", "missions-or-levels", "replayable-encounters"]
     },
     "experience": {
+      "starters": ["timed"],
       "intent": "challenge",
       "family": "platform-level",
       "cardMetadata": { "genreIds": ["platformer"], "playStyleIds": [] },
@@ -454,6 +486,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["racing", "time-trials"]
     },
     "experience": {
+      "starters": ["timed"],
       "intent": "challenge",
       "family": "race-lap",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -509,6 +542,7 @@ export const TimedQuests = defineQuests([
       "capabilityIds": ["boss-fights", "replayable-encounters"]
     },
     "experience": {
+      "starters": ["timed"],
       "intent": "challenge",
       "family": "boss-rematch",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -546,18 +580,19 @@ export const TimedQuests = defineQuests([
       "en": {
         "name": "Movement Course",
         "objective": "Open a game with a **fixed movement course**. Start at its entrance and **reach the finish without skipping checkpoints**. Stop the timer at the finish and keep the same course for repeats.",
-        "gameObjective": "Open **{{game}}**. Start at its entrance and **reach the finish without skipping checkpoints**. Stop the timer at the finish and keep the same course for repeats."
+        "gameObjective": "Choose a fixed movement course in **{{game}}**. Start at its entrance and **reach the finish without skipping checkpoints**. Stop the timer at the finish and keep the same course for repeats."
       },
       "de": {
         "name": "Bewegungsparcours",
         "objective": "Starte ein Spiel mit einem **festen Bewegungsparcours**. Lauf am Eingang los und **erreiche das Ziel, ohne einen Checkpoint auszulassen**. Stopp dort den Timer und nutz denselben Parcours für weitere Läufe.",
-        "gameObjective": "Starte **{{game}}**. Lauf am Eingang los und **erreiche das Ziel, ohne einen Checkpoint auszulassen**. Stopp dort den Timer und nutz denselben Parcours für weitere Läufe."
+        "gameObjective": "Wähl in **{{game}}** einen festen Parcours. Lauf am Eingang los und **erreiche das Ziel, ohne einen Checkpoint auszulassen**. Stopp dort den Timer und nutz denselben Parcours für weitere Läufe."
       }
     },
     "customGameCompatibility": {
       "capabilityIds": ["time-trials", "advanced-traversal"]
     },
     "experience": {
+      "starters": ["timed"],
       "intent": "challenge",
       "family": "movement-course",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },

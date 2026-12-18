@@ -1,8 +1,9 @@
 import { useMotionValue, useSpring, type HTMLMotionProps } from "motion/react";
+import { playSound } from "../../lib/sound";
 
 export function useCardSpringDrag(
   reduceMotion: boolean,
-  onDragEnd: NonNullable<HTMLMotionProps<"div">["onDragEnd"]>,
+  onDragEnd?: HTMLMotionProps<"div">["onDragEnd"],
 ) {
   const rotationTarget = useMotionValue(0);
   const rotate = useSpring(rotationTarget, {
@@ -19,6 +20,7 @@ export function useCardSpringDrag(
     dragMomentum: true,
     dragTransition: { bounceStiffness: 320, bounceDamping: 28 },
     whileDrag: { scale: reduceMotion ? 1 : 1.018 },
+    onDragStart: () => playSound("cardLift"),
     onDrag: (_, info) => {
       if (!reduceMotion) {
         rotationTarget.set(Math.max(-7, Math.min(7, info.offset.x * 0.04)));
@@ -26,7 +28,7 @@ export function useCardSpringDrag(
     },
     onDragEnd: (event, info) => {
       rotationTarget.set(0);
-      onDragEnd(event, info);
+      onDragEnd?.(event, info);
     },
   } satisfies HTMLMotionProps<"div">;
 }

@@ -1,5 +1,5 @@
 import { MOOD_IDS } from "./questTypes";
-import { CURATED_GAMES_BY_ID } from "./games";
+import { CURATED_GAMES_BY_ID, gameArtworkPath } from "./games";
 import type { GameColorId, GameIconId, GameReference } from "./gameTypes";
 import { EXTRA_GAME_COLOR_IDS } from "./gameTypes";
 
@@ -43,13 +43,9 @@ export function resolveGameVisual(
   if (game.source === "curated") {
     const curatedGame = CURATED_GAMES_BY_ID[game.id];
     const installment = curatedGame?.installments.find((entry) => entry.id === installmentId);
-    if (installment) {
-      return { kind: "artwork", src: `${import.meta.env.BASE_URL}games/${installment.id}.jpg` };
-    } else if (curatedGame?.artwork) {
-      return {
-        kind: "artwork",
-        src: `${import.meta.env.BASE_URL}${curatedGame.artwork}`,
-      };
+    const artwork = installment ? gameArtworkPath(installment.id) : curatedGame?.artwork;
+    if (artwork) {
+      return { kind: "artwork", src: `${import.meta.env.BASE_URL}${artwork}` };
     }
   }
 

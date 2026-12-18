@@ -21,6 +21,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "puzzles",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
@@ -67,6 +68,8 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume", "progress"],
+      "followUpQuestIds": ["automation-follow-an-item", "automation-remove-the-detour"],
       "intent": "continue",
       "family": "repair-production-line",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
@@ -121,6 +124,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume", "progress"],
       "family": "story",
       "cardMetadata": {
         "genreIds": ["narrative"],
@@ -173,6 +177,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["resume"],
       "intent": "experience",
       "family": "strategy-front",
       "cardMetadata": { "genreIds": ["strategy"], "playStyleIds": [] },
@@ -221,6 +226,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "progress"],
       "intent": "continue",
       "family": "direct-mission-route",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
@@ -272,6 +278,7 @@ export const FocusedQuests = defineQuests([
       "capabilityIds": ["racing"]
     },
     "experience": {
+      "starters": ["challenge", "skill"],
       "intent": "challenge",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -313,6 +320,7 @@ export const FocusedQuests = defineQuests([
       "capabilityIds": ["extraction-runs"]
     },
     "experience": {
+      "starters": ["jump-in"],
       "intent": "continue",
       "family": "known-extraction-route",
       "cardMetadata": { "genreIds": ["survival", "shooter"], "playStyleIds": [] },
@@ -361,6 +369,7 @@ export const FocusedQuests = defineQuests([
       "genreIds": ["shooter", "stealth"]
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "scouted-loot-route",
       "cardMetadata": { "genreIds": ["shooter", "stealth"], "playStyleIds": [] },
@@ -409,6 +418,7 @@ export const FocusedQuests = defineQuests([
       "capabilityIds": ["whole-matches"]
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "match-reading",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -456,6 +466,7 @@ export const FocusedQuests = defineQuests([
       "capabilityIds": ["diving", "open-world"]
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "underwater-passage",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -510,6 +521,7 @@ export const FocusedQuests = defineQuests([
       "capabilityIds": ["automation"]
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "different-play",
       "family": "reroute-production",
       "cardMetadata": { "genreIds": ["simulation", "sandbox"], "playStyleIds": [] },
@@ -561,6 +573,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "explore"],
       "intent": "experience",
       "family": "written-clue-navigation",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -610,6 +623,7 @@ export const FocusedQuests = defineQuests([
       "capabilityIds": ["unit-command", "missions-or-levels", "replayable-encounters"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "units",
       "cardMetadata": { "genreIds": ["strategy"], "playStyleIds": [] },
@@ -646,12 +660,12 @@ export const FocusedQuests = defineQuests([
       "en": {
         "name": "One Deep Puzzle",
         "objective": "Open **a puzzle game with a substantial unsolved stage**. Choose that single stage, keep notes if useful, and **solve it or reach its built-in save point**. Do not switch puzzles.",
-        "gameObjective": "Open **{{game}}**. Choose that single stage, keep notes if useful, and **solve it or reach its built-in save point**. Do not switch puzzles."
+        "gameObjective": "Pick one substantial unsolved puzzle in **{{game}}**. Keep notes if useful and **solve it or reach its built-in save point**. Stick with that puzzle."
       },
       "de": {
         "name": "Ein großes Rätsel",
         "objective": "Starte **ein Rätselspiel mit einem größeren Rätsel, das du noch nicht gelöst hast**. Bleib bei diesem einen Rätsel und mach dir bei Bedarf Notizen. **Löse es oder erreiche seinen Speicherpunkt**. Fang kein anderes an.",
-        "gameObjective": "Starte **{{game}}**. Bleib bei diesem einen Rätsel und mach dir bei Bedarf Notizen. **Löse es oder erreiche seinen Speicherpunkt**. Fang kein anderes an."
+        "gameObjective": "Such dir in **{{game}}** ein größeres ungelöstes Rätsel aus und mach dir bei Bedarf Notizen. **Löse es oder erreiche seinen Speicherpunkt**. Fang kein anderes an."
       }
     },
     "customGameCompatibility": {
@@ -659,6 +673,7 @@ export const FocusedQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "deep-puzzle",
       "cardMetadata": { "genreIds": ["puzzle"], "playStyleIds": [] },
@@ -695,7 +710,7 @@ export const FocusedQuests = defineQuests([
       "en": {
         "name": "Working Bridge",
         "objective": "Open **a building game with a gap that matters**. Build a bridge across that gap and **cross it from end to end in normal play**. Decoration is optional.",
-        "gameObjective": "Open **{{game}}**. Build a bridge across that gap and **cross it from end to end in normal play**. Decoration is optional."
+        "gameObjective": "Pick a gap that blocks your path in **{{game}}**. Build a bridge across it and **cross it from end to end in normal play**. Decoration is optional."
       },
       "de": {
         "name": "Funktionierende Brücke",
@@ -708,8 +723,9 @@ export const FocusedQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
-      "family": "working-bridge",
+      "family": "bridge-building",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
       "finish": "outcome",
       "activities": ["building"],
@@ -764,6 +780,7 @@ export const FocusedQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -809,6 +826,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "fighting-counter",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
@@ -859,6 +877,7 @@ export const FocusedQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "environmental-story",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
@@ -907,6 +926,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "experience",
       "family": "patrol-theft",
       "cardMetadata": { "genreIds": ["stealth", "rpg"], "playStyleIds": [] },
@@ -953,6 +973,7 @@ export const FocusedQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["resume", "progress"],
       "intent": "continue",
       "family": "resume-and-power-one-circuit",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1007,6 +1028,7 @@ export const FocusedQuests = defineQuests([
     },
     "customGameOverrideOnly": true,
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "music-muted-gameplay-cues",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -1058,6 +1080,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "unbroken-run",
       "intent": "different-play",
       "activities": ["match-play"],
@@ -1115,6 +1138,7 @@ export const FocusedQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "landing-spot",
       "intent": "different-play",
       "activities": [

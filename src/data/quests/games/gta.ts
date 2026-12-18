@@ -2,63 +2,6 @@ import { defineQuests } from "../defineQuests";
 
 export const GamesGtaQuests = defineQuests([
   {
-    "id": "gta-sa-road-signs",
-    "rarity": "special",
-    "moodIds": ["explore"],
-    "type": "objective",
-    "tags": ["driving", "no-fast-travel"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Read the Road Signs",
-        "objective": "In **GTA: San Andreas**, after the countryside unlocks, start at Grove Street with a car and turn the radar off. **Drive to the Blueberry town sign using road signs and landmarks**, staying on roads and keeping the same car.",
-        "gameObjective": "In **GTA: San Andreas**, after the countryside unlocks, start at Grove Street with a car and turn the radar off. **Drive to the Blueberry town sign using road signs and landmarks**, staying on roads and keeping the same car."
-      },
-      "de": {
-        "name": "Den Schildern nach",
-        "objective": "Wenn das Umland in **GTA: San Andreas** freigeschaltet ist, starte mit einem Auto in der Grove Street und schalt das Radar aus. Orientier dich an Straßenschildern und markanten Orten und **fahr bis zum Ortsschild von Blueberry**. Bleib auf den Straßen und wechsel das Auto nicht.",
-        "gameObjective": "Wenn das Umland in **GTA: San Andreas** freigeschaltet ist, starte mit einem Auto in der Grove Street und schalt das Radar aus. Orientier dich an Straßenschildern und markanten Orten und **fahr bis zum Ortsschild von Blueberry**. Bleib auf den Straßen und wechsel das Auto nicht."
-      }
-    },
-    "experience": {
-      "family": "road-navigation",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": ["no-fast-travel"],
-      "prerequisites": [
-        {
-          "en": "Countryside unlocked; car available",
-          "de": "Umland freigeschaltet; Auto verfügbar",
-          "chips": {
-            "en": ["Countryside", "Car"],
-            "de": ["Umland", "Auto"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "experience"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
     "id": "gta-iv-bowling-pickup",
     "moodIds": ["relax", "nostalgic"],
     "type": "objective",
@@ -83,6 +26,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "bowling",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -139,6 +83,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "taxi-work",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -195,6 +140,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "story-continuation",
       "cardMetadata": {
         "genreIds": [],
@@ -227,623 +173,6 @@ export const GamesGtaQuests = defineQuests([
     "gameGenreIds": ["adventure", "narrative", "sandbox"]
   },
   {
-    "id": "gta-sa-roboi-courier",
-    "moodIds": ["restless", "progress"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Roboi’s Delivery",
-        "objective": "At Roboi’s Food Mart in **GTA: San Andreas**, mount its courier bicycle. **Complete the first delivery level and return to the store** with the packages delivered.",
-        "gameObjective": "At Roboi’s Food Mart in **GTA: San Andreas**, mount its courier bicycle. **Complete the first delivery level and return to the store** with the packages delivered."
-      },
-      "de": {
-        "name": "Lieferung für Roboi",
-        "objective": "Steig in **GTA: San Andreas** bei Roboi’s Food Mart aufs Kurierfahrrad. **Schließ die Lieferungen der ersten Stufe ab und fahr zum Laden zurück.**",
-        "gameObjective": "Steig in **GTA: San Andreas** bei Roboi’s Food Mart aufs Kurierfahrrad. **Schließ die Lieferungen der ersten Stufe ab und fahr zum Laden zurück.**"
-      }
-    },
-    "experience": {
-      "family": "courier",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Roboi courier bicycle available",
-          "de": "Roboi-Kurierfahrrad verfügbar",
-          "chips": {
-            "en": ["Roboi courier bicycle"],
-            "de": ["Roboi-Kurierfahrrad"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "continue"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-night-burglary",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["stealth", "one-life"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "One Quiet House",
-        "objective": "During burglary hours in **GTA: San Andreas**, start the job in a suitable Boxville. **Steal two items from one house without waking its residents and deliver them to the lockup**. One attempt, ending if the alarm sounds.",
-        "gameObjective": "During burglary hours in **GTA: San Andreas**, start the job in a suitable Boxville. **Steal two items from one house without waking its residents and deliver them to the lockup**. One attempt, ending if the alarm sounds."
-      },
-      "de": {
-        "name": "Ein leises Haus",
-        "objective": "Warte in **GTA: San Andreas** auf die Einbruchszeit und starte den Job in einem geeigneten Boxville. **Stiehl zwei Gegenstände aus demselben Haus, ohne die Bewohner zu wecken, und bring sie zum Lager.** Du hast einen Versuch. Wenn der Alarm angeht, hör auf.",
-        "gameObjective": "Warte in **GTA: San Andreas** auf die Einbruchszeit und starte den Job in einem geeigneten Boxville. **Stiehl zwei Gegenstände aus demselben Haus, ohne die Bewohner zu wecken, und bring sie zum Lager.** Du hast einen Versuch. Wenn der Alarm angeht, hör auf."
-      }
-    },
-    "experience": {
-      "family": "burglary",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "attempt",
-      "activities": ["stealth"],
-      "rules": ["one-life"],
-      "prerequisites": [
-        {
-          "en": "Burglary Boxville during burglary hours",
-          "de": "Einbruchs-Boxville während der Einbruchszeit",
-          "chips": {
-            "en": ["Burglary Boxville"],
-            "de": ["Einbruchs-Boxville"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "challenge"
-    },
-    "gameGenreIds": ["adventure", "sandbox"],
-    "rarity": "special"
-  },
-  {
-    "id": "gta-sa-freight-first-stop",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["driving", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Brake for the Station",
-        "objective": "Once all three cities are open in **GTA: San Andreas**, start Freight in a train. **Complete the first timed station delivery without derailing**, or stop after three runs.",
-        "gameObjective": "Once all three cities are open in **GTA: San Andreas**, start Freight in a train. **Complete the first timed station delivery without derailing**, or stop after three runs."
-      },
-      "de": {
-        "name": "Bremsen für den Bahnhof",
-        "objective": "Starte in **GTA: San Andreas** bei drei freigeschalteten Städten den Frachtjob im Zug. **Schaff die erste zeitbegrenzte Bahnhofslieferung ohne Entgleisen** oder hör nach drei Fahrten auf.",
-        "gameObjective": "Starte in **GTA: San Andreas** bei drei freigeschalteten Städten den Frachtjob im Zug. **Schaff die erste zeitbegrenzte Bahnhofslieferung ohne Entgleisen** oder hör nach drei Fahrten auf."
-      }
-    },
-    "experience": {
-      "family": "train-delivery",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "attempt",
-      "activities": ["driving"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "All three cities unlocked",
-          "de": "Alle drei Städte freigeschaltet",
-          "chips": {
-            "en": ["All three cities"],
-            "de": ["Alle drei Städte"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "challenge"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-valet-level",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["driving", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Park Their Cars",
-        "objective": "With valet work unlocked in **GTA: San Andreas**, wear the valet uniform at the Vank Hoff Hotel. **Pass one parking level without damaging a guest car**, or stop after three shifts.",
-        "gameObjective": "With valet work unlocked in **GTA: San Andreas**, wear the valet uniform at the Vank Hoff Hotel. **Pass one parking level without damaging a guest car**, or stop after three shifts."
-      },
-      "de": {
-        "name": "Ihre Wagen parken",
-        "objective": "Wenn der Parkservice in **GTA: San Andreas** freigeschaltet ist, zieh am Vank-Hoff-Hotel die Uniform an. **Schaff eine Stufe, ohne einen Wagen der Gäste zu beschädigen.** Hör nach der ersten Stufe ohne Schaden oder nach drei Schichten auf.",
-        "gameObjective": "Wenn der Parkservice in **GTA: San Andreas** freigeschaltet ist, zieh am Vank-Hoff-Hotel die Uniform an. **Schaff eine Stufe, ohne einen Wagen der Gäste zu beschädigen.** Hör nach der ersten Stufe ohne Schaden oder nach drei Schichten auf."
-      }
-    },
-    "experience": {
-      "family": "valet",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "attempt",
-      "activities": ["driving"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Valet job unlocked; valet uniform",
-          "de": "Parkservice freigeschaltet; Parkservice-Uniform",
-          "chips": {
-            "en": ["Valet job", "Valet uniform"],
-            "de": ["Parkservice", "Parkservice-Uniform"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "challenge"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-bmx-checkpoints",
-    "moodIds": ["restless", "challenge"],
-    "type": "challenge",
-    "tags": ["traversal", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Bunny-Hop the Park",
-        "objective": "With enough cycling skill for the high checkpoints in **GTA: San Andreas**, enter the Glen Park BMX challenge. **Collect every checkpoint before the timer ends**, or stop after three runs.",
-        "gameObjective": "With enough cycling skill for the high checkpoints in **GTA: San Andreas**, enter the Glen Park BMX challenge. **Collect every checkpoint before the timer ends**, or stop after three runs."
-      },
-      "de": {
-        "name": "Sprünge im Skatepark",
-        "objective": "Starte in **GTA: San Andreas** mit genug Radfahrfähigkeit für die hohen Checkpoints die BMX-Challenge in Glen Park. **Hol alle Checkpoints vor Ablauf des Timers** oder hör nach drei Läufen auf.",
-        "gameObjective": "Starte in **GTA: San Andreas** mit genug Radfahrfähigkeit für die hohen Checkpoints die BMX-Challenge in Glen Park. **Hol alle Checkpoints vor Ablauf des Timers** oder hör nach drei Läufen auf."
-      }
-    },
-    "experience": {
-      "family": "bicycle-course",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Enough cycling skill for BMX challenge",
-          "de": "Genug Radfahrfähigkeit für die BMX-Challenge",
-          "chips": {
-            "en": ["BMX challenge"],
-            "de": ["BMX-Challenge"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "challenge"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-arcade-space-monkey",
-    "moodIds": ["low-energy"],
-    "type": "inspiration",
-    "tags": ["replay"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Go Go Space Monkey",
-        "objective": "Find a playable Go Go Space Monkey arcade cabinet in GTA: San Andreas. **Spend a little time with its tiny shooter** instead of CJ’s next mission.",
-        "gameObjective": "Find a playable Go Go Space Monkey arcade cabinet in GTA: San Andreas. **Spend a little time with its tiny shooter** instead of CJ’s next mission."
-      },
-      "de": {
-        "name": "Go Go Space Monkey",
-        "objective": "Such in GTA: San Andreas einen spielbaren Go-Go-Space-Monkey-Automaten. **Verbring etwas Zeit mit dem kleinen Shooter** statt mit CJs nächster Mission.",
-        "gameObjective": "Such in GTA: San Andreas einen spielbaren Go-Go-Space-Monkey-Automaten. **Verbring etwas Zeit mit dem kleinen Shooter** statt mit CJs nächster Mission."
-      }
-    },
-    "experience": {
-      "family": "arcade",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "open",
-      "activities": ["arcade-games"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Playable arcade cabinet",
-          "de": "Spielbarer Arcade-Automat",
-          "chips": {
-            "en": ["Arcade cabinet"],
-            "de": ["Arcade-Automat"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "experience"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-transfender-build",
-    "moodIds": ["create", "progress"],
-    "type": "creation",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Your TransFender Car",
-        "objective": "With TransFender unlocked in **GTA: San Andreas**, bring a supported car and enough cash. **Fit a visual modification and keep the customized car in a safehouse garage**.",
-        "gameObjective": "With TransFender unlocked in **GTA: San Andreas**, bring a supported car and enough cash. **Fit a visual modification and keep the customized car in a safehouse garage**."
-      },
-      "de": {
-        "name": "Dein TransFender-Wagen",
-        "objective": "Wenn TransFender in **GTA: San Andreas** freigeschaltet ist, bring ein Auto mit, das sich dort umbauen lässt, und nimm genug Geld mit. **Bau eine sichtbare Änderung ein und park den Wagen danach in der Garage eines Unterschlupfs.**",
-        "gameObjective": "Wenn TransFender in **GTA: San Andreas** freigeschaltet ist, bring ein Auto mit, das sich dort umbauen lässt, und nimm genug Geld mit. **Bau eine sichtbare Änderung ein und park den Wagen danach in der Garage eines Unterschlupfs.**"
-      }
-    },
-    "experience": {
-      "family": "car-customization",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "TransFender unlocked; supported car and cash",
-          "de": "TransFender freigeschaltet; geeignetes Auto und Geld",
-          "chips": {
-            "en": ["TransFender", "Car"],
-            "de": ["TransFender", "Auto"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "project"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-flight-loop",
-    "moodIds": ["focused", "challenge"],
-    "type": "challenge",
-    "tags": ["traversal", "three-attempts"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Loop over the Desert",
-        "objective": "With flying school and its Loop-the-Loop lesson unlocked in **GTA: San Andreas**, **earn at least silver on that lesson**, or stop after three flights.",
-        "gameObjective": "With flying school and its Loop-the-Loop lesson unlocked in **GTA: San Andreas**, **earn at least silver on that lesson**, or stop after three flights."
-      },
-      "de": {
-        "name": "Looping über der Wüste",
-        "objective": "Versuch in **GTA: San Andreas** bei freigeschalteter Flugschule und Looping-Lektion, **mindestens Silber in dieser Lektion zu holen**. Hör nach dem Erfolg oder drei Flügen auf.",
-        "gameObjective": "Versuch in **GTA: San Andreas** bei freigeschalteter Flugschule und Looping-Lektion, **mindestens Silber in dieser Lektion zu holen**. Hör nach dem Erfolg oder drei Flügen auf."
-      }
-    },
-    "experience": {
-      "family": "flight-lesson",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "attempt",
-      "activities": ["traversal"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Loop-the-Loop flying lesson unlocked",
-          "de": "Looping-Fluglektion freigeschaltet",
-          "chips": {
-            "en": ["Loop-the-Loop lesson"],
-            "de": ["Looping-Fluglektion"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "challenge"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-chiliad-descent",
-    "moodIds": ["restless", "explore"],
-    "type": "inspiration",
-    "tags": ["traversal"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Down Mount Chiliad",
-        "objective": "Once the countryside is accessible in GTA: San Andreas, take a mountain bike to Mount Chiliad’s summit. **Ride down its dirt tracks and enjoy the descent** without entering a race.",
-        "gameObjective": "Once the countryside is accessible in GTA: San Andreas, take a mountain bike to Mount Chiliad’s summit. **Ride down its dirt tracks and enjoy the descent** without entering a race."
-      },
-      "de": {
-        "name": "Den Mount Chiliad hinunter",
-        "objective": "Bring in GTA: San Andreas bei freigeschaltetem Umland ein Mountainbike auf den Mount Chiliad. **Fahr über die Feldwege hinunter und genieß die Abfahrt** ohne Rennstart.",
-        "gameObjective": "Bring in GTA: San Andreas bei freigeschaltetem Umland ein Mountainbike auf den Mount Chiliad. **Fahr über die Feldwege hinunter und genieß die Abfahrt** ohne Rennstart."
-      }
-    },
-    "experience": {
-      "family": "bicycle-roaming",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "open",
-      "activities": ["traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Countryside accessible; mountain bike",
-          "de": "Umland zugänglich; Mountainbike",
-          "chips": {
-            "en": ["Countryside", "Mountain bike"],
-            "de": ["Umland", "Mountainbike"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "experience"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-grove-recruits",
-    "moodIds": ["curious", "focused"],
-    "type": "experiment",
-    "tags": ["support"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Take the Grove Along",
-        "objective": "With gang recruitment unlocked in **GTA: San Andreas**, recruit two available Grove Street members. **Fight alongside them in one small hostile gang encounter**. The attempt ends when the fight is over or CJ is defeated.",
-        "gameObjective": "With gang recruitment unlocked in **GTA: San Andreas**, recruit two available Grove Street members. **Fight alongside them in one small hostile gang encounter**. The attempt ends when the fight is over or CJ is defeated."
-      },
-      "de": {
-        "name": "Die Grove kommt mit",
-        "objective": "Wenn du in **GTA: San Andreas** schon Gangmitglieder anwerben kannst, hol zwei Mitglieder der Grove Street dazu. **Kämpf mit ihnen gegen eine kleine feindliche Gang.** Hör auf, wenn der Kampf vorbei ist oder CJ besiegt wird.",
-        "gameObjective": "Wenn du in **GTA: San Andreas** schon Gangmitglieder anwerben kannst, hol zwei Mitglieder der Grove Street dazu. **Kämpf mit ihnen gegen eine kleine feindliche Gang.** Hör auf, wenn der Kampf vorbei ist oder CJ besiegt wird."
-      }
-    },
-    "experience": {
-      "family": "companion-combat",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "attempt",
-      "activities": ["support"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Gang recruitment unlocked",
-          "de": "Gangrekrutierung freigeschaltet",
-          "chips": {
-            "en": ["Gang recruitment"],
-            "de": ["Gangrekrutierung"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "different-play"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-grove-bmx-return",
-    "moodIds": ["nostalgic", "relax"],
-    "type": "inspiration",
-    "tags": ["free-roam"],
-    "minimumDurationMinutes": 1,
-    "suggestedDurationMinutes": 5,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "CJ’s First Bicycle",
-        "objective": "Take a BMX back to Grove Street in **GTA: San Andreas** and ride the streets from CJ's first trip home. Take your time around the old neighborhood.",
-        "gameObjective": "Take a BMX back to Grove Street in **GTA: San Andreas** and ride the streets from CJ's first trip home. Take your time around the old neighborhood."
-      },
-      "de": {
-        "name": "CJs erstes Fahrrad",
-        "objective": "Fahr in **GTA: San Andreas** mit einem BMX zurück zur Grove Street. Dreh in Ruhe eine Runde durch die Straßen, durch die CJ bei seiner ersten Heimkehr gefahren ist.",
-        "gameObjective": "Fahr in **GTA: San Andreas** mit einem BMX zurück zur Grove Street. Dreh in Ruhe eine Runde durch die Straßen, durch die CJ bei seiner ersten Heimkehr gefahren ist."
-      }
-    },
-    "experience": {
-      "family": "familiar-neighborhood",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "open",
-      "activities": ["free-roam", "traversal"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Familiar Grove Street; BMX",
-          "de": "Vertraute Grove Street; BMX",
-          "chips": {
-            "en": ["Grove Street", "BMX"],
-            "de": ["Grove Street", "BMX"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "experience"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
     "id": "gta-iv-subway-platform",
     "rarity": "special",
     "moodIds": ["explore", "relax"],
@@ -869,6 +198,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge", "different-play"],
       "family": "metro-exploration",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -925,6 +255,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "stage-show",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -981,6 +312,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "stage-show",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1037,6 +369,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "television",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1093,6 +426,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "family": "racing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1150,6 +484,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "explore"],
       "family": "vehicle-search",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1206,6 +541,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "gang-war",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1262,6 +598,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "police-escape",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1318,6 +655,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "city-news",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1374,6 +712,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "landmark-exploration",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1430,6 +769,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "waterfront-walk",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1476,6 +816,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "familiar-neighborhood",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1532,6 +873,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "family": "cage-fight",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1588,6 +930,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "golf",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1644,6 +987,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "yoga",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1700,6 +1044,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "family": "aerial-landing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1756,6 +1101,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["jump-in"],
       "sessionArea": "del-perro",
       "family": "triathlon",
       "cardMetadata": {
@@ -1813,6 +1159,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "towing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1869,6 +1216,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "hunting-report",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1925,6 +1273,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "car-customization",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -1982,6 +1331,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "family": "photography",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2028,19 +1378,20 @@ export const GamesGtaQuests = defineQuests([
     "translations": {
       "en": {
         "name": "Up by Cable Car",
-        "objective": "Ride Mount Chiliad’s cable car in GTA V story mode. **Wander the summit paths and look over Blaine County** from the station instead of planning a stunt jump.",
-        "gameObjective": "Ride Mount Chiliad’s cable car in GTA V story mode. **Wander the summit paths and look over Blaine County** from the station instead of planning a stunt jump."
+        "objective": "In GTA V story mode, **ride the cable car up Mount Chiliad**. Watch the roads shrink below you and pick out a place you recognize from ground level.",
+        "gameObjective": "In GTA V story mode, **ride the cable car up Mount Chiliad**. Watch the roads shrink below you and pick out a place you recognize from ground level."
       },
       "de": {
         "name": "Mit der Seilbahn hoch",
-        "objective": "Fahr im Storymodus von GTA V mit der Seilbahn auf den Mount Chiliad. **Schlendere über die Gipfelwege** und schau von der Station auf Blaine County.",
-        "gameObjective": "Fahr im Storymodus von GTA V mit der Seilbahn auf den Mount Chiliad. **Schlendere über die Gipfelwege** und schau von der Station auf Blaine County."
+        "objective": "Fahr im Storymodus von GTA V **mit der Seilbahn auf den Mount Chiliad**. Schau, wie die Straßen unter dir immer kleiner werden. Welchen Ort erkennst du von hier oben wieder?",
+        "gameObjective": "Fahr im Storymodus von GTA V **mit der Seilbahn auf den Mount Chiliad**. Schau, wie die Straßen unter dir immer kleiner werden. Welchen Ort erkennst du von hier oben wieder?"
       }
     },
     "experience": {
+      "starters": ["explore"],
       "sessionArea": "mount-chiliad",
       "followUpQuestIds": ["gta-v-chiliad-trail"],
-      "family": "cable-car",
+      "family": "chiliad-summit",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
         "playStyleIds": []
@@ -2086,6 +1437,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "sessionArea": "del-perro",
       "followUpQuestIds": ["gta-v-pier-to-vespucci", "gta-v-under-the-pier"],
       "family": "fairground",
@@ -2134,6 +1486,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "cinema",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2149,174 +1502,6 @@ export const GamesGtaQuests = defineQuests([
           "chips": {
             "en": ["Cinema"],
             "de": ["Kino"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "experience"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-lowrider-rhythm",
-    "moodIds": ["challenge"],
-    "type": "challenge",
-    "tags": ["rhythm", "three-attempts"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Lowrider Rhythm",
-        "objective": "Enter a lowrider dance event in **GTA: San Andreas** and **outscore your opponent**. Finish after a win or three attempts.",
-        "gameObjective": "Enter a lowrider dance event in **GTA: San Andreas** and **outscore your opponent**. Finish after a win or three attempts."
-      },
-      "de": {
-        "name": "Lowrider im Takt",
-        "objective": "Nimm in **GTA: San Andreas** an einem Lowrider-Wettbewerb teil und **überbiete die Punktzahl deines Gegners**. Hör nach einem Sieg oder drei Versuchen auf.",
-        "gameObjective": "Nimm in **GTA: San Andreas** an einem Lowrider-Wettbewerb teil und **überbiete die Punktzahl deines Gegners**. Hör nach einem Sieg oder drei Versuchen auf."
-      }
-    },
-    "experience": {
-      "family": "lowrider-rhythm",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "attempt",
-      "activities": ["rhythm"],
-      "rules": ["three-attempts"],
-      "prerequisites": [
-        {
-          "en": "Lowrider event unlocked; eligible car",
-          "de": "Lowrider-Event freigeschaltet; geeignetes Auto",
-          "chips": {
-            "en": ["Lowrider event", "Car"],
-            "de": ["Lowrider-Event", "Auto"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "challenge"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-firetruck-call",
-    "moodIds": ["restless"],
-    "type": "objective",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Firefighter Shift",
-        "objective": "Start the firetruck side job and **extinguish one full call, including any people who catch fire**.",
-        "gameObjective": "Start the firetruck side job and **extinguish one full call, including any people who catch fire**."
-      },
-      "de": {
-        "name": "Schicht bei der Feuerwehr",
-        "objective": "Starte den Feuerwehr-Nebenjob und **schließ einen ganzen Einsatz ab. Lösch dabei auch alle Personen, die Feuer fangen.**",
-        "gameObjective": "Starte den Feuerwehr-Nebenjob und **schließ einen ganzen Einsatz ab. Lösch dabei auch alle Personen, die Feuer fangen.**"
-      }
-    },
-    "experience": {
-      "family": "firefighting",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "outcome",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "Firetruck available",
-          "de": "Feuerwehrwagen verfügbar",
-          "chips": {
-            "en": ["Firetruck"],
-            "de": ["Feuerwehrwagen"]
-          },
-          "critical": true
-        }
-      ],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
-      "intent": "experience"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-camera-landmark",
-    "moodIds": ["explore"],
-    "type": "objective",
-    "tags": ["photography"],
-    "minimumDurationMinutes": 2,
-    "suggestedDurationMinutes": 15,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "San Fierro Snapshot",
-        "objective": "Once San Fierro is open, **find and photograph one hidden snapshot marker** using the in-game camera.",
-        "gameObjective": "Once San Fierro is open, **find and photograph one hidden snapshot marker** using the in-game camera."
-      },
-      "de": {
-        "name": "Foto in San Fierro",
-        "objective": "Wenn San Fierro offen ist, **finde einen versteckten Foto-Marker und fotografiere ihn mit der Spielkamera**.",
-        "gameObjective": "Wenn San Fierro offen ist, **finde einen versteckten Foto-Marker und fotografiere ihn mit der Spielkamera**."
-      }
-    },
-    "experience": {
-      "family": "photography",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "outcome",
-      "activities": ["photography"],
-      "rules": [],
-      "prerequisites": [
-        {
-          "en": "San Fierro unlocked; camera",
-          "de": "San Fierro freigeschaltet; Kamera",
-          "chips": {
-            "en": ["San Fierro", "Camera"],
-            "de": ["San Fierro", "Kamera"]
           },
           "critical": true
         }
@@ -2358,6 +1543,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "police-job",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2414,6 +1600,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "taxi-roaming",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2460,6 +1647,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "family": "stunt-jump",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2516,6 +1704,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "family": "friend-outing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2572,6 +1761,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "aerial-sightseeing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2629,6 +1819,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "character-activities",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2685,6 +1876,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "family": "side-mission",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2741,6 +1933,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "family": "tennis",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2799,6 +1992,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress"],
       "family": "diving-exploration",
       "sessionArea": "paleto-cove",
       "cardMetadata": {
@@ -2856,6 +2050,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["jump-in"],
       "family": "street-racing",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2912,6 +2107,7 @@ export const GamesGtaQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "gta-v-commute",
       "cardMetadata": {
         "genreIds": ["adventure", "sandbox"],
@@ -2930,52 +2126,6 @@ export const GamesGtaQuests = defineQuests([
         }
       ],
       "followUpQuestIds": ["gta-v-pier-rides"],
-      "intent": "experience"
-    },
-    "gameGenreIds": ["adventure", "sandbox"]
-  },
-  {
-    "id": "gta-sa-radio",
-    "moodIds": ["relax", "nostalgic"],
-    "type": "inspiration",
-    "tags": ["driving"],
-    "minimumDurationMinutes": 0,
-    "suggestedDurationMinutes": 10,
-    "universal": false,
-    "curated": {
-      "gameId": "gta",
-      "installmentIds": ["gta-sa"]
-    },
-    "translations": {
-      "en": {
-        "name": "Radio Los Santos",
-        "objective": "Get in a car near Grove Street and tune in to Radio Los Santos. **Take a lap around the neighborhood** while the first song plays.",
-        "gameObjective": "Get in a car near Grove Street and tune in to Radio Los Santos. **Take a lap around the neighborhood** while the first song plays."
-      },
-      "de": {
-        "name": "Radio Los Santos",
-        "objective": "Steig in der Nähe der Grove Street ins Auto und schalte Radio Los Santos ein. **Dreh eine Runde durchs Viertel**, während der erste Song läuft.",
-        "gameObjective": "Steig in der Nähe der Grove Street ins Auto und schalte Radio Los Santos ein. **Dreh eine Runde durchs Viertel**, während der erste Song läuft."
-      }
-    },
-    "experience": {
-      "family": "gta-sa-radio",
-      "cardMetadata": {
-        "genreIds": ["adventure", "sandbox"],
-        "playStyleIds": []
-      },
-      "finish": "open",
-      "activities": ["driving"],
-      "rules": [],
-      "prerequisites": [],
-      "contexts": [
-        {
-          "connection": "offline",
-          "people": "alone",
-          "participation": "solo",
-          "formation": "none"
-        }
-      ],
       "intent": "experience"
     },
     "gameGenreIds": ["adventure", "sandbox"]

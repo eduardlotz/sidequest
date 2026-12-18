@@ -56,7 +56,7 @@ export function QuestHistoryDrawer({
                   <div>
                     <strong>{quest?.name ?? (language === "de" ? "Archivierte Quest" : "Archived quest")}</strong>
                     <span>
-                      {completion.game?.name ?? t("ui.history.anyGame")}
+                      {quest?.game?.name || completion.game?.name || t("ui.history.anyGame")}
                     </span>
                   </div>
                   <time

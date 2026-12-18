@@ -26,6 +26,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "first-weapon",
       "cardMetadata": { "genreIds": ["shooter"], "playStyleIds": [] },
@@ -70,6 +71,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "fishing",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
@@ -121,6 +123,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "roof-entry",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
@@ -165,6 +168,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "different-play"],
       "intent": "experience",
       "family": "unfamiliar-landing",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
@@ -209,6 +213,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "shield-sharing",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": ["co-op"] },
@@ -253,6 +258,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "project"],
       "intent": "different-play",
       "family": "wall-edits",
       "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
@@ -304,6 +310,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "rooftop-course",
       "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
@@ -356,6 +363,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "familiar-landmarks",
       "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
@@ -408,6 +416,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "instrument-comparison",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -459,6 +468,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "familiar-music",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -510,6 +520,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "locker-style",
       "cardMetadata": { "genreIds": ["shooter", "sandbox"], "playStyleIds": [] },
@@ -561,6 +572,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       "family": "storm-traversal",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
@@ -605,6 +617,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together"],
       "intent": "experience",
       "family": "teammate-reboot",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": ["co-op"] },
@@ -656,6 +669,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "creative-rules",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
@@ -707,6 +721,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "chest-loadout",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": [] },
@@ -751,6 +766,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["together", "different-play"],
       "intent": "experience",
       "family": "squad-navigation",
       "cardMetadata": { "genreIds": ["shooter", "survival"], "playStyleIds": ["co-op"] },
@@ -802,6 +818,7 @@ export const GamesFortniteQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play", "challenge"],
       "family": "fortnite-ride",
       "cardMetadata": {
         "genreIds": ["shooter"],

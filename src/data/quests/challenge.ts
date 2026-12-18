@@ -21,6 +21,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "family": "roguelike-resources",
       "cardMetadata": {
         "genreIds": ["roguelike"],
@@ -73,6 +74,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "experience",
       "family": "rhythm",
       "cardMetadata": { "genreIds": ["rhythm"], "playStyleIds": [] },
@@ -114,6 +116,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "improve-lap-time",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -162,6 +165,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "combo-trial",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
@@ -211,6 +215,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["combat-loadouts"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "single-weapon",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -252,6 +257,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["combat-spells"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "spells",
       "cardMetadata": { "genreIds": ["rpg"], "playStyleIds": [] },
@@ -293,8 +299,9 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["stealth", "theft-or-loot"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
-      "family": "theft-escape",
+      "family": "stealth-theft",
       "cardMetadata": { "genreIds": ["stealth"], "playStyleIds": [] },
       "finish": "attempt",
       "activities": ["stealth"],
@@ -341,6 +348,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["puzzles"]
     },
     "experience": {
+      "starters": ["challenge", "skill"],
       "intent": "challenge",
       "family": "puzzles",
       "cardMetadata": { "genreIds": ["puzzle", "narrative"], "playStyleIds": [] },
@@ -382,6 +390,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["boss-fights", "replayable-encounters"]
     },
     "experience": {
+      "starters": ["resume"],
       "intent": "experience",
       "family": "boss",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -420,6 +429,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -469,6 +479,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["skate-tricks"]
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "skating",
       "cardMetadata": { "genreIds": ["sports"], "playStyleIds": [] },
@@ -510,6 +521,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["advanced-traversal"]
     },
     "experience": {
+      "starters": ["challenge", "skill"],
       "intent": "challenge",
       "family": "traversal",
       "cardMetadata": { "genreIds": ["adventure", "platformer"], "playStyleIds": [] },
@@ -548,6 +560,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "no-healing",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -594,6 +607,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "parry",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -640,6 +654,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "boss",
       "cardMetadata": { "genreIds": ["adventure", "rpg"], "playStyleIds": [] },
@@ -686,6 +701,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       "family": "racing",
       "cardMetadata": { "genreIds": ["racing"], "playStyleIds": [] },
@@ -735,6 +751,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["rounds-or-matches", "combat-loadouts", "bot-modes"]
     },
     "experience": {
+      "starters": ["challenge"],
       "family": "starter-bot-win",
       "cardMetadata": {
         "genreIds": [],
@@ -790,6 +807,7 @@ export const ChallengeQuests = defineQuests([
       "match": "all"
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "unseen-entry",
       "cardMetadata": { "genreIds": ["stealth", "adventure"], "playStyleIds": [] },
@@ -835,6 +853,7 @@ export const ChallengeQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "challenge",
       "family": "random-fighter",
       "cardMetadata": { "genreIds": ["fighting"], "playStyleIds": [] },
@@ -884,6 +903,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["weapon-pickups", "combat-loadouts", "missions-or-levels"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "first-drop",
       "cardMetadata": { "genreIds": ["roguelike"], "playStyleIds": [] },
@@ -932,6 +952,7 @@ export const ChallengeQuests = defineQuests([
       "capabilityIds": ["weapon-pickups", "combat-loadouts"]
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "found-weapon-fight",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },

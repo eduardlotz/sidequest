@@ -26,6 +26,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "camp-coffee",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -76,6 +77,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "experience",
       "family": "liar-dice",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -119,6 +121,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "horse-taming",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -169,6 +172,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "animal-study",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -219,6 +223,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge", "different-play"],
       "intent": "experience",
       "family": "fishing",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -270,6 +275,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "nightwatch",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -320,6 +326,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "horsebreaking",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -370,6 +377,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "horseshoes",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -413,6 +421,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "blackjack",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -463,6 +472,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["challenge"],
       "intent": "challenge",
       "family": "finger-fillet",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -506,6 +516,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "cinema",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -556,6 +567,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "stagecoach",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -599,6 +611,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "train-journey",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -642,6 +655,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge"],
       "intent": "experience",
       "family": "familiar-railway",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -692,6 +706,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "camping",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -735,6 +750,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "familiar-ranch",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -786,6 +802,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
     },
     "gameGenreIds": ["adventure", "shooter", "horror"],
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "undead-town",
       "cardMetadata": { "genreIds": [], "playStyleIds": [] },
@@ -835,6 +852,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "blackjack",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -878,6 +896,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "continue",
       "family": "bath",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -928,6 +947,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "theatre",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -978,6 +998,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "camp-decoration",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1028,6 +1049,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "camp-request",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1078,6 +1100,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "canoe",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1128,6 +1151,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "continue",
       "family": "meal",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1178,6 +1202,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["project"],
       "intent": "project",
       "family": "horse-outfits",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1228,6 +1253,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "camp-story",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1278,6 +1304,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "experience",
       "family": "train-journey",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1321,6 +1348,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "herb-search",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1364,6 +1392,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["skill"],
       "intent": "challenge",
       "family": "dead-eye",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1414,6 +1443,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "intent": "continue",
       "family": "familiar-camp",
       "cardMetadata": { "genreIds": ["adventure", "shooter"], "playStyleIds": [] },
@@ -1465,6 +1495,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "challenge"],
       "intent": "experience",
       "family": "treasure-clue",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
@@ -1515,6 +1546,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress"],
       "intent": "experience",
       "family": "stranger-quest",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
@@ -1565,6 +1597,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["different-play"],
       "intent": "different-play",
       "family": "poker",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
@@ -1609,6 +1642,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore", "progress", "project"],
       "intent": "experience",
       "family": "familiar-journal",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
@@ -1659,6 +1693,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "camp-chore",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
@@ -1709,6 +1744,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["unwind"],
       "intent": "experience",
       "family": "horse-ride",
       "cardMetadata": { "genreIds": ["adventure"], "playStyleIds": [] },
@@ -1759,6 +1795,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["progress", "explore"],
       "intent": "continue",
       "family": "legendary-hunt-and-trade",
       "cardMetadata": { "genreIds": ["adventure", "narrative"], "playStyleIds": [] },
@@ -1810,6 +1847,7 @@ export const GamesRedDeadRedemptionQuests = defineQuests([
       }
     },
     "experience": {
+      "starters": ["explore"],
       "family": "red-dead-redemption-weekend",
       "cardMetadata": {
         "genreIds": ["adventure", "shooter"],

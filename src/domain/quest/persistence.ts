@@ -8,7 +8,7 @@ import { historicalQuest, refreshActiveQuestTiming, sanitizeSnapshot, snapshotQu
 import { sanitizePoolPreferences } from "./pool";
 import { createDefaultQuestState } from "./rules";
 import { questCoinVariant } from "./progress";
-import { readGuide } from "./guidance";
+import { readGuide, TEMP_GAME_ID, temporaryGameName } from "./guidance";
 import { SESSION_GAME_LIMIT, sameGame } from "./playSession";
 import {
   AVATAR_THEMES,
@@ -36,10 +36,14 @@ const mood = (value: unknown): value is MoodId =>
 const quest = (value: unknown): value is string =>
   typeof value === "string" && Object.hasOwn(QUEST_CORES_BY_ID, value);
 
+function validGameName(value: Record<string, unknown>): value is Record<string, unknown> & { name: string } {
+  return typeof value.name === "string" && (!!value.name || (value.id === TEMP_GAME_ID && value.source === "custom"));
+}
+
 function gameReference(value: unknown) {
   if (value === null) return true;
   return record(value) && typeof value.id === "string" && !!value.id
-    && typeof value.name === "string" && !!value.name
+    && validGameName(value)
     && (value.source === "curated" || value.source === "custom")
     && (value.iconId === undefined || GAME_ICON_IDS.includes(value.iconId as typeof GAME_ICON_IDS[number]))
     && (value.colorId === undefined || GAME_COLOR_IDS.includes(value.colorId as typeof GAME_COLOR_IDS[number]));
@@ -71,13 +75,13 @@ function session(value: unknown): value is QuestSession {
 
 function archivedGame(value: unknown): GameReference | null {
   if (!record(value) || typeof value.id !== "string" || !value.id
-      || typeof value.name !== "string" || !value.name
+      || !validGameName(value)
       || (value.source !== "curated" && value.source !== "custom")) return null;
   const exactId = typeof value.installmentId === "string" && value.installmentId
     ? value.installmentId : CURATED_GAMES_BY_ID[value.id]?.installments.find(entry => entry.name === value.name)?.id;
   return {
     id: value.id,
-    name: value.name,
+    name: value.id === TEMP_GAME_ID ? temporaryGameName(value.name) : value.name,
     source: value.source,
     ...(exactId ? { installmentId: exactId } : {}),
     ...(Array.isArray(value.installmentIds)
@@ -203,12 +207,7 @@ export function migrateQuestState(value: unknown): PersistedQuestState {
   if (!record(value)) return defaults;
   const savedProfile = record(value.profile) ? value.profile : {};
   const savedStats = record(value.stats) ? value.stats : {};
-  const savedSelection = normalizedSelection(value.gameSelection);
-  // New Horizons is now the standalone Animal Crossing entry. Keep a saved
-  // selection of that installment instead of clearing it during hydration.
-  const selection = savedSelection?.gameId === "animal-crossing"
-    && savedSelection.installmentId === "new-horizons"
-    ? { ...savedSelection, installmentId: null } : savedSelection;
+  const selection = normalizedSelection(value.gameSelection);
   const blacklistedQuestIds = Array.isArray(value.blacklistedQuestIds)
     ? [...new Set(value.blacklistedQuestIds.filter((id): id is string => typeof id === "string" && !!id))] : [];
   const blacklist = new Set(blacklistedQuestIds);

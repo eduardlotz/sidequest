@@ -1,17 +1,8 @@
-.body.body {
-  --mood-card-border-width: 0px;
-  --mood-card-border: #a8b4ae;
-  position: absolute;
-  display: block;
-  inset: 0;
+.body {
+  --selection-card-radius: var(--mood-card-radius);
+  --selection-card-background: #15211c;
+  --selection-card-shadow: none;
   border: 0;
-  background: #15211c;
-}
-
-.gameIcon {
-  position: absolute;
-  inset: auto auto 12% 50%;
-  translate: -50% 0;
 }
 
 /* Clip the moving artwork separately so the shared shaded outline can extend outside. */
@@ -34,36 +25,33 @@
 .cover {
   position: absolute;
   display: block;
-  inset: -48px;
+  inset: 0;
 }
 
-.cover img {
+.cover > * {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(8px) brightness(0.68);
 }
 
 .gradient {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgb(9 14 12 / 0.78), rgb(9 14 12 / 0.36) 38%, transparent 75%, rgb(9 14 12 / 0.18));
+  background: linear-gradient(0deg, rgb(9 14 12 / 0.88), rgb(9 14 12 / 0.65) 24%, transparent 62%);
 }
 
 .content {
   position: absolute;
-  display: flex;
-  top: min(13.5cqw, 36px);
-  right: min(13.5cqw, 36px);
-  left: min(13.5cqw, 36px);
-  flex-direction: column;
+  inset: auto 10% 10%;
   color: #eeeeec;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
 }
 
 .title {
-  font-size: clamp(1.3rem, 12cqw, 2.15rem);
+  display: block;
+  font-size: clamp(0.8rem, 9.5cqw, 1.2rem);
   font-weight: 750;
   letter-spacing: -0.055em;
   line-height: 1.12;
@@ -71,18 +59,77 @@
   text-wrap: balance;
 }
 
-.count {
-  margin-top: 5cqw;
-  font-size: clamp(0.78rem, 5.8cqw, 1rem);
-  font-weight: 620;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+@media (--hover) {
+  .cover > * {
+    transition: filter 220ms ease, scale 220ms ease;
+  }
+
+  .content,
+  .gradient {
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  button:hover .cover > * {
+    filter: blur(6px);
+    scale: 1.16;
+  }
+
+  button:is(:hover, :focus-visible) :is(.content, .gradient) {
+    opacity: 1;
+  }
 }
 
-.total {
-  margin-top: 6px;
-  color: rgb(238 238 236 / 0.65);
-  font-size: clamp(0.65rem, 4.2cqw, 0.78rem);
-  font-weight: 550;
-  line-height: 1.25;
+@media (--mobile) {
+  .title {
+    font-size: clamp(0.6875rem, 9.5cqw, 0.75rem);
+  }
+}
+
+@media (--reduced-motion) {
+  .cover > *,
+  .content,
+  .gradient {
+    transition: none;
+  }
+}
+
+.selection {
+  position: absolute;
+  top: 5%;
+  right: 6%;
+  display: grid;
+  place-items: center;
+  width: clamp(17px, 20cqw, 26px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: rgb(16 18 26 / 0.82);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  transition: background-color 160ms ease;
+
+  svg {
+    width: 62%;
+    height: 62%;
+  }
+}
+
+button[aria-pressed="true"] .selection {
+  background: #086dd9;
+  box-shadow: 0 0 0 2px white, 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+button[aria-pressed="true"] .body {
+  box-shadow: 0 0 0 2px var(--color-focus);
+}
+
+@container (width < 94px) {
+  button[aria-pressed] .content {
+    inset: auto 6% 7%;
+  }
+
+  button[aria-pressed] .title {
+    font-size: clamp(0.5625rem, 13cqw, 0.6875rem);
+    letter-spacing: -0.035em;
+  }
 }
