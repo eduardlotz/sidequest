@@ -1333,22 +1333,44 @@ function QuestInfo({
   const coin = progress?.coin ?? questCoinVariant(definition);
   const placeholderIllustration = progress ? unfinishedIllustration : unknownIllustration;
 
-  const [coinTurn, setCoinTurn] = useState({ reverse: false, turning: false });
-  const turning = coinTurn.turning && !reduceMotion;
+  const coinAngle = useMotionValue(0);
+  const coinScale = useMotionValue(1);
+  const coinTarget = useRef(0);
+  const [coinReverse, setCoinReverse] = useState(false);
+  const [coinTurning, setCoinTurning] = useState(false);
 
   useEffect(() => {
     if (completed) preloadQuestCoinReverse(coin);
   }, [coin, completed]);
 
-  useEffect(() => {
-    if (!coinTurn.turning) return;
-    // A rapid double press can settle before the browser starts a transition.
-    const timeout = window.setTimeout(
-      () => setCoinTurn((current) => ({ ...current, turning: false })),
-      reduceMotion ? 0 : COIN_TURN_MS + 60,
-    );
-    return () => window.clearTimeout(timeout);
-  }, [coinTurn, reduceMotion]);
+  useEffect(() => () => {
+    coinAngle.stop();
+    coinScale.stop();
+  }, [coinAngle, coinScale]);
+
+  function flipCoin() {
+    playSound("coinTurn");
+    const target = coinTarget.current + 180;
+    coinTarget.current = target;
+    setCoinReverse(target % 360 !== 0);
+
+    if (reduceMotion) {
+      coinAngle.jump(target);
+      coinScale.jump(1);
+      setCoinTurning(false);
+      return;
+    }
+
+    // Match the website experiment's single-click flip and scale bounce.
+    const duration = COIN_TURN_MS / 1000;
+    setCoinTurning(true);
+    animate(coinAngle, target, {
+      duration,
+      ease: [0.28, 0.65, 0.26, 1],
+      onComplete: () => setCoinTurning(false),
+    });
+    animate(coinScale, [coinScale.get(), 1.26, 0.92, 1.08, 1], { duration });
+  }
   const time = (ms: number) => {
     const minutes = Math.floor(ms / 60_000);
     return minutes >= 60
@@ -1432,29 +1454,17 @@ function QuestInfo({
               type="button"
               className={`${styles.trophyCoin} ${styles.trophyFlip}`}
               aria-label={t("ui.gallery.flipCoin", { coin: t(`ui.session.coins.${coin}`) })}
-              aria-pressed={coinTurn.reverse}
+              aria-pressed={coinReverse}
               data-vaul-no-drag
               data-sound-click-skip
-              onClick={() => {
-                playSound("coinTurn");
-                setCoinTurn((current) => ({
-                  reverse: !current.reverse,
-                  turning: !reduceMotion,
-                }));
-              }}
+              onClick={flipCoin}
             >
-              <span
+              <motion.span
                 className={styles.trophyTurn}
-                data-reverse={coinTurn.reverse || undefined}
-                style={{ transitionDuration: reduceMotion ? "0ms" : `${COIN_TURN_MS}ms` }}
-                onTransitionEnd={(event) => {
-                  if (event.target === event.currentTarget && event.propertyName === "transform") {
-                    setCoinTurn((current) => ({ ...current, turning: false }));
-                  }
-                }}
+                style={{ rotateY: coinAngle, scale: coinScale }}
               >
-                <QuestCoin variant={coin} depth showRim={turning} />
-              </span>
+                <QuestCoin variant={coin} depth showRim={coinTurning && !reduceMotion} />
+              </motion.span>
             </button>
           ) : (
             <span className={styles.trophyCoin} data-unearned>

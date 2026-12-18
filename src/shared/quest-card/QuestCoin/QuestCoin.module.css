@@ -12,7 +12,7 @@
 
 .coin {
   --metal-light: #f0ff9b;
-  --metal-mid: #d3ec69;
+  --metal-mid: #d9ef77;
   --metal-dark: #75872a;
   --depth: 0.075em;
   position: relative;
@@ -89,7 +89,7 @@
 }
 
 .rimSegment {
-  --rim-edge: color-mix(in srgb, var(--metal-dark) 78%, var(--metal-mid));
+  --rim-edge: color-mix(in srgb, var(--metal-dark) 54%, var(--metal-mid));
   position: absolute;
   top: 50%;
   left: 50%;
@@ -106,7 +106,7 @@
 /* Both faces have baked foil so turning them needs no live filters or blending. */
 .coin[data-variant="special"] {
   --metal-light: #f3f6fc;
-  --metal-mid: #c1ccdb;
+  --metal-mid: #cdd7e4;
   --metal-dark: #818fa2;
 }
 
