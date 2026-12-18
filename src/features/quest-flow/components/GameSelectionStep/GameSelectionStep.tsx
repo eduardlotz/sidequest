@@ -10,12 +10,13 @@ import { GameCard } from "../GameCard/GameCard";
 import styles from "./GameSelectionStep.module.css";
 
 export function GameSelectionStep({
-  games, onSelect, layerPresent, initialItemId, reduceMotion,
+  games, onSelect, layerPresent, initialItemId, reduceMotion, multiSelect,
 }: {
   games: readonly LibraryGame[];
   onSelect: (game: GameSelection, keyboard: boolean) => boolean;
   layerPresent: boolean;
   initialItemId?: string;
+  multiSelect?: { columns: 2 | 4; selected: ReadonlySet<string> };
   reduceMotion: boolean;
 }) {
   const { t } = useTranslation();
@@ -49,25 +50,29 @@ export function GameSelectionStep({
   }
 
   return (
-    <div className={styles.results} role="toolbar" aria-label={t("ui.arc.gameList")}
+    <div className={styles.results} data-columns={multiSelect?.columns} role="toolbar" aria-label={t("ui.arc.gameList")}
       aria-describedby={helpId} onKeyDown={navigate}>
       <VisuallyHidden id={helpId}>{t("ui.arc.useArrowKeys")}</VisuallyHidden>
       {games.map((game, index) => {
         const id = ids[index];
         const current = id === initialItemId;
+        const pressed = multiSelect?.selected.has(id);
         return (
           <div key={id} data-game-option data-current={current || undefined}>
             <ArcCardButton item={game} center visible layerPresent={layerPresent} reduceMotion={reduceMotion}
-              centeredTiltEffects={carouselDepth && tiltEffects} renderBody={GameCard}
+              centeredTiltEffects={carouselDepth && tiltEffects}
+              renderBody={(props) => <GameCard {...props} selected={pressed} />}
               lift={false} animatePresence={false}
+              data-sound-click-skip
               data-game-index={index}
               tabIndex={layerPresent && id === tabStop ? 0 : -1}
               onFocus={() => setFocusedId(id)}
               aria-current={current || undefined}
+              aria-pressed={pressed}
               onClick={(event) => {
                 if (!layerPresent) return;
                 const selected = onSelect({ gameId: game.id, installmentId: game.installmentId ?? null }, event.detail === 0);
-                if (selected) playSound("cardSelect");
+                if (selected) playSound(pressed ? "cardReturn" : "gameSelect");
               }} />
           </div>
         );

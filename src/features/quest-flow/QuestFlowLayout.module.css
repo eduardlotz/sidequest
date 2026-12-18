@@ -255,47 +255,7 @@
   gap: 8px;
 }
 
-.quietAction {
-  display: inline-flex;
-  min-height: var(--quest-control-height);
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 0 8px;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  text-decoration: underline;
-  text-decoration-color: var(--color-faint);
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.quietAction:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-.quietAction:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-@media (--hover) {
-  .quietAction:not(:disabled):hover {
-    color: var(--color-text);
-    text-decoration-color: currentColor;
-  }
-}
-
 @media (--mobile) {
-  .quietAction {
-    min-height: 44px;
-  }
-
   .questControls .questControlRow > button {
     min-height: 44px;
   }
@@ -452,11 +412,6 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-
-.sessionHeading .quietAction {
-  pointer-events: auto;
-  min-height: 32px;
 }
 
 .sessionScreen {

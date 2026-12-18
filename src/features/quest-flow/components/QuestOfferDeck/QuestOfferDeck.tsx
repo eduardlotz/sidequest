@@ -255,10 +255,10 @@ export function QuestOfferDeck({
 
   function cycleCard(direction: -1 | 1, focusNext = false) {
     if (selectedId || returning || dealing || items.length < 2) return;
-    playSound("cardHover");
     const next = (activeCardIndex + direction + items.length) % items.length;
     setActiveCardIndex(next);
     if (focusNext) {
+      playSound("cardSwipe");
       deckRef.current
         ?.querySelectorAll<HTMLButtonElement>("button[data-offer-id]")
         .item(next)?.focus({ preventScroll: true });
@@ -612,7 +612,9 @@ function QuestOfferCard({
                 className={styles.previewCardSurface}
                 data-shuffle-face={shuffling ? (shuffled ? "incoming" : "outgoing") : undefined}
                 onAnimationEnd={shuffling && !shuffled ? (event) => {
-                  if (event.target === event.currentTarget) setShuffled(true);
+                  if (event.target !== event.currentTarget) return;
+                  playSound("cardDeal", { detune: (index - 1) * 130 });
+                  setShuffled(true);
                 } : undefined}
                 initial={
                   reduceMotion || !returnPose ? false : returnPose.surface

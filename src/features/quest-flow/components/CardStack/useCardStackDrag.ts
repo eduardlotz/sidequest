@@ -10,6 +10,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import { playSound } from "../../../../lib/sound";
 
 const clamp = (value: number, limit: number) =>
   Math.max(-limit, Math.min(limit, value));
@@ -152,6 +153,7 @@ export function useCardStackDrag({
     },
     onDragStart: () => {
       suppressClick.current = true;
+      playSound("cardLift");
     },
     onDragEnd: finish,
   };

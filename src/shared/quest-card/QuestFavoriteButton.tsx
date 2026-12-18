@@ -1,5 +1,6 @@
 import { HeartIcon } from "@phosphor-icons/react";
 import { useTranslation } from "react-i18next";
+import { playSound } from "../../lib/sound";
 import { SolidButton } from "../ui/SolidButton/SolidButton";
 
 export function QuestFavoriteButton({ favorite, onToggle, size = "medium", disabled = false }: {
@@ -15,7 +16,11 @@ export function QuestFavoriteButton({ favorite, onToggle, size = "medium", disab
       variant="secondary"
       disabled={disabled}
       aria-pressed={favorite}
-      onClick={onToggle}
+      data-sound-click-skip
+      onClick={() => {
+        playSound(favorite ? "unfavorite" : "favorite");
+        onToggle();
+      }}
       iconLeft={
         <HeartIcon
           weight={favorite ? "fill" : "bold"}

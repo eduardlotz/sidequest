@@ -52,6 +52,7 @@ function StarterButton({ id, index, lang, current, mainFocus, tilt, onSelect }: 
 
   return (
     <button type="button" className={styles.sticker}
+      data-sound-click-skip
       data-current={current || undefined}
       data-main-focus={mainFocus || undefined} aria-description={subtitle[lang]}
       style={{ "--stagger": index } as CSSProperties}
@@ -60,7 +61,7 @@ function StarterButton({ id, index, lang, current, mainFocus, tilt, onSelect }: 
       onPointerLeave={tilt ? handlePointerLeave : undefined}
       onPointerCancel={tilt ? handlePointerLeave : undefined}
       onClick={(event) => {
-        if (onSelect(id, event.detail === 0)) playSound("cardSelect");
+        if (onSelect(id, event.detail === 0)) playSound("stickerSelect");
       }}>
       <motion.img className={styles.art} src={sticker} alt="" draggable={false} width={445} height={303}
         style={tilt ? { transform } : undefined} />

@@ -10,6 +10,7 @@ import {
   type Ref,
 } from "react";
 import { useTiltEffect } from "../../../hooks/useTiltEffect";
+import { playSound } from "../../../lib/sound";
 import {
   createCardFlip,
   type CardFlipDirection,
@@ -165,6 +166,7 @@ export function InteractiveQuestCard({
         return;
       }
 
+      if (!completion) playSound("cardFlip");
       setCardFlipActive(true);
       cardFlipAnimationRef.current = animate(0, 1, {
         duration:
@@ -230,6 +232,7 @@ export function InteractiveQuestCard({
     );
     resetCardClicks();
     recentClicks.push(now);
+    if (flipOnClick) playSound("cardTap");
 
     if (recentClicks.length >= (flipOnClick === "single" ? 1 : 3)) {
       if (flipOnClick && !reduceMotion) startFlip(cardFlipDirectionRef.current);
@@ -242,7 +245,10 @@ export function InteractiveQuestCard({
       favoriteTapTimerRef.current = setTimeout(() => {
         favoriteTapTimerRef.current = null;
         cardClickTimesRef.current = [];
-        onDoubleActivateRef.current?.();
+        if (onDoubleActivateRef.current) {
+          playSound(pressed ? "unfavorite" : "favorite");
+          onDoubleActivateRef.current();
+        }
       }, Math.max(0, CARD_TRIPLE_CLICK_WINDOW_MS - (now - recentClicks[0])));
     }
   }, [
@@ -254,6 +260,7 @@ export function InteractiveQuestCard({
     startFlip,
     onActivate,
     onDoubleActivate,
+    pressed,
   ]);
 
   useEffect(() => {
@@ -343,6 +350,7 @@ export function InteractiveQuestCard({
         event.preventDefault();
         if (onDoubleActivate) {
           resetCardClicks();
+          playSound(pressed ? "unfavorite" : "favorite");
           onDoubleActivate();
           return;
         }

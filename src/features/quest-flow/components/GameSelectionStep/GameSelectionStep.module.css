@@ -31,3 +31,25 @@
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
+
+.results[data-columns="2"] {
+  --game-columns: 2;
+}
+
+.results[data-columns="4"] {
+  --game-columns: 4;
+}
+
+.results[data-columns] {
+  gap: 12px;
+}
+
+.results[data-columns] [data-game-option] button {
+  scroll-margin-block: 64px;
+}
+
+@media (--mobile) {
+  .results[data-columns="4"] {
+    gap: 8px;
+  }
+}

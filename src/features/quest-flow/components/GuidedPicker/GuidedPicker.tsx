@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { sortGamesByName } from "../../../../data/games/sort";
 import type { GameGenreId } from "../../../../data/gameGenres";
 import type { GameCapabilityId } from "../../../../data/gameTypes";
+import { playSound } from "../../../../lib/sound";
 import { normalizeLanguage } from "../../../../localization/i18n";
 import type { LibraryGame } from "../../../../domain/library/model";
 import type { GameSelection, PlaySession } from "../../../../domain/quest/model";
@@ -89,6 +90,10 @@ export function GuidedPicker({
 
   function change(next: Step, keyboard: boolean) {
     if (ready && !onEdit()) return false;
+    if (!ready && step !== next) {
+      if (step === "home") playSound("moodSelect");
+      else if (next === "home") playSound("moodBack");
+    }
     focusSource.current = keyboard ? document.activeElement : null;
     setInitialChoice(next === "home" ? path : guide?.choice);
     setInitialGame(next === "game" && selectedGame ? gameKey(selectedGame) : undefined);

@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { InfoIcon } from "@phosphor-icons/react/dist/csr/Info";
 import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown";
 import styles from "./FlowFrame.module.css";
 
@@ -150,7 +151,12 @@ export function FlowFrame({
           transition={transition}
         >
           <div className={styles.content} data-flow-part="content" ref={contentRef}>
-            {titleInContent && title && <div data-library-part="intro"><span data-library-part="infoIcon" aria-hidden>i</span>{title}</div>}
+            {titleInContent && title && (
+              <div data-library-part="intro">
+                <InfoIcon weight="fill" aria-hidden="true" />
+                <span>{title}</span>
+              </div>
+            )}
             {children}
           </div>
         </motion.div>

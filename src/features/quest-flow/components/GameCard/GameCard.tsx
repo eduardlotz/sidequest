@@ -1,4 +1,6 @@
 import { motion, useTransform } from "motion/react";
+import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
+import { PlusIcon } from "@phosphor-icons/react/dist/csr/Plus";
 import { useId } from "react";
 import { resolveGameVisual } from "../../../../data/gameVisuals";
 import type { LibraryGame } from "../../../../domain/library/model";
@@ -8,9 +10,9 @@ import { SelectionCardBody } from "../SelectionCard/SelectionCard";
 import styles from "./GameCard.module.css";
 
 export function GameCard({
-  item: game,
+  item: game, selected,
   centeredTiltEffects, illustrationX,
-}: ArcCardBodyProps<LibraryGame>) {
+}: ArcCardBodyProps<LibraryGame> & { selected?: boolean }) {
   const visual = resolveGameVisual(game, game.installmentId);
   const patternId = useId();
   const coverX = useTransform(illustrationX, (x) => x * 0.3);
@@ -36,6 +38,11 @@ export function GameCard({
       <span className={styles.content}>
         <strong className={styles.title}>{game.name}</strong>
       </span>
+      {selected !== undefined && (
+        <span className={styles.selection} aria-hidden="true">
+          {selected ? <CheckIcon weight="bold" /> : <PlusIcon weight="bold" />}
+        </span>
+      )}
     </SelectionCardBody>
   );
 }

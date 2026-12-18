@@ -23,48 +23,46 @@
   }
 
   [data-library-part="intro"] {
-    position: relative;
-    margin: 0 0 16px;
-    padding: 16px 24px;
-    border-radius: 18px;
-    background: color-mix(in srgb, var(--color-focus) 12%, var(--color-surface));
-    border: 1px solid color-mix(in srgb, var(--color-focus) 28%, transparent);
-    color: var(--color-muted);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.2;
-    text-align: center;
-    text-wrap: balance;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    max-width: min(100%, 360px);
+    margin: 0 auto 16px;
+    padding: 11px 14px 11px 12px;
+    border-radius: 14px;
+    background: #23242b;
+    box-shadow: 0 3px 8px rgb(10 11 18 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.1);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    text-align: left;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
 
-    strong {
-      color: var(--color-text);
+    > svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      color: #73baff;
     }
-  }
 
-  [data-library-part="infoIcon"] {
-    position: absolute;
-    top: -14px;
-    left: calc(50% - 14px);
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border: 5px solid var(--color-surface);
-    border-radius: 50%;
-    background: var(--color-focus);
-    color: white;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 18%, transparent);
-    font-size: 12px;
-    font-weight: 800;
+    > span {
+      min-width: 0;
+    }
   }
 
   [data-library-part="inlineGame"] {
     display: inline-flex;
+    max-width: 100%;
     align-items: center;
     gap: 3px;
     vertical-align: middle;
 
     > span:first-child {
+      flex: none;
       width: 16px;
       height: 16px;
       border-radius: 5px;

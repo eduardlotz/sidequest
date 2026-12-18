@@ -64,7 +64,6 @@ export function ArcDeck<Id extends string>({
   function cycle(direction: -1 | 1, focusNext = false) {
     if (!layerPresent || items.length < 2) return;
     restoreFocus.current = focusNext;
-    playSound("cardHover");
     setFrontIndex((current) => (current + direction + items.length) % items.length);
   }
 
@@ -168,13 +167,13 @@ function ChoiceCard<Id extends string>({
             style={getMoodCardStyle(item.moodId)}
             onClick={(event) => {
               if (!interactive || (isCompact && drag.isDragClick(event))) return;
-              playSound("cardSelect");
               onSelect(item.id, event.detail === 0);
             }}
             onKeyDown={(event) => {
               if (!isCompact || !canSwipe || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
               if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
                 event.preventDefault();
+                playSound("cardSwipe");
                 onCycle(event.key === "ArrowRight" ? 1 : -1, true);
               }
             }}

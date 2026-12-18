@@ -546,9 +546,6 @@ export function QuestScreenContent({
                               {sessionSticker && <img src={sessionSticker} alt="" draggable={false} width={34} height={26} />}
                               <span>{sessionLabel ?? selectedGame?.name ?? selectedMood?.title ?? t("ui.session.random")}</span>
                             </h2>
-                            <button className={styles.quietAction} type="button" onClick={onBack} disabled={dealing || isReturning}>
-                              {t("ui.session.end")}
-                            </button>
                           </motion.header>
                         )}
                         <div className={styles.questDeckGroup}>
@@ -626,12 +623,10 @@ export function QuestScreenContent({
                               )}
                             </div>
                             <div className={styles.questControlRow}>
-                              {(onEditSession || !playSession) && (
-                                <SolidButton size="medium" variant="secondary" disabled={dealing || isReturning}
-                                  onClick={onEditSession ?? onBack}>
-                                  {t(onEditSession ? "ui.session.edit" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
-                                </SolidButton>
-                              )}
+                              <SolidButton size="medium" variant="secondary" disabled={dealing || isReturning}
+                                onClick={onEditSession ?? onBack}>
+                                {t(playSession ? "ui.session.end" : gameReady ? "ui.task.changeGame" : "ui.task.changeMood")}
+                              </SolidButton>
                               <ResponsiveDrawer
                                 desktopDirection="right"
                                 mobileContainer={optionsDrawerContainer}
